@@ -122,7 +122,7 @@ Dù dòng trạng thái nêu tổng chi của một phiên, nó thiếu tầm nh
 Được xây thẳng vào runtime, nó không cần setup hay xin vào. Việc chạy skill dashboard chi phí phân tích mọi trace phiên của user xuyên các sandbox local và mây từ xa, xuyên mọi harness họ dùng. Thay vì tạo một chỉ số gom, nó gắn cờ 16 mô thức xấu riêng biệt xuyên các phiên, ghép mỗi cái với tác động tài chính và một hướng sửa có mục tiêu. Một số hạng gồm:
 Định tuyến model chưa tối ưu: Chạy các phiên nhiều lượt giản trên Opus mà Sonnet dễ dàng làm được.
 Phình cửa sổ ngữ cảnh: Các payload MCP lớn (ví dụ, phản hồi 40KB) tồn tại trong ngữ cảnh và phát sinh thanh toán lặp ở các lượt sau.
-Inefficiency hết hạn cache: Tiếp các phiên sau những khoảng nghỉ dài, nơi prompt cache đã hết hạn buộc phải dựng lại prefix với giá đầy đủ.
+Hiệu quả kém do hết hạn cache: Tiếp các phiên sau những khoảng nghỉ dài, nơi prompt cache đã hết hạn buộc phải dựng lại prefix với giá đầy đủ.
 Chi phí khởi tạo prompt: Nạp trước 100.000 token chỉ dẫn hệ thống và định nghĩa tool trước khi có bất kỳ đầu vào nào từ user.
 
 Tiếp theo là gì?
