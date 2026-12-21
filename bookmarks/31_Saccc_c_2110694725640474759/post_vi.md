@@ -1,130 +1,118 @@
-# Cầm tay chỉ việc: dùng Opus 5.5 / Astra + Tripo để làm game 3D
+# Cầm tay chỉ việc: dùng Opus 5.5 / Astra + Tripo làm game 3D
 
 - **Tác giả:** Sac (@Saccc_c)
 - **Thời gian:** 2026-10-15 18:30:12 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/Saccc_c/status/2110694725640474759
-- **ID:** 2110694725640474759
-- **Tương tác (lúc tải):** likes: 5,118, reposts: 840, replies: 374, quotes: 343, bookmarks: 8,049, impressions: 753,878
-- **Loại:** X Article
-- **Tiêu đề gốc:** 手把手教你用 Opus 5.5 / Astra + Tripo 制作 3D 游戏
-- **Tiêu đề dịch:** Cầm tay chỉ việc: dùng Opus 5.5 / Astra + Tripo để làm game 3D
-- **Bookmark #:** 31/99
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Trung. Các prompt giữ nguyên văn rồi kèm bản dịch tiếng Việt ngay bên dưới. Tên công cụ, model (Opus 5.5, Astra, Tripo, Fable 5.1, Image 2.5, Auto-Rig Pro, Mixamo, Unity MCP, Smart Mesh P2.0, H3.1) và link mời giữ nguyên.
+- **Bài gốc:** https://x.com/Saccc_c/status/2110694725640474759
+- **Loại:** article
 
+![Ảnh bìa](image_01.jpg)
 
-## Text đi kèm bài post
+Tuần này, tôi đã dùng Opus 5.5 + Tripo + Blender để biến chuyến du hành giữa các vì sao trong 《Hoàng tử bé》 thành một game 3D mà bạn có thể tự mình khám phá. Sau khi phát hành, nó thu về gần 300w lượt xem trên toàn mạng [ghi chú dịch: 300w = 3 triệu].
 
-https://t.co/9E8UhyOWsX
+> Bài đăng được nhúng: https://x.com/i/status/2109962425512734739
 
-## Nội dung bài (bản dịch đầy đủ)
+Rất nhiều bạn rất thích game này. Mà từ dựng cảnh, làm nhân vật, cho đến phát triển code và gỡ lỗi, phần việc sản xuất chính đằng sau đều giao cho AI hoàn thành.
 
-Tuần này, tôi dùng Opus 5.5 + Tripo + Blender, biến hành trình du hành các vì sao trong *Hoàng tử bé* thành một game 3D có thể tự khám phá. Sau khi đăng, toàn mạng tích lũy gần 3 triệu lượt xem.
+Vì vậy, tôi quyết định công khai quy trình sản xuất lần này, kết hợp với các trường hợp thực tế và prompt có thể tham khảo, cầm tay chỉ việc dẫn mọi người nhập môn làm game 3D bằng AI, để bạn cũng có thể bắt đầu dựng nên thế giới trong tưởng tượng của mình.
 
-Rất nhiều bạn thích game này. Mà từ dựng cảnh, làm nhân vật, đến viết code và gỡ lỗi, phần lớn việc sản xuất phía sau đều giao cho AI hoàn thành.
+Bài viết này chủ yếu chia thành ba phần:
 
-Vì vậy, tôi quyết định công bố quy trình làm lần này, kết hợp case thực tế và các prompt có thể tham khảo, cầm tay chỉ việc cho mọi người nhập môn làm game 3D bằng AI, để bạn cũng bắt đầu dựng được thế giới trong tưởng tượng của mình.
+1、Quy trình phát triển game và chuẩn bị sản xuất
 
-Bài này chủ yếu chia ba phần:
-1. Quy trình phát triển game và chuẩn bị sản xuất
-2. Dựng cảnh
-3. Dựng nhân vật
+2、Dựng cảnh (scene)
 
-1. Quy trình phát triển game và chuẩn bị sản xuất
-Quy trình phát triển game: Fable 5.1 chịu trách nhiệm làm PRD, chắt lọc cảnh cốt lõi, nhân vật và đường dây cốt truyện + Image 2.5 sinh ảnh cảnh và nhân vật + Tripo sinh tài sản 3D cốt lõi + Opus 5.5 dựng code cốt lõi + Astra lặp tối ưu và sửa bug
+3、Dựng nhân vật
 
-Cấu hình công cụ:
-Blender: tải Blender CLI, dùng để tối ưu model 3D do Tripo sinh ra và hoàn thành toàn bộ modeling 3D của game; cài plugin trả phí Auto-Rig Pro, dùng để bind xương và skinning cho nhân vật, tiện làm tương tác động tác
-Unity: cài Unity App (https://unity.com/), làm game engine để đóng gói cảnh, nhân vật, hiệu ứng tương tác thành game hoàn chỉnh; cài Unity CLI, và trong project cài gói Pipeline, để Claude thao tác trực tiếp project Unity qua Unity MCP chính thức
+### 1、Quy trình phát triển game và chuẩn bị sản xuất   
 
-Tiếp theo, bài này sẽ tập trung giảng dựng cảnh và làm nhân vật.
+Quy trình phát triển game:  Fable 5.1 phụ trách làm PRD, sắp xếp các cảnh cốt lõi, nhân vật và mạch cốt truyện của game  + Image 2.5 tạo hình ảnh cảnh và nhân vật + Tripo tạo các tài sản 3D cốt lõi + Opus 5.5 dựng code cốt lõi +  Astra lặp lại để tối ưu và sửa bug  
 
-2. Dựng cảnh
-Nói giản lược: Image 2.5 sinh ảnh cảnh — tách tài sản 3D và sinh trong Tripo — Opus 5.5 điều khiển Blender+Unity để modeling cảnh
+Cấu hình công cụ game:   
 
-Các bước chi tiết như sau👇:
-  (1) Dùng GPT Image 2.5 sinh ảnh tham chiếu cảnh, biến ý tưởng thành khung hình rõ ràng
-Dựa trên yêu cầu game đã chắt lọc ở trên, dùng Image 2.5 sinh ảnh tham chiếu cảnh, chốt phong cách tổng thể, bảng màu, và vị trí các vật chính.
+- Blender: Tải Blender CLI, dùng để tối ưu mô hình 3D do Tripo tạo ra và hoàn thành việc dựng hình 3D tổng thể của game; cài plugin trả phí Auto-Rig pro, dùng cho việc gắn xương và skinning nhân vật, tiện cho việc làm tương tác chuyển động  
 
-Nên chốt trước một tấm hiệu quả cảnh ưng ý, rồi bổ sung các góc khác quanh tấm đó (đặc biệt với cảnh vừa có trong nhà vừa có ngoài trời). Trong đó, góc nhìn từ trên chủ yếu dùng để nói layout cảnh, góc nghiêng bên dùng để bổ sung chiều cao, tạo hình và quan hệ lớp lang của các vật; tất nhiên cũng có thể sinh thẳng một tấm toàn cảnh như dưới đây:
+- Unity：Cài Unity App（https://unity.com/）, làm game engine để đóng gói cảnh, nhân vật, hiệu ứng tương tác thành một game hoàn chỉnh; cài Unity CLI, và trong dự án cài gói Pipeline, để Claude thông qua Unity MCP chính thức trực tiếp thao tác dự án Unity  
 
-Prompt tham khảo, có thể tái sử dụng:
+Tiếp theo, bài viết này sẽ tập trung giải thích việc dựng cảnh và làm nhân vật.
 
-```
-基于上传的场景参考图，帮我生成一张该场景的全面貌参考图片，包括整体环境的多视角视图以及局部细节的展示。
-```
+### 2、Dựng cảnh  
 
-Bản dịch tiếng Việt:
-“Dựa trên ảnh tham chiếu cảnh đã tải lên, hãy giúp tôi sinh một tấm ảnh tham chiếu toàn cảnh của scene đó, gồm nhiều góc nhìn của môi trường tổng thể và phần trình bày chi tiết cục bộ.”
+Nói đơn giản: Image 2.5 tạo hình cảnh — tách các tài sản 3D và tạo trong Tripo — Opus 5.5 thao tác Blender+Unity để dựng hình cảnh 
 
-(2) Để AI tách tài sản cảnh, lọc ra những model cần sinh riêng trong Tripo
-Có ảnh tham chiếu rồi, có thể dùng thẳng AI để phán những tài sản nào trong cảnh cần sinh riêng trong Tripo, những cái nào có thể giao cho Opus 5.5 dựng trong Blender/Unity.
+Các bước chi tiết như sau👇：
+
+  (1) Dùng GPT Image 2.5 tạo hình tham khảo cảnh, biến ý tưởng thành hình ảnh rõ ràng
+
+Dựa trên nhu cầu game đã sắp xếp trước đó, dùng Image 2.5 tạo hình tham khảo cảnh, xác định phong cách vẽ tổng thể, phối màu, và vị trí của các vật thể chính.
+
+Nên xác định trước một hình hiệu ứng cảnh ưng ý, rồi xoay quanh nó bổ sung các góc khác (đặc biệt đối với cảnh có cả trong nhà và ngoài trời). Trong đó, hình nhìn từ trên xuống chủ yếu dùng để thuyết minh bố cục cảnh, hình nhìn nghiêng từ phía bên dùng để bổ sung chiều cao, tạo hình và quan hệ lớp lang của vật thể, đương nhiên cũng có thể trực tiếp tạo một hình nhìn tổng thể như dưới đây:
+
+![](image_02.jpg)
+
+Prompt tham khảo có thể tái sử dụng:
+
+> Dựa trên hình tham khảo cảnh đã tải lên, giúp tôi tạo một hình tham khảo toàn cảnh của cảnh đó, bao gồm hình nhìn đa góc của môi trường tổng thể và phần trình bày chi tiết cục bộ.
+
+(2) Để AI tách các tài sản của cảnh, lọc ra những mô hình cần tạo riêng trong Tripo  
+
+Có hình tham khảo rồi, có thể trực tiếp dùng AI phán đoán trong cảnh những tài sản nào cần tạo riêng trong Tripo, những tài sản nào có thể giao cho Opus 5.5 dựng trong Blender/Unity.
 
 Prompt tham khảo
 
-```
-我现在要进行游戏开发，我的技术栈是 Tripo + Blender + Unity。你根据我们上述生成的场景参考图，帮我去深入分析哪些资产适合用Tripo 生成，而哪些资产适合用 Blender 直接进行搭建。
-将需要Tripo生成的资产在图片中标注出来，方便我来确认。
-```
+> Tôi bây giờ muốn phát triển game, tech stack của tôi là Tripo + Blender + Unity. Bạn dựa trên hình tham khảo cảnh chúng ta đã tạo ở trên, giúp tôi phân tích sâu xem những tài sản nào phù hợp dùng Tripo tạo, còn những tài sản nào phù hợp dùng Blender trực tiếp dựng.
+> Đánh dấu trong hình những tài sản cần Tripo tạo, tiện cho tôi xác nhận.
 
-Bản dịch tiếng Việt:
-“Tôi đang làm game, tech stack của tôi là Tripo + Blender + Unity. Dựa trên các ảnh tham chiếu cảnh chúng ta vừa sinh ở trên, hãy phân tích sâu giúp tôi tài sản nào thích hợp để sinh bằng Tripo, tài sản nào thích hợp để dựng trực tiếp bằng Blender.
-Hãy đánh dấu trên ảnh những tài sản cần sinh bằng Tripo, để tôi tiện xác nhận.”
+![](image_03.jpg)
 
-Với việc làm tài sản 3D đạo cụ cảnh trong Tripo, nên dùng model H3.1, vì nó giữ được chi tiết độ chính xác cao của tài sản.
+Mà đối với việc làm tài sản 3D đạo cụ cảnh trong Tripo, nên dùng mô hình H3.1, nó có thể đảm bảo chi tiết độ chính xác cao của tài sản.
 
-(3) Dùng prompt chuyên môn để Opus 5.5 điều khiển Blender, Unity bắt đầu modeling; then chốt của modeling là đưa ảnh tham chiếu chi tiết và lặp lại với nhiều góc máy
+![](image_04.jpg)
 
-Sau khi sinh và xuất trong Tripo các đạo cụ 3D cần làm riêng, đưa những tài sản này cùng ảnh tham chiếu cảnh ở bước một cho Opus 5.5, để nó điều khiển Blender + Unity dựng toàn bộ môi trường, và theo ảnh tham chiếu mà đặt đạo cụ, chỉnh tỷ lệ và vị trí.
+(3) Thông qua prompt chuyên nghiệp để Opus 5.5 điều khiển Blender, Unity bắt đầu dựng hình, mấu chốt của dựng hình là cung cấp hình tham khảo chi tiết và lặp lại ở nhiều vị trí máy quay
+
+Sau khi tạo và xuất trong Tripo những đạo cụ 3D cần làm riêng, giao những tài sản này và hình tham khảo cảnh ở bước đầu tiên cho Opus 5.5, để nó điều khiển Blender + Unity dựng môi trường tổng thể, và theo hình tham khảo bày đặt đạo cụ, điều chỉnh tỉ lệ và vị trí.
 
 Prompt tham khảo như sau:
 
-```
-根据上传的场景内外景多视角参考图以及生成好的Tripo 3D资产，你来对照参考图进行完美级的复刻。要求实现和参考图一样的惊艳质感和细节还原。
-```
+> Dựa trên hình tham khảo đa góc trong-ngoài cảnh đã tải lên và các tài sản 3D Tripo đã tạo xong, bạn hãy đối chiếu hình tham khảo để sao chép ở cấp độ hoàn hảo. Yêu cầu đạt được chất cảm kinh ngạc và mức độ khôi phục chi tiết giống như hình tham khảo.
 
-Bản dịch tiếng Việt:
-“Dựa trên các ảnh tham chiếu nhiều góc của cảnh trong và ngoài đã tải lên, cùng các tài sản 3D Tripo đã sinh sẵn, hãy đối chiếu ảnh tham chiếu để sao chép ở mức hoàn hảo. Yêu cầu đạt được chất cảm và độ phục dựng chi tiết ấn tượng như trên ảnh tham chiếu.”
+### 3、Dựng hình nhân vật  
 
-3. Modeling nhân vật
-Image 2.5 sinh ảnh nhân vật — sinh model 3D nhân vật trong Tripo — plugin Auto-Rig Pro của Blender bind xương và skinning — gắn động tác Mixamo — tương tác phức tạp điều chỉnh lần hai trong Blender (tùy chọn)
+Image 2.5 tạo hình nhân vật — trong Tripo tạo mô hình 3D nhân vật — plugin Auto-Rig pro của Blender tiến hành gắn xương và skinning — đưa chuyển động mixamo vào — tương tác phức tạp thì điều chỉnh lần hai trong blender (tùy chọn)
 
-Ở đây lấy thiết kế Hoàng tử bé làm ví dụ để giảng cụ thể.
+Ở đây chúng ta lấy thiết kế Hoàng tử bé làm ví dụ để giải thích cụ thể 
 
- (1) Dùng Image 2.5 sinh ảnh tham chiếu nhân vật nhiều góc
-Dựa trên hình tượng và setting nhân vật, trước hết dùng Image 2.5 sinh bốn góc T-pose của Hoàng tử bé, và bảo đảm chi tiết nhân vật các góc thống nhất.
+ (1) Dùng Image 2.5 tạo hình tham khảo đa góc của nhân vật
 
-(2) Dùng model Smart Mesh P2.0 của Tripo để sinh tài sản nhân vật 3D
-Smart Mesh P2.0 là model sinh 3D chuyên cho game và nội dung tương tác; đặc điểm là sinh được cấu trúc nhân vật có số mặt kiểm soát được, dễ chỉnh, tiện bind xương và làm animation về sau.
+Dựa trên hình tượng và thiết lập nhân vật, trước tiên dùng Image 2.5 tạo hình bốn mặt T-pose của Hoàng tử bé, và đảm bảo chi tiết nhân vật ở các góc nhìn thống nhất với nhau.
 
-Trong Tripo ta chọn «Sinh 3D từ nhiều góc nhìn», lần lượt tải bốn góc lên, topology mặc định tứ giác, độ chính xác có thể kéo tối đa, chọn model P2.0 rồi bắt đầu sinh.
+![](image_05.jpg)
 
-Sau đó nếu thấy lưới white-model ban đầu ngay ngắn, không sai, có thể bấm «Texture (texture)» để sinh map cho model; nếu hình dạng lưới không hợp lý thì chọn «edit mesh» để sinh lại cục bộ.
+(2) Dùng mô hình Smart Mesh P2.0 của Tripo tạo tài sản nhân vật 3D
 
-(3) Trong Blender, dùng plugin Auto-Rig Pro để tự động bind xương và skinning cho nhân vật
-Cấu hình xong plugin, tải model nhân vật thẳng lên Claude, rồi nhập prompt dưới đây — tôi đã chỉnh đi chỉnh lại và chốt được — để bind xương và skinning hiệu quả👇:
+Smart Mesh P2.0 là một mô hình tạo 3D chuyên hướng tới game và nội dung tương tác, đặc điểm của nó là có thể tạo cấu trúc nhân vật có số mặt kiểm soát được, dễ chỉnh sửa, tiện cho việc gắn xương và làm animation về sau
 
-```
-使用 Auto-Rig Pro 为人物完成绑骨和蒙皮，确保骨骼位置与人物关节对齐。完成后测试抬手、弯腿、转身等基础动作，检查并修正明显的变形、拉扯和穿模问题。
-```
+Chúng ta trong Tripo chọn「Tạo 3D từ nhiều hình nhìn」và lần lượt tải lên hình bốn mặt, topology mặc định là tứ giác, độ chính xác có thể kéo lên cao nhất, chọn mô hình P2.0 và bắt đầu tạo
 
-Bản dịch tiếng Việt:
-“Dùng Auto-Rig Pro để hoàn thành bind xương và skinning cho nhân vật, bảo đảm vị trí xương khớp với khớp của nhân vật. Xong thì test các động tác cơ bản như giơ tay, gập chân, quay người, kiểm tra và sửa các vấn đề biến dạng, kéo giật và xuyên mesh rõ rệt.”
+![](image_06.jpg)
 
-(4) Vào Mixamo tải file động tác nhân vật cần, rồi để Opus 5.5 khớp vào xương tương ứng
-Theo setting của game, vào Mixamo (https://www.mixamo.com/), tìm theo từ khóa các động tác Hoàng tử bé cần, rồi tải file động tác FBX tương ứng.
+Sau đó nếu phát hiện lưới mô hình trắng (white model) tạo ra bước đầu ngay ngắn không lỗi, thì có thể bấm「Texture（kết cấu bề mặt）」tạo texture cho mô hình; nếu hình dạng lưới không hợp lý, thì có thể chọn「edit mesh」để tạo lại cục bộ
 
-Sau đó ta có thể để Opus kiểm tra động tác liên quan đã khớp với xương thật của Hoàng tử bé chưa, và hoàn tất việc gắn vào.
+![](image_07.jpg)
 
-ps. Nếu các bạn cũng muốn thử sáng tác 3D bằng Tripo, có thể đăng ký qua link của mình, nhận miễn phí 500 credits:
-https://studio.tripo3d.ai/home?invite_code=H2DB1X&utm_source=X&utm_medium=kol&utm_campaign=kol_Saccc
+(3) Trong Blender lợi dụng plugin Auto-Rig pro tiến hành gắn xương và skinning tự động cho nhân vật
 
-## Ảnh
+Cấu hình xong plugin đó, trực tiếp tải mô hình nhân vật lên Claude, và nhập prompt dưới đây mà tôi đã đúc kết sau nhiều lần gỡ lỗi lặp đi lặp lại để gắn xương và skinning hiệu quả👇：
 
-- `image_01.jpg` — cover, 1921x768, nguồn: https://pbs.twimg.com/media/HUqwAreaUAEJ474?format=jpg&name=orig
-- `image_02.jpg` — article media, 1280x735, nguồn: https://pbs.twimg.com/media/HUpkyEwakAEzlkG?format=jpg&name=orig
-- `image_03.jpg` — article media, 1280x733, nguồn: https://pbs.twimg.com/media/HUpk4llbAAAQGLP?format=jpg&name=orig
-- `image_04.jpg` — article media, 1280x720, nguồn: https://pbs.twimg.com/media/HUpi6bPboAAW7av?format=jpg&name=orig
-- `image_05.jpg` — article media, 1448x1086, nguồn: https://pbs.twimg.com/media/HUpgX9Jb0AAZWIv?format=jpg&name=orig
-- `image_06.jpg` — article media, 1280x479, nguồn: https://pbs.twimg.com/media/HUpkpDca4AActDR?format=jpg&name=orig
-- `image_07.jpg` — article media, 1280x736, nguồn: https://pbs.twimg.com/media/HUplDeeagAA8Qq5?format=jpg&name=orig
-- `image_08.jpg` — article media, 1280x729, nguồn: https://pbs.twimg.com/media/HUpj0-mbIAAQUr-?format=jpg&name=orig
+> Dùng Auto-Rig Pro hoàn thành gắn xương và skinning cho nhân vật, đảm bảo vị trí xương khớp với các khớp của nhân vật. Sau khi hoàn thành, kiểm tra các động tác cơ bản như giơ tay, gập chân, xoay người, kiểm tra và sửa những vấn đề biến dạng, kéo giãn và xuyên mô hình rõ ràng.
+
+(4) Đi mixamo tải file chuyển động nhân vật cần, và để Opus 5.5 thích ứng với xương nhân vật tương ứng
+
+Dựa trên thiết lập game, đi mixamo（https://www.mixamo.com/） theo từ khóa tìm kiếm chuyển động Hoàng tử bé cần, và tải file chuyển động FBX tương ứng
+
+![](image_08.jpg)
+
+Sau đó chúng ta có thể để Opus kiểm tra các chuyển động liên quan có khớp với xương thật của Hoàng tử bé hay không, và hoàn thành việc đưa vào
+
+ps. Mọi người nếu cũng muốn thử dùng Tripo tiến hành sáng tạo 3D của riêng mình, có thể đi qua link của tôi để đăng ký, có thể nhận miễn phí 500 credits：[
+https://studio.tripo3d.ai/home?invite_code=H2DB1X&utm_source=X&utm_medium=kol&utm_campaign=kol_Saccc](https://t.co/hoJWBHyMLZ)
