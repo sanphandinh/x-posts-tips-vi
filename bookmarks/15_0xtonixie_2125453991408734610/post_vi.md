@@ -1,229 +1,328 @@
-# Giả định entropy: mọi thứ sẽ tự hỏng nếu không được bảo trì — hãy xem bảo trì là việc chính
-
-- **Tác giả:** 0xToni (@0xtonixie)
-- **Thời gian:** 2026-11-25 11:58:15 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/0xtonixie/status/2125453991408734610
-- **ID:** 2125453991408734610
-- **Tương tác (lúc tải):** likes: 3,359, reposts: 635, replies: 51, quotes: 25, bookmarks: 3,168, impressions: 217,222
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 15/99
-- **Ngôn ngữ gốc:** zh
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Bài bọc tiếng Trung tóm bài X Article tiếng Anh *Assume Entropy.* của JA Westenberg; dịch cả hai như nguồn. Một câu hỏi đứng ngay trước đoạn 'If you can answer that question' không có trong `plain_text` — giữ chỗ, không bịa. Mục được đánh số bắt đầu từ 3 trong nguồn, giữ nguyên. Lời thô của tác giả được dịch tương đương, không làm nhẹ. Không có prompt code.
-
-
-## Nội dung bài (bản dịch đầy đủ)
-
-Bài này thật sự rất đáng khuyên mọi người đọc kỹ
-
-Quan điểm cốt lõi là: bất cứ thứ gì không được bảo trì sẽ tự xấu đi, nên phải xem “bảo trì” là việc chính, chừa sẵn thời gian và sức lực từ trước.
-
-Suy tàn là trạng thái mặc định. Entropy chính là “mức hỗn loạn” trong vật lý, chỉ khi liên tục đổ năng lượng vào mới chống được.
-
-Tác giả nêu một loạt ví dụ: thân hình đã luyện nửa năm, nằm nửa năm là mất phần lớn;
-nhà bếp chủ nhật dọn sạch, thứ tư lại loạn;
-bạn bè không liên lạc thì dần xa;
-website không cập nhật sẽ hỏng;
-ngôn ngữ đã học sẽ quên;
-nửa năm không viết, độc giả sẽ không nhận ra bạn nữa. Ông nói người khác nhớ bạn, không dựa vào bạn đã làm gì, mà dựa vào bạn vẫn đang làm gì.
-
-Phần lớn cuộc đời là bảo trì. Thức dậy, đánh răng, trả email, trả hóa đơn, giặt đồ, gần như không có việc nào đang tạo ra thứ mới. Nhiều người thấy những cái này đang làm chậm “công việc thật”, tác giả thì nghĩ ngược lại: bảo trì mới là trạng thái thường, sáng tạo là ngoại lệ, chấp nhận điều đó thì người ta sẽ bớt cáu.
-
-Mỗi thứ bạn thêm vào đời đều có chi phí liên tục. Nuôi một con chó là 15 năm dắt đi dạo và khám bệnh, mở một việc phụ là server, gia hạn và follow-up dài hạn. Chi phí ban đầu dễ nhìn rõ, chi phí về sau bị tách thành các khoản nhỏ trả dài, rất dễ bị đánh thấp. Vậy trước khi bắt đầu hãy hỏi một câu: tôi có sẵn lòng bảo trì nó mãi không? Không sở hữu thì không phải bảo trì, đó là cách tiết việc nhất.
-
-Dựa vào hệ thống, không dựa vào ý chí. Động lực sẽ cạn khi mệt, ốm, chán. Phi công bay hai mươi năm vẫn dùng checklist. Tác giả khuyên chuẩn bị ba bản danh sách: checklist việc hàng tuần, checklist đời sống hàng tháng (gọi bố mẹ, sao lưu máy, hủy đăng ký không dùng), checklist dài hạn hàng năm (khám sức khỏe, bảo hiểm, di chúc, tăng giá).
-
-Vài phương pháp cụ thể:
-Chủ động chọn để cái gì mục đi.
-Không thể bảo trì hết mọi thứ, thay vì bỏ ngẫu nhiên, hãy bỏ có ý thức. Những founder xuất sắc mà ông biết đều có hai danh sách: một danh sách ngắn “cần bảo trì”, một danh sách dài “quyết định bỏ”, vài tháng lại xem lại một lần.
-
-Tìm liều hiệu quả nhỏ nhất.
-Hai buổi tập sức mỗi tuần giữ được phần lớn cơ, một tháng liên lạc một lần giữ được phần lớn tình bạn, ngày luyện 20 phút giữ được phần lớn kỹ năng, một tháng xem tài chính một giờ phát hiện sớm phần lớn vấn đề.
-Trước khi bắt đầu việc mới hãy làm “khám nghiệm trước”. Giả định một năm sau nó thất bại, viết ra các lý do, phần lớn sẽ liên quan tới bảo trì. Nếu không sẵn lòng chịu chi phí bảo trì, thì đừng bắt đầu.
-
-Khắp nơi hãy chừa dư. Lịch, ngân sách càng xếp đầy, khi sự cố xảy ra càng không có đệm.
-Hãy làm bảo trì trở nên nhìn thấy được. Việc không nhìn thấy sẽ không được bảo trì, hãy đưa các tác vụ lặp vào danh sách hoặc lịch.
-Kết: Bảo trì không sexy, cũng không làm bạn nổi trên Twitter, nhưng không có nó, làm gì cũng như chạy tại chỗ. Entropy chắc chắn sẽ xảy ra, then chốt là bạn đối diện thế nào.
-
-## Bài được quote
+# Hãy giả định entropy.
 
 - **Tác giả:** JA Westenberg (@jawestenberg)
 - **Thời gian:** 2026-11-24 04:08:52 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/jawestenberg/status/2124973478927642760
-- **ID:** 2124973478927642760
-- **Loại:** X Article
-- **Tiêu đề gốc:** Assume Entropy.
-- **Tiêu đề dịch:** Hãy giả định entropy.
+- **Bài gốc:** https://x.com/jawestenberg/status/2124973478927642760
+- **Loại:** quote-article
 
-### Text bài được quote (bản dịch)
+> Bài viết được @0xtonixie chia sẻ (quote) ngày 2026-11-25 11:58:15 (Asia/Saigon): https://x.com/0xtonixie/status/2125453991408734610
 
-Hầu hết mọi người nhìn lại sau 5 năm và tự hỏi vì sao tình bạn, thể lực, hoặc việc kinh doanh của họ đã sụp.
+![Ảnh bìa](image_01.jpg)
 
-Không phải vì họ thất bại. Mà vì họ đã bỏ qua vật lý. https://t.co/vWkz0HQVIM
+Sau tuổi 30, trừ khi bạn thường xuyên nâng vật nặng, bạn sẽ mất khối lượng cơ bắp mỗi năm.
 
-### Nội dung X Article được quote (bản dịch đầy đủ)
+Bạn thức dậy với 40 email chưa đọc. Bạn đã không gọi cho bạn bè kể từ mùa xuân. Nếu họ nhớ đến bạn, họ nhớ đến một người khác - một người bạn từng là. Khách hàng rời đi mà không giải thích. Những ý tưởng có thể đã giúp hàng nghìn người nằm lay lắt trong những cuốn sổ bạn đã không mở ra trong nhiều tháng.
 
-Sau 30, trừ khi bạn nâng vật nặng đều đặn, bạn mất khối cơ mỗi năm.
-Bạn thức dậy với 40 email chưa đọc. Bạn chưa gọi bạn bè từ mùa xuân. Nếu họ nhớ bạn, họ nhớ một người khác — người bạn từng là. Khách hàng ra đi không giải thích. Những ý tưởng lẽ ra có thể giúp hàng nghìn người nằm héo trong sổ bạn đã không mở nhiều tháng.
-Không có gì ở trên là lỗi của bạn.
-Ở một mức — đó là bản chất.
-Nhưng làm gì với nó thì tùy bạn.
-Thuật ngữ của nhà vật lý cho sự hỗn loạn là entropy. Entropy có thể bị đẩy lùi, nhưng chỉ nếu bạn liên tục đổ năng lượng vào một hệ thống. Ngừng, và bạn sẽ tụt lại. Dọn phòng, và một tuần sau tất vương trên sàn. Pha một ấm cà phê, nghe điện thoại, và hai mươi phút sau bạn vẫn uống nó, đã nguội. Trồng cà chua, bỏ việc nhổ cỏ một tháng, và khi bạn trở lại, kế chờ sẵn.
-Tất cả chúng ta đều khuất phục trước entropy. Kể cả tỷ phú. Kể cả những công ty lớn nhất thế giới — mỗi quý họ rụng khách và chi hàng triệu để kéo họ lại. Kể cả chính phủ — họ để cầu xuống cấp, rồi phải chi gấp mười sau này để xây cái thay.
-Đó là lý do tôi thích vận hành dưới giả định về entropy.
-Hãy giả định mọi thứ bạn tạo sẽ suy giảm theo thời gian. Hãy dành ngân sách thời gian, năng lượng, và nguồn lực để bảo trì những gì quan trọng. Nếu bạn tụt lại, hãy chờ mất đất. Và khi bạn mất đất, đừng tỏ ra ngạc nhiên.
-Nghịch lý là, việc giả định entropy đã làm đời tôi ít bất ngờ hơn.
-Chúng ta yêu các khởi đầu — đám cưới, nhà mới, khai trương việc, đổi việc, mực trên hợp đồng — nhưng không yêu các kết. Không ai mở tiệc mừng một thập kỷ các buổi hẹn, lần thay dầu thứ bốn mươi, hoặc một founder đã bỏ mười năm mỗi sáng trả email hỗ trợ khách. Chúng ta trao giải cho người xây cầu, nhưng không nêu tên được người kiểm cầu.
-Chúng ta dở trong việc nhận ra các đổi dần — cục pin suy trong sáu tháng (nhưng cái ngày xe không nổ thì ghi vào), tình bạn héo trong một năm (nhưng cái ngày một người bạn thôi trả lời cuộc gọi thì ghi vào).
-Và chúng ta là những người lạc quan. Khi bắt đầu việc, chúng ta hình dung sản phẩm cuối, và hình dung nó trong toàn bộ vinh quang của nó…
-Suy tàn là mặc định
-Bạn bỏ sáu tháng để vào form, và sáu tháng ngồi ghế đưa bạn gần hết đường trở lại. Hai mươi cân xuống, mười hai cân bò lại mà bạn không nhận ra. Một quý tệ, và lịch ngủ bạn đã khó nhọc hoàn thiện tuột đi. Không phải bác sĩ không hiểu công sức đã đổ để đưa bạn tới khỏe. Họ chỉ biết rằng giữ khỏe cũng tốn công.
-Bạn bỏ một chủ nhật dọn bếp, và tới tối thứ tư lại ngập tay trong nồi chảo. Sửa một thứ quanh nhà, và thứ khác tất yếu sẽ hỏng. Hàng rào mới tẩy rồi sơn. Cửa phòng tắm đã kêu. Vòi rò bạn tưởng đã sửa. Những người nghĩ sở hữu một ngôi nhà nghĩa là họ đã xong việc với nó là những người cáu vào cuối tuần. Những người biết quanh nhà luôn còn việc để làm là những người sửa đồ vào cuối tuần.
-Các bản dùng thử miễn phí bạn quên rồi cuối cùng trả tiền hai năm sau. Tài khoản tiết kiệm dần tiến gần số không theo giá trị thực nhờ lạm phát. Ngân sách tháng Giêng bị bỏ vào tháng Tư. Những người nghĩ không để ý tài chính nghĩa là đứng yên đang từng chút đi lùi.
-Bạn bè bạn không còn nói chuyện và một năm sau phát hiện họ đã chuyển đi. Các cặp thôi hỏi nhau và bắt đầu để những điều quan trọng không nói. Hận thù chồng từ những bất đồng bạn không bao giờ xử. Tình bạn thường không kết bằng một tiếng nổ. Chúng lụi vì thiếu sự chú ý.
-Những ngôn ngữ bạn học ở trường và đã quên gần hết khi tới ba mươi. Việc viết trở nên khó hơn càng lâu bạn không làm.
-Hãy hình dung một chủ thuyền mua thuyền mà không nhận ra sẽ có khoản trả hàng tháng nhiều năm tới. Hoặc một host podcast mở một chương trình mà không chờ phải ghi một tập mới mỗi tuần chẳng biết bao lâu. Hầu hết mọi người hiểu điều này một cách trực giác, tất nhiên. Nhưng với mọi thứ khác, họ hình dung một căn bếp sạch bóng, một danh sách khách đầy, một newsletter được năm mươi nghìn người đọc, và một cơ thể họ tự hào. Điều họ không hình dung là trở lại căn bếp đó mỗi tuần cho phần đời còn lại. Trở lại viết thêm một số newsletter. Ghi thêm một tập khi họ không muốn. Bảo trì thân thể đó chừng nào họ còn sống.
-Khi hóa đơn cuối cùng tới hạn, một số người xử nó như một tình huống khẩn. Số khác cảm thấy bị phản bội. Số khác nữa lấy đó làm bằng chứng họ thất bại. Nhưng tất nhiên nó đã là một phần của thỏa thuận từ đầu. Chỉ là không ai nói với bạn. Vậy tôi sẽ nói: Suy tàn là mặc định.
-Nếu bạn ngừng nói với người, bạn thấy lần sau khó bắt chuyện hơn. Nhạc sĩ luyện gam mỗi ngày, vì ngón tay sẽ quên. Nếu bạn ngừng bán, bạn sẽ thấy khó khởi lại.
-Trong công việc, nếu bạn viết tài liệu về một quy trình, đồng nghiệp sẽ quên nó một tháng sau. Website mục – link chết, plugin cần cập nhật, ai đó phải nhớ đổi năm bản quyền ở chân trang. Người mục – dù bạn đã thuê những người giỏi, nếu bạn không để mắt, cuối cùng họ sẽ đi. (Lập trình viên cũng biết sự mục này: nếu bạn không thường xuyên làm trên một phần mềm, nó vẫn có thể gãy vì mọi thứ khác đổi quanh nó.)
-Nếu bạn ngừng đưa mình ra ngoài, người ta quên bạn. Viết một bài xuất sắc và người ta nói về nó khoảng một tuần. Nghỉ blogging sáu tháng và nhiều người đọc bài tiếp của bạn sẽ chưa từng nghe tới bạn. Thắng một giải và ba năm sau hầu như chẳng ai nhớ. Người ta không nhớ bạn vì những gì bạn đã làm – họ nhớ bạn vì những gì bạn liên tục làm.
-Nếu bạn ngừng nghĩ, bạn sẽ giữ những ý kiến ở tuổi 40 mà bạn đã lập ở tuổi 25, không hỏi liệu bằng chứng còn ủng hộ chúng không. Nếu bạn ngừng chăm sóc bản thân, dần dần – từng đêm thức một – routine buổi sáng sẽ tan. Đặt quyết tâm tháng Giêng, và tới tháng Sáu bạn thậm chí không nhớ chúng.
-Tôi còn có thể kể tiếp. Các ví dụ vô tận, vì nguyên lý không có ngoại lệ: mọi thứ bạn quan tâm sẽ suy tàn trừ khi bạn (hoặc ai đó bạn trả tiền) liên tục đổ công vào nó.
-Phần lớn đời là bảo trì
-Thức dậy
-Đánh răng
-Tắm
-Làm bữa sáng
-Rửa bát
-Trả email
-Trả một hóa đơn
-Tới gym (hoặc cảm thấy tệ vì không tới gym)
-Trả email của một khách
-Sửa một lỗi chính tả trên website
-Hỏi thăm người đồng hành
-Giặt đồ
-Đi ngủ (tốt nhất đừng quá muộn, vì bạn sẽ phải làm phần lớn những việc này lại ngày mai)
-Gần như không việc nào trong này liên quan tới việc tạo thứ mới. Gần như tất cả là bảo trì.
-Bảo trì, với nhiều người, là thứ cản ‘công việc thật’. ‘Công việc thật’ là mở một việc kinh doanh, viết một cuốn sách, ra mắt một sản phẩm, v.v. Mọi thứ khác bị xem là đang cản đường cái đó.
-Tôi nghĩ điều này ngược. Bảo trì mới là ‘công việc thật’, và việc tạo thứ mới là ngoại lệ. Hầu hết người lớn dành phần lớn thời gian làm bảo trì, và một khi bạn chấp nhận điều đó, bạn sẽ ít bị cuộc đời làm cáu hơn. (Cáu về đời mình thì mệt – bạn kết thúc ngày trong trạng thái bực vì hóa đơn, email follow-up và rửa bát.)
-(Câu hỏi đứng ngay trước đoạn dưới không có trong `plain_text` của API.)
-Nếu bạn trả lời được câu hỏi đó và câu trả lời làm bạn sợ, thì bạn vừa tránh được một chiếc thuyền thủng.
-Nếu bạn không trả lời được, bạn chưa sẵn sàng nói có.
-Mọi thứ bạn thêm vào đời đều đòi một cái giá để giữ nó
-Nhận một thú vui mới hoặc dự án phụ, và bạn cũng nhận chi phí host, phần mềm, gia hạn, follow-through. Nhận nuôi một con chó, và bạn cũng nhận mười lăm năm dắt đi dạo, viện thú y, và tìm người trông khi bạn đi vắng. Mua chiếc xe thứ hai, và bạn cũng nhận thêm một vòng bảo hiểm, bảo dưỡng, đăng ký, và chi phí thay lốp.
-Chi phí thêm việc ở phía trước thường khiêm tốn và dễ hiểu. Chi phí giữ chúng thì kém rõ vì bị tách thành các khoản nhỏ trải nhiều tháng và năm. Hai mươi đô một tháng cho dịch vụ đăng ký này, hai mươi cho cái kia. Mười lăm cái đăng ký đó và đột nhiên nó đắt. Dự án phụ bạn bắt đầu vẫn đang hốt bụi (hoặc email), thúc bạn bằng tiềm năng của nó. Làm sáu cái đó và đột nhiên bạn kiệt, nhưng không nhớ nó bắt đầu khi nào.
-Những người thành công hiểu rằng nói có với một thứ nghĩa là nói không với những thứ khác. Đó là cách họ cuối cùng có nhiều năng lượng hơn — không phải một mẹo bí mật nào, chỉ là ít thứ rút họ hơn.
-Nếu bạn không sở hữu nó, bạn không phải bảo trì nó. Đó là mẹo bảo trì rẻ nhất có.
-Bảo trì thì chán
-Mẹo là chờ nó và xây nó vào hệ thống của bạn.
-Ý chí chỉ đưa bạn đi được tới một mức (và của tôi thường cạn lúc 2 giờ chiều), nên những operator giỏi nhất tôi biết xây các hệ thống để chống đỡ các hành vi họ muốn, rồi bảo trì những hệ thống đó. Họ chờ sẽ dọn inbox sáng thứ Hai, xem lại tiến độ chiều thứ Sáu. Họ chờ sẽ làm mới offer một năm một lần, website vài năm một lần, và đánh giá lại mục tiêu cùng thói quen mỗi mùa. Và vì họ chờ nó, họ lên kế hoạch cho nó, và nó không làm họ choáng.
-Xử các tác vụ bảo trì mà không làm ầm lên là một kỹ năng trả cổ tức. Bạn đi hết chúng nhanh hơn khi bạn không tự đánh với chính mình về việc phải làm chúng ngay từ đầu.
-Động lực là một hệ thống tồi vì nó cạn khi bạn mệt, căng, đói, hoặc chán. Nếu bạn đang tính vào động lực để giữ đời mình lại, thì bạn sẽ sảy ngay tuần đầu bạn ốm vì cúm.
-Những người hoàn thành việc, ngược lại, dựa vào hệ thống.
-Họ có checklist để không phải nhớ. Họ có việc được lên lịch để không phải quyết. Họ có các mặc định để việc tốt xảy ra trừ khi họ quyết khác (một giờ đi ngủ đều, ví dụ, hoặc một lệnh chuyển vào tài khoản tiết kiệm). Họ tự động hóa việc để hệ thống lo lấy trong khi họ ngủ.
-Phi công dùng checklist mỗi lần họ lái máy bay kể cả sau khi đã bay hai mươi năm. Bác sĩ phẫu thuật dùng checklist trước khi mổ. Đây không phải những người ngốc hay quên. Họ biết ngay cả người thông minh cũng quên, đặc biệt khi mệt hoặc vội. Họ thà tin một checklist hơn tin chính mình.
-Bạn cũng có thể làm vậy. Bạn có thể có:
-một checklist việc (những thứ bạn muốn nhớ làm mỗi tuần — gửi hóa đơn, follow up lead, đăng một bài blog, nhìn các con số, v.v.)
-một checklist đời (những thứ bạn muốn nhớ làm mỗi tháng — gọi bố mẹ, sao lưu máy, hủy các đăng ký không dùng, dọn tủ lạnh, v.v.)
-một checklist cuộc chơi dài (những thứ bạn muốn nhớ làm mỗi năm — đặt lịch khám, bảo đảm bảo hiểm vẫn đúng với bạn, cập nhật di chúc, tăng giá, v.v.)
-Hệ thống cũng cần hệ thống
+Không điều gì ở trên là lỗi của bạn.
+
+Ở một mức độ nào đó - đó là tự nhiên.
+
+Nhưng làm gì đó về việc đó là tùy thuộc vào bạn.
+
+Thuật ngữ của các nhà vật lý cho sự hỗn loạn là entropy. Entropy có thể bị chống lại, nhưng chỉ khi bạn liên tục đổ năng lượng vào một hệ thống. Ngừng lại, và bạn sẽ tụt lại phía sau. Dọn phòng của bạn, và một tuần sau tất vứt đầy sàn. Pha một ấm cà phê, nghe điện thoại, và hai mươi phút sau bạn vẫn đang uống nó, lạnh ngắt. Trồng cà chua, bỏ bê việc nhổ cỏ trong một tháng, và khi bạn quay lại, cây kế đang chờ.
+
+Tất cả chúng ta đều khuất phục trước entropy. Ngay cả các tỷ phú. Ngay cả những công ty lớn nhất thế giới—mỗi quý họ mất khách hàng và chi hàng triệu để giành lại họ. Ngay cả các chính phủ—họ để những cây cầu xuống cấp, chỉ để sau này phải chi gấp mười lần để xây những cây cầu thay thế.
+
+Đó là lý do tôi thích vận hành với giả định về entropy.
+
+Hãy giả định rằng mọi thứ bạn tạo ra sẽ xuống cấp theo thời gian. Hãy dành thời gian, năng lượng và nguồn lực để duy trì những gì quan trọng. Nếu bạn tụt lại, hãy kỳ vọng sẽ mất vị thế. Và khi bạn mất vị thế, đừng tỏ ra ngạc nhiên.
+
+Nghịch lý thay, việc giả định entropy đã khiến cuộc sống của tôi ít bất ngờ hơn.
+
+Chúng ta yêu những khởi đầu—đám cưới, nhà mới, ra mắt doanh nghiệp, thay đổi công việc, mực trên hợp đồng—nhưng không yêu những kết thúc. Không ai tổ chức tiệc ăn mừng một thập kỷ hẹn hò buổi tối, lần thay dầu thứ bốn mươi của họ, hay một nhà sáng lập công ty đã dành mười năm trả lời email hỗ trợ khách hàng mỗi buổi sáng. Chúng ta trao giải cho những người xây cầu, nhưng không thể kể tên những người kiểm tra cầu.
+
+Chúng ta kém trong việc nhận ra những thay đổi dần dần—pin xuống cấp trong sáu tháng (nhưng ngày xe không khởi động được thì ghi nhận được), tình bạn héo mòn trong một năm (nhưng ngày một người bạn ngừng trả lời cuộc gọi thì ghi nhận được).
+
+Và chúng ta là những người lạc quan. Khi chúng ta bắt đầu mọi thứ, chúng ta hình dung sản phẩm cuối cùng, và chúng ta hình dung nó trong tất cả vinh quang của nó…
+
+### Sự mục nát là mặc định
+
+Bạn dành sáu tháng để lấy lại vóc dáng, và sáu tháng ngồi trên ghế sofa đưa bạn trở lại gần như điểm ban đầu. Giảm hai mươi pound, mười hai pound lặng lẽ quay lại mà bạn không nhận ra. Một quý tồi tệ, và lịch trình ngủ mà bạn đã vất vả hoàn thiện biến mất. Không phải bác sĩ không hiểu công sức vất vả đã bỏ ra để giúp bạn khỏe mạnh. Họ chỉ biết rằng giữ gìn sức khỏe cũng cần công sức.
+
+Bạn dành một ngày Chủ nhật để dọn bếp, và đến tối thứ Tư bạn lại ngập sâu trong nồi niêu xoong chảo. Sửa một thứ quanh nhà, và một thứ khác chắc chắn sẽ hỏng. Hàng rào tẩy trắng bạn vừa sơn. Cửa phòng tắm đã phát ra tiếng kêu cót két. Vòi nước rò rỉ bạn tưởng đã sửa. Những người nghĩ sở hữu một ngôi nhà có nghĩa là họ đã xong việc với nó là những người bực bội vào cuối tuần. Những người biết sẽ luôn có việc gì đó phải làm quanh nhà là những người sửa chữa mọi thứ vào cuối tuần.
+
+Các bản dùng thử miễn phí bạn quên mất và cuối cùng phải trả tiền hai năm sau. Tài khoản tiết kiệm tiến gần hơn và gần hơn tới số không theo giá trị thực nhờ lạm phát. Ngân sách tháng Giêng bị bỏ rơi vào tháng Tư. Những người nghĩ không chú ý đến tài chính của mình có nghĩa là đứng yên đang từng bước lùi lại phía sau.
+
+Những người bạn bạn không còn nói chuyện nữa và phát hiện một năm sau họ đã chuyển đi. Những cặp đôi ngừng hỏi nhau những câu hỏi và bắt đầu để những điều quan trọng không được nói ra. Những mối hiềm khích tích tụ từ những bất đồng bạn chưa bao giờ giải quyết. Tình bạn thường không kết thúc bằng một tiếng nổ lớn. Chúng tàn lụi dần vì thiếu sự chú ý.
+
+Những ngôn ngữ bạn học ở trường và đã phần lớn quên mất vào lúc bạn ba mươi tuổi. Việc viết trở nên khó hơn càng lâu bạn không làm nó.
+
+Hãy tưởng tượng một chủ thuyền mua một chiếc thuyền và không nhận ra sẽ có khoản thanh toán hàng tháng trong nhiều năm tới. Hoặc một người dẫn podcast ra mắt một chương trình mà không kỳ vọng phải thu một tập mới mỗi tuần trong thời gian không biết bao lâu. Tất nhiên, hầu hết mọi người hiểu điều này theo trực giác. Nhưng với mọi thứ khác, họ hình dung một căn bếp không tì vết, một danh sách khách hàng đầy đủ, một bản tin được năm mươi nghìn người đọc, và một cơ thể họ tự hào. Điều họ không hình dung là quay lại căn bếp đó mỗi tuần trong suốt phần đời còn lại. Quay lại viết một số khác của bản tin. Thu một tập khác của chương trình khi họ không cảm thấy muốn. Duy trì cơ thể đó chừng nào họ còn sống.
+
+Khi hóa đơn cuối cùng đến hạn, một số người coi nó như một trường hợp khẩn cấp. Những người khác cảm thấy bị phản bội. Những người khác nữa coi nó là bằng chứng rằng họ là những kẻ thất bại. Nhưng tất nhiên nó đã là một phần của thỏa thuận từ đầu. Chỉ là không ai nói với bạn. Vì vậy tôi sẽ nói: Sự mục nát là mặc định.
+
+Nếu bạn ngừng nói chuyện với mọi người, bạn thấy khó bắt chuyện hơn vào lần tới. Các nhạc sĩ luyện gam mỗi ngày, vì ngón tay của họ sẽ quên. Nếu bạn ngừng bán hàng, bạn sẽ thấy khó khởi động lại.
+
+Trong công việc của bạn, nếu bạn viết tài liệu về một quy trình, đồng nghiệp của bạn sẽ quên nó một tháng sau. Website mục nát – liên kết chết, plugin cần cập nhật, ai đó phải nhớ thay đổi ngày bản quyền ở chân trang. Con người mục nát – ngay cả khi bạn đã thuê những người tuyệt vời, nếu bạn không để mắt đến mọi thứ, cuối cùng họ sẽ rời đi. (Các lập trình viên cũng biết sự mục nát này: nếu bạn không thường xuyên làm việc trên một phần mềm, nó vẫn có thể hỏng vì mọi thứ khác thay đổi xung quanh nó.)
+
+Nếu bạn ngừng xuất hiện trước mọi người, mọi người sẽ quên bạn. Viết một bài viết xuất sắc và mọi người sẽ nói về nó trong khoảng một tuần. Nghỉ viết blog sáu tháng và nhiều người đọc bài viết tiếp theo của bạn sẽ chưa từng nghe về bạn trước đây. Giành một giải thưởng và trong ba năm nữa hầu như không ai nhớ. Mọi người không nhớ bạn vì những điều bạn đã làm – họ nhớ bạn vì những điều bạn liên tục làm.
+
+Nếu bạn ngừng suy nghĩ, bạn sẽ giữ những quan điểm ở tuổi 40 mà bạn hình thành ở tuổi 25, mà không đặt câu hỏi liệu bằng chứng có còn ủng hộ chúng hay không. Nếu bạn ngừng chăm sóc bản thân, dần dần – từng đêm thức khuya một – thói quen buổi sáng của bạn sẽ tan rã. Đưa ra quyết tâm vào tháng Giêng, và đến tháng Sáu bạn thậm chí sẽ không nhớ chúng.
+
+Tôi có thể tiếp tục. Các ví dụ là vô tận, vì nguyên tắc không có ngoại lệ: mọi thứ bạn quan tâm sẽ mục nát trừ khi bạn (hoặc ai đó bạn trả tiền) liên tục bỏ công sức vào nó.
+
+### Phần lớn cuộc sống là bảo trì
+
+- Thức dậy
+
+- Đánh răng
+
+- Tắm
+
+- Làm bữa sáng
+
+- Rửa bát
+
+- Trả lời email
+
+- Thanh toán một hóa đơn
+
+- Đi tập gym (hoặc cảm thấy tệ vì không đi tập gym)
+
+- Trả lời email của một khách hàng
+
+- Sửa một lỗi chính tả trên website của bạn
+
+- Hỏi thăm đối tác của bạn
+
+- Giặt giũ
+
+- Đi ngủ (tốt nhất là không quá muộn, vì bạn sẽ phải làm lại hầu hết những việc này vào ngày mai)
+
+Hầu như không việc nào trong số này liên quan đến việc tạo ra bất cứ điều gì mới. Gần như tất cả đều là bảo trì.
+
+Bảo trì là thứ cản trở công việc ‘thật sự’, đối với nhiều người. Công việc ‘thật sự’ là khởi nghiệp, viết sách, ra mắt sản phẩm, v.v. Mọi thứ khác được xem là cản trở điều đó.
+
+Tôi nghĩ điều này ngược. Bảo trì là công việc ‘thật sự’, và tạo ra những thứ mới là ngoại lệ. Hầu hết người lớn dành phần lớn thời gian của họ để bảo trì, và một khi bạn chấp nhận điều đó, bạn ít có khả năng bực bội với cuộc sống của mình. (Bực bội về cuộc sống của bạn rất mệt mỏi – bạn cuối cùng dành cả ngày bực mình vì hóa đơn, email theo dõi và rửa bát.)
+
+Nếu bạn có thể trả lời câu hỏi đó và câu trả lời khiến bạn sợ, thì bạn vừa tránh được một chiếc thuyền rò rỉ.
+
+Nếu bạn không thể trả lời nó, bạn chưa sẵn sàng để nói đồng ý.
+
+### Mọi thứ bạn thêm vào cuộc sống đều đòi một cái giá để giữ nó
+
+Nhận một sở thích mới hoặc dự án phụ, và bạn cũng sẽ nhận chi phí hosting, phần mềm, gia hạn, theo dõi tiếp nối. Nhận nuôi một con chó, và bạn cũng sẽ nhận mười lăm năm đi dạo, hóa đơn thú y, và tìm người trông khi bạn đi xa. Mua một chiếc xe thứ hai, và bạn cũng sẽ nhận thêm một vòng chi phí bảo hiểm, bảo dưỡng, đăng ký, và thay lốp.
+
+Chi phí thêm mọi thứ ngay từ đầu thường khiêm tốn và dễ hiểu. Chi phí giữ chúng ít rõ ràng hơn vì nó được chia thành những khoản thanh toán nhỏ trải dài qua nhiều tháng và nhiều năm. Hai mươi đô la một tháng cho dịch vụ đăng ký này, hai mươi cho dịch vụ kia. Mười lăm đăng ký như vậy và đột nhiên nó đắt đỏ. Dự án phụ bạn bắt đầu vẫn đang tích bụi (hoặc email), thúc giục bạn với tiềm năng của nó. Làm sáu dự án như vậy và đột nhiên bạn kiệt sức, nhưng bạn không thể nhớ khi nào nó bắt đầu.
+
+Những người thành công hiểu rằng nói đồng ý với một điều có nghĩa là nói không với những điều khác. Đó là cách họ cuối cùng có nhiều năng lượng hơn — không phải một mánh khóe bí mật nào, chỉ là ít thứ làm cạn kiệt họ hơn.
+
+Nếu bạn không sở hữu nó, bạn không phải bảo trì nó. Đó là mánh bảo trì rẻ nhất hiện có.
+
+### Bảo trì thì nhàm chán
+
+Mánh là kỳ vọng nó và xây nó vào hệ thống của bạn.
+
+Ý chí chỉ đưa bạn đi xa đến một mức nào đó (và của tôi thường cạn vào 2 giờ chiều), vì vậy những người vận hành giỏi nhất tôi biết xây dựng hệ thống để hỗ trợ những hành vi họ muốn, và sau đó bảo trì những hệ thống đó. Họ kỳ vọng dọn dẹp hộp thư đến vào sáng thứ Hai, xem xét tiến độ vào chiều thứ Sáu. Họ kỳ vọng làm mới ưu đãi của họ mỗi năm một lần, website của họ vài năm một lần, và đánh giá lại mục tiêu và thói quen mỗi mùa. Và vì họ kỳ vọng điều đó, họ lên kế hoạch cho nó, và nó không làm họ choáng ngợp.
+
+Giải quyết các nhiệm vụ bảo trì mà không làm ầm ĩ về nó là một kỹ năng mang lại lợi ích. Bạn hoàn thành chúng nhanh hơn khi bạn không đấu tranh với chính mình về việc phải làm chúng ngay từ đầu.
+
+Động lực là một hệ thống tồi vì nó cạn kiệt khi bạn mệt mỏi, căng thẳng, đói, hoặc chán. Nếu bạn trông cậy vào động lực để giữ cuộc sống của mình gắn kết, thì bạn sẽ bỏ cuộc trong tuần đầu tiên bạn bị cúm.
+
+Mặt khác, những người hoàn thành công việc dựa vào hệ thống.
+
+Họ có checklist để không phải nhớ mọi thứ. Họ có mọi thứ được lên lịch để không phải đưa ra quyết định. Họ có các mặc định để những điều tốt xảy ra trừ khi họ quyết định khác (giờ đi ngủ đều đặn, chẳng hạn, hoặc chuyển khoản vào tài khoản tiết kiệm). Họ tự động hóa mọi thứ để hệ thống tự chăm sóc trong khi họ ngủ.
+
+Phi công sử dụng checklist mỗi lần họ lái máy bay ngay cả sau khi đã bay hai mươi năm. Bác sĩ phẫu thuật sử dụng checklist trước khi phẫu thuật. Đây không phải những người ngốc nghếch hay quên mọi thứ. Họ biết rằng ngay cả người thông minh cũng quên mọi thứ, đặc biệt khi họ mệt mỏi hoặc vội vã. Họ thà tin tưởng một checklist còn hơn tin tưởng chính mình.
+
+Bạn cũng có thể làm điều này. Bạn có thể có:
+
+- một checklist kinh doanh (những việc bạn muốn nhớ làm mỗi tuần—gửi hóa đơn, theo dõi khách hàng tiềm năng, đăng một bài blog, xem số liệu của bạn, v.v.)
+
+- một checklist cuộc sống (những việc bạn muốn nhớ làm mỗi tháng—gọi cho cha mẹ, sao lưu máy tính, hủy các đăng ký bạn không sử dụng, dọn tủ lạnh, v.v.)
+
+- một checklist đường dài (những việc bạn muốn nhớ làm mỗi năm—lên lịch khám sức khỏe, đảm bảo bảo hiểm của bạn vẫn phù hợp, cập nhật di chúc, tăng giá, v.v.)
+
+### Hệ thống cũng cần hệ thống
+
 Vấn đề với hầu hết lời khuyên năng suất là nó quên rằng hệ thống cũng cần hệ thống.
-Bạn triển khai một hệ thống to-do, nhưng sáu tuần sau bạn thậm chí không còn mở app. Bạn viết một checklist, nhưng sáu tháng sau bạn vẫn dùng nó dù một nửa các hạng không còn áp dụng. Bạn tự động hóa một thứ, nhưng một năm sau bạn đã quên mình từng tự động hóa nó, nên khi nó trục trặc và gửi ba trăm khách email sai, bạn không biết chuyện gì đang xảy ra. Bạn dựng một routine buổi sáng, nhưng khi có đứa con thứ hai, bạn vẫn cố làm nó dù kiệt và bọn trẻ đánh thức bạn lúc 6 giờ sáng.
-Giải pháp? Bảo trì các hệ thống của bạn.
-Mỗi tuần, đi qua danh sách to-do và xóa bất cứ thứ gì bạn biết mình sẽ không làm. Mỗi ba tháng, đi qua các checklist và gạch bất cứ thứ gì không còn áp dụng. Mỗi năm, lùi một bước và bảo đảm hệ thống thực sự chạy với kiểu đời bạn đang sống.
-Nếu bạn không làm vậy, bạn sẽ kết thúc với một danh sách ngày càng dài các hệ thống bạn không dùng, các checklist bạn chỉ theo một nửa, và một cảm giác ngày càng tăng rằng bạn chỉ là chưa đủ tổ chức. Nhưng sự thật là, bạn không đủ thiếu tổ chức. Bạn chỉ quên rằng hệ thống cũng cần hệ thống.
-Khán giả quên bạn
-Nếu bạn tạo bất cứ thứ gì cho người khác — dù là nhạc, phim, chữ, sản phẩm hay dịch vụ — bạn đang chiến entropy trước công chúng.
-Mất hai ngày để kiệt tác của bạn bị quên. Mất một tháng để fan quên bạn tồn tại. Mất sáu tháng để ngành quên tên bạn.
-Nếu bạn mệt vì mỗi lần xuất bản lại phải bắt đầu từ số không, cái này là cho bạn. Bạn đã đổ trái tim và linh hồn vào bài blog, tweet, hoặc caption Instagram gần nhất. Trong một tuần, người ta bình luận, chia sẻ, và follow bạn. Rồi bạn nghỉ một tháng để tập trung vào việc ngày hoặc việc kinh doanh, và khi trở lại, bạn phải làm lại tất cả từ đầu.
-Đó là vì các thuật toán được thiết kế để thúc sự đều. Bạn đăng càng thường, càng dễ hiện trong feed của người khác. Dù bạn có 100.000 follower, không có sự đều bạn sẽ chỉ được một phần nhỏ trong số họ thấy.
-Nó mệt, cho tới khi bạn nhận ra bạn thực sự không phải tạo kiệt tác mỗi lần. Bạn chỉ phải xuất hiện, kiểu đánh răng. Không phải lần đánh răng nào cũng đáng nhớ, nhưng điều đó không nghĩa bạn nên bỏ một ngày. Đều mà tầm thường thì tốt hơn xuất sắc lúc được lúc không.
-Uy tín cũng vậy. Nó được xây từng viên gạch khi bạn giữ lời, lần này rồi lần khác rồi lần khác. Và nó sụp nếu bạn phá lời, hoặc nếu bạn đi đủ lâu để người ta quên bạn đã hứa gì từ đầu.
-Hãy nghĩ tới mọi công ty từng là chuẩn vàng, nhưng đã tụt kể từ thời đỉnh. Người ta không hứng thú ủng hộ một thương hiệu di sản. Họ muốn biết bạn đang xây gì bây giờ.
-Việc của bạn đang rò
-Khách sẽ churn. Một số sẽ tìm nhà cung cấp rẻ hơn. Một số sẽ bị cho thôi việc hoặc bị cắt ngân sách. Một số sẽ đơn giản cảm thấy bạn đã thôi quan tâm họ vài tháng vào cuộc làm việc. Họ có thể không nói vì sao họ đi, nhưng nếu bạn chờ tất cả ở lại, bạn sẽ bị bắt quả tang khi họ không ở. Nhưng nếu bạn giả định một tỷ lệ churn nhất định, bạn sẽ tiếp tục bán kể cả khi đang ngập việc, và sẽ không hoảng khi ai đó đi.
-Doanh số sẽ cạn. Tôi thấy chuyện này xảy ra nhiều với freelancer và consultant: họ hối hả để có vài khách cá lớn, rồi thôi hối hả vì quá bận làm việc.
-Mỗi ba tháng, các dự án kết, pipeline trống, và bạn phải bắt đầu từ đầu.
-Mọi thứ suy tàn nếu bạn để vậy
-Bạn đã xây offer quanh điều khách lý tưởng cần và muốn vào lúc đó. Đối thủ từ đó đã chép mọi thứ chạy được. Hai năm sau, nhu cầu khách đã đổi, và điều họ muốn giờ không còn là điều bạn offer.
-Bạn chưa tăng giá từ khi bắt đầu việc, dù chi phí cao hơn, kỹ năng nhiều hơn, và giá trị giao nhiều hơn. Lạm phát lấy một phần thu nhập của bạn mỗi năm.
-Bạn từng biết đúng mình giúp ai và giúp thế nào khi mới bắt đầu. Từ đó, bạn đã làm một số việc ngoài các tham số đó (này, tiền thì tốt!), và giờ bạn không tóm được offer trong một câu.
-Bạn đã đặt mục tiêu với team. Giờ là tháng Ba, và bạn ngạc nhiên mình vẫn đang nói về các mục tiêu đặt hồi tháng Giêng.
-Tất cả những thứ này suy tàn nếu không có can thiệp. Nếu bạn bỏ qua entropy, bạn sẽ tiệc, rồi đói.
-Nếu bạn thừa nhận entropy, bạn sẽ hỏi khách họ cần gì đều đặn, bạn sẽ xem lại offer, bạn sẽ tăng giá ít nhất hàng năm, bạn sẽ xem lại vị trí của mình đều đặn và gỡ bất cứ thứ gì không ngồi vừa trong đó, và bạn sẽ nhắc team các mục tiêu tới khi bạn chán nhắc vì bạn biết họ đã quên.
-Quan hệ héo nếu không được chăm
-Tình bạn hiếm khi kết trong những trận đánh kịch. Chúng kết vì vắng giao tiếp. Hoàn cảnh đổi — bạn chuyển nhà hoặc đổi việc, và không còn tiện gặp đều như trước — và trước khi kịp biết, đã nhiều tháng kể từ lần cuối bạn nói với ai đó. Bạn lên kế hoạch gặp lại, nhưng nó không bao giờ thành. Trước khi kịp biết, đã nhiều năm kể từ lần cuối bạn nói với ai đó, và bạn thấy ảnh họ ở những đám cưới bạn không được mời, và nhận ra các bạn thậm chí chưa nói chuyện từ trước đại dịch.
-Không ai cư xử tệ. Cả hai chỉ thôi đổ năng lượng vào. Quan hệ suy tàn nếu bạn để vậy.
-Hôn nhân và quan hệ dài hạn chạy cùng cách. Những cặp từng nói hàng giờ khi mới gặp giờ đang bàn ai sẽ nhớ mua sữa trên đường về. Những người từng luôn chừa thời gian cho date night giờ không nhớ lần cuối họ lên kế hoạch gì cùng nhau. Họ chậm, từng đêm một, để các hành động nhỏ đã đưa họ lại với nhau lụi đi.
-Hãy giả định entropy, và tình bạn cùng quan hệ trở thành thứ bạn chủ động bảo trì. Các cuộc gọi với bạn được thêm vào lịch. Lời nhắc nhắn một người bạn được đặt vào mùng một mỗi tháng. Date night với người ấy được lên lịch và bảo vệ như các cuộc họp việc quan trọng. Sinh nhật được ghi xuống. Tin nhắn bạn định gửi thì được gửi.
-Một số người sẽ nói điều đó nghe chẳng lãng mạn chút nào, rằng nếu một tình bạn hoặc quan hệ đòi nhiều công đến vậy để giữ thì nó vốn chẳng hay ho gì từ đầu. Tình yêu không nên tốn công đến thế. Tôi hiểu. Nhưng tôi để ý những người ấy cũng thường có ít bạn hơn lúc năm mươi.
-Quan hệ không trở nên kém ý nghĩa vì bạn đã chủ động bảo trì chúng. Những hành động đó chính là thứ làm quan hệ có ý nghĩa. Những người chúng ta trân nhất trong đời là những người chúng ta cứ chọn, lần này rồi lần khác, bất chấp lịch, nghĩa vụ, và hàng dặm.
-Kỹ năng của bạn phai, và niềm tin của bạn cứng
-Rất dễ mất kỹ năng mà không nhận ra chuyện đang xảy ra. Bạn đã học code nhưng bắt đầu làm quản lý nên không viết code thường nữa. Năm năm sau, bạn thử mở một dự án code nhỏ và gần như không nhớ cú pháp. Bạn từng nói trước công chúng nhưng đã vài năm không có một bài nói. Bạn lên sân khấu, và tay run như lần nói đầu tiên.
-Kỹ năng đòi luyện tập để được bảo trì. May là thường không cần nhiều luyện. Nhạc sĩ luyện hai mươi phút mỗi ngày giữ được nhiều kỹ năng hơn những người luyện ba giờ một lần mỗi tháng. Người viết vài trăm chữ mỗi sáng giữ được kỹ năng mà những người chỉ viết khi có cảm hứng thì mất. Hãy xác định lượng luyện tối thiểu sẽ giữ kỹ năng sống và làm lượng đó.
-Niềm tin thì không phai. Chúng cứng. Bạn đã có những niềm tin về ngành, chính trị, sức khỏe, và khả năng của mình, được lập ở một điểm nào đó trong đời. Lúc đầu bạn đưa chúng ra thử, nhưng cuối cùng bạn thôi thử và bắt đầu bảo vệ chúng. Nhiều năm qua. Thế giới đổi. Dữ liệu tới mâu thuẫn với điều bạn tin. Nhưng những niềm tin đó quấn chặt với căn tính của bạn tới mức bạn vẫn cứ bảo vệ chúng.
-Niềm tin cũng chịu entropy. Chúng sẽ hóa xương thành bất cứ thứ gì chúng là khi bạn thôi đổ năng lượng vào chúng.
-Hãy dành thời gian đọc thứ do những người bạn không đồng ý viết. Hãy nhờ bạn chỉ ra những chỗ bạn đang full of shit. Hãy chọn một ý kiến bạn đã giữ 10 năm và xem hôm nay bạn có vẫn đi tới cùng kết luận nếu phải lý luận lại từ đầu không. Thường thì bạn sẽ. Thỉnh thoảng bạn sẽ không, và tốt khi biết điều đó trước khi một người lạ chỉ ra nó ở một bữa tiệc.
-Thôi cá nhân hóa entropy
-Nếu mọi thứ suy tàn khi không có can thiệp chủ động, thì rất nhiều thứ thôi là một bản án cá nhân. Nhà bạn bừa vì bạn đã sống trong đó. Bạn mất form vì bạn không tới gym. Bạn mất một khách vì đã lâu không nói với họ (hoặc vì khách vốn làm vậy). Bạn mất hòa với một người bạn vì cả hai đều định liên lạc.
-Đây không phải một lớp phòng thủ bao hết chống sự luộm thuộm, sự lười, việc làm ăn tệ, hoặc làm một người bạn sao nhãng. Ai đó phải rửa bát, ai đó phải kéo đít mình trở lại gym, nhấc điện thoại và gọi khách đó, bắn một tin cho thằng bạn đó. Nhưng ít ra nó nghĩa là bạn có thể làm những việc đó mà không đồng thời tự thuyết phục rằng bạn là một kẻ luộm thuộm, một thằng lười chết tiệt, tệ trong việc, một người bạn tồi.
-Cùng một lề, ‘tôi có tổ chức’ không phải một trạng thái bạn đạt được rồi ngồi hưởng. Không có công tắc ‘tôi đang vào form’ bạn bật rồi để vậy. ‘Việc của tôi đang chạy tốt’ không nghĩa bạn có thể thôi để ý tới việc. Không có điểm cuối để bạn chúc mừng mình và quyết là xong.
-Điều này giải phóng theo một cách — không có điểm cuối nghĩa là không có điểm cuối mà bạn có thể thất bại không với tới. Bạn chỉ có thể tự hỏi tuần này bạn đã làm X chưa.
-Và nếu bạn ôm ý không có điểm cuối, bạn thậm chí có thể thấy mình thích làm X vì chính nó.
-Tốt hơn là chọn cái gì sẽ mục
-Ý này tới từ The Checklist Manifesto:
-Nếu bạn cố bảo trì mọi thứ, bạn sẽ không bảo trì tốt thứ nào. Mọi thứ sẽ bắt đầu mục, và thay vì một thứ mục mỗi lần, mọi thứ sẽ bắt đầu mục cùng lúc.
-Hãy nghĩ tới mọi thứ trong đời cần bảo trì: sức khỏe, nhà, tài chính, quan hệ, việc, kỹ năng, công cụ, dự án…
-Nếu bạn không để ý bất kỳ cái nào trong 90 ngày, cái gì sẽ bắt đầu sụp?
-Tôi có thể cược giá sách của tôi sẽ ổn sau 90 ngày không để ý.
-Nhưng những thứ khác chắc chắn sẽ sụp: pipeline bán hàng của việc tôi, những quan hệ gần nhất, giấc ngủ, v.v.
-Đặt một ngân sách bảo trì
-Tôi thích chặn chiều thứ Sáu để làm bảo trì. Đó là lúc tôi đã xong deep work và còn ít năng lượng cho việc nặng, nên tôi có thể dùng thời gian đó để bảo đảm mọi thứ khác đang ở trạng thái tốt.
-Bạn sẽ bảo trì cái gì?
-Một khi bạn biết cái gì quan trọng để bảo trì, bạn có thể tập năng lượng vào đó.
-Hãy lập một danh sách mọi thứ cần sự chú ý của bạn.
-Đi qua nó và tự hỏi:
-Cái này có thực sự quan trọng với tôi không?
-Tôi có buồn nếu nó sụp không?
-Nếu câu trả lời cho một trong hai câu là không, hãy cân nhắc bỏ nó.
-Có thể đó là một dự án phụ thỉnh thoảng cần chú ý. Hãy đóng nó và báo cho năm người đang dùng.
-Có thể đó là một đăng ký bạn đăng ký nhiều tháng trước. Hãy hủy.
-Có thể đó là một cuộc họp đều với ai đó mà bạn đã không còn muốn tham dự cả năm qua. Hãy hủy.
-Có thể đó là cây đàn bạn thề sẽ học chơi. Hãy bán cho ai sẽ thực sự chơi nó.
-Bạn đang để một số thứ mục trong đời. Hãy chấp nhận thực tế đó và chủ ý về những thứ đó là gì. Nếu không, bạn đang để nó cho may rủi.
-Những founder giỏi nhất tôi biết có hai danh sách: một danh sách ngắn những thứ họ đang bảo trì và một danh sách dài hơn những thứ họ đã chủ ý quyết để mục. Họ xem lại các danh sách này mỗi vài tháng.
+
+Bạn triển khai một hệ thống việc cần làm, nhưng trong sáu tuần bạn thậm chí không còn mở ứng dụng nữa. Bạn viết một checklist, nhưng trong sáu tháng bạn vẫn đang sử dụng nó mặc dù một nửa các mục không còn áp dụng. Bạn tự động hóa một thứ gì đó, nhưng một năm sau bạn đã quên rằng mình từng tự động hóa nó, vì vậy khi nó trục trặc và gửi cho ba trăm khách hàng email sai, bạn không biết chuyện gì đang xảy ra. Bạn phát triển một thói quen buổi sáng, nhưng khi bạn có đứa con thứ hai, bạn vẫn cố làm nó mặc dù bạn kiệt sức và con bạn đánh thức bạn lúc 6 giờ sáng.
+
+Giải pháp? Bảo trì hệ thống của bạn.
+
+Mỗi tuần, xem qua danh sách việc cần làm và xóa bất cứ thứ gì bạn biết mình sẽ không làm. Mỗi ba tháng, xem qua các checklist của bạn và gạch bỏ bất cứ thứ gì không còn áp dụng. Mỗi năm, lùi lại một bước và đảm bảo hệ thống của bạn thực sự hoạt động cho loại cuộc sống bạn đang sống.
+
+Nếu bạn không làm điều này, bạn sẽ kết thúc với một danh sách ngày càng dài các hệ thống bạn không sử dụng, các checklist bạn chỉ làm theo một nửa, và cảm giác ngày càng tăng rằng bạn không đủ có tổ chức. Nhưng sự thật là, bạn không phải không đủ có tổ chức. Bạn chỉ quên rằng hệ thống cũng cần hệ thống.
+
+### Khán giả của bạn quên bạn
+
+Nếu bạn tạo ra bất cứ thứ gì cho người khác—dù là âm nhạc, phim, bài viết, sản phẩm hay dịch vụ—bạn đang chiến đấu với entropy nơi công cộng.
+
+Cần hai ngày để kiệt tác của bạn bị lãng quên. Cần một tháng để người hâm mộ quên bạn tồn tại. Cần sáu tháng để ngành của bạn quên tên bạn.
+
+Nếu bạn mệt mỏi vì bắt đầu từ con số không mỗi lần bạn xuất bản một thứ gì đó, điều này dành cho bạn. Bạn đặt cả trái tim và linh hồn vào bài blog, tweet, hoặc chú thích Instagram cuối cùng đó. Trong một tuần, mọi người bình luận, chia sẻ, và theo dõi bạn. Sau đó bạn nghỉ một tháng để tập trung vào công việc ban ngày hoặc kinh doanh, và khi bạn quay lại, bạn phải làm lại tất cả.
+
+Điều này là vì thuật toán được thiết kế để thúc đẩy tính nhất quán. Càng đăng thường xuyên, bạn càng có khả năng xuất hiện trong feed của người khác. Ngay cả khi bạn có 100,000 người theo dõi, không có tính nhất quán bạn sẽ chỉ được một phần nhỏ trong số họ nhìn thấy.
+
+Điều đó mệt mỏi, cho đến khi bạn nhận ra rằng bạn thực sự không phải tạo ra kiệt tác mỗi lần. Bạn chỉ cần xuất hiện, theo kiểu đánh răng. Không phải mỗi lần bạn đánh răng sẽ đáng nhớ, nhưng điều đó không có nghĩa là bạn nên bỏ qua một ngày. Nhất quán ở mức tầm thường tốt hơn xuất sắc một cách gián đoạn.
+
+Điều tương tự áp dụng cho danh tiếng của bạn. Nó được xây dựng từng viên gạch khi bạn thực hiện lời hứa của mình, hết lần này đến lần khác. Và nó sụp đổ nếu bạn phá vỡ chúng, hoặc nếu bạn bỏ đi đủ lâu để mọi người quên những gì bạn đã hứa ngay từ đầu.
+
+Hãy nghĩ về tất cả các công ty từng là tiêu chuẩn vàng, nhưng đã tụt dốc kể từ thời hoàng kim của họ. Mọi người không quan tâm đến việc ủng hộ một thương hiệu di sản. Họ muốn biết bạn đang xây dựng gì bây giờ.
+
+### Doanh nghiệp của bạn đang rò rỉ
+
+Khách hàng sẽ rời bỏ. Một số sẽ tìm nhà cung cấp rẻ hơn. Một số sẽ bị sa thải hoặc ngân sách bị cắt giảm. Một số sẽ đơn giản cảm thấy như bạn đã ngừng quan tâm đến họ vài tháng sau khi làm việc cùng nhau. Họ có thể không nói cho bạn biết lý do họ rời đi, nhưng nếu bạn kỳ vọng tất cả họ ở lại, bạn sẽ bị bất ngờ khi họ không ở lại. Nhưng nếu bạn giả định một tỷ lệ rời bỏ nhất định, bạn sẽ tiếp tục bán hàng ngay cả khi bạn ngập trong công việc, và bạn sẽ không hoảng loạn khi ai đó rời đi.
+
+Doanh số sẽ cạn kiệt. Tôi thấy điều này xảy ra nhiều với freelancer và nhà tư vấn: họ hối hả để có được vài khách hàng cá lớn, sau đó ngừng hối hả vì họ quá bận làm việc.
+
+Mỗi ba tháng, dự án của bạn kết thúc, pipeline của bạn trống rỗng, và bạn phải bắt đầu lại từ đầu.
+
+Mọi thứ mục nát nếu bạn để nó
+
+Bạn xây dựng ưu đãi của mình xung quanh những gì khách hàng lý tưởng của bạn cần và muốn vào thời điểm đó. Đối thủ cạnh tranh của bạn kể từ đó đã sao chép mọi thứ hiệu quả. Hai năm sau, nhu cầu của khách hàng đã thay đổi, và những gì họ muốn bây giờ không còn là những gì bạn cung cấp.
+
+Bạn chưa tăng giá kể từ khi bắt đầu kinh doanh, mặc dù chi phí cao hơn, kỹ năng nhiều hơn, và giá trị mang lại lớn hơn. Lạm phát đánh cắp một phần thu nhập của bạn mỗi năm.
+
+Bạn biết chính xác bạn giúp ai và giúp họ như thế nào khi bạn bắt đầu. Kể từ đó, bạn đã làm một số công việc ngoài những thông số đó (này, tiền tốt mà!), và bây giờ bạn không thể tóm tắt ưu đãi của mình trong một câu.
+
+Bạn đã đặt mục tiêu với đội của mình. Bây giờ là tháng Ba, và bạn ngạc nhiên rằng bạn vẫn đang nói về những mục tiêu bạn đặt vào tháng Giêng.
+
+Tất cả những điều này mục nát mà không có sự can thiệp. Nếu bạn bỏ qua entropy, bạn sẽ no nê, rồi chết đói.
+
+Nếu bạn thừa nhận entropy, bạn sẽ thường xuyên hỏi khách hàng họ cần gì, bạn sẽ xem lại ưu đãi của mình, bạn sẽ tăng giá ít nhất mỗi năm, bạn sẽ thường xuyên xem lại định vị của mình và loại bỏ bất cứ thứ gì không phù hợp với nó, và bạn sẽ nhắc đội của mình về mục tiêu cho đến khi bạn chán nhắc họ vì bạn biết họ đã quên.
+
+### Mối quan hệ héo mòn nếu không chăm sóc
+
+Tình bạn hiếm khi kết thúc bằng những trận cãi vã kịch tính. Chúng kết thúc vì thiếu giao tiếp. Hoàn cảnh thay đổi – bạn chuyển nhà hoặc thay đổi công việc, và việc gặp gỡ thường xuyên không còn thuận tiện nữa – và trước khi bạn nhận ra, đã nhiều tháng kể từ lần cuối bạn nói chuyện với ai đó. Bạn lên kế hoạch gặp gỡ, nhưng nó không bao giờ thành hiện thực. Trước khi bạn nhận ra, đã nhiều năm kể từ lần cuối bạn nói chuyện với ai đó, và bạn thấy ảnh của họ tại những đám cưới bạn không được mời, và bạn nhận ra bạn thậm chí chưa nói chuyện kể từ trước đại dịch.
+
+Không ai có hành vi tồi. Cả hai bạn chỉ ngừng bỏ năng lượng vào. Mối quan hệ mục nát nếu bạn để chúng.
+
+Hôn nhân và quan hệ đối tác lâu dài cũng hoạt động tương tự. Những cặp đôi từng nói chuyện hàng giờ khi mới gặp nhau giờ đang thảo luận ai sẽ nhớ mua sữa trên đường về nhà từ chỗ làm. Những người luôn dành thời gian cho buổi hẹn hò giờ không thể nhớ lần cuối họ lên kế hoạch bất cứ điều gì cùng nhau. Họ chậm rãi, từng đêm một, để những hành động nhỏ đưa họ đến với nhau phai nhạt.
+
+Hãy giả định entropy, và tình bạn và quan hệ đối tác trở thành thứ bạn chủ động duy trì. Các cuộc gọi với bạn bè được thêm vào lịch. Lời nhắc nhắn tin cho một người bạn được đặt vào ngày đầu tháng. Những buổi hẹn hò với người quan trọng của bạn được lên lịch và bảo vệ như những cuộc họp công việc quan trọng. Sinh nhật được ghi lại. Tin nhắn bạn đã định gửi được gửi đi.
+
+Một số người sẽ nói điều đó nghe không lãng mạn chút nào, rằng nếu một tình bạn hoặc quan hệ đối tác cần nhiều công sức như vậy để duy trì thì ngay từ đầu nó không thực sự tuyệt vời đến thế. Tình yêu không nên cần nhiều công sức như vậy. Tôi hiểu. Nhưng tôi nhận thấy chính những người đó cũng thường có ít bạn bè hơn ở tuổi năm mươi.
+
+Mối quan hệ không trở nên ít ý nghĩa hơn vì bạn đã chủ động duy trì chúng. Những hành động đó là thứ làm cho mối quan hệ có ý nghĩa. Những người chúng ta trân trọng nhất trong cuộc sống là những người chúng ta tiếp tục lựa chọn, hết lần này đến lần khác, bất chấp lịch trình, nghĩa vụ, và khoảng cách.
+
+### Kỹ năng của bạn phai nhạt, và niềm tin của bạn cứng lại
+
+Thật dễ mất kỹ năng mà thậm chí không nhận ra điều đó đang xảy ra. Bạn học code nhưng bắt đầu làm quản lý nên bạn không viết code thường xuyên nữa. Năm năm sau, bạn cố bắt đầu một dự án code nhỏ và hầu như không thể nhớ cú pháp. Bạn từng diễn thuyết trước công chúng nhưng đã không có bài nói nào trong vài năm. Bạn leo lên sân khấu, và tay bạn run như thể đó là bài phát biểu đầu tiên của bạn.
+
+Kỹ năng cần luyện tập để duy trì. May mắn thay, thường không cần nhiều luyện tập. Các nhạc sĩ luyện tập hai mươi phút mỗi ngày giữ lại nhiều kỹ năng hơn những người luyện tập ba giờ mỗi tháng một lần. Các nhà văn viết vài trăm từ mỗi buổi sáng duy trì kỹ năng mà các nhà văn chỉ viết khi có cảm hứng sẽ mất. Hãy xác định lượng luyện tập tối thiểu sẽ giữ kỹ năng sống và làm điều đó.
+
+Tuy nhiên, niềm tin không phai nhạt. Chúng cứng lại. Bạn có những niềm tin về ngành, chính trị, sức khỏe, và những gì bạn có khả năng làm mà bạn hình thành vào một thời điểm nào đó trong đời. Ban đầu bạn đưa chúng ra thử thách, nhưng cuối cùng bạn ngừng thử thách chúng và bắt đầu bảo vệ chúng. Nhiều năm trôi qua. Thế giới thay đổi. Dữ liệu đến mâu thuẫn với những gì bạn tin. Nhưng những niềm tin đó gắn bó chặt chẽ với bản sắc của bạn đến nỗi bạn vẫn tiếp tục bảo vệ chúng.
+
+Niềm tin cũng chịu entropy. Chúng sẽ hóa thạch thành bất cứ thứ gì chúng từng là khi bạn ngừng bỏ năng lượng vào chúng.
+
+Hãy lên lịch thời gian đọc những thứ được viết bởi những người bạn không đồng ý. Yêu cầu bạn bè chỉ ra những chỗ bạn đang nói nhảm. Chọn một quan điểm bạn đã có trong 10 năm và xem liệu hôm nay bạn có vẫn đi đến cùng kết luận nếu bạn phải lý luận lại từ đầu hay không. Thường xuyên hơn, bạn sẽ vậy. Thỉnh thoảng bạn sẽ không, và thật tốt khi biết điều đó trước khi một người lạ chỉ ra tại một bữa tiệc.
+
+### Ngừng cá nhân hóa entropy
+
+Nếu mọi thứ mục nát mà không có sự can thiệp chủ động, thì nhiều thứ ngừng là một bản cáo trạng cá nhân. Nhà bạn bừa bộn vì bạn đã sống trong đó. Bạn mất vóc dáng vì bạn chưa đến phòng gym. Bạn mất một khách hàng vì bạn đã không nói chuyện với họ một thời gian (hoặc vì đó là điều khách hàng làm). Bạn đã bất hòa với một người bạn vì cả hai đều định liên lạc.
+
+Đây không phải là một sự bào chữa toàn diện cho sự lôi thôi, lười biếng, là một doanh nhân tồi hay một người bạn bỏ bê. Ai đó phải rửa bát, ai đó phải lôi mông mình trở lại phòng gym, nhấc điện thoại và gọi cho khách hàng đó, gửi tin nhắn cho người bạn đó. Nhưng ít nhất điều đó có nghĩa là bạn có thể làm những việc đó mà không đồng thời thuyết phục bản thân rằng bạn là một kẻ lôi thôi, một kẻ lười biếng khốn nạn, tồi tệ trong kinh doanh, một người bạn tồi tệ.
+
+Tương tự, ‘Tôi có tổ chức’ không phải là trạng thái bạn có thể đạt được rồi ngồi lại tận hưởng. Không có công tắc ‘Tôi có vóc dáng’ bạn có thể bật và để yên. ‘Doanh nghiệp của tôi đang tốt’ không có nghĩa là bạn có thể ngừng chú ý đến doanh nghiệp của mình. Không có điểm cuối nào bạn có thể chúc mừng bản thân và quyết định bạn đã xong.
+
+Điều này giải phóng theo một cách nào đó – không có điểm cuối có nghĩa là không có điểm cuối nào bạn có thể thất bại trong việc đạt tới. Bạn chỉ có thể tự hỏi liệu bạn đã làm X trong tuần này hay chưa.
+
+Và nếu bạn đón nhận ý tưởng rằng không có điểm cuối, bạn thậm chí có thể thấy mình thích làm X vì chính nó.
+
+### Tốt hơn là chọn thứ sẽ mục nát
+
+Ý tưởng này đến từ The Checklist Manifesto:
+
+> Nếu bạn cố duy trì mọi thứ, bạn sẽ không làm tốt việc duy trì bất cứ thứ gì. Mọi thứ sẽ bắt đầu mục nát, và thay vì một thứ mục nát tại một thời điểm, mọi thứ sẽ bắt đầu mục nát cùng một lúc.
+
+Hãy nghĩ về mọi thứ trong cuộc sống cần bảo trì: sức khỏe, nhà cửa, tài chính, mối quan hệ, doanh nghiệp, kỹ năng, công cụ, dự án của bạn…
+
+Nếu bạn không chú ý đến bất kỳ thứ nào trong số chúng trong 90 ngày, điều gì sẽ bắt đầu sụp đổ?
+
+Tôi có thể cá rằng giá sách của tôi sẽ ổn sau 90 ngày không chú ý đến nó.
+
+Nhưng những thứ khác chắc chắn sẽ sụp đổ: pipeline bán hàng của doanh nghiệp tôi, những mối quan hệ thân thiết nhất, giấc ngủ của tôi, v.v.
+
+Hãy đặt ngân sách bảo trì
+
+Tôi thích dành chiều thứ Sáu để bảo trì. Đó là khi tôi đã xong công việc sâu và có ít năng lượng hơn cho công việc khó, vì vậy tôi có thể sử dụng thời gian đó để đảm bảo mọi thứ khác ở tình trạng tốt.
+
+Bạn sẽ duy trì điều gì?
+
+Một khi bạn biết điều gì quan trọng để duy trì, bạn có thể tập trung năng lượng ở đó.
+
+Hãy lập danh sách mọi thứ cần sự chú ý của bạn.
+
+Xem qua nó và tự hỏi:
+
+- Điều này có thực sự quan trọng với tôi không?
+
+- Tôi có buồn nếu điều này sụp đổ không?
+
+Nếu câu trả lời cho một trong hai câu hỏi là không, hãy cân nhắc từ bỏ nó.
+
+Có lẽ đó là một dự án phụ cần sự chú ý thỉnh thoảng. Hãy đóng nó và cho năm người đang sử dụng nó biết.
+
+Có lẽ đó là một đăng ký bạn đã đăng ký vài tháng trước. Hãy hủy nó.
+
+Có lẽ đó là một cuộc họp thường xuyên với ai đó mà bạn đã không quan tâm tham dự trong năm qua. Hãy hủy nó.
+
+Có lẽ đó là cây đàn guitar bạn thề sẽ học chơi. Hãy bán nó cho ai đó sẽ thực sự chơi nó.
+
+Bạn đang để một số thứ mục nát trong cuộc sống. Hãy chấp nhận sự thật đó và có chủ ý về những thứ đó là gì. Nếu không, bạn đang để nó cho sự ngẫu nhiên.
+
+Những nhà sáng lập giỏi nhất tôi biết có hai danh sách: một danh sách ngắn những thứ họ đang duy trì và một danh sách dài hơn những thứ họ đã chủ ý quyết định để mục nát. Họ xem lại những danh sách này vài tháng một lần.
+
 3. Tìm liều hiệu quả nhỏ nhất
-Một khi bạn đã quyết bảo trì cái gì, hãy quyết liều bảo trì hiệu quả nhỏ nhất. Ví dụ:
-Hai buổi tập sức mỗi tuần giữ phần lớn khối cơ.
-Viết cho một người bạn một tháng một lần giữ phần lớn tình bạn.
-Luyện một kỹ năng 20 phút mỗi ngày giữ phần lớn kỹ năng.
-Viết một tuần một lần giữ phần lớn sự quan tâm của độc giả.
-Nhìn tài chính một giờ mỗi tháng tìm thấy phần lớn vấn đề đủ sớm để tránh các chi phí thảm họa.
-Liều hiệu quả nhỏ nhất sẽ đổi tùy tình huống và thứ bạn đang bảo trì, nhưng gần như luôn ít hơn bạn nghĩ. Và gần như luôn dễ bám hơn một kế hoạch bảo trì tham quá.
-4. Chạy một pre-mortem trên bất cứ thứ mới nào
-Nếu bạn đang nghĩ tới việc bắt đầu thứ mới — một việc kinh doanh, blog, app, sách, v.v. — hãy làm một pre-mortem. Giả vờ giờ là một năm sau và bạn đã thất bại không biến nó thành công. Hãy viết hết các lý do vì sao.
-Tôi cá một vài lý do bạn nghĩ ra sẽ liên quan tới bảo trì: bạn chán, bạn sao nhãng việc marketing, bạn hết thời gian để giữ nó cập nhật, bạn không nhận ra hỗ trợ khách sẽ tốn tới mức nào, v.v.
-Nếu bạn nhận ra có các yêu cầu bảo trì, hãy quyết bạn có sẵn lòng chấp nhận các chi phí đó trước khi bắt đầu — và lập một kế hoạch để xử chúng. Nếu không, đừng bận tâm bắt đầu.
-5. Xây dư vào mọi thứ
-Lịch càng bận, bạn càng ít thời gian cho bảo trì. Ngân sách càng sát mức chi hết, bạn càng ít tiền khi xe hỏng. Một hệ thống càng hiệu quả, nó sẽ thất bại càng sớm vì không có dư để hấp thụ sự cố.
-Hãy xây dư vào lịch, ngân sách, và các kế hoạch. Có thể trông lãng phí khi mọi thứ đang tốt, nhưng sẽ trông thận trọng lần đầu thứ gì đó tất yếu sụp.
-6. Làm việc bảo trì nhìn thấy được
-Cái gì không nhìn thấy thì không được bảo trì. Nếu bạn có các tác vụ cần lặp, hãy thêm chúng vào một checklist hoặc lịch để chúng nhìn thấy được. Đặc biệt những cái xảy ra không thường, như gia hạn bảo hiểm, sửa di chúc, tăng giá, đặt lịch khám, v.v.
-Hãy dành ngân sách cho bảo trì
-Bảo trì là cái xảy ra sau khi hứng nguội. Đó là email follow-up. Bản nháp thứ hai. Với tới người bạn đã lâu không nói. Tập đều. Đưa con tới thêm một buổi soccer.
-Bảo trì là việc chân tay vô ơn, không lấp lánh, thực sự làm kim chuyển. Bảo trì là inbox zero cho phép bạn giữ nó vậy.
-Vấn đề là bảo trì thường vô hình – cho tới khi không còn vậy. Bạn không để ý bảo trì cho tới khi nó thiếu tới mức đau.
-Vậy đây là lời khuyên của tôi: Hãy dành ngân sách cho bảo trì trong mọi thứ bạn làm. Ý tôi là gì?
-Dành ngân sách cho cuộc audit. Trong việc của tôi, tôi làm một cuộc audit đầy đủ tài chính, mục tiêu, ước, và đời mỗi quý. Đó là một hoặc hai giờ soi mình và nghiền số, giữ tôi khỏi thức dậy sau năm năm tự hỏi tất cả đã đi địa ngục nào. Hãy dành một giờ mỗi quý để tự hỏi: tôi đang ra sao với những thứ quan trọng với tôi?
-Dành ngân sách cho danh sách việc. Câu trả lời cho việc làm hết những gì bạn phải làm là viết hết chúng xuống. Hãy lập một danh sách những gì bạn cần làm, rồi thực sự làm.
-Dành ngân sách cho follow-through. Ví dụ, tôi biết nếu muốn giữ liên lạc với người mình quan tâm, tôi cần thực sự nhấc điện thoại hoặc gửi cái email chết tiệt đó. Vậy tôi dành thời gian cho việc đó. Tôi lên lịch. Tôi chừa thời gian để với tới những người tôi quan tâm vì tôi biết nếu không, tôi sẽ trôi xa.
-Dành ngân sách cho việc bắt đầu lại. Cái này khó. Đôi khi bạn làm hết đúng và vẫn thất bại. Hãy dành thời gian để đứng dậy khỏi thảm và bắt đầu lại.
-Dành ngân sách cho việc xây lại. Không gì tồn tại mãi. Đồ sẽ hỏng. Quan hệ sẽ sờn. Việc sẽ sụp. Hãy dành thời gian để xây lại khi (không phải nếu) cứt chạm quạt.
-Dành ngân sách cho entropy. Entropy là khuynh hướng của mọi thứ đổ vỡ. Hãy dành thời gian mỗi ngày để chống entropy ở một vùng đời bạn. Ví dụ, tôi muốn giữ tay nghề viết. Vậy tôi dành hai mươi phút mỗi ngày để luyện. Hai mươi phút mỗi ngày để chống entropy.
-Nó không sexy và sẽ không làm ai trên Twitter ấn tượng, nhưng không có nó, mọi thứ bạn làm sẽ cảm giác như đang quay bánh xe tại chỗ.
+
+Một khi bạn đã quyết định duy trì điều gì, hãy quyết định liều bảo trì hiệu quả nhỏ nhất. Ví dụ:
+
+- Hai buổi tập sức mạnh một tuần duy trì hầu hết khối lượng cơ bắp.
+
+- Viết cho một người bạn mỗi tháng một lần duy trì hầu hết tình bạn.
+
+- Luyện tập một kỹ năng 20 phút một ngày duy trì hầu hết kỹ năng.
+
+- Viết mỗi tuần một lần duy trì sự quan tâm của hầu hết độc giả.
+
+- Xem xét tài chính của bạn một giờ một tháng tìm thấy hầu hết vấn đề đủ sớm để tránh chi phí thảm khốc.
+
+Liều hiệu quả nhỏ nhất sẽ khác nhau tùy thuộc vào tình huống và thứ bạn đang duy trì, nhưng nó gần như luôn ít hơn bạn nghĩ. Và nó gần như luôn có khả năng gắn bó hơn một kế hoạch bảo trì quá tham vọng.
+
+4. Thực hiện pre-mortem cho bất cứ điều gì mới
+
+Nếu bạn đang nghĩ đến việc bắt đầu một thứ gì đó mới — một doanh nghiệp, blog, app, sách, v.v. — hãy thực hiện pre-mortem. Hãy giả vờ một năm nữa trôi qua và bạn đã thất bại trong việc biến nó thành thành công. Viết ra tất cả lý do tại sao.
+
+Tôi cá một vài lý do bạn nghĩ ra sẽ liên quan đến bảo trì: bạn chán, bạn bỏ bê việc tiếp thị nó, bạn hết thời gian để giữ nó cập nhật, bạn không nhận ra nó sẽ đòi hỏi bao nhiêu hỗ trợ khách hàng, v.v.
+
+Nếu bạn nhận ra có yêu cầu bảo trì, hãy quyết định liệu bạn có sẵn sàng chấp nhận những chi phí đó trước khi bắt đầu—và lập kế hoạch xử lý chúng. Nếu không, đừng bận tâm bắt đầu.
+
+5. Xây dựng khoảng trống vào mọi thứ
+
+Lịch trình của bạn càng bận rộn, bạn càng có ít thời gian cho bảo trì. Bạn càng ngân sách gần việc chi tiêu mọi thứ, bạn càng có ít tiền khi xe hỏng. Một hệ thống càng hiệu quả, nó càng sớm thất bại vì không có khoảng trống để hấp thụ vấn đề.
+
+Hãy xây dựng khoảng trống vào lịch trình, ngân sách và kế hoạch của bạn. Nó có thể trông lãng phí khi mọi thứ đang tốt, nhưng nó sẽ trông thận trọng lần đầu tiên một thứ gì đó chắc chắn sụp đổ.
+
+6. Làm cho việc bảo trì trở nên rõ ràng
+
+Thứ không rõ ràng sẽ không được bảo trì. Nếu bạn có nhiệm vụ cần lặp lại, hãy thêm chúng vào checklist hoặc lịch để chúng rõ ràng. Đặc biệt những nhiệm vụ xảy ra không thường xuyên, như gia hạn bảo hiểm, sửa đổi di chúc, tăng giá, lên lịch khám sức khỏe, v.v.
+
+### Ngân sách cho việc bảo trì
+
+Bảo trì là thứ xảy ra sau khi sự phấn khích phai nhạt. Đó là email theo dõi. Bản thảo thứ hai. Liên lạc với người bạn bạn đã không nói chuyện một thời gian. Tập thể dục thường xuyên. Đưa con bạn đến một buổi tập bóng đá khác.
+
+Bảo trì là công việc vất vả, không được cảm ơn, không hào nhoáng thực sự tạo ra sự khác biệt. Bảo trì là hộp thư đến trống rỗng cho phép bạn giữ nó như vậy.
+
+Vấn đề là bảo trì thường vô hình – cho đến khi nó không còn. Bạn không nhận ra bảo trì cho đến khi nó thiếu hụt trầm trọng.
+
+Vì vậy đây là lời khuyên của tôi: Hãy ngân sách cho việc bảo trì trong mọi thứ bạn làm. Tôi có ý gì?
+
+Ngân sách cho việc kiểm tra. Trong doanh nghiệp của tôi, tôi thực hiện kiểm tra toàn diện tài chính, mục tiêu, ước mơ và cuộc sống mỗi quý. Đó là một hoặc hai giờ tự vấn và tính toán số liệu giúp tôi không thức dậy sau năm năm tự hỏi mọi thứ đã đi đâu. Hãy ngân sách một giờ mỗi quý để tự hỏi: tôi đang làm thế nào với những điều quan trọng với tôi?
+
+Ngân sách cho danh sách việc cần làm. Câu trả lời cho việc làm mọi thứ bạn phải làm là viết tất cả ra. Lập danh sách những gì bạn cần làm, sau đó thực sự làm nó.
+
+Ngân sách cho việc theo dõi đến cùng. Ví dụ, tôi biết nếu tôi muốn giữ liên lạc với những người tôi quan tâm, tôi cần thực sự nhấc điện thoại hoặc gửi email chết tiệt đó. Vì vậy tôi ngân sách thời gian cho điều đó. Tôi lên lịch nó. Tôi dành thời gian liên lạc với những người tôi quan tâm vì tôi biết nếu không, chúng tôi sẽ xa cách.
+
+Ngân sách cho việc bắt đầu lại. Điều này khó. Đôi khi bạn làm mọi thứ đúng và vẫn thất bại. Hãy ngân sách thời gian để đứng dậy khỏi thảm và bắt đầu lại.
+
+Ngân sách cho việc xây dựng lại. Không có gì tồn tại mãi mãi. Mọi thứ sẽ hỏng. Mối quan hệ rạn nứt. Doanh nghiệp sụp đổ. Hãy ngân sách thời gian để xây dựng lại khi (không phải nếu) mọi thứ trở nên tồi tệ.
+
+Ngân sách cho entropy. Entropy là xu hướng mọi thứ sụp đổ. Hãy ngân sách thời gian mỗi ngày để chống entropy trong một lĩnh vực cuộc sống của bạn. Ví dụ, tôi muốn duy trì khả năng viết của mình. Vì vậy tôi ngân sách hai mươi phút mỗi ngày để luyện tập. Hai mươi phút một ngày để chống entropy.
+
+Nó không gợi cảm và sẽ không gây ấn tượng với ai trên Twitter, nhưng không có nó, mọi thứ bạn làm sẽ cảm thấy như quay bánh xe tại chỗ.
+
 Hãy giả định entropy xảy ra.
-Điều bạn làm với nó mới đếm.
 
-## Ảnh của bài được quote
-
-- `quoted_image_01.jpg` — 1280x512, nguồn: https://pbs.twimg.com/media/HX1r4mfbgAAyRQM?format=jpg&name=orig
+Điều bạn làm về nó mới quan trọng.
