@@ -1,16 +1,9 @@
-# Bài đăng của @songbnc
+# 我说一个普通人现在最省事的赚美金路子：
 
-- **Tác giả:** 姜同学 (@songbnc)
+- **Tác giả:** J 同学 (@J_tongxue)
 - **Thời gian:** 2026-11-28 10:18:53 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/songbnc/status/2126516147814334557
-- **ID:** 2126516147814334557
-- **Tương tác (lúc tải):** likes: 811, reposts: 108, replies: 37, quotes: 2, bookmarks: 937, impressions: 58,436
-- **Loại:** Bài viết thường
-- **Bookmark #:** 08/99
-- **Ngôn ngữ gốc:** zh
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-
-## Nội dung bài
+- **Bài gốc:** https://x.com/J_tongxue/status/2126516147814334557
+- **Loại:** post
 
 我说一个普通人现在最省事的赚美金路子：
 

@@ -1,23 +1,14 @@
-# Con đường kiếm đô dễ nhất cho người thường: làm lại video ngắn ăn khách rồi đăng ra nước ngoài
+# Tôi nói một con đường kiếm đô la nhàn nhất hiện nay cho người bình thường:
 
-- **Tác giả:** 姜同学 (@songbnc)
+- **Tác giả:** J 同学 (@J_tongxue)
 - **Thời gian:** 2026-11-28 10:18:53 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/songbnc/status/2126516147814334557
-- **ID:** 2126516147814334557
-- **Tương tác (lúc tải):** likes: 811, reposts: 108, replies: 37, quotes: 2, bookmarks: 937, impressions: 58,436
-- **Loại:** Bài viết thường
-- **Bookmark #:** 08/99
-- **Ngôn ngữ gốc:** zh
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Trung, giọng nói chuyện. Đây là lời khuyên tái sử dụng video ngắn của tác giả, dịch nguyên.
+- **Bài gốc:** https://x.com/J_tongxue/status/2126516147814334557
+- **Loại:** post
 
+Tôi nói một con đường kiếm đô la nhàn nhất hiện nay cho người bình thường:
 
-## Nội dung bài (bản dịch đầy đủ)
-
-Tôi nói một con đường kiếm đô la hiện giờ ít việc nhất với người thường:
-
-Đừng tự ngồi nghĩ ý tưởng, hãy trực tiếp ra Douyin và Xiaohongshu tìm những video ngắn thuần hình hoặc phổ biến kiến thức kiểu vài trăm nghìn like
-Đưa cho AI viết lại thành kịch bản tiếng Anh, dùng công cụ AI sinh lại hình và lồng tiếng, rồi trải thẳng lên YouTube Shorts và TikTok
-- Nhưng rất nhiều người đã nản ngay bước đầu, cứ nghĩ người nước ngoài không ăn bộ bài trong nước. Thực ra nhịp bản hit được nội địa cày ra, đăng ra nước ngoài vẫn sát thương, miễn môi trường mạng sạch, dựng tài khoản còn nhẹ hơn trong nước
-Không cần lộ mặt, cũng không cần tự quay, một người một máy tính làm theo lô mỗi ngày, kiếm còn là đô la
-Bạn nói có thơm không ???
+Đừng tự ngồi mò mẫm ý tưởng, cứ lên Douyin và Xiaohongshu tìm mấy video ngắn thuần hình ảnh hoặc phổ biến kiến thức có mấy trăm nghìn lượt thích
+Ném cho AI viết lại thành kịch bản tiếng Anh, dùng công cụ AI tạo lại hình ảnh và lồng tiếng, rồi đăng thẳng lên YouTube Shorts và TikTok
+- Nhưng nhiều người ngay bước đầu đã nản, cứ nghĩ người nước ngoài không chuộng kiểu trong nước này. Thật ra nhịp điệu ăn khách được tôi luyện trong nước, mang ra nước ngoài vẫn quét sạch như thường, chỉ cần môi trường mạng sạch, dựng kênh còn dễ hơn trong nước nhiều
+Không cần lộ mặt, cũng không cần tự quay, một người một máy tính mỗi ngày làm hàng loạt, kiếm vẫn là đô la
+Bạn nói xem có thơm không???

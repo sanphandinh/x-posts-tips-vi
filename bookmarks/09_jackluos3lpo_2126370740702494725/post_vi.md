@@ -1,93 +1,84 @@
-# Nhật báo chia sẻ 27/11: Black Friday mở van user mới, VPS miễn phí một năm đổ về
+# 🚨 Nhật báo chia sẻ hôm nay 27 tháng 11｜Black Friday mở cổng người dùng mới, VPS miễn phí một năm cũng đến rồi
 
 - **Tác giả:** jackluos (@jackluos3lpo)
 - **Thời gian:** 2026-11-28 00:41:05 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/jackluos3lpo/status/2126370740702494725
-- **ID:** 2126370740702494725
-- **Tương tác (lúc tải):** likes: 610, reposts: 53, replies: 27, quotes: 1, bookmarks: 1,246, impressions: 192,043
-- **Loại:** Bài viết thường
-- **Bookmark #:** 09/99
-- **Ngôn ngữ gốc:** zh
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Trung, nhật báo săn deal Black Friday. Giữ nguyên tên sản phẩm, mã, giá và link. Các deal, hạn mức và mẹo (SKU, nhóm gia đình, Ultra 0 đồng) là lời của tác giả, dịch nguyên, không xác minh và không thêm bước thực hiện.
+- **Bài gốc:** https://x.com/jackluos3lpo/status/2126370740702494725
+- **Loại:** post
 
+🚨 Nhật báo chia sẻ hôm nay 27 tháng 11｜Black Friday mở cổng người dùng mới, VPS miễn phí một năm cũng đến rồi
 
-## Nội dung bài (bản dịch đầy đủ)
+🔥 Kèo thơm hôm nay
 
-🚨 27 tháng 11 — Nhật báo chia sẻ hôm nay｜Black Friday mở van user mới, VPS miễn phí một năm đều tới rồi
+1，Gemini Black Friday đợt mới hôm nay đã mở, phần người dùng mới cho giá 60% [ghi chú dịch: nguyên văn "lục chiết" = trả 60% giá gốc], thị trường Mỹ 119.99 đô một năm, ngày 4 tháng 12 hết hạn, phe chờ đợi thiệt nặng, có người chẳng có gì cả
+https://one.google.com/about/plans
 
-🔥 Deal hôm nay
+2，Qoder tặng tác giả mã nguồn mở 1 tháng Ultra, hạng niêm yết 200 đô đó
+https://qoder.com/open-source-activity
 
-1，Gemini Black Friday đợt mới mở hôm nay, một phần user mới được sáu phần mười giá, khu Mỹ 119,99 đô một năm, chốt 4 tháng 12, phe chờ lỗ nặng, có người chẳng được gì
-https://t.co/c50E3BJ81m
+3，Jetpac eSIM miễn phí trọn đời, mỗi chuyến đi tặng 100MB, cài một lần dùng trọn đời
+https://www.jetpacglobal.com/zh/eterna
 
-2，Qoder tặng tác giả open-source 1 tháng Ultra, bậc niêm yết 200 đô
-https://t.co/5Q7UVwpUSQ
+4，LiveTerminal VPS miễn phí tặng 12 tháng, 4 nhân 8G, khẩu lệnh LET Cyber Monday, ngày 1 tháng 12 hết hạn
+https://liveterminal.ai
 
-3，Jetpac eSIM miễn phí trọn đời, mỗi chuyến tặng 100MB, cài một lần dùng suốt đời
-https://t.co/cX3O4LpESq
+5，Chương trình Kimi for Science, nhà nghiên cứu khoa học tối đa 150 nghìn hạn mức API, ngày 8 tháng 12 hết hạn
+https://www.kimi.com/news/kimi-for-science-program
 
-4，LiveTerminal tặng VPS miễn phí 12 tháng, 4 nhân 8G, khẩu lệnh LET Cyber Monday, chốt 1 tháng 12
-https://t.co/vK27jh8wVO
+6，Bài chính flash sale Black Friday của LowEndTalk, 4 ngày hơn 200 món, mỗi 20 đến 40 phút thả một món, số lượng có hạn tay chậm là hết, phải canh
+https://lowendtalk.com/discussion/223930
 
-5，Chương trình Kimi for Science, nhân viên nghiên cứu tối đa 150.000 hạn mức API, chốt 8 tháng 12
-https://t.co/mrw6m2VMyx
+7，Google Workspace dùng thử miễn phí 14 ngày, Gmail cá nhân mở trực tiếp, Gemini cấp theo hạng Pro
+https://workspace.google.com/pricing.html
 
-6，Bài chủ flash sale Black Friday trên LowEndTalk, 4 ngày hơn 200 suất, mỗi 20 đến 40 phút thả một suất, có hạn, chậm là hết, phải canh
-https://t.co/YyUxWVFrCz
+8，CapCut bản quốc tế Black Friday, tháng đầu giá 10%, mở trong client PC
+https://www.capcut.com
 
-7，Google Workspace dùng thử miễn phí 14 ngày, Gmail cá nhân mở thẳng, Gemini được cấp bậc Pro
-https://t.co/HPD2G6wBF5
+9，Black Friday nửa giá sống chết mở không ra, script cưỡng ép mở đến rồi, cưỡng ép nhảy tới SKU nửa giá, Pro 99 đô
+https://drive.google.com/file/d/1i1Ig2ymjUVQeHGMIS_AXWFUmDZlbH5T5/view
 
-8，CapCut bản quốc tế Black Friday, tháng đầu một phần mười giá, mở trong client PC
-https://t.co/cVcSYzCmeb
+10，VPS Mỹ bình quân tháng 0.99 đô, trả ba năm khóa giá, DatabaseMart Black Friday
+https://databasemart.com/promo/black-friday-sale
 
-9，Black Friday nửa giá mãi không mở được thì đây, script ép mở đã tới, ép nhảy sang SKU nửa giá, Pro 99 đô
-https://t.co/c3n9zwIFXf
+11，Mã Black Friday của Porkbun LOWENDTALK26, tên miền giảm ngay 1 đô, tặng một năm email
+https://porkbun.com/event/blackfriday?coupon=LOWENDTALK26
 
-10，VPS Mỹ trung bình 0,99 đô/tháng, trả trước ba năm khóa giá, DatabaseMart Black Friday
-https://t.co/vyGaH23zjd
+12，DartNode máy Mỹ nhỏ 10 đô một năm, không giới hạn số lượng, gia hạn cùng giá
+https://dartnode.com/landing/black-friday
 
-11，Mã Black Friday Porkbun LOWENDTALK26, tên miền giảm ngay 1 đô, tặng một năm email
-https://t.co/2HIMZp9uxR
+13，Bot hạn mức miễn phí của Muse lại sống rồi, 3 tỷ tặng miễn phí, tối đa sống một ngày, tay nhanh thì có
+https://t.me/sondevstorebot?start=ref_8738626696
 
-12，DartNode “gà con” Mỹ 10 đô một năm, không giới hạn số lượng, gia hạn cùng giá
-https://t.co/jB1EtY4xd9
+14，Ultra 20x 0 đồng tối qua bị quét sạch tối nay hồi sinh, chỉ mất quyền lợi không hoàn tiền phần đó thế mà quay lại rồi
 
-13，Bot hạn mức miễn phí Muse lại sống, tặng 3 tỷ miễn phí, nhiều lắm sống một ngày, nhanh thì có
-https://t.co/0sujtbRo1b
+15，Pro mua nửa giá đừng lãng phí, kéo một nhóm gia đình, một phần nuôi sáu tài khoản
+https://families.google.com
 
-14，Ultra 20x 0 đồng tối qua bị xóa tối nay sống lại, chỉ rớt quyền lợi, phần không hoàn tiền bất ngờ quay lại
-
-15，Pro mua nửa giá đừng lãng phí, lập một nhóm gia đình, một suất nuôi sáu tài khoản
-https://t.co/vsYG4AOw1C
-
-16，Template g1 mở Pro với 1 nhân dân tệ, sửa một SKU là đặt được; Google dạo này kiểm tra gắt, lên xe cho thận, đừng dùng tài khoản lớn
-https://t.co/l90dCvgJ0y
+16，Template g1 1 đồng mở Pro, đổi một SKU là có thể đặt hàng, Google gần đây kiểm tra nghiêm, thận trọng lên xe, đừng lấy tài khoản chính ra chơi
+https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.12.0/g1-acq-ultra-discount.sgmodule
 
 ⚠️ Cảnh báo hôm nay
 
-1，Gemini Black Friday phần user mới là sáu phần mười giá chứ không phải năm phần mười; tài khoản mới tuyệt đối đừng mở trả theo tháng để cày năm phần mười, vừa mở là tư cách user mới mất
+1，Phần người dùng mới Gemini Black Friday là giá 60% chứ không phải 50%, tài khoản mới tuyệt đối đừng mở trả tháng trước để quẹt giá 50%, mở rồi tư cách người dùng mới sẽ mất
 
-2，Ultra 0 đồng trên iOS mà bị rớt, vào mục đăng ký Apple hủy thì có thể sống lại, nhưng nếu tự hủy tay trước đó rồi thì cứu không được
+2，Ultra 0 đồng trên iOS bị mất, đi tới mục đăng ký của Apple hủy đi có thể hồi sinh, nhưng trước đó tự tay hủy thủ công rồi, thì cứu không về được
 
 🛠 Kỹ thuật hôm nay
 
-1，agent-bridge cứu sống gói Jio, đi vòng để khiến Antigravity bị khóa bởi Gemini 4 chịu làm việc
-https://t.co/q9bJRhDwlV
+1，agent-bridge cứu sống gói Jio, vòng một vòng để Gemini 4 làm việc cho Antigravity bị khóa chết
+https://github.com/wanghuayu666/agent-bridge-github
 
-2，AGY Switch, chuyển nhiều tài khoản Antigravity một phát, còn xem được hạn mức từng tài khoản
-https://t.co/cReQdc4054
+2，AGY Switch, Antigravity nhiều tài khoản chuyển đổi một chạm, còn có thể xem hạn mức của mỗi tài khoản
+https://github.com/ZhangNy301/agy-switch
 
-3，Mua Pro được tặng kèm máy sandbox đám mây, 2 nhân 8G, mỗi cuộc hội thoại một máy
+3，Mua Pro tặng kèm máy sandbox đám mây, 2 nhân 8G, mỗi cuộc trò chuyện một máy
 
-4，Trợ lý cá nhân Tiểu Nguyên của Tencent Yuanbao đang tuyển, nối thẳng được WeChat QQ; phiếu đăng ký đã đầy và đóng, ai không kịp thì chờ vòng sau
-https://t.co/6xIhqwz9yV
+4，Trợ lý cá nhân Tiểu Nguyên của Tencent Yuanbao tuyển mộ, có thể kết nối trực tiếp WeChat QQ, bảng câu hỏi đăng ký đã đầy đóng rồi, ai không kịp thì chờ đợt sau
+https://wj.qq.com/s2/28842033/29yr/
 
-5，Năm bộ thiết lập khu vực của Google nói rõ trong một bài: hiện không khả dụng ở khu vực, giá không đúng, cửa hàng tìm không ra — hãy đối chiếu trước
+5，Năm bộ cài đặt khu vực của Google một bài nói rõ [ghi chú dịch: nguyên văn khó hiểu, ý chỉ các bộ cài đặt khu vực của Google], hiển thị khu vực không khả dụng, giá không đúng, cửa hàng tìm không thấy, trước tiên đối chiếu mà kiểm tra
 
-6，Muse của bạn vẫn đang lấy IP phòng máy để làm việc; thử hai lối ra trình duyệt, cái dân cư mới sạch
+6，Muse của bạn luôn dùng IP datacenter làm việc, hai lối ra trình duyệt đo thực tế, cái residential đó mới sạch
 
-📝 Tóm tắt hôm nay
+📝 Tổng kết hôm nay
 
-Hôm nay Google chiếm nửa bàn, Black Friday ngày mai là ngày cuối, hàng lớn vẫn còn phía sau
+Hôm nay Google chiếm nửa giang sơn, Black Friday ngày mai ngày cuối cùng, hàng lớn còn ở phía sau
