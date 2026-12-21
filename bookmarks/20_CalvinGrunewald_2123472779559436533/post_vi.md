@@ -1,17 +1,13 @@
-# Bài blog mới: cách tôi thiết kế và xây nhà máy phần mềm
+# Bài blog mới ra lò! Tìm hiểu cách tôi thiết kế và xây dựng nhà máy phần mềm của mình. Bài viết nói về kiến trúc
 
 - **Tác giả:** Calvin Grunewald (@CalvinGrunewald)
 - **Thời gian:** 2026-11-20 00:45:37 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/CalvinGrunewald/status/2123472779559436533
-- **ID:** 2123472779559436533
-- **Tương tác (lúc tải):** likes: 835, reposts: 68, replies: 24, quotes: 11, bookmarks: 2,823, impressions: 140,309
-- **Loại:** Bài viết thường
-- **Bookmark #:** 20/99
-- **Ngôn ngữ gốc:** en
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Anh.
+- **Bài gốc:** https://x.com/CalvinGrunewald/status/2123472779559436533
+- **Loại:** post
 
+Bài blog mới ra lò! Tìm hiểu cách tôi thiết kế và xây dựng nhà máy phần mềm của mình. Bài viết nói về kiến trúc, các lựa chọn thiết kế và những bài học quan trọng trên hành trình đó. Xin gửi lời cảm ơn lớn tới @kunchenguid, người đã truyền cảm hứng cho một số lựa chọn thiết kế (cái daemon) trên chặng đường này!
+ https://open.substack.com/pub/thebuildingmachine/p/a-look-inside-the-factory?r=2pj09&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true
 
-## Nội dung bài (bản dịch đầy đủ)
+🔗 [Nhìn vào bên trong nhà máy](https://t.co/iRnSFQb6Nm)
 
-Bài blog mới đã ra! Học cách tôi đã thiết kế và xây nhà máy phần mềm của mình. Nó phủ kiến trúc, các lựa chọn thiết kế, và những bài học quan trọng dọc đường. Cảm ơn lớn tới @kunchenguid, người đã gợi ý một số lựa chọn thiết kế (the daemon) trên đường đi!
- https://t.co/iRnSFQb6Nm
+> Xem đám máy móc xây dựng thế nào
