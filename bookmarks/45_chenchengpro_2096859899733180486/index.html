@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Về việc「làm cho PR do AI viết dễ review hơn」, Tips của tôi. — X Posts Tips</title>
+<meta name="description" content="Tác giả chia sẻ các mẹo làm PR do AI viết dễ review hơn: dùng /show-me để tạo diff dễ đọc, đính kèm sơ đồ Mermaid, bước tái hiện, log kiểm thử chứng minh TDD đã chạy, ảnh chụp màn hình hoặc video tự k">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/45_chenchengpro_2096859899733180486/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Về việc「làm cho PR do AI viết dễ review hơn」, Tips của tôi.</h1>
+<p class="meta">陈成 (@chenchengpro) · 2026-09-07 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/chenchengpro/status/2096859899733180486" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Về việc「làm cho PR do AI viết dễ review hơn」, Tips của tôi.</p>
+<ul>
+<li>Dùng /show-me của @dexhorthy để tạo diff dễ đọc hơn</li>
+<li>Đính kèm sơ đồ mermaid giải thích kiến trúc hoặc quy trình</li>
+<li>Đính kèm các bước tái hiện</li>
+<li>Đính kèm log kiểm thử, chứng minh TDD thật sự đã chạy</li>
+<li>Đính kèm ảnh chụp màn hình hoặc video, chứng minh mình đã tự kiểm chứng</li>
+<li>Đính kèm design doc, bao gồm mỗi điểm quyết định</li>
+<li>Đính kèm các bước kiểm thử, tiện cho reviewer tự kiểm chứng</li>
+<li>Thay đổi quan trọng tự chạy một lượt /review của các code agent, và thuyết minh trong PR</li>
+</ul>
+<hr>
+<h2>Bài được quote — Matt Pocock (will be back 1st Jan) (@mattpocockuk)</h2>
+<p><a href="https://x.com/mattpocockuk/status/2096666329495257563" target="_blank" rel="noopener">https://x.com/mattpocockuk/status/2096666329495257563</a></p>
+<blockquote>
+<p>Bạn dùng kỹ thuật nào để làm cho PR do AI viết dễ review hơn?</p>
+<ul>
+<li>Ví dụ dùng /show-me của @dexhorthy cho diff dễ đọc</li>
+<li>Mô tả các thay đổi bằng pseudocode</li>
+<li>Sơ đồ Mermaid</li>
+<li>Bằng chứng của TDD</li>
+</ul>
+<p>Phiên bản điên rồ nhất tôi từng nghe là agent của @dctanner, thứ dùng Playwright để ghi video tính năng frontend đang hoạt động với giọng đọc text-to-speech ở trên. Vậy là agent đúng nghĩa là nói dẫn bạn qua thay đổi của nó.</p>
+</blockquote>
+</article>
+<article id="body-en" hidden><p>关于「让 AI 写的 PR 更好 review」，我的 Tips 。</p>
+<ul>
+<li>用 @dexhorthy 的 /show-me 生成更好读的 diff</li>
+<li>附 mermaid 图讲架构或流程</li>
+<li>附复现步骤</li>
+<li>附测试日志，证明 TDD 真跑过</li>
+<li>附截图或视频，证明自己验证过</li>
+<li>附 design doc，包含每个决策点</li>
+<li>附测试步骤，方便 reviewer 自行验证</li>
+<li>重要改动自行跑一遍各 code agent 的 /review，并在 PR 里说明</li>
+</ul>
+<hr>
+<h2>Bài được quote — Matt Pocock (will be back 1st Jan) (@mattpocockuk)</h2>
+<p><a href="https://x.com/mattpocockuk/status/2096666329495257563" target="_blank" rel="noopener">https://x.com/mattpocockuk/status/2096666329495257563</a></p>
+<blockquote>
+<p>What techniques do you use for making AI-authored PR&#39;s easier to review?</p>
+<ul>
+<li>I.e. use /show-me by @dexhorthy for easy-to-read diffs</li>
+<li>Describe the changes in pseudocode</li>
+<li>Mermaid diagrams</li>
+<li>Evidence of TDD</li>
+</ul>
+<p>The wildest version of this I&#39;ve heard is @dctanner&#39;s agent, who uses Playwright to record a video of the frontend feature working with text-to-speech over the top. So the agent literally talks you through its change.</p>
+</blockquote>
+</article>
+</div><script>
+const T={vi:"Về việc「làm cho PR do AI viết dễ review hơn」, Tips của tôi.",en:"关于「让 AI 写的 PR 更好 review」，我的 Tips 。"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

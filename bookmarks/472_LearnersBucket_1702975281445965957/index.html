@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiết kế hệ thống Frontend không khó đến vậy, tất cả những gì bạn cần học — X Posts Tips</title>
+<meta name="description" content="Bài viết liệt kê các chủ đề cần học cho thiết kế hệ thống Frontend ở cấp cao như nền tảng, chiến lược render, kiến trúc, bảo mật và triển khai. Ở cấp thấp, bài viết nêu cấu trúc thư mục, thiết kế comp">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/472_LearnersBucket_1702975281445965957/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Thiết kế hệ thống Frontend không khó đến vậy, tất cả những gì bạn cần học</h1>
+<p class="meta">Prashant Yadav (@LearnersBucket) · 2023-09-16 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/LearnersBucket/status/1702975281445965957" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Thiết kế hệ thống Frontend không khó đến vậy, tất cả những gì bạn cần học</p>
+<p>Đối với cấp cao (High-Level) là</p>
+<ul>
+<li>Xác định nền tảng (Mobile, Web, Desktop)</li>
+<li>Chiến lược render (CSR, SSR, SSG, ISR)</li>
+<li>Kiến trúc ứng dụng frontend (Micro-frontend, MVVM)</li>
+<li>Quốc tế hóa (Internationalization)</li>
+<li>Chiến lược kiểm thử (E2E)</li>
+<li>Chốt Tech Stack</li>
+<li>Tích hợp công cụ</li>
+<li>Giám sát lỗi, ghi log và truy vết</li>
+<li>Giám sát phân tích người dùng, ghi log.</li>
+<li>Bảo mật</li>
+<li>Xác thực và phân quyền</li>
+<li>Chiến lược trao đổi, chia sẻ, lưu trữ dữ liệu và caching</li>
+<li>CI và chiến lược triển khai</li>
+</ul>
+<p>Đối với cấp thấp (low-level) là</p>
+<ul>
+<li>Cấu trúc file và thư mục</li>
+<li>Hệ thống thiết kế (tạo kiểu CSS và tối ưu hóa)</li>
+<li>Thiết kế component</li>
+<li>Quản lý route và chuẩn hóa</li>
+<li>Quản lý state và chuẩn hóa</li>
+<li>Đo lường / ghi nhận dữ liệu (Instrumentation)</li>
+<li>Chốt hợp đồng API (payload của request và response)</li>
+<li>Xử lý lỗi</li>
+<li>Tối ưu hóa HTML và SEO</li>
+<li>Tối ưu hóa hiệu năng</li>
+<li>Phân trang, lazy loading và skeleton UI</li>
+<li>Khả năng tiếp cận (Accessibility)</li>
+<li>Kỹ thuật bundling và caching</li>
+<li>Kiểm thử đơn vị, kiểm thử e2e</li>
+<li>Quản lý phiên bản</li>
+<li>Mẫu thiết kế (Design pattern)</li>
+<li>Thực hành bảo mật và quản lý form</li>
+<li>Phân quyền và quản lý vai trò người dùng</li>
+<li>Thực hành tốt nhất và hướng dẫn cho việc review code</li>
+<li>Cộng tác nhóm và phân chia nhiệm vụ</li>
+</ul>
+<p>Bạn có thể học nó từ learnersbucket .com</p>
+</article>
+<article id="body-en" hidden><p>Frontend System Design is not that hard, All you need to learn</p>
+<p>For High-Level is</p>
+<ul>
+<li>Platform identification (Mobile, Web, Desktop)</li>
+<li>Rendering strategy (CSR, SSR, SSG, ISR)</li>
+<li>Frontend application architecture (Micro-frontend, MVVM)</li>
+<li>Internationalization</li>
+<li>Testing strategy (E2E)</li>
+<li>Tech Stack finalisation</li>
+<li>Tools integration</li>
+<li>Error monitoring, logging, and tracing</li>
+<li>User analytics monitoring, logging.</li>
+<li>Security</li>
+<li>Authentication and authorization</li>
+<li>Data exchange, sharing, storing, and caching strategies</li>
+<li>CI and deployment strategy</li>
+</ul>
+<p>For low-level is</p>
+<ul>
+<li>File and folder structure</li>
+<li>Design system (CSS styling and optimization)</li>
+<li>Component designing</li>
+<li>Route management and normalization</li>
+<li>State management and normalization</li>
+<li>Instrumentation</li>
+<li>API contract finalization (request and response payloads)</li>
+<li>Error handling</li>
+<li>HTML and SEO optimization</li>
+<li>Performance optimization</li>
+<li>Pagination, lazy loading, and skeleton UI</li>
+<li>Accessibility</li>
+<li>Bundling and caching techniques</li>
+<li>Unit testing, e2e testing</li>
+<li>Versioning</li>
+<li>Design pattern</li>
+<li>Security practices and form management</li>
+<li>Authorization and user role management</li>
+<li>Best practices and guidelines for code reviews</li>
+<li>Team collaboration and task distribution</li>
+</ul>
+<p>You can learn it from learnersbucket .com</p>
+</article>
+</div><script>
+const T={vi:"Thiết kế hệ thống Frontend không khó đến vậy, tất cả những gì bạn cần học",en:"Frontend System Design is not that hard, All you need to learn"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

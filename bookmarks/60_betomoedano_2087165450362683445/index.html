@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Store so với Google Play: Những gì tôi học được khi phát hành cùng một ứng dụng lên cả hai — X Posts Tips</title>
+<meta name="description" content="Tác giả chia sẻ bảy bài học khi phát hành cùng một app theo dõi thói quen viết bằng React Native/Expo lên cả App Store và Google Play, hai trải nghiệm rất khác nhau. Các điểm đáng chú ý gồm bundle ide">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/60_betomoedano_2087165450362683445/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">App Store so với Google Play: Những gì tôi học được khi phát hành cùng một ứng dụng lên cả hai</h1>
+<p class="meta">Beto (@betomoedano) · 2026-08-11 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/betomoedano/status/2087165450362683445" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPY8UhwWUAAjBqt.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Gần đây tôi đã phát hành cùng một ứng dụng theo dõi thói quen lên App Store và Google Play.</p>
+<p>Cùng một ứng dụng. Cùng một codebase React Native và Expo. Hai trải nghiệm phát hành hoàn toàn khác nhau.</p>
+<p>Các yêu cầu cơ bản thì dễ tìm. Apple thu $99 mỗi năm. Google thu phí đăng ký một lần $25. Bạn cần Xcode cho cách làm iOS ở máy local và Android Studio cho cách làm Android ở máy local.</p>
+<p>Đó không phải là phần thú vị.</p>
+<p>Điều quan trọng là những quyết định có thể khóa bạn vào một thứ gì đó, làm chậm việc phát hành, hoặc quay lại gây phiền khi bạn phát hành bản cập nhật tiếp theo. Đây là bảy điều tôi học được trước, trong và sau khi đưa cùng một ứng dụng lên cả hai cửa hàng.</p>
+<p>💡 Để có trải nghiệm đọc tốt nhất, hãy xem trên <a href="https://codewithbeto.dev/blog/app-store-vs-google-play" target="_blank" rel="noopener">blog của tôi</a></p>
+<h3>Trước khi bạn phát hành</h3>
+<h3>1. Tên ứng dụng của bạn có thể thay đổi, nhưng danh tính kỹ thuật của nó thì không</h3>
+<p>Mỗi ứng dụng đều có một mã định danh kỹ thuật. Apple gọi nó là bundle identifier. Android gọi nó là package name. Nó thường trông như thế này:</p>
+<p>dev.codewithbeto.kojun</p>
+<p>Giá trị này không hướng tới khách hàng. Sẽ không ai từ chối ứng dụng của bạn vì mã định danh xấu, và người dùng có lẽ sẽ không bao giờ nhìn thấy nó.</p>
+<p>Nhưng một khi ứng dụng đã được phát hành, mọi bản cập nhật trong tương lai đều cần giữ nguyên danh tính đó. Apple và Google dùng nó để kết nối mọi bản build đã tải lên với trang giới thiệu ứng dụng hiện có trên cửa hàng.</p>
+<p>Vì vậy hãy chọn một thứ gắn với thương hiệu và tên ứng dụng của bạn trước lần tải lên đầu tiên.</p>
+<p>Nếu bạn đã phát hành một ứng dụng với mã định danh xấu, đừng hoảng. Thường thì không đáng tạo một trang giới thiệu hoàn toàn mới chỉ để làm cho một giá trị bị ẩn trông đẹp hơn. Cứ giữ nó và đi tiếp.</p>
+<p>Sự phân biệt hữu ích rất đơn giản:</p>
+<ul>
+<li><p>Tên ứng dụng công khai và nội dung trên cửa hàng của bạn có thể thay đổi theo thời gian.</p>
+</li>
+<li><p>Bundle identifier và package name của bạn nên được coi là vĩnh viễn.</p>
+</li>
+</ul>
+<h3>2. Hỗ trợ iPad là một cam kết dài hạn</h3>
+<p>Đây là một trong những chi tiết mà tôi nghĩ không đủ nhà phát triển biết.</p>
+<p>Khi chuẩn bị phiên bản iOS, tôi đã đặt supportsTablet thành false. Ứng dụng đã sẵn sàng cho iPhone, nhưng tôi chưa thiết kế và kiểm thử mọi màn hình cho iPad.</p>
+<p>Hỗ trợ iPad có nghĩa nhiều hơn là cho phép ứng dụng mở trên màn hình lớn hơn. Nó có nghĩa là:</p>
+<ul>
+<li><p>Kiểm thử mọi màn hình trên iPad.</p>
+</li>
+<li><p>Đảm bảo layout hoạt động trên nhiều kích thước hơn.</p>
+</li>
+<li><p>Tạo các tài nguyên cửa hàng cần thiết cho iPad.</p>
+</li>
+<li><p>Tiếp tục hỗ trợ những người dùng đó trong các bản cập nhật tương lai.</p>
+</li>
+</ul>
+<p>Apple thường không cho phép một bản cập nhật hạn chế các thiết bị mà các phiên bản trước đã hỗ trợ, vì khách hàng hiện tại vẫn cần nhận được bản cập nhật. Bạn có thể đọc thêm trong <a href="https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/DeviceCompatibilityMatrix/DeviceCompatibilityMatrix.html" target="_blank" rel="noopener">tài liệu về khả năng tương thích thiết bị</a> của Apple.</p>
+<p>Điều này không có nghĩa là mọi ứng dụng mới đều nên tắt hỗ trợ máy tính bảng. Nó có nghĩa là bạn nên chọn một cách có chủ đích.</p>
+<p>Đối với lần phát hành đầu tiên, tôi thà hỗ trợ iPhone cho đàng hoàng và thêm trải nghiệm iPad hoàn thiện sau, còn hơn tuyên bố hỗ trợ ngay từ ngày đầu và dành mọi bản cập nhật tương lai để vật lộn với những layout mà tôi chưa từng thiết kế.</p>
+<p>Nếu bạn đang chuẩn bị phát hành iOS, tôi đã ghi lại toàn bộ quá trình từ tạo bản build local đến gửi qua App Store Connect:</p>
+<p>🎥 <a href="https://youtu.be/VN4IfPpj-JU" target="_blank" rel="noopener">Cách phát hành ứng dụng của bạn lên App Store</a></p>
+<h3>3. Loại tài khoản nhà phát triển Google của bạn có thể làm thay đổi thời điểm ra mắt hàng tuần</h3>
+<p>Google Play cung cấp tài khoản nhà phát triển Personal và Organization. Cả hai đều có thể phát hành và kiếm tiền từ ứng dụng, vì vậy đây không phải là chuyện có một bảng điều khiển mạnh hơn.</p>
+<p>Sự khác biệt quan trọng là những gì Google yêu cầu trước khi bạn có thể đến được Production.</p>
+<p>Các tài khoản nhà phát triển Personal mới cần chạy một đợt kiểm thử kín (closed test) với ít nhất 12 người kiểm thử tham gia liên tục trong 14 ngày trước khi họ có thể đăng ký quyền truy cập production. Kiểm thử nội bộ không đáp ứng yêu cầu này. Google giải thích toàn bộ quá trình trong <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener">yêu cầu kiểm thử đối với các tài khoản Personal mới</a>.</p>
+<p>Tôi đã gặp phải điều này khi phát hành ứng dụng của chính mình.</p>
+<p>Tài khoản gốc của tôi là Personal, vì vậy Production bị khóa. Tôi sẽ cần 12 người kiểm thử trong 14 ngày cho ứng dụng này. Nếu một người kiểm thử rời đi trong giai đoạn đó, điều đó có thể làm chậm quá trình thêm nữa.</p>
+<p>Trong trường hợp của tôi, chuyển đổi sang tài khoản Organization là hợp lý. Tôi đã có Code with Beto LLC, một số D-U-N-S, và thông tin doanh nghiệp khớp nhau. Việc chuyển đổi tự nó mất khoảng 20 phút vì tôi đã có sẵn mọi thứ.</p>
+<p>Điều đó không có nghĩa là bạn nên tạo một công ty giả để bỏ qua đợt kiểm thử.</p>
+<p>Google nói tài khoản Organization là dành cho các doanh nghiệp và tổ chức hợp pháp. Quá trình xác minh yêu cầu một số D-U-N-S, giấy tờ tùy thân chính thức do chính phủ cấp của một người được ủy quyền đại diện cho tổ chức, và các tài liệu chính thức của tổ chức. Tùy thuộc vào quốc gia của bạn, điều đó có thể bao gồm bằng lái xe hoặc giấy tờ tùy thân chính phủ khác cộng với giấy đăng ký kinh doanh hoặc tài liệu của cơ quan thuế. Tên pháp lý và địa chỉ cũng cần khớp với hồ sơ thanh toán và hồ sơ D-U-N-S của bạn. Google ghi lại toàn bộ <a href="https://support.google.com/android-developer-console/answer/16641416?hl=en" target="_blank" rel="noopener">quá trình xác minh danh tính</a>.</p>
+<p>Google hiện khuyến nghị chờ ít nhất 72 giờ sau khi chuyển đổi tài khoản trước khi gửi một ứng dụng mới, mặc dù quá trình chuyển đổi của chính tôi dường như nhanh hơn nhiều. Hãy nhớ điều đó nếu bạn đang lên kế hoạch ra mắt xung quanh việc chuyển đổi.</p>
+<p>Nếu bạn là sinh viên, người làm vì sở thích, hoặc nhà phát triển cá nhân, hãy dùng tài khoản Personal và lên kế hoạch cho đợt kiểm thử kín. Hãy tuyển hơn 12 người để một người rời đi không khởi động lại đồng hồ của bạn. Bạn bè, đồng nghiệp, người dùng hiện tại, và các cộng đồng kiểm thử nhà phát triển hợp pháp đều là những lựa chọn tốt hơn so với việc cố giả mạo một tài khoản Organization.</p>
+<p>Tôi hiểu tại sao Google muốn kiểm thử thật. Android chạy trên một loạt thiết bị khổng lồ. Nhưng tôi cũng nghĩ quy tắc này khiến việc phát hành trở nên khó khăn không cần thiết đối với các nhà phát triển indie muốn kiểm chứng một ý tưởng nhỏ. Không có gì ngạc nhiên khi một số nhà phát triển phát hành phiên bản iOS trước và cứ trì hoãn Android.</p>
+<p>Đối với toàn bộ quá trình Android, video hướng dẫn này bao gồm bundle đã ký, thiết lập Play Console, yêu cầu kiểm thử, và phát hành Production:</p>
+<p>🎥<a href="https://youtu.be/wcexBIANCCk" target="_blank" rel="noopener"> Cách phát hành ứng dụng của bạn lên Google Play</a></p>
+<h3>4. Miễn phí so với trả phí phức tạp hơn vẻ bề ngoài</h3>
+<p>Tôi đã phát hành phiên bản iOS của ứng dụng với giá $0.99. Đối với Android, ban đầu tôi chọn miễn phí.</p>
+<p>Có hai quyết định kiếm tiền khác nhau ẩn ở đây:</p>
+<ol>
+<li><p>Thu tiền của mọi người trước khi họ tải ứng dụng.</p>
+</li>
+<li><p>Cho họ tải miễn phí và bán tính năng, nội dung, hoặc gói đăng ký thông qua mua hàng trong ứng dụng.</p>
+</li>
+</ol>
+<p>Hầu hết các ứng dụng di động sử dụng mô hình thứ hai. Một trang giới thiệu miễn phí vẫn có thể kiếm tiền thông qua mua hàng trong ứng dụng và gói đăng ký. Chọn miễn phí không có nghĩa là mô hình kinh doanh của bạn phải miễn phí mãi mãi.</p>
+<p>Hạn chế này cụ thể là về giá tải xuống trả trước trên Google Play. Một khi một ứng dụng đã được cung cấp miễn phí, Google không cho phép bạn biến trang giới thiệu đó thành lượt tải trả phí. Bạn sẽ cần một ứng dụng mới với package name mới. Một ứng dụng trả phí có thể trở thành miễn phí sau này. Google giải thích điều này trong <a href="https://support.google.com/googleplay/android-developer/answer/6334373?hl=en-EN" target="_blank" rel="noopener">tài liệu về định giá ứng dụng</a>.</p>
+<p>Vì vậy quyết định phụ thuộc vào những gì bạn đang bán:</p>
+<ul>
+<li><p>Nếu toàn bộ ứng dụng là một lần mua đơn giản, đặt giá trả trước là con đường dễ nhất.</p>
+</li>
+<li><p>Nếu ứng dụng có gói đăng ký, credit tiêu hao, hoặc tính năng trả phí, tải miễn phí với mua hàng trong ứng dụng thường là mô hình tốt hơn.</p>
+</li>
+<li><p>Nếu bạn thực sự muốn lượt tải trả phí trên Google Play nhưng không chắc về giá cuối cùng, tôi sẽ bắt đầu trả phí. Bạn có thể làm cho nó miễn phí sau này, nhưng bạn không thể đi theo hướng ngược lại.</p>
+</li>
+</ul>
+<p>Mua hàng trong ứng dụng thêm một lớp thiết lập nữa bên trong ứng dụng của bạn, App Store Connect, và Google Play Console. Tôi trình bày cách triển khai với RevenueCat trong bài học khóa học này:</p>
+<p>🎓 <a href="https://codewithbeto.dev/rnCourse/inAppPurchases" target="_blank" rel="noopener">Bài học: Mua hàng trong ứng dụng</a></p>
+<h3>Trong quá trình phát hành</h3>
+<h3>5. Các nhà phát triển Expo cần hiểu Prebuild sở hữu những gì</h3>
+<p>Quá trình phát hành hoạt động với bất kỳ stack di động nào, nhưng React Native và Expo thêm một mô hình tư duy quan trọng.</p>
+<p>Trong quá trình phát triển, bạn thường sẽ làm việc với một development build. Khi đến lúc phát hành, bạn cần một release build đã ký để phân phối.</p>
+<p>Bạn có thể tạo bản phát hành đó ở máy local bằng Xcode và Android Studio, hoặc sử dụng dịch vụ build trên cloud như EAS Build. Cả hai cách cuối cùng đều sử dụng cùng các toolchain nền tảng gốc và thông tin xác thực ký.</p>
+<p>Đối với một dự án Expo, npx expo prebuild tạo ra các thư mục ios và android gốc từ cấu hình ứng dụng của bạn. Tùy chọn --clean xóa các thư mục đó và tạo lại chúng. Expo ghi lại hành vi này trong <a href="https://docs.expo.dev/workflow/continuous-native-generation/" target="_blank" rel="noopener">hướng dẫn Continuous Native Generation</a>.</p>
+<p>Điều đó có nghĩa là bạn không nên tùy tiện chỉnh sửa các tệp bên trong các thư mục gốc đã tạo. Những thay đổi đó có thể biến mất vào lần tiếp theo bạn chạy Prebuild.</p>
+<p>Thay vào đó:</p>
+<ul>
+<li><p>Giữ các giá trị cấp ứng dụng trong app.json hoặc app.config.ts.</p>
+</li>
+<li><p>Sử dụng config plugin cho các thay đổi gốc cần tồn tại qua việc tạo lại.</p>
+</li>
+<li><p>Chạy Prebuild lại để áp dụng những thay đổi đó vào các dự án gốc.</p>
+</li>
+<li><p>Nếu bạn cố ý duy trì các dự án gốc bằng tay, hãy coi đó là một workflow khác và đừng xóa chúng bằng prebuild --clean.</p>
+</li>
+</ul>
+<p>Đối với Android, tôi đã tạo App Bundle đã ký ở máy local trong Android Studio. Nếu bạn làm tương tự, hãy lưu tệp keystore, alias, và mật khẩu. AAB có thể thay thế được. Thông tin xác thực của bạn mới là phần quan trọng.</p>
+<h3>6. Android có hai khóa ký, không phải một</h3>
+<p>Tính năng ký tự động của Apple ẩn hầu hết sự phức tạp của việc ký đối với một lần phát hành App Store bình thường. Chọn team của bạn trong Xcode, bật ký tự động, và Xcode xử lý các chứng chỉ và provisioning profile.</p>
+<p>Android làm cho các phần trở nên rõ ràng hơn.</p>
+<p>Khi bạn phát hành một Android App Bundle hiện đại với Play App Signing, hai khóa có công việc riêng biệt:</p>
+<ol>
+<li><p>Upload key: Khóa này nằm bên trong tệp .jks ở máy local. Bạn dùng nó để ký AAB trước khi tải lên.</p>
+</li>
+<li><p>App-signing key: Google bảo vệ khóa này và dùng nó để ký các APK đã tối ưu mà mọi người thực sự cài đặt.</p>
+</li>
+</ol>
+<p>Google xác minh bản tải lên của bạn, tạo các APK cho các thiết bị khác nhau, và ký các APK đó bằng app-signing key. Tài liệu chính thức của Android giải thích toàn bộ <a href="https://developer.android.com/studio/publish/app-signing" target="_blank" rel="noopener">quy trình Play App Signing</a>.</p>
+<p>Sự tách biệt này là tin tốt.</p>
+<p>Nếu bạn mất upload key, bạn có thể yêu cầu đặt lại upload-key mà không cần tạo ứng dụng mới hoặc mất người dùng, đánh giá, và trang giới thiệu của mình. Điều đó rất khác với việc mất khóa ký cuối cùng đối với một ứng dụng cũ không sử dụng Play App Signing.</p>
+<p>Bạn vẫn nên bảo vệ keystore ở máy local:</p>
+<ul>
+<li><p>Đừng bao giờ commit nó lên GitHub.</p>
+</li>
+<li><p>Giữ các bản sao lưu đã mã hóa ở nhiều hơn một nơi.</p>
+</li>
+<li><p>Lưu alias và mật khẩu trong một trình quản lý mật khẩu.</p>
+</li>
+<li><p>Đừng tạo khóa mới mỗi lần bạn thay đổi nhà cung cấp build.</p>
+</li>
+</ul>
+<p>Có một chi tiết nữa khiến mọi người mắc phải. Nếu Google Sign-In, Firebase, Maps, App Links, hoặc một nhà cung cấp khác yêu cầu dấu vân tay chứng chỉ production, bạn thường cần chứng chỉ app-signing từ Play Console. Dấu vân tay upload-key ở máy local không phải là chữ ký mà khách hàng nhận được trên thiết bị của họ.</p>
+<h3>Sau khi bạn gửi</h3>
+<h3>7. Được phê duyệt không nhất thiết có nghĩa là phát hành ngay lập tức</h3>
+<p>Trên iOS, vượt qua vòng xét duyệt và công khai ứng dụng có thể là hai thời điểm riêng biệt.</p>
+<p>App Store Connect cho phép bạn phát hành ứng dụng tự động sau khi được phê duyệt, phát hành tự động không sớm hơn một ngày bạn chọn, hoặc phát hành thủ công sau khi được phê duyệt. Nếu chọn phát hành tự động, việc phê duyệt có thể làm cho phiên bản có sẵn trước khi phần còn lại của đợt ra mắt của bạn sẵn sàng.</p>
+<p>Đối với hầu hết các đợt ra mắt, tôi khuyên dùng phát hành thủ công. Phiên bản có thể đến trạng thái Pending Developer Release trong khi bạn hoàn thành chiến dịch, phối hợp với một đội marketing, hoặc đơn giản là thực hiện một lần kiểm tra sẵn sàng cuối cùng. Khi mọi người đã sẵn sàng, bạn tự phát hành nó.</p>
+<p>Phát hành thủ công cho bạn quyền kiểm soát sau khi được phê duyệt. Nó không làm cho thời gian xét duyệt trở nên có thể dự đoán được.</p>
+<p>Một khi việc thiết lập Google Play cuối cùng đã hoàn tất, bản phát hành production của tôi đã được phê duyệt trong khoảng 15 phút.</p>
+<p>Điều đó thật buồn cười vì bản thân vòng xét duyệt là phần nhanh nhất của toàn bộ quá trình. Thiết lập tài khoản, ký bundle, kiểm thử, tạo trang giới thiệu, hoàn thành các biểu mẫu chính sách, và mở khóa Production mất nhiều thời gian hơn nhiều.</p>
+<p>Nhưng tôi sẽ không bao giờ hứa rằng ứng dụng của bạn cũng sẽ được xét duyệt trong 15 phút.</p>
+<p>Thời gian xét duyệt phụ thuộc vào ứng dụng, lịch sử tài khoản, quyền, chính sách, khối lượng công việc của người xét duyệt, và việc bản gửi có đặt ra câu hỏi mới hay không. Đôi khi Apple hoặc Google xét duyệt một ứng dụng nhanh chóng. Những lần khác nó nằm đó lâu hơn nhiều so với dự kiến mà không có lời giải thích hữu ích.</p>
+<p>Hãy xây dựng sự không chắc chắn đó vào kế hoạch phát hành của bạn:</p>
+<ul>
+<li><p>Để dành chỗ cho một lần từ chối, một lần sửa, và một lần gửi nữa.</p>
+</li>
+<li><p>Kiểm thử bản build trên cửa hàng, không chỉ development build.</p>
+</li>
+<li><p>Lưu các tin nhắn của người xét duyệt và trả lời bằng các bước tái hiện rõ ràng.</p>
+</li>
+</ul>
+<p>Apple cũng cung cấp xét duyệt nhanh cho các trường hợp khẩn cấp thực sự, chẳng hạn như một lỗi production nghiêm trọng hoặc một sự kiện liên quan trực tiếp đến ứng dụng của bạn. Tôi đã yêu cầu chúng vài lần, và theo kinh nghiệm của tôi, chúng đã được phê duyệt trong khoảng năm phút. Điều đó không được đảm bảo, và không phải là thứ để lạm dụng.</p>
+<p>🎥 (short): <a href="https://youtube.com/shorts/m65wSPBbsQk" target="_blank" rel="noopener">Apple có thể phê duyệt ứng dụng của bạn trong 5 phút</a></p>
+<p>Nếu ứng dụng của bạn sử dụng React Native hoặc Expo, các bản cập nhật over-the-air cũng có thể giúp với các bản sửa JavaScript và tài nguyên tương thích trong khi bạn chuẩn bị bản phát hành cửa hàng tiếp theo. Chúng không thay thế bản cập nhật binary khi mã gốc thay đổi, và chúng không nên được coi là cách để lách các chính sách của cửa hàng. Hãy nghĩ về chúng như một lưới an toàn cho các loại thay đổi mà chúng được thiết kế để xử lý.</p>
+<h3>Sẵn sàng đưa ứng dụng React Native của bạn ra thị trường?</h3>
+<p>Khóa học React Native đi sâu hơn với 75 phút về phát hành App Store và Google Play, cộng với các bài học đầy đủ về EAS Build, Submit, Update, và Workflows.</p>
+<p>🚀 <a href="https://codewithbeto.dev/rnCourse/inAppPurchases" target="_blank" rel="noopener">Bài học: Mua hàng trong ứng dụng</a></p>
+<p>– Beto</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPY8UhwWUAAjBqt.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I recently published the same habit tracker to the App Store and Google Play.</p>
+<p>Same app. Same React Native and Expo codebase. Two completely different publishing experiences.</p>
+<p>The basic requirements are easy to find. Apple charges $99 per year. Google charges a one-time $25 registration fee. You need Xcode for the local iOS path and Android Studio for the local Android path.</p>
+<p>That is not the interesting part.</p>
+<p>What matters are the decisions that can lock you into something, delay your release, or come back when you publish the next update. Here are seven things I learned before, during, and after shipping the same app to both stores.</p>
+<p>💡 For the best reading experience, check it out on <a href="https://codewithbeto.dev/blog/app-store-vs-google-play" target="_blank" rel="noopener">my blog</a></p>
+<h3>Before you publish</h3>
+<h3>1. Your app name can change, but its technical identity cannot</h3>
+<p>Every app has a technical identifier. Apple calls it a bundle identifier. Android calls it a package name. It usually looks something like this:</p>
+<p>dev.codewithbeto.kojun</p>
+<p>This value is not customer facing. Nobody is going to reject your app because the identifier is ugly, and users will probably never see it.</p>
+<p>But once the app is published, every future update needs to keep that identity. Apple and Google use it to connect every uploaded build to the existing store listing.</p>
+<p>So choose something connected to your brand and app name before the first upload.</p>
+<p>If you already published an app with an ugly identifier, do not panic. It is usually not worth creating a completely new listing just to make a hidden value look prettier. Keep it and move on.</p>
+<p>The useful distinction is simple:</p>
+<ul>
+<li><p>Your public app name and store copy can evolve.</p>
+</li>
+<li><p>Your bundle identifier and package name should be treated as permanent.</p>
+</li>
+</ul>
+<h3>2. Supporting iPad is a long-term commitment</h3>
+<p>This is one of those details I do not think enough developers know.</p>
+<p>When preparing the iOS version, I set supportsTablet to false. The app was ready for iPhone, but I had not designed and tested every screen for iPad yet.</p>
+<p>Supporting iPad means more than allowing the app to open on a larger screen. It means:</p>
+<ul>
+<li><p>Testing every screen on iPad.</p>
+</li>
+<li><p>Making sure layouts work across more sizes.</p>
+</li>
+<li><p>Creating the required iPad store assets.</p>
+</li>
+<li><p>Continuing to support those users in future updates.</p>
+</li>
+</ul>
+<p>Apple does not generally let an update restrict devices that previous versions supported because existing customers still need to receive updates. You can read more in Apple&#39;s <a href="https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/DeviceCompatibilityMatrix/DeviceCompatibilityMatrix.html" target="_blank" rel="noopener">device compatibility documentation</a>.</p>
+<p>This does not mean every new app should disable tablet support. It means you should choose intentionally.</p>
+<p>For a first release, I would rather support iPhone properly and add a polished iPad experience later than claim support on day one and spend every future update fighting layouts I never designed.</p>
+<p>If you are preparing your iOS release, I recorded the complete process from creating the local build to submitting it through App Store Connect:</p>
+<p>🎥 <a href="https://youtu.be/VN4IfPpj-JU" target="_blank" rel="noopener">How to Publish Your App to the App Store</a></p>
+<h3>3. Your Google developer account type can change the launch by weeks</h3>
+<p>Google Play offers Personal and Organization developer accounts. Both can publish and monetize apps, so this is not about getting a more powerful dashboard.</p>
+<p>The important difference is what Google requires before you can reach Production.</p>
+<p>New Personal developer accounts need to run a closed test with at least 12 testers continuously opted in for 14 days before they can apply for production access. Internal testing does not satisfy this requirement. Google explains the complete process in its <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener">testing requirements for new Personal accounts</a>.</p>
+<p>I hit this while publishing my own app.</p>
+<p>My original account was Personal, so Production was locked. I would have needed 12 testers for 14 days for this application. If one tester left during the period, that could delay the process again.</p>
+<p>In my case, converting to an Organization account made sense. I already had Code with Beto LLC, a D-U-N-S number, and the matching business information. The switch itself took me around 20 minutes because I already had everything ready.</p>
+<p>That does not mean you should create a fake company to skip the test.</p>
+<p>Google says Organization accounts are for legitimate businesses and organizations. The verification process requires a D-U-N-S number, an official government ID from someone authorized to represent the organization, and official organization documents. Depending on your country, that can include a driver&#39;s license or another government ID plus business registration or tax-authority documents. The legal name and address also need to match your payments profile and D-U-N-S record. Google documents the complete <a href="https://support.google.com/android-developer-console/answer/16641416?hl=en" target="_blank" rel="noopener">identity verification process</a>.</p>
+<p>Google currently recommends waiting at least 72 hours after converting an account before submitting a new app, even though my own transition appeared much faster. Keep that in mind if you are planning a launch around the switch.</p>
+<p>If you are a student, hobbyist, or individual developer, use a Personal account and plan for the closed test. Recruit more than 12 people so one person leaving does not restart your clock. Friends, coworkers, existing users, and legitimate developer testing communities are all better options than trying to fake an Organization account.</p>
+<p>I understand why Google wants real testing. Android runs across a massive range of devices. But I also think this rule makes publishing unnecessarily difficult for indie developers who want to validate a small idea. It is not surprising that some developers release the iOS version first and keep postponing Android.</p>
+<p>For the complete Android process, this walkthrough covers the signed bundle, Play Console setup, testing requirements, and Production release:</p>
+<p>🎥<a href="https://youtu.be/wcexBIANCCk" target="_blank" rel="noopener"> How to Publish Your App to Google Play</a></p>
+<h3>4. Free versus paid is more nuanced than it looks</h3>
+<p>I published the iOS version of the app for $0.99. For Android, I initially selected free.</p>
+<p>There are two different monetization decisions hiding here:</p>
+<ol>
+<li><p>Charging people before they download the app.</p>
+</li>
+<li><p>Letting them download for free and selling features, content, or subscriptions through in-app purchases.</p>
+</li>
+</ol>
+<p>Most mobile apps use the second model. A free listing can still make money through in-app purchases and subscriptions. Selecting free does not mean your business model has to be free forever.</p>
+<p>The restriction is specifically about the upfront download price on Google Play. Once an app has been offered for free, Google does not let you turn that listing into a paid download. You would need a new app with a new package name. A paid app can become free later. Google explains this in its <a href="https://support.google.com/googleplay/android-developer/answer/6334373?hl=en-EN" target="_blank" rel="noopener">app-pricing documentation</a>.</p>
+<p>So the decision depends on what you are selling:</p>
+<ul>
+<li><p>If the complete app is a simple one-time purchase, setting an upfront price is the easiest path.</p>
+</li>
+<li><p>If the app has subscriptions, consumable credits, or paid features, a free download with in-app purchases is usually the better model.</p>
+</li>
+<li><p>If you truly want a paid download on Google Play but you are unsure about the final price, I would start paid. You can make it free later, but you cannot go in the other direction.</p>
+</li>
+</ul>
+<p>In-app purchases add another layer of setup inside your app, App Store Connect, and Google Play Console. I cover the implementation with RevenueCat in this course lesson:</p>
+<p>🎓 <a href="https://codewithbeto.dev/rnCourse/inAppPurchases" target="_blank" rel="noopener">Lesson: In App Purchases</a></p>
+<h3>During the release</h3>
+<h3>5. Expo developers need to understand what Prebuild owns</h3>
+<p>The publishing process works with any mobile stack, but React Native and Expo add one important mental model.</p>
+<p>During development, you will usually work with a development build. When it is time to publish, you need a release build signed for distribution.</p>
+<p>You can create that release locally using Xcode and Android Studio, or use a cloud build service such as EAS Build. Both paths eventually use the same native platform toolchains and signing credentials.</p>
+<p>For an Expo project, npx expo prebuild generates the native ios and android directories from your app configuration. The --clean option deletes those directories and creates them again. Expo documents this behavior in its <a href="https://docs.expo.dev/workflow/continuous-native-generation/" target="_blank" rel="noopener">Continuous Native Generation guide</a>.</p>
+<p>That means you should not casually edit files inside the generated native folders. Those changes can disappear the next time you run Prebuild.</p>
+<p>Instead:</p>
+<ul>
+<li><p>Keep app-level values in app.json or app.config.ts.</p>
+</li>
+<li><p>Use config plugins for native changes that need to survive regeneration.</p>
+</li>
+<li><p>Run Prebuild again to apply those changes to the native projects.</p>
+</li>
+<li><p>If you intentionally maintain the native projects by hand, treat that as a different workflow and do not delete them with prebuild --clean.</p>
+</li>
+</ul>
+<p>For Android, I created the signed App Bundle locally in Android Studio. If you do the same, save the keystore file, alias, and passwords. The AAB is replaceable. Your credentials are the important part.</p>
+<h3>6. Android has two signing keys, not one</h3>
+<p>Apple&#39;s automatic signing hides most of the signing complexity for a normal App Store release. Select your team in Xcode, enable automatic signing, and Xcode handles the certificates and provisioning profiles.</p>
+<p>Android makes the pieces more visible.</p>
+<p>When you publish a modern Android App Bundle with Play App Signing, two keys have separate jobs:</p>
+<ol>
+<li><p>Upload key: This lives inside the local .jks file. You use it to sign the AAB before uploading it.</p>
+</li>
+<li><p>App-signing key: Google protects this key and uses it to sign the optimized APKs people actually install.</p>
+</li>
+</ol>
+<p>Google verifies your upload, generates the APKs for different devices, and signs those APKs with the app-signing key. Android&#39;s official documentation explains the complete <a href="https://developer.android.com/studio/publish/app-signing" target="_blank" rel="noopener">Play App Signing flow</a>.</p>
+<p>This separation is good news.</p>
+<p>If you lose the upload key, you can request an upload-key reset without creating a new app or losing your users, reviews, and listing. That is very different from losing the final signing key for a legacy app that does not use Play App Signing.</p>
+<p>You should still protect the local keystore:</p>
+<ul>
+<li><p>Never commit it to GitHub.</p>
+</li>
+<li><p>Keep encrypted backups in more than one place.</p>
+</li>
+<li><p>Store the alias and passwords in a password manager.</p>
+</li>
+<li><p>Do not create a new key every time you change build providers.</p>
+</li>
+</ul>
+<p>There is one more detail that catches people. If Google Sign-In, Firebase, Maps, App Links, or another provider asks for a production certificate fingerprint, you usually need the app-signing certificate from Play Console. The local upload-key fingerprint is not the signature customers receive on their devices.</p>
+<h3>After you submit</h3>
+<h3>7. Approval does not have to mean immediate release</h3>
+<p>On iOS, passing review and making the app public can be two separate moments.</p>
+<p>App Store Connect lets you release the app automatically after approval, release it automatically no earlier than a date you choose, or release it manually once approved. If automatic release is selected, approval can make the version available before the rest of your launch is ready.</p>
+<p>For most launches, I recommend manual release. The version can reach Pending Developer Release while you finish your campaign, coordinate with a marketing team, or simply do one last readiness check. When everyone is ready, you release it yourself.</p>
+<p>Manual release gives you control after approval. It does not make the review time predictable.</p>
+<p>Once the Google Play setup was finally complete, my production release was approved in about 15 minutes.</p>
+<p>That was funny because the review itself was the fastest part of the entire process. Setting up the account, signing the bundle, testing, creating the listing, completing the policy forms, and unlocking Production took much longer.</p>
+<p>But I would never promise that your app will also be reviewed in 15 minutes.</p>
+<p>Review time depends on the app, account history, permissions, policies, reviewer workload, and whether the submission raises new questions. Sometimes Apple or Google reviews an app quickly. Other times it sits there much longer than expected without a useful explanation.</p>
+<p>Build that uncertainty into your release plan:</p>
+<ul>
+<li><p>Leave room for a rejection, a fix, and another submission.</p>
+</li>
+<li><p>Test the store build, not only the development build.</p>
+</li>
+<li><p>Save reviewer messages and respond with clear reproduction steps.</p>
+</li>
+</ul>
+<p>Apple also offers expedited reviews for real emergencies, such as a critical production bug or an event directly connected to your app. I have requested them a couple of times, and in my experience they were approved in around five minutes. That is not guaranteed, and it is not something to abuse.</p>
+<p>🎥 (short): <a href="https://youtube.com/shorts/m65wSPBbsQk" target="_blank" rel="noopener">Apple Can Approve Your App in 5 Minutes</a></p>
+<p>If your app uses React Native or Expo, over-the-air updates can also help with compatible JavaScript and asset fixes while you prepare the next store release. They do not replace a binary update when native code changes, and they should not be treated as a way around store policies. Think of them as a safety net for the types of changes they are designed to handle.</p>
+<h3>Ready to ship your React Native app?</h3>
+<p>The React Native course goes deeper with 75 minutes on App Store and Google Play publishing, plus complete lessons on EAS Build, Submit, Update, and Workflows.</p>
+<p>🚀 <a href="https://codewithbeto.dev/rnCourse/inAppPurchases" target="_blank" rel="noopener">Lesson: In App Purchases</a></p>
+<p>– Beto</p>
+</article>
+</div><script>
+const T={vi:"App Store so với Google Play: Những gì tôi học được khi phát hành cùng một ứng dụng lên cả hai",en:"App Store vs Google Play: What I Learned Publishing the Same App to Both"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

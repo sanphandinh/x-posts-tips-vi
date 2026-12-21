@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách xây một nhà máy UGC bằng AI trong Claude Code: — X Posts Tips</title>
+<meta name="description" content="Hướng dẫn xây “nhà máy UGC” bằng AI trong Claude Code, từ người mới đến agent sản xuất quảng cáo tự động, với prompt, công cụ, skill và pipeline hoàn chỉnh từ nghiên cứu đến media thành phẩm qua Higgs">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/69_EXM7777_2085393996583735528/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách xây một nhà máy UGC bằng AI trong Claude Code:</h1>
+<p class="meta">Machina (@EXM7777) · 2026-08-06 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/EXM7777/status/2085393996583735528" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @EXM7777 chia sẻ (quote) ngày 2026-08-06 22:54:08 (Asia/Saigon): <a href="https://x.com/EXM7777/status/2085393996583735528" target="_blank" rel="noopener">https://x.com/EXM7777/status/2085393996583735528</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx08saIAA9G6H.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi sẽ dạy bạn cách đi từ người hoàn toàn mới bắt đầu với AI UGC đến sở hữu một agent sản xuất quảng cáo hoàn chỉnh ở chế độ tự động. Tôi sẽ đưa cho bạn đúng các prompt, các công cụ cần dùng, các skill cần xây, và toàn bộ pipeline từ nghiên cứu đến sản phẩm media hoàn chỉnh... cộng thêm cách nối tất cả vào higgsfield supercomputer để tạo một vòng lặp chạy mà không cần bạn</p>
+<p>UGC nghĩa là những quảng cáo trông như khách hàng tự quay bằng điện thoại của họ, vì đó là định dạng mọi người thực sự xem... và mọi video trong bài này đều ra từ đúng pipeline này: thương hiệu bịa ra, người dẫn được tạo ra, ngôn ngữ thật của ngành hàng</p>
+<p>bạn cũng sẽ nhận được các quy luật tạo hình chỉ lộ ra sau những lần render thất bại thật: ngón tay thứ sáu, tuýp bị nhân đôi, dây giày tự buộc, nhãn tan thành nhiễu</p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362153851396096/img/kRJdAVpkBh-jrHpx.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>và hãy giữ một điều trước khi bất kỳ công cụ nào được nêu tên: chữ mới bán được quảng cáo, bản render chỉ cần đừng cản đường chúng</p>
+<p>thử nghiệm với người tiêu dùng chạy trong năm nay đã đặt quảng cáo do người làm và quảng cáo AI đối đầu nhau trên cùng các bản brief chiến lược, và quảng cáo do người làm vẫn thắng</p>
+<p>chỉ khoảng một phần tư người xem thậm chí nhận ra quảng cáo AI là AI... vậy điều phân biệt hai bên là tay nghề, và tay nghề nằm ở chữ</p>
+<p>nghĩa là nhà máy bắt đầu ở ngôn ngữ của khách hàng và kết thúc ở bản render, không bao giờ ngược lại</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx25SbEAAWTWq.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>đây là những gì có bên trong:</p>
+<ul>
+<li><p>động cơ: một nền tảng, hai cánh cửa</p>
+</li>
+<li><p>lớp nghiên cứu: tìm UGC thực sự bán được</p>
+</li>
+<li><p>kho chứa: hàng trăm kịch bản thắng trong một thư mục obsidian</p>
+</li>
+<li><p>toán kịch bản: lớp viết quảng cáo chuyển đổi được</p>
+</li>
+<li><p>avatar: một người dẫn sống sót qua mọi clip</p>
+</li>
+<li><p>các quy luật tạo hình: model làm được gì và không làm được gì</p>
+</li>
+<li><p>cách tôi prompt Seedance, từng clip một</p>
+</li>
+<li><p>lượt chạy nhà máy: hook trước, rồi mọi thứ song song</p>
+</li>
+<li><p>lắp ráp, và cổng kiểm tra bắt những gì bạn bỏ sót</p>
+</li>
+</ul>
+<p>nếu bạn muốn bộ kit đầy đủ đằng sau bài này, các khung prompt, template kho chứa và các brief sẵn sàng chạy, đó là việc của cộng đồng real time AI ops tại weeklyaiops.com</p>
+<h3>động cơ: một nền tảng, mọi model</h3>
+<p>một quảng cáo UGC duy nhất chạm tới một model hình ảnh cho ảnh sản phẩm, một model khác cho bảng nhân vật, một model video cho các clip, và âm thanh trên mọi clip đó, điều này bình thường nghĩa là bốn gói đăng ký và bốn hàng đợi render</p>
+<p>higgsfield đặt tất cả lên một bề mặt đằng sau một lần đăng nhập, và nền tảng được xây cho việc dùng theo kiểu agentic, đó là điều một nhà máy cần</p>
+<p>bạn có hai lựa chọn: supercomputer, cách dễ, một agent chạy ngay trên nền tảng...</p>
+<p>hoặc cách tự xây, nơi mọi model của higgsfield đều gọi được thẳng từ Claude Code và agent của riêng bạn giữ pipeline, cái gì được tạo, khi nào, bằng model nào, theo thứ tự nào</p>
+<p>supercomputer xứng đáng được nhìn kỹ hơn, vì UGC đúng là khối lượng công việc nó được xây cho</p>
+<p>một quảng cáo UGC cần những loại công việc agent hoàn toàn khác nhau trong một pipeline: nghiên cứu sản phẩm và ngách, viết kịch bản, tạo hình sản phẩm và nhân vật, biến ảnh tĩnh thành clip video, rồi cắt, ghép và lắp montage...</p>
+<p>bình thường đó là năm công cụ và năm lần bàn giao, và mỗi lần bàn giao là một chỗ để mất chất lượng</p>
+<p>supercomputer làm tất cả ở một nơi mà không cần bạn thiết lập bất cứ thứ gì:</p>
+<p>bạn mô tả sản phẩm, nó chạy nghiên cứu, viết, tạo hình, render các clip, làm montage, và tinh chỉnh kết quả cho đến khi UGC mạch lạc... và việc lập kế hoạch không tốn gì cho đến khi bạn render, nên khám phá là miễn phí</p>
+<p>phần còn lại của bài này là cách tự xây, được xây như một nhà máy</p>
+<p>nhưng nhà máy không bắt đầu bằng một bản render</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx3VqboAAO0fi.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>lớp nghiên cứu: tìm cái bán được trước khi bạn tạo bất cứ thứ gì</h3>
+<p>công việc đầu tiên là khai thác những quảng cáo đã hiệu quả, và tôi nói lập luận bán hàng, không bao giờ là vẻ ngoài</p>
+<p>tôi may mắn được thử sản phẩm từ @eptwts, một agent nghiên cứu cho người làm sáng tạo chưa được công bố... bạn hỏi nó các quảng cáo hiệu quả nhất trong một ngách và nó trả về các video, các nhà sáng tạo, đúng các dòng hook và các nhịp kịch bản, và nó gánh một phần lớn nghiên cứu của tôi cho bản dựng này</p>
+<p>không có nó, con đường thủ công vẫn hiệu quả:</p>
+<ul>
+<li><p>tìm ngành hàng sản phẩm trên TikTok Shop và sắp xếp theo cái đang bán chạy, rồi xem các quảng cáo gần đây của các nhà sáng tạo hàng đầu</p>
+</li>
+<li><p>kéo các thư viện quảng cáo (trung tâm sáng tạo của TikTok, thư viện của Meta) biết rõ giới hạn trung thực của chúng: chúng cho thấy cái đang chạy, không phải cái chuyển đổi, nên mọi thứ bạn tìm thấy là ứng viên, không bao giờ là kẻ thắng đã được chứng minh</p>
+</li>
+<li><p>lưu mọi quảng cáo có sức hút thật vào kho chứa (phần tiếp theo) kèm link của nó... link là biên lai, và một file sưu tầm không có biên lai sẽ mục rữa</p>
+</li>
+</ul>
+<p>các mẫu dưới đây xuất hiện ở mọi ngách tôi quét, và chúng đáng giá hơn bất kỳ prompt nào trong bài này:</p>
+<ul>
+<li><p>một kẻ thù được gọi tên: các quảng cáo kem chống nắng thắng đều tấn công vệt trắng bằng tên gọi, các quảng cáo áo ngực thắng tấn công gọng đâm vào lúc sáu giờ tối... hook gọi ra thất bại của ngành hàng, và người xem cảm thấy được thấu hiểu</p>
+</li>
+<li><p>bằng chứng vật lý trực tiếp: quảng cáo áo ngực lớn nhất chứng minh tuyên bố bằng bài kiểm tra cúi người trước máy quay, những kẻ thắng kem chống nắng tán kem vào da theo thời gian thực... cho thấy làm được điều nói không làm được</p>
+</li>
+<li><p>uy tín từ sự kiệt sức: &quot;cái duy nhất tôi chịu được&quot; bán chạy hơn bằng cấp chuyên gia, vì người dẫn đã kiếm được phán quyết bằng cách chịu đựng các lựa chọn thay thế</p>
+</li>
+<li><p>một chi tiết làm việc tin tưởng: dải silicon, đai mềm rộng, móc cài phía trước... mọi kẻ thắng neo tuyên bố của nó vào một chi tiết vật lý người xem có thể kiểm tra</p>
+</li>
+</ul>
+<p>và quy tắc thứ tự quyết định mọi thứ phía sau: phàn nàn của khách hàng trước, quảng cáo đối thủ cuối cùng</p>
+<p>nghiên cứu đối thủ tìm ứng viên và khoảng trống... hướng đi đến từ điều người mua phàn nàn bằng lời của chính họ, nên khai thác đánh giá và bình luận trước khi bạn từng mở một thư viện quảng cáo</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx34KagAAC7hV.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>khi bạn mổ xẻ một quảng cáo thắng, hãy chia việc mổ xẻ thành hai bản ghi</p>
+<p>bản ghi thuyết phục: họ hook, thời điểm nhịp, khi nào sản phẩm bước vào, thiết bị chứng minh, phản đối nào được trả lời, CTA</p>
+<p>bản ghi ghi hình: thiết bị, khung hình, ánh sáng, các cú cắt</p>
+<p>bạn thừa hưởng bản ghi thuyết phục và quyết định lại mọi chữ... một bản mổ xẻ chỉ phân tích thẩm mỹ, độ rung và ánh sáng và mic, đang đo nửa không bán được</p>
+<p>mọi bản ghi việc mổ xẻ tạo ra cần một ngôi nhà, và ngôi nhà là một thư mục các file markdown</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4G6agAA4-ZI.png?format=jpg&amp;name=large" alt=""></p>
+<h3>kho chứa: hàng trăm kịch bản thắng trong một thư mục</h3>
+<p>phần này là tài sản lớn lên với mỗi quảng cáo bạn lưu, và nó đến trước bất kỳ việc tạo hình nào có chủ đích</p>
+<p>mở một kho obsidian (một thư mục các file markdown) và cho mỗi quảng cáo thắng một ghi chú:</p>
+<ul>
+<li><p>link tới quảng cáo đang chạy</p>
+</li>
+<li><p>bản chép lời, từng chữ một</p>
+</li>
+<li><p>dòng hook, được gắn thẻ họ của nó</p>
+</li>
+<li><p>bản đồ nhịp kèm thời điểm: hook, nỗi đau, cơ chế, bằng chứng, CTA</p>
+</li>
+<li><p>thiết bị chứng minh nó dùng</p>
+</li>
+<li><p>cách diễn đạt CTA</p>
+</li>
+<li><p>một dòng về vì sao nó thắng</p>
+</li>
+</ul>
+<p>rồi ba file ngân hàng các ghi chú nuôi:</p>
+<ul>
+<li><p>hooks.md, mọi hook bạn đã bắt được, nhóm theo họ</p>
+</li>
+<li><p>ctas.md, mọi đoạn kết nghe tự nhiên</p>
+</li>
+<li><p>một ghi chú bản đồ nội dung cho mỗi ngách liên kết các quảng cáo của nó</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4S2aIAAGc7W.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4efakAARzT3.png?format=jpg&amp;name=large" alt=""></p>
+<p>lý do điều này đến sớm: kịch bản của bạn ăn kho chứa này</p>
+<p>một kịch bản viết từ mười kẻ thắng đã bắt được xuất xưởng hơn trang trắng, vì nó bắt đầu ở nơi ngách đã hạ cánh, và các wikilink cho bạn thấy lời gọi vệt trắng và lời gọi gọng đâm là cùng một chiêu mặc các ngành hàng khác nhau, nên bạn có thể mang một hình dạng hook đã chứng minh vào một ngách chưa từng thấy nó</p>
+<p>sự chuyển giao đó là lý do bạn lưu hàng trăm cái này... và kho chứa chỉ trả công khi chữ được đo</p>
+<h3>toán kịch bản: lớp viết quảng cáo</h3>
+<p>chữ là nhịp độ, vì model video kéo dài dòng nói để lấp bất kỳ độ dài clip nào bạn yêu cầu</p>
+<p>nên toán được cố định trước khi viết:</p>
+<ul>
+<li><p>lời nói đầu người nói chạy khoảng 3.5 từ mỗi giây</p>
+</li>
+<li><p>một quảng cáo 30 giây khoảng 105 từ, cộng trừ mười phần trăm... được đếm, không bao giờ đoán, vì số đếm LÀ tốc độ truyền đạt</p>
+</li>
+<li><p>mỗi clip được tạo ở dưới 9 giây, nên một quảng cáo 30 giây là bốn hoặc năm clip ghép lại</p>
+</li>
+<li><p>dòng của mỗi clip là thời lượng của nó nhân 3.5... một clip 6 giây mang khoảng 21 từ</p>
+</li>
+</ul>
+<p>vượt ngân sách và cách truyền đạt vội, thiếu và nó lê thê... đếm từ trước khi bạn render bất cứ thứ gì</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4qNbwAAKhRw.png?format=jpg&amp;name=large" alt=""></p>
+<p>các họ hook, từ các lượt quét và kho chứa: mở bằng một ưu đãi, một lời thú nhận, hoặc một lời gọi ra</p>
+<p>&quot;tôi sở hữu sáu chiếc áo ngực push-up và tôi ghét năm chiếc trong số chúng&quot; là một hook thú nhận từ bản dựng của chính tôi, viết từ phàn nàn thật của ngành hàng... một hook câu hỏi ở cùng vị trí đọc yếu hơn vì nó trì hoãn tuyên bố</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx42SagAA5lyi.png?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362222226866176/img/D_wRt3t_39N-AoZh.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx6d6bYAAoSMJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>các quy luật kịch bản còn lại:</p>
+<ul>
+<li><p>một thông điệp cho mỗi quảng cáo... một kịch bản mang hai niềm tin mang không niềm tin nào</p>
+</li>
+<li><p>mọi quảng cáo kết thúc ở CTA, không gì sau nó</p>
+</li>
+<li><p>nếu giọng nói làm méo tên thương hiệu, hãy đánh vần lại nó trong kịch bản theo cách nó nên nghe</p>
+</li>
+<li><p>viết như người dẫn nói: dạng rút gọn, mô liên kết, những câu bạn sẽ nói với một người bạn... đọc to mọi dòng trước khi nó render, vì model sẽ nói đúng những gì bạn viết</p>
+</li>
+</ul>
+<p>kịch bản quyết định cái gì được nói... giờ chúng ta xây người nói nó</p>
+<h3>avatar: một người dẫn sống sót qua mọi clip</h3>
+<p>một mô tả văn bản không phải bộ nhớ danh tính</p>
+<p>mô tả cùng một người phụ nữ trong hai prompt và bạn nhận hai người phụ nữ khác nhau, vì mỗi lần tạo bắt đầu từ đầu... cách sửa là một bảng nhân vật model có thể thấy</p>
+<p>quy trình của tôi, rồi các prompt chính xác:</p>
+<ol>
+<li><p>tạo một ảnh chân dung cận mặt bằng một model chân dung photoreal: tuổi, da, tóc, một dòng trang phục khép kín, vẻ ảnh điện thoại</p>
+</li>
+<li><p>tạo ảnh toàn thân TỪ ảnh chân dung đó làm tham chiếu, cùng trang phục</p>
+</li>
+<li><p>hai hình chính xác đó đi theo mọi clip duy nhất làm tham chiếu, không bao giờ cắt lại, không bao giờ tạo lại</p>
+</li>
+</ol>
+<p>đây là một prompt chân dung tạo ra một người dẫn bạn có thể giữ cho cả một chiến dịch, từng chữ một:</p>
+<blockquote>
+<p>casual iPhone-quality selfie-style headshot portrait of a woman in her late 20s, warm chestnut brown hair in a loose low bun with face-framing strands, hazel eyes, light olive skin with a few freckles, friendly wry expression, minimal natural makeup. wearing a heather-grey ribbed tank top, small gold stud earrings, no other jewellery. soft indoor daylight, plain bedroom wall behind, slightly imperfect framing, authentic phone-photo look, not studio, not glossy</p>
+</blockquote>
+<blockquote>
+<p>[Bản dịch: chân dung cận mặt kiểu selfie chất lượng iPhone bình thường của một người phụ nữ cuối độ tuổi 20, tóc nâu hạt dẻ ấm búi thấp lỏng với các sợi tóc ôm mặt, mắt màu hạt dẻ, da ô-liu sáng với vài tàn nhang, biểu cảm thân thiện hơi hài hước, trang điểm tự nhiên tối thiểu. mặc áo ba lỗ gân màu xám heather, bông tai đinh vàng nhỏ, không trang sức nào khác. ánh sáng ban ngày trong nhà mềm, tường phòng ngủ trơn phía sau, khung hình hơi không hoàn hảo, vẻ ảnh điện thoại chân thực, không studio, không bóng bẩy]</p>
+</blockquote>
+<p>mọi cụm từ trong đó có một việc, và đây là nơi nhân vật thực tế thực sự được thắng:</p>
+<ul>
+<li><p>&quot;iPhone-quality selfie-style&quot; (kiểu selfie chất lượng iPhone) đặt cảm biến... model biết ảnh điện thoại trông thế nào, nên gọi tên lớp thiết bị, không bao giờ &quot;photorealistic&quot;</p>
+</li>
+<li><p>tàn nhang là một mỏ neo danh tính... những khiếm khuyết cố định nhỏ sống sót qua các lần tạo và làm độ trôi thấy ngay lập tức, nên cho mỗi nhân vật một cái (tàn nhang, một nốt ruồi, một hình dạng mày cụ thể)</p>
+</li>
+<li><p>&quot;face-framing strands&quot; (các sợi tóc ôm mặt) là quy tắc tóc... tóc hoàn hảo đọc là đã render, sợi lỏng đọc là người, và model video làm chúng chuyển động cho bạn sau đó</p>
+</li>
+<li><p>&quot;slightly imperfect framing&quot; (khung hình hơi không hoàn hảo) giết vẻ studio trong một cụm từ</p>
+</li>
+<li><p>&quot;minimal natural makeup&quot; (trang điểm tự nhiên tối thiểu) vì da cần kết cấu... da bóng bẩy không tì vết là dấu hiệu AI ồn nhất duy nhất trong UGC</p>
+</li>
+<li><p>một dòng trang phục khép kín, vì trang phục này giờ tồn tại trong mọi clip</p>
+</li>
+</ul>
+<p>rồi ảnh toàn thân, được tạo bằng Nano Banana dùng ảnh chân dung làm tham chiếu của nó:</p>
+<blockquote>
+<p>full-body casual photo of the SAME woman as the reference image, identical face, hair and outfit: late 20s, chestnut brown hair in a loose low bun, heather-grey ribbed tank top, relaxed black lounge joggers, barefoot, small gold stud earrings, no other jewellery. standing relaxed in a cozy bedroom, soft daylight, phone-photo realism, full figure visible head to feet, natural posture</p>
+</blockquote>
+<blockquote>
+<p>[Bản dịch: ảnh toàn thân bình thường của CÙNG người phụ nữ như hình tham chiếu, mặt, tóc và trang phục giống hệt: cuối độ tuổi 20, tóc nâu hạt dẻ búi thấp lỏng, áo ba lỗ gân màu xám heather, quần jogger mặc nhà đen thoải mái, chân trần, bông tai đinh vàng nhỏ, không trang sức nào khác. đứng thư giãn trong một phòng ngủ ấm cúng, ánh sáng ban ngày mềm, tính thực tế ảnh điện thoại, toàn bộ hình thể thấy từ đầu đến chân, tư thế tự nhiên]</p>
+</blockquote>
+<p>&quot;the SAME woman as the reference image, identical face&quot; (CÙNG người phụ nữ như hình tham chiếu, mặt giống hệt) là dòng làm việc... và giữ trang phục giống hệt giữa hai hình, vì model video lấy trung bình bất cứ thứ gì nó thấy</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx6qrbYAAlWUR.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx62IaQAArZsw.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nano Banana cũng là cách bạn tạo các biến thể nhân vật khi câu chuyện cần hai trạng thái của cùng một người, một trước và một sau... tạo trạng thái một trước, rồi đưa nó trở lại với &quot;the SAME character as the reference image, identical face, eyes, nose and shirt, but now with a FULL head of thick wavy hair&quot; (CÙNG nhân vật như hình tham chiếu, mặt, mắt, mũi và áo giống hệt, nhưng giờ với một đầu ĐẦY tóc gợn sóng dày)... cùng nhân vật, hai trạng thái, và cú cắt giữa chúng là toàn bộ quảng cáo</p>
+<p>một bảng xây theo cách này giữ một người dẫn qua năm lần tạo riêng biệt qua năm căn phòng khác nhau... cùng mặt, cùng tàn nhang, cùng áo ba lỗ</p>
+<p>hai bài học tuyển chọn bản dựng ép buộc:</p>
+<ul>
+<li><p>tuyển chọn là bằng chứng: cho quảng cáo kem chống nắng tuyên bố là &quot;bạn thậm chí không thể thấy nó trên da&quot;, nên người dẫn có da sẫm, vì vệt trắng đọc tệ nhất ở đó... ai trên máy quay chứng minh điều prompt không thể</p>
+</li>
+<li><p>mặt khóa cả hai chiều: kiểu mặt của một avatar đến từ ảnh tham chiếu của nó, và không prompt nào ghi đè nó... bạn không thể thêm trang điểm vào một bảng mặt mộc và bạn không thể gỡ nó khỏi một bảng đã trang điểm, nên nếu mặt cần một vẻ cụ thể, xây bảng với vẻ đó đã ở trong nó</p>
+</li>
+</ul>
+<p>sản phẩm nhận cùng cách đối xử: ảnh tĩnh của riêng nó, tạo một lần, gắn vào mọi clip nơi nó xuất hiện, được mô tả bằng cùng chữ trong mọi prompt, với kích thước thật của nó được nêu</p>
+<p>một prompt sản phẩm render một nhãn sạch ngay lần thử đầu:</p>
+<blockquote>
+<p>product photography of a matte soft-white plastic sunscreen tube standing upright, flip cap down. label design: warm orange wordmark &#39;NOON&#39; in clean modern sans-serif, below it smaller text &#39;daily SPF 50&#39; and &#39;invisible finish · 50 ml&#39;. minimal skincare aesthetic, soft daylight studio lighting, pale warm background, gentle shadow. centered, whole tube visible</p>
+</blockquote>
+<blockquote>
+<p>[Bản dịch: chụp ảnh sản phẩm một tuýp kem chống nắng nhựa trắng mềm mờ đứng thẳng, nắp bật xuống dưới. thiết kế nhãn: chữ thương hiệu &#39;NOON&#39; màu cam ấm trong sans-serif hiện đại sạch, bên dưới nó văn bản nhỏ hơn &#39;daily SPF 50&#39; và &#39;invisible finish · 50 ml&#39;. thẩm mỹ chăm sóc da tối giản, ánh sáng studio ban ngày mềm, nền ấm nhạt, bóng nhẹ. ở giữa, toàn bộ tuýp thấy được]</p>
+</blockquote>
+<p>hai quy tắc ẩn trong nó: gọi tên văn bản nhãn chính xác trong dấu ngoặc kép kèm kiểu phông của nó, hoặc model bịa kiểu chữ... và mô tả vật bằng chữ vật liệu (nhựa trắng mềm mờ, nắp bật, bóng nhẹ), không bao giờ bằng tính từ thương hiệu</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7B4aEAAx3WU.png?format=jpg&amp;name=large" alt=""></p>
+<p>và in tên thương hiệu LỚN trên sản phẩm... văn bản là thứ mong manh nhất trong bất kỳ khung hình nào... một thẻ vải nhỏ sẽ méo bốn cách khác nhau qua một chiến dịch trong khi một nhãn tuýp đậm đọc sạch trong mọi clip</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7OUboAAtTfK.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>các bảng giữ mọi người như nhau từ clip này sang clip khác... các quy luật dưới đây giữ cảnh không vỡ quanh họ</p>
+<h3>các quy luật tạo hình</h3>
+<p>mọi thứ trong phần này đến từ một bản render thất bại trước, đó là lý do nó đáng giá gì đó</p>
+<p>model có thể giữ bất cứ thứ gì và thay đổi không gì</p>
+<p>nó giữ một tuýp hoàn hảo trong mười lăm giây... yêu cầu nó nhặt tuýp lên và bạn nhận một tuýp trùng lặp, một bàn tay sai phía, một ngón tay thứ sáu, hoặc vật dịch chuyển tức thời giữa các khung hình</p>
+<p>nó không thể cài một nút, buộc một dây, mở nắp một chai, hoặc đẩy một bàn chân vào một chiếc giày... ép nó và bạn nhận một tay áo tự mặc, một nút thắt tự buộc giữa các khung hình, một nắp không bao giờ rời ra, hoặc một bàn chân thứ ba không thân</p>
+<p>và nó cũng không thể cho thấy một sự biến đổi: một vệt kem đang được xoa vào hoặc ngồi đóng băng như một nhãn dán hoặc biến mất giữa hai khung hình</p>
+<p>quy luật sống sót qua tất cả: mọi thay đổi trạng thái xảy ra qua một cú cắt</p>
+<p>cảnh một, vệt kem ngồi trên tay cô ấy... cắt... cảnh hai, nửa đã tán... cắt... cảnh ba, da sạch</p>
+<p>mỗi clip là một trạng thái được giữ, không clip nào chứa chuyển đổi, và quảng cáo vẫn cho thấy bản demo đầy đủ, vì não người xem cung cấp thay đổi theo cách nó đã làm trong mọi phim đã biên tập kể từ khi biên tập tồn tại</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7aEbgAArxhB.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7mIbsAAByi-.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>các quy luật hỗ trợ, mỗi cái từ một thất bại thật:</p>
+<ul>
+<li><p>vật bắt đầu trong tay: không bao giờ viết kịch bản một cú nắm, việc với và nhấc là nơi giải phẫu vỡ</p>
+</li>
+<li><p>đếm vật trên toàn cảnh: &quot;one tube&quot; (một tuýp) không đủ, hệ thống sẽ vui vẻ dàn một tuýp có thương hiệu thứ hai trên một kệ nền... viết &quot;exactly one tube in the entire scene, no duplicate on any surface, no reflection copies&quot; (đúng một tuýp trong toàn bộ cảnh, không bản trùng trên bất kỳ bề mặt nào, không bản sao phản chiếu)</p>
+</li>
+<li><p>khép trang phục: bất cứ thứ gì bạn để không nêu sẽ bị bịa và khóa... để nó mở và hệ thống thêm một nhẫn bạc không ai yêu cầu, nên khóa đọc là &quot;small gold studs, no other jewellery of any kind, no rings, no watch&quot; (bông tai đinh vàng nhỏ, không trang sức loại nào khác, không nhẫn, không đồng hồ)</p>
+</li>
+<li><p>một hành động cho mỗi clip: danh sách hành động có thứ tự dày đặc phá vỡ mọi thứ, văn bản trước... một cảnh, một hành động liên tục, một cảm xúc</p>
+</li>
+<li><p>người xem là máy quay: gọi tên thiết bị quay và model render một điện thoại vào cảnh... thay vào đó mô tả khung hình</p>
+</li>
+<li><p>mặt neo, sản phẩm trôi: danh tính giữ qua các clip với một bảng tốt, chi tiết sản phẩm biến hình giữa chúng... lặp lại mô tả sản phẩm nguyên văn trong mọi prompt như bạn lặp lại dòng nhân vật</p>
+</li>
+</ul>
+<p>một lớp cuối ngồi dưới tất cả những điều này: thanh ghi kỹ thuật</p>
+<p>kết thúc mọi prompt clip bằng một khối máy quay và âm thanh: &quot;iPhone front-facing 23mm equivalent, gentle handheld drift, built-in mic, no music&quot; (iPhone hướng trước tương đương 23mm, trôi cầm tay nhẹ, mic tích hợp, không nhạc)... khối đó là sự khác biệt giữa footage đọc như một điện thoại kê và footage đọc như một video đã sản xuất, và nó là lớp gần như mọi người quên viết</p>
+<p>với vẻ ngoài và các quy luật đã xử lý, một clip rút xuống một trăm từ chỉ đạo</p>
+<h3>cách tôi prompt Seedance, từng clip một</h3>
+<p>Seedance là động cơ video tôi chạy mọi clip qua, vì nó nhận tham chiếu hình ảnh cho danh tính, một tham chiếu âm thanh cho giọng, và tạo lời nói gốc trong cùng một lượt</p>
+<p>prompt clip là một khung xương cố định, dưới 120 từ... đây là hình dạng, được điền cho một quảng cáo áo ngực:</p>
+<blockquote>
+<p>a realistic, authentic UGC ad, handheld front-camera selfie video, 9:16. keep the character consistent with the reference images. her voice matches the reference audio exactly</p>
+</blockquote>
+<blockquote>
+<p>[Bản dịch: một quảng cáo UGC thực tế, chân thực, video selfie máy quay trước cầm tay, 9:16. giữ nhân vật nhất quán với các hình tham chiếu. giọng của cô ấy khớp chính xác với âm thanh tham chiếu]</p>
+</blockquote>
+<blockquote>
+<p>standing in front of her open closet with a mirror, holding the blush-pink bra in one hand. delivery: fed up, venting to a friend. she says exactly: &quot;they all do the same trade. great shape for the first hour, and by six pm the wires are digging and you&#39;re counting minutes till home&quot;</p>
+</blockquote>
+<blockquote>
+<p>[Bản dịch: đứng trước tủ quần áo mở của cô ấy với một gương, cầm chiếc áo ngực hồng phấn trong một tay. cách truyền đạt: chán ngấy, trút bầu tâm sự với một người bạn. cô ấy nói chính xác: &quot;chúng đều làm cùng một sự đánh đổi. dáng tuyệt vời trong giờ đầu, và đến sáu giờ tối gọng đang đâm và bạn đang đếm từng phút đến nhà&quot;]</p>
+</blockquote>
+<blockquote>
+<p>the bra stays in her hand as an object the whole clip, never worn. she is fully dressed in her grey ribbed tank top. no on-screen text or captions</p>
+</blockquote>
+<blockquote>
+<p>[Bản dịch: áo ngực ở trong tay cô ấy như một vật cả clip, không bao giờ được mặc. cô ấy mặc đầy đủ áo ba lỗ gân xám của cô ấy. không văn bản trên màn hình hay chú thích]</p>
+</blockquote>
+<p>khung xương luôn là cùng năm phần: một dòng thanh ghi, một dòng cảnh, một từ truyền đạt, trích dẫn chính xác, các quy tắc cứng... các hình tham chiếu mang vẻ ngoài, nên một prompt dài chỉ chống lại chúng</p>
+<p>các chi tiết bên trong khung xương đó quyết định clip có cảm thấy sống hay không:</p>
+<ul>
+<li><p>&quot;she says exactly:&quot; (cô ấy nói chính xác:) với dòng trong dấu ngoặc kép... model nói nó từng chữ một với khớp môi, nên kịch bản bạn viết là kịch bản bạn nghe</p>
+</li>
+<li><p>một từ truyền đạt, không một chồng tính từ... &quot;delivery: fed up&quot; (cách truyền đạt: chán ngấy) tạo ra một màn trình diễn, &quot;natural authentic relatable energy&quot; (năng lượng tự nhiên chân thực dễ đồng cảm) tạo ra không gì</p>
+</li>
+<li><p>cho mắt một mục tiêu... mắt giữ ống kính trong tám giây đọc là chết, nên viết cái liếc vào: &quot;around second 8 she pauses, glances down at her hand, gives a small half-laugh, then looks back to camera&quot; (khoảng giây 8 cô ấy dừng, liếc xuống tay mình, cười nửa miệng nhỏ, rồi nhìn lại máy quay)... một cái nhìn đi và trở lại là nâng cấp tính thực tế rẻ nhất duy nhất tôi biết</p>
+</li>
+<li><p>viết các hành vi vi mô, không bao giờ tâm trạng... một hơi thở trước khi nói, một nụ cười nửa miệng lắng xuống, ngón tay điều chỉnh độ nắm... chuyển động không tự nguyện nhỏ là cái đọc là người, và bạn nhận nó bằng cách gọi tên nó, không bao giờ bằng cách yêu cầu &quot;realistic&quot; (thực tế)</p>
+</li>
+<li><p>một tín hiệu vật lý cho mỗi clip... vòng cổ đung đưa với chuyển động, các sợi tóc chuyển động khi cô ấy quay, và khung hình ngừng cảm thấy tĩnh</p>
+</li>
+<li><p>chỉ giây nguyên, 4 đến 9, và tôi sống ở 5 đến 8... model nhịp dòng theo thời lượng, nên số từ và số giây phải đồng ý</p>
+</li>
+<li><p>&quot;holds the final pose to the last frame&quot; (giữ tư thế cuối đến khung hình cuối) trên clip kết... nó cho việc ghép một điểm ra sạch thay vì một cú chặt giữa cử chỉ</p>
+</li>
+<li><p>bối cảnh có người sống... &quot;slightly cluttered counter, everyday products in the background, not staged&quot; (mặt bàn hơi bừa, sản phẩm hằng ngày ở nền, không dàn dựng)... phòng gọn đọc như bản render, bừa bộn đọc như một ngày thứ ba</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7w3aAAAXxyy.png?format=jpg&amp;name=large" alt=""></p>
+<p>cho giọng: âm thanh gốc với luồng neo cho bạn một giọng nhất quán qua mọi clip mà không tốn thêm gì... nếu bạn muốn thiết kế giọng thay vào đó, tạo dòng hook trong ElevenLabs trước và file đó trở thành mỏ neo, cùng luồng, một bước thêm</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx79DbQAAeRn2.png?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362274924150784/img/6fc3IGCmUSiVAKzN.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>một clip được prompt tốt là một mẫu... lượt chạy dưới đây biến nó thành một quảng cáo</p>
+<h3>lượt chạy nhà máy: hook trước, rồi mọi thứ song song</h3>
+<p>đây là nơi kỹ thuật vòng lặp kiếm được tên của nó... một clip không bao giờ là một lần tạo, nó là một vòng lặp: tạo, xem, thay đổi một biến, tạo lại, cho đến khi clip kiếm được vị trí của nó, và nhà máy là vòng lặp đó lồng bên trong một vòng lớn hơn đi qua toàn bộ danh sách cảnh trong khi bạn làm việc khác</p>
+<p>và chính pipeline là một đồ thị, không phải một đường... bảng nhân vật nuôi mọi clip, âm thanh của hook nuôi mọi clip sau, kho chứa nuôi mọi kịch bản, nên vẽ hệ thống của bạn như các nút và cạnh và bạn biết chính xác một lần quay lại làm mất hiệu lực cái gì và cái gì sống sót qua nó... đó là kỹ thuật đồ thị làm công việc thầm lặng dưới nhà máy</p>
+<p>đây là cách nối dây cho một quảng cáo 30 giây:</p>
+<ol>
+<li><p>render clip HOOK một mình, trước bất cứ thứ gì khác</p>
+</li>
+<li><p>xem nó và phán xét mặt và giọng... nếu một trong hai cảm thấy sai, quay lại ngay, vì mọi thứ khác thừa hưởng clip này, và một danh tính tệ bắt ở đây tốn một clip thay vì toàn bộ lô</p>
+</li>
+<li><p>trích xuất âm thanh của hook đã duyệt và gắn nó làm tham chiếu âm thanh trên mọi clip còn lại, để một giọng mang quảng cáo... nếu bạn thà thiết kế giọng trước, tạo dòng bằng ElevenLabs và dùng file đó làm mỏ neo từ clip một thay vào đó</p>
+</li>
+<li><p>bắn các clip còn lại song song, mỗi cái mang cùng bảng nhân vật, cùng ảnh tĩnh sản phẩm, cùng mỏ neo giọng</p>
+</li>
+<li><p>cho mỗi nhịp một căn phòng hoặc khung hình khác... các clip kề nhau ở một địa điểm đọc như một cú nhảy vỡ, một thay đổi cảnh cho mỗi nhịp đọc như phong cách UGC đa địa điểm gốc</p>
+</li>
+<li><p>tôn trọng giới hạn đồng thời: backend video chạy vài công việc cùng lúc và từ chối phần còn lại, nên nhà máy nộp khi một khe trống, điều đó đúng... giới hạn là cái làm một lượt chạy không giám sát dự đoán được</p>
+</li>
+</ol>
+<p>Claude Code lái mọi lần tạo và ghép kết quả bằng ffmpeg, công cụ video dòng lệnh miễn phí nó đã biết cách dùng: nối các clip theo thứ tự, chuẩn hóa độ lớn, xong... việc biên tập là một lệnh bạn có thể chạy lại trong vài giây</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx9vHaoAAmPDk.png?format=jpg&amp;name=large" alt=""></p>
+<p>và nếu bạn đọc danh sách này và không muốn bất kỳ việc lái nào, đây là vòng lặp supercomputer chạy cho bạn trên nền tảng: cùng nghiên cứu, cùng mỏ neo, cùng chu trình tinh chỉnh, không cần tay</p>
+<p>dù sao bản render giờ đang giữ phần của nó... quảng cáo có bán được hay không đã được quyết định ngược lại trong kho chứa, đó là luận điểm của toàn bộ bài này hoạt động theo cả hai chiều</p>
+<h3>lắp ráp và cổng kiểm tra</h3>
+<p>trước khi mắt bạn phán xét bất cứ thứ gì, một kiểm tra máy bắt những gì mắt bỏ qua... tôi gọi của tôi là kiểm tra khung hình</p>
+<p>kiểm tra của tôi: kéo mười sáu khung hình cách đều nhau từ quảng cáo hoàn chỉnh và đưa chúng cho một model thị giác với một danh sách kiểm tra cố định... số chi và ngón tay, sự tồn tại của vật, văn bản nhãn đọc từng khung hình, tính liên tục của nền, rò rỉ thiết bị quay</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx98AbAAA_xI4.png?format=jpg&amp;name=large" alt=""></p>
+<p>một kiểm tra như thế này bắt những gì xem tốc độ đầy đủ bỏ lỡ: một đạo cụ hợp nhất vào sản phẩm, một nền thay đổi giữa cảnh quay, một nhãn đọc ổn ở tốc độ nhưng méo ở mỗi khung hình thứ ba</p>
+<p>hai quy tắc đọc phán quyết của nó:</p>
+<ul>
+<li><p>kiểm tra khung hình mù với cú cắt... nó gắn cờ mọi cú cắt có chủ đích là một vỡ liên tục, vì nó phán xét các khung hình kề nhau, nên đọc báo cáo của nó với danh sách cảnh của bạn mở và bỏ qua các cờ là biên tập của chính bạn</p>
+</li>
+<li><p>kiểm tra khung hình đo vỡ, không bao giờ tốt... các clip nó chấm tệ nhất đôi khi là quảng cáo tốt nhất, vì các cảnh quay sạch thường sạch vì hành động đã bị tước khỏi chúng... máy bảo vệ bạn khỏi khuyết điểm, mắt bạn vẫn là phán xét duy nhất liệu nó có bán được hay không</p>
+</li>
+</ul>
+<p>một điều nữa trước khi bạn xuất bản ở bất cứ đâu: các nền tảng yêu cầu quảng cáo do AI tạo mang nhãn AI của chúng, TikTok từ chối media quảng cáo được tạo đáng kể mà không có nó... tiết lộ là một hộp kiểm trong luồng tải lên... tích nó và đi tiếp</p>
+<h3>sổ tay</h3>
+<ol>
+<li><p>khai thác kẻ thắng vào kho chứa: link, bản chép lời, họ hook, bản đồ nhịp, CTA</p>
+</li>
+<li><p>viết từ phàn nàn: hook kẻ thù được gọi tên, một thông điệp, 3.5 từ mỗi giây, kết thúc ở CTA</p>
+</li>
+<li><p>xây các bảng: chân dung, toàn thân từ nó, ảnh tĩnh sản phẩm với một nhãn lớn</p>
+</li>
+<li><p>render hook một mình, duyệt nó, neo phần còn lại bằng âm thanh của nó</p>
+</li>
+<li><p>một trạng thái được giữ cho mỗi clip... mọi thay đổi qua một cú cắt</p>
+</li>
+<li><p>render song song, ghép ffmpeg, kiểm tra khung hình, mắt bạn xuất xưởng nó</p>
+</li>
+</ol>
+<p>lượt chạy đầy đủ đầu tiên vừa trong một buổi tối, và phần lớn đó là chờ render</p>
+<h3>nhà máy thực sự để làm gì</h3>
+<p>không gì trong pipeline này biết nó đang bán sản phẩm gì... cùng vòng lặp bao phủ chăm sóc da, thực phẩm bổ sung, chăm sóc cá nhân, trang phục, trang sức, và thậm chí các định dạng claymation hoặc podcast, vì nhà máy là tài sản và mỗi quảng cáo chỉ là một lượt chạy</p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362308759560193/img/YL-BRD--XoPIYaIQ.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCyAYyacAAsNQ5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>và nếu bạn không có thời gian cho bất kỳ điều này... nếu bạn chỉ muốn quảng cáo tốt ra khỏi lô mà không dành hàng giờ nghiên cứu và tinh chỉnh, tải sản phẩm của bạn lên Higgsfield Supercomputer và nó làm toàn bộ cho bạn: nghiên cứu, kịch bản, hình ảnh, clip, montage, tinh chỉnh cho đến khi nó mạch lạc</p>
+<p>các model trong bài này có sẵn cho mọi người đọc nó</p>
+<p>kho chứa là phần bạn xây bằng tay, từng quảng cáo thắng một</p>
+<p>ngôn ngữ khách hàng vào, quảng cáo ra</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @EXM7777 chia sẻ (quote) ngày 2026-08-06 22:54:08 (Asia/Saigon): <a href="https://x.com/EXM7777/status/2085393996583735528" target="_blank" rel="noopener">https://x.com/EXM7777/status/2085393996583735528</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx08saIAA9G6H.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I will teach you how to go from complete beginner in AI UGC to owning an agent that produces finished ads on autopilot. I&#39;m going to hand you the exact prompts, the tools to use, the skills to build, and the full pipeline from research to finished media... plus how to wire all of it into higgsfield supercomputer for a loop that runs without you</p>
+<p>UGC meaning the ads that look like a customer filmed them on their phone, because that&#39;s the format people actually watch... and every video in this piece came out of this exact pipeline: invented brands, generated presenters, real category language</p>
+<p>you&#39;ll also get the generation laws that only show up after real failed renders: the sixth finger, the duplicate tube, the laces that tie themselves, the label that melts into noise</p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362153851396096/img/kRJdAVpkBh-jrHpx.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>and hold onto one thing before any tool gets named: the words sell the ad, the render only has to stay out of their way</p>
+<p>consumer testing run this year put human ads and AI ads head to head on the same strategy briefs, and the human ads still won</p>
+<p>only about a quarter of viewers could even tell the AI ads were AI... so what separates the two is craft, and the craft lives in the words</p>
+<p>which means the factory starts at customer language and ends at the render, never the other way around</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx25SbEAAWTWq.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>here&#39;s what&#39;s inside:</p>
+<ul>
+<li><p>the engine: one platform, two doors</p>
+</li>
+<li><p>the research layer: finding UGC that actually sells</p>
+</li>
+<li><p>the vault: hundreds of winning scripts in one obsidian folder</p>
+</li>
+<li><p>script math: the copywriting layer that converts</p>
+</li>
+<li><p>the avatar: one presenter that survives every clip</p>
+</li>
+<li><p>the generation laws: what the model can and cannot do</p>
+</li>
+<li><p>how i prompt Seedance, clip by clip</p>
+</li>
+<li><p>the factory run: hook first, then everything in parallel</p>
+</li>
+<li><p>assembly, and the gate that catches what you miss</p>
+</li>
+</ul>
+<p>if you want the full kit behind this piece, the prompt scaffolds, the vault template and the ready-to-run briefs, that&#39;s what the real time AI ops community at weeklyaiops.com is for</p>
+<h3>the engine: one platform, all models</h3>
+<p>a single UGC ad touches an image model for the product shot, another for the character sheet, a video model for the clips, and audio on every one of them, which normally means four subscriptions and four render queues</p>
+<p>higgsfield puts all of it on one surface behind one login, and the platform is built for agentic use, which is what a factory needs</p>
+<p>you have two options: supercomputer, the easy way, an agent that runs on the platform itself... </p>
+<p>or the build-it-yourself way, where every higgsfield model is addressable straight from Claude Code and your own agent holds the pipeline, what gets generated, when, with which model, in what order</p>
+<p>supercomputer deserves a longer look, because UGC is exactly the workload it was built for</p>
+<p>a UGC ad needs completely different kinds of agent work in one pipeline: researching the product and the niche, writing the script, generating the product image and the character, turning stills into video clips, then cutting, clipping and assembling the montage... </p>
+<p>normally that&#39;s five tools and five handoffs, and every handoff is a place to lose quality</p>
+<p>supercomputer does all of it in one place without you setting anything up: </p>
+<p>you describe the product, it runs the research, writes, generates the image, renders the clips, does the montage, and refines the result until the UGC is coherent... and planning costs nothing until you render, so exploring is free</p>
+<p>the rest of this article is the build-it-yourself way, built as a factory</p>
+<p>but the factory doesn&#39;t start with a render</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx3VqboAAO0fi.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>the research layer: find what sells before you generate anything</h3>
+<p>the first job is mining ads that already work, and i mean the selling argument, never the look</p>
+<p>i got lucky enough to try the product from @eptwts, a research agent for creatives that isn&#39;t announced yet... you ask it for the top performing ads in a niche and it returns the videos, the creators, the exact hook lines and the script beats, and it carried a big part of my research for this build</p>
+<p>without it, the manual route still works:</p>
+<ul>
+<li><p>search the product category on TikTok Shop and sort by what&#39;s moving, then watch the top creators&#39; recent ads</p>
+</li>
+<li><p>pull the ad libraries (TikTok&#39;s creative center, Meta&#39;s library) knowing their honest limit: they show what runs, not what converts, so everything you find is a candidate, never a proven winner</p>
+</li>
+<li><p>save every ad with real traction into the vault (next section) with its link... the link is the receipt, and a swipe file without receipts rots</p>
+</li>
+</ul>
+<p>the patterns below showed up in every niche i swept, and they&#39;re worth more than any prompt in this piece:</p>
+<ul>
+<li><p>a named enemy: the winning sunscreen ads all attack white cast by name, the winning bra ads attack wires digging by six pm... the hook calls out the category&#39;s failure, and the viewer feels seen</p>
+</li>
+<li><p>live physical proof: the biggest bra ad proves the claim with a bend test on camera, the sunscreen winners blend the cream into skin in real time... showing does what telling can&#39;t</p>
+</li>
+<li><p>authority from exhaustion: &quot;the only one i can tolerate&quot; outsells expert credentials, because the presenter earned the verdict by suffering through the alternatives</p>
+</li>
+<li><p>one detail doing the believing: the silicone strip, the wide soft band, the front clasp... every winner anchors its claim to one physical detail the viewer can check</p>
+</li>
+</ul>
+<p>and the ordering rule that decides everything downstream: customer complaints first, competitor ads last</p>
+<p>competitor research finds candidates and gaps... the direction comes from what buyers complain about in their own words, so mine reviews and comments before you ever open an ad library</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx34KagAAC7hV.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>when you do tear a winning ad down, split the teardown into two records</p>
+<p>the persuasion record: hook family, beat timing, when the product enters, the proof device, which objection gets answered, the CTA</p>
+<p>the capture record: device, framing, light, cuts</p>
+<p>you inherit the persuasion record and re-decide every word... a teardown that only analyzes aesthetics, the wobble and the lighting and the mic, is measuring the half that doesn&#39;t sell</p>
+<p>every record the teardowns produce needs one home, and the home is a folder of markdown files</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4G6agAA4-ZI.png?format=jpg&amp;name=large" alt=""></p>
+<h3>the vault: hundreds of winning scripts in one folder</h3>
+<p>this section is the asset that grows with every ad you save, and it comes before any generation on purpose</p>
+<p>open an obsidian vault (a folder of markdown files) and give every winning ad one note:</p>
+<ul>
+<li><p>the link to the live ad</p>
+</li>
+<li><p>the transcript, word for word</p>
+</li>
+<li><p>the hook line, tagged with its family</p>
+</li>
+<li><p>the beat map with timing: hook, pain, mechanism, proof, CTA</p>
+</li>
+<li><p>the proof device it uses</p>
+</li>
+<li><p>the CTA wording</p>
+</li>
+<li><p>one line on why it wins</p>
+</li>
+</ul>
+<p>then three bank files the notes feed:</p>
+<ul>
+<li><p>hooks.md, every hook you&#39;ve captured, grouped by family</p>
+</li>
+<li><p>ctas.md, every close that felt natural</p>
+</li>
+<li><p>one map-of-content note per niche linking its ads</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4S2aIAAGc7W.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4efakAARzT3.png?format=jpg&amp;name=large" alt=""></p>
+<p>the reason this comes early: your scripts eat this vault</p>
+<p>a script written from ten captured winners outships the blank page, because it starts where the niche already landed, and the wikilinks show you that the white cast callout and the wires-digging callout are the same move wearing different categories, so you can carry a proven hook shape into a niche that hasn&#39;t seen it yet</p>
+<p>that transfer is why you store hundreds of these... and the vault only pays out when the words get measured</p>
+<h3>script math: the copywriting layer</h3>
+<p>the words are the pacing, because the video model stretches the spoken line to fill whatever clip length you request</p>
+<p>so the math is fixed before writing:</p>
+<ul>
+<li><p>talking head speech runs about 3.5 words per second</p>
+</li>
+<li><p>a 30 second ad is roughly 105 words, give or take ten percent... counted, never guessed, because the count IS the delivery speed</p>
+</li>
+<li><p>each generated clip stays under 9 seconds, so a 30 second ad is four or five clips stitched</p>
+</li>
+<li><p>each clip&#39;s line is its duration times 3.5... a 6 second clip carries about 21 words</p>
+</li>
+</ul>
+<p>overshoot the budget and the delivery rushes, undershoot and it drags... count the words before you render anything</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx4qNbwAAKhRw.png?format=jpg&amp;name=large" alt=""></p>
+<p>hook families, from the sweeps and the vault: open with an offer, a confession, or a call-out</p>
+<p>&quot;i own six push-up bras and i hate five of them&quot; is a confession hook from my own build, written from real category complaints... a question hook in the same slot reads weaker because it delays the claim</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx42SagAA5lyi.png?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362222226866176/img/D_wRt3t_39N-AoZh.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx6d6bYAAoSMJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>the remaining script laws:</p>
+<ul>
+<li><p>one message per ad... a script carrying two beliefs carries none</p>
+</li>
+<li><p>every ad ends on the CTA, nothing after it</p>
+</li>
+<li><p>if the voice garbles the brand name, respell it in the script the way it should sound</p>
+</li>
+<li><p>write like the presenter talks: contractions, connective tissue, sentences you&#39;d say to a friend... read every line out loud before it renders, because the model will speak exactly what you wrote</p>
+</li>
+</ul>
+<p>the script decides what gets said... now we build the person who says it</p>
+<h3>the avatar: one presenter that survives every clip</h3>
+<p>a text description is not identity memory</p>
+<p>describe the same woman in two prompts and you get two different women, because each generation starts from scratch... the fix is a character sheet the model can see</p>
+<p>my process, and then the exact prompts:</p>
+<ol>
+<li><p>generate a headshot with a photoreal portrait model: age, skin, hair, one closed wardrobe line, phone-photo look</p>
+</li>
+<li><p>generate the fullbody FROM that headshot as a reference, same outfit</p>
+</li>
+<li><p>those two exact images ride every single clip as references, never re-cropped, never regenerated</p>
+</li>
+</ol>
+<p>here&#39;s a headshot prompt that produces a presenter you can hold for a whole campaign, word for word:</p>
+<blockquote>
+<p>casual iPhone-quality selfie-style headshot portrait of a woman in her late 20s, warm chestnut brown hair in a loose low bun with face-framing strands, hazel eyes, light olive skin with a few freckles, friendly wry expression, minimal natural makeup. wearing a heather-grey ribbed tank top, small gold stud earrings, no other jewellery. soft indoor daylight, plain bedroom wall behind, slightly imperfect framing, authentic phone-photo look, not studio, not glossy</p>
+</blockquote>
+<p>every phrase in there has a job, and this is where realistic characters are actually won:</p>
+<ul>
+<li><p>&quot;iPhone-quality selfie-style&quot; sets the sensor... the model knows what phone photos look like, so name the device class, never &quot;photorealistic&quot;</p>
+</li>
+<li><p>the freckles are an identity anchor... small fixed imperfections survive across generations and make drift instantly visible, so give every character one (freckles, a beauty mark, a specific brow shape)</p>
+</li>
+<li><p>&quot;face-framing strands&quot; is the hair rule... perfect hair reads rendered, loose strands read human, and the video model animates them for you later</p>
+</li>
+<li><p>&quot;slightly imperfect framing&quot; kills the studio look in one phrase</p>
+</li>
+<li><p>&quot;minimal natural makeup&quot; because skin needs texture... glossy flawless skin is the single loudest AI tell in UGC</p>
+</li>
+<li><p>one closed wardrobe line, because this outfit now exists in every clip</p>
+</li>
+</ul>
+<p>then the fullbody, generated with Nano Banana using the headshot as its reference:</p>
+<blockquote>
+<p>full-body casual photo of the SAME woman as the reference image, identical face, hair and outfit: late 20s, chestnut brown hair in a loose low bun, heather-grey ribbed tank top, relaxed black lounge joggers, barefoot, small gold stud earrings, no other jewellery. standing relaxed in a cozy bedroom, soft daylight, phone-photo realism, full figure visible head to feet, natural posture</p>
+</blockquote>
+<p>&quot;the SAME woman as the reference image, identical face&quot; is the line doing the work... and keep the outfit identical between the two images, because the video model averages whatever it sees</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx6qrbYAAlWUR.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx62IaQAArZsw.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nano Banana is also how you make character variants when the story needs two states of the same person, a before and an after... generate state one first, then feed it back with &quot;the SAME character as the reference image, identical face, eyes, nose and shirt, but now with a FULL head of thick wavy hair&quot;... same character, two states, and the cut between them is the whole ad</p>
+<p>a sheet built this way holds one presenter through five separate generations across five different rooms... same face, same freckles, same tank top</p>
+<p>two casting lessons the build forced:</p>
+<ul>
+<li><p>casting is proof: for the sunscreen ad the claim was &quot;you can&#39;t even see it on skin&quot;, so the presenter has deep skin, because white cast reads worst there... who is on camera proves what the prompt can&#39;t</p>
+</li>
+<li><p>faces lock both ways: an avatar&#39;s face styling comes from its reference photo, and no prompt overrides it... you can&#39;t add makeup to a bare-faced sheet and you can&#39;t remove it from a made-up one, so if the face needs a specific look, build the sheet with that look already in it</p>
+</li>
+</ul>
+<p>the product gets the same treatment: its own still, generated once, attached to every clip where it appears, described in the same words in every prompt, with its real size stated</p>
+<p>a product prompt that renders a clean label on the first try:</p>
+<blockquote>
+<p>product photography of a matte soft-white plastic sunscreen tube standing upright, flip cap down. label design: warm orange wordmark &#39;NOON&#39; in clean modern sans-serif, below it smaller text &#39;daily SPF 50&#39; and &#39;invisible finish · 50 ml&#39;. minimal skincare aesthetic, soft daylight studio lighting, pale warm background, gentle shadow. centered, whole tube visible</p>
+</blockquote>
+<p>the two rules hiding in it: name the exact label text in quotes with its font style, or the model invents typography... and describe the object in material words (matte soft-white plastic, flip cap, gentle shadow), never in brand adjectives</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7B4aEAAx3WU.png?format=jpg&amp;name=large" alt=""></p>
+<p>and print the brand name LARGE on the product... text is the most fragile thing in any frame... a small fabric tag will garble four different ways across a campaign while a bold tube label reads clean in every clip</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7OUboAAtTfK.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>the sheets keep everyone the same from clip to clip... the laws below keep the scene from breaking around them</p>
+<h3>the generation laws</h3>
+<p>everything in this section came out of a failed render first, which is why it&#39;s worth something</p>
+<p>the model can hold anything and change nothing</p>
+<p>it holds a tube flawlessly for fifteen seconds... ask it to pick the tube up and you get a duplicate tube, a wrong-side hand, a sixth finger, or the object teleporting between frames</p>
+<p>it cannot fasten a button, tie a lace, uncap a bottle, or push a foot into a shoe... push it and you get a sleeve that dresses itself, a knot that ties itself between frames, a cap that never comes off, or a third disembodied foot</p>
+<p>and it cannot show a transformation either: a cream swatch being rubbed in either sits frozen like a sticker or vanishes between two frames</p>
+<p>the law that survives all of it: every state change happens across a cut</p>
+<p>shot one, the swatch sits on her hand... cut... shot two, half blended... cut... shot three, clean skin</p>
+<p>each clip is one held state, no clip contains the transition, and the ad still shows the full demo, because the viewer&#39;s brain supplies the change the way it has in every edited film since editing existed</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7aEbgAArxhB.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7mIbsAAByi-.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>the supporting laws, each from a real failure:</p>
+<ul>
+<li><p>objects start in hand: never script a grasp, the reach-and-lift is where anatomy breaks</p>
+</li>
+<li><p>count objects scene-wide: &quot;one tube&quot; isn&#39;t enough, the system will happily stage a second branded tube on a background shelf... write &quot;exactly one tube in the entire scene, no duplicate on any surface, no reflection copies&quot;</p>
+</li>
+<li><p>close the wardrobe: whatever you leave unstated gets invented and locked... leave it open and the system adds a silver ring nobody asked for, so the lock reads &quot;small gold studs, no other jewellery of any kind, no rings, no watch&quot;</p>
+</li>
+<li><p>one action per clip: dense ordered action lists break everything, text first... one scene, one continuous action, one emotion</p>
+</li>
+<li><p>the viewer is the camera: name the filming device and the model renders a phone into the shot... describe the framing instead</p>
+</li>
+<li><p>faces anchor, products drift: identity holds across clips with a good sheet, product details morph between them... repeat the product description verbatim in every prompt like you repeat the character line</p>
+</li>
+</ul>
+<p>one last layer sits under all of these: the technical register</p>
+<p>end every clip prompt with a camera-and-sound block: &quot;iPhone front-facing 23mm equivalent, gentle handheld drift, built-in mic, no music&quot;... that block is the difference between footage that reads like a propped phone and footage that reads like a produced video, and it&#39;s the layer almost everyone forgets to write</p>
+<p>with the look and the laws handled, a clip comes down to a hundred words of direction</p>
+<h3>how i prompt Seedance, clip by clip</h3>
+<p>Seedance is the video engine i run every clip through, because it takes image references for identity, an audio reference for the voice, and generates the speech natively in the same pass</p>
+<p>the clip prompt is a fixed skeleton, under 120 words... here&#39;s the shape, filled in for a bra ad:</p>
+<blockquote>
+<p>a realistic, authentic UGC ad, handheld front-camera selfie video, 9:16. keep the character consistent with the reference images. her voice matches the reference audio exactly</p>
+</blockquote>
+<blockquote>
+<p>standing in front of her open closet with a mirror, holding the blush-pink bra in one hand. delivery: fed up, venting to a friend. she says exactly: &quot;they all do the same trade. great shape for the first hour, and by six pm the wires are digging and you&#39;re counting minutes till home&quot;</p>
+</blockquote>
+<blockquote>
+<p>the bra stays in her hand as an object the whole clip, never worn. she is fully dressed in her grey ribbed tank top. no on-screen text or captions</p>
+</blockquote>
+<p>the skeleton is always the same five parts: one register line, one scene line, one delivery word, the exact quote, the hard rules... the reference images carry the look, so a long prompt only fights them</p>
+<p>the details inside that skeleton decide whether the clip feels alive:</p>
+<ul>
+<li><p>&quot;she says exactly:&quot; with the line in quotes... the model speaks it word for word with lip sync, so the script you wrote is the script you hear</p>
+</li>
+<li><p>one delivery word, not an adjective stack... &quot;delivery: fed up&quot; produces a performance, &quot;natural authentic relatable energy&quot; produces nothing</p>
+</li>
+<li><p>give the eyes a target... eyes that hold the lens for eight seconds read dead, so write the glance in: &quot;around second 8 she pauses, glances down at her hand, gives a small half-laugh, then looks back to camera&quot;... a look away and back is the single cheapest realism upgrade i know</p>
+</li>
+<li><p>write the micro-behaviors, never the mood... a pre-speech breath, a half-smile that settles, fingers adjusting grip... small involuntary movement is what reads human, and you get it by naming it, never by asking for &quot;realistic&quot;</p>
+</li>
+<li><p>one physics cue per clip... necklaces swaying with the motion, strands moving as she turns, and the frame stops feeling still</p>
+</li>
+<li><p>whole seconds only, 4 to 9, and i live at 5 to 8... the model paces the line to the duration, so the word count and the seconds have to agree</p>
+</li>
+<li><p>&quot;holds the final pose to the last frame&quot; on the closing clip... it gives the stitch a clean out-point instead of a mid-gesture chop</p>
+</li>
+<li><p>lived-in sets... &quot;slightly cluttered counter, everyday products in the background, not staged&quot;... tidy rooms read like renders, mess reads like a tuesday</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx7w3aAAAXxyy.png?format=jpg&amp;name=large" alt=""></p>
+<p>for voices: native audio with the anchor flow gives you one consistent voice across every clip for nothing extra... if you want to design the voice instead, generate the hook line in ElevenLabs first and that file becomes the anchor, same flow, one extra step</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx79DbQAAeRn2.png?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362274924150784/img/6fc3IGCmUSiVAKzN.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>one clip prompted well is a sample... the run below turns it into an ad</p>
+<h3>the factory run: hook first, then everything in parallel</h3>
+<p>this is where loop engineering earns its name... a clip is never one generation, it&#39;s a loop: generate, watch, change one variable, regenerate, until the clip earns its place, and the factory is that loop nested inside a bigger one that walks the whole shot list while you do something else</p>
+<p>and the pipeline itself is a graph, not a line... the character sheet feeds every clip, the hook&#39;s audio feeds every later clip, the vault feeds every script, so draw your system as nodes and edges and you know exactly what one re-roll invalidates and what survives it... that&#39;s graph engineering doing the quiet work under the factory</p>
+<p>here is the wiring for one 30 second ad:</p>
+<ol>
+<li><p>render the HOOK clip alone, before anything else</p>
+</li>
+<li><p>watch it and judge the face and the voice... if either feels off, re-roll now, because everything else inherits this clip, and a bad identity caught here costs one clip instead of the whole batch</p>
+</li>
+<li><p>extract the approved hook&#39;s audio and attach it as the audio reference on every remaining clip, so one voice carries the ad... if you&#39;d rather design the voice first, generate the line with ElevenLabs and use that file as the anchor from clip one instead</p>
+</li>
+<li><p>fire the remaining clips in parallel, every one carrying the same character sheet, the same product still, the same voice anchor</p>
+</li>
+<li><p>give every beat a different room or framing... adjacent clips in one location read as a broken jump, a scene change per beat reads as the native multi-location UGC style</p>
+</li>
+<li><p>respect the concurrency cap: the video backend runs a few jobs at once and rejects the rest, so the factory submits when a slot frees, which is correct... the cap is what makes an unattended run predictable</p>
+</li>
+</ol>
+<p>Claude Code drives every generation and stitches the result with ffmpeg, the free command line video tool it already knows how to use: concatenate the clips in order, normalize the loudness, done... the edit is one command you can rerun in seconds</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx9vHaoAAmPDk.png?format=jpg&amp;name=large" alt=""></p>
+<p>and if you read this list and want none of the driving, this is the loop supercomputer runs for you on the platform: same research, same anchors, same refine cycle, hands off</p>
+<p>either way the render is now holding up its end... whether the ad sells was decided back in the vault, which is the thesis of this whole piece working in both directions</p>
+<h3>assembly and the gate</h3>
+<p>before your eye judges anything, a machine check catches what eyes skip... i call mine the frame check</p>
+<p>my check: pull sixteen evenly spaced frames from the finished ad and hand them to a vision model with a fixed checklist... limbs and finger counts, object permanence, label text read frame by frame, background continuity, filming device leaks</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCx98AbAAA_xI4.png?format=jpg&amp;name=large" alt=""></p>
+<p>a check like this catches what full-speed watching misses: a prop merged into the product, a background that changes mid-take, a label that reads fine at speed but garbles on every third frame</p>
+<p>two rules for reading its verdicts:</p>
+<ul>
+<li><p>the frame check is cut-blind... it flags every intentional cut as a continuity break, because it judges neighboring frames, so read its report with your shot list open and dismiss the flags that are your own edits</p>
+</li>
+<li><p>the frame check measures broken, never good... the clips it scores worst are sometimes the best ads, because clean takes are often clean because the action got stripped out of them... the machine protects you from defects, your eye is still the only judge of whether it sells</p>
+</li>
+</ul>
+<p>one more thing before you publish anywhere: platforms require AI-generated ads to carry their AI label, TikTok rejects significantly generated ad media without it... disclosure is a checkbox in the upload flow... tick it and move on</p>
+<h3>the playbook</h3>
+<ol>
+<li><p>mine winners into the vault: link, transcript, hook family, beat map, CTA</p>
+</li>
+<li><p>write from complaints: named enemy hook, one message, 3.5 words per second, end on the CTA</p>
+</li>
+<li><p>build the sheets: headshot, fullbody from it, product still with a big label</p>
+</li>
+<li><p>render the hook alone, approve it, anchor the rest with its audio</p>
+</li>
+<li><p>one held state per clip... every change across a cut</p>
+</li>
+<li><p>parallel render, ffmpeg stitch, the frame check, your eye ships it</p>
+</li>
+</ol>
+<p>the first full run fits in an evening, and most of that is render wait</p>
+<h3>what the factory is actually for</h3>
+<p>nothing in this pipeline knows what product it&#39;s selling... the same loop covers skincare, supplements, grooming, apparel, jewelry, and even claymation or podcast formats, because the factory is the asset and each ad is just a run</p>
+<p><a href="https://x.com/EXM7777/status/2085362363214201033" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2085362308759560193/img/YL-BRD--XoPIYaIQ.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPCyAYyacAAsNQ5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>and if you don&#39;t have time for any of this... if you just want good ads out of the batch without spending hours on research and tweaking, upload your product into Higgsfield Supercomputer and it does the whole thing for you: the research, the script, the images, the clips, the montage, refined until it&#39;s coherent</p>
+<p>the models in this piece are available to everyone reading it</p>
+<p>the vault is the part you build by hand, one winning ad at a time</p>
+<p>customer language in, ads out</p>
+</article>
+</div><script>
+const T={vi:"Cách xây một nhà máy UGC bằng AI trong Claude Code:",en:"How to build an AI UGC factory in Claude Code:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

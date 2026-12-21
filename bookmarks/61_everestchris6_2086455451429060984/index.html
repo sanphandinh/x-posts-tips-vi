@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kiếm tiền với AI agent trên reddit (hướng dẫn đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Hướng dẫn đầy đủ cách kiếm tiền trên Reddit bằng AI agent, dựa trên kinh nghiệm kiếm khoảng 1.000 USD/ngày chỉ bằng đăng bài và trả lời DM. Nguyên tắc cốt lõi là đọc subreddit để tìm vấn đề lặp đi lặp">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/61_everestchris6_2086455451429060984/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">kiếm tiền với AI agent trên reddit (hướng dẫn đầy đủ)</h1>
+<p class="meta">Chris (@everestchris6) · 2026-08-09 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/everestchris6/status/2086455451429060984" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSTkMqbgAAgU3M.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>tôi từng kiếm khoảng $1,000/ngày trên reddit chỉ bằng cách đăng bài và trả lời tin nhắn riêng (DM).</p>
+<p>đây là toàn bộ cách làm:</p>
+<p>đến cuối bài này, bạn sẽ biết cách tìm một vấn đề mà mọi người đã sẵn sàng trả tiền để giải quyết, cách xây dựng thứ giải quyết vấn đề đó, và cách tiếp cận những người đó miễn phí. tôi cũng sẽ chỉ cho bạn cách thiết lập một agent chạy khoảng 95% quy trình này cho bạn.</p>
+<p>trước hết, vì sao lại là reddit:</p>
+<p>có một cộng đồng cho mọi vấn đề mà một người có thể gặp phải. bất kể bạn đang nghĩ đến việc bán thứ gì, đều có những người có đúng vấn đề đó đã tập trung ở một nơi và nói về nó mỗi ngày. bạn không cần phải tìm họ hay xây dựng một lượng khán giả trước.</p>
+<p>các bài đăng cũng xếp hạng trên google. reddit nằm gần đầu kết quả tìm kiếm cho gần như mọi câu hỏi mọi người gõ vào, nên một bài bạn viết một lần vẫn tiếp tục được những người thậm chí không bao giờ mở reddit tìm thấy.</p>
+<p>mỗi cộng đồng trong số này là một danh sách liên tục những thứ mọi người muốn mà không tìm thấy, nằm công khai ở đó. vậy nên bạn không phải đoán một sản phẩm rồi sau đó đi săn người mua. bạn đọc những gì họ đã đang yêu cầu, rồi bán lại cho họ ngay tại cùng một nơi.</p>
+<p>đó là điều tôi đã làm với saas của mình, một công cụ tự bán website cho các doanh nghiệp địa phương. reddit là kênh marketing duy nhất mà nó từng có và nó kiếm khoảng $1,000 một ngày gần như ngay từ bài đăng đầu tiên. bài đăng giải thích phương pháp google sheet đạt 1.1 triệu lượt xem và 1.4k upvote. một bài khác về một file PDF giá $9 đạt 1.2 triệu. trước đó tôi bán một hướng dẫn PDF về một vấn đề sức khỏe mà chính tôi từng trải qua. số tiền nhỏ hơn, nhưng tôi đã ngừng đăng bài về nó gần hai năm trước và mọi người vẫn nhắn tin cho tôi về nó mỗi tuần.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPRgQA1bMAMiOg_.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>vậy đây là toàn bộ mọi thứ theo thứ tự, bắt đầu với việc nên bán gì.</p>
+<p>hầu hết mọi người làm ngược, họ xây dựng thứ gì đó trước rồi đi tìm người để bán cho họ.</p>
+<p>hãy làm theo chiều ngược lại. hãy đi đọc subreddit trước khi bạn tạo bất cứ thứ gì.</p>
+<p>cùng những câu hỏi đó xuất hiện lặp đi lặp lại trong mọi cộng đồng. mọi người hỏi cách xử lý một việc gì đó, hỏi liệu có công cụ nào cho một công việc cụ thể không, hỏi điều gì đã hiệu quả với người khác. bạn sẽ thấy mô hình đó sau vài giờ lướt. những câu hỏi lặp lại đó là một danh sách những thứ mọi người muốn mà không tìm thấy, và danh sách đó có giá trị hơn bất kỳ ý tưởng nào bạn tự nghĩ ra.</p>
+<p>kiến thức của chính bạn quan trọng ở đây, nhưng chỉ vì nó cho phép bạn trả lời một trong những câu hỏi đó một cách đàng hoàng.</p>
+<p>đây là một prompt giúp khơi ra điều đó từ bạn</p>
+<p>phần khó không phải là bạn không biết gì đáng để bán. mà là bất cứ điều gì bạn biết đã ngừng cảm thấy giống như kiến thức từ lâu rồi.</p>
+<p>dán cái này vào claude/chatgpt và trả lời nó một cách trung thực. nó sẽ hỏi bạn một số điều, rồi cho bạn biết thực sự có gì trong đó.</p>
+<p>&quot;bạn đang giúp tôi tìm thứ gì đó tôi có thể bán dựa trên những gì tôi đã biết. hãy hỏi tôi từng câu một và chờ câu trả lời của tôi trước khi chuyển sang câu tiếp theo. đừng tóm tắt hay động viên tôi giữa các câu hỏi.</p>
+<p>hỏi tôi những câu này theo thứ tự, và hỏi thêm về bất cứ điều gì mơ hồ hoặc chung chung:</p>
+<ol>
+<li><p>mọi người tìm đến bạn để nhờ giúp đỡ việc gì, ngay cả những việc nhỏ?</p>
+</li>
+<li><p>bạn đã phải tự tìm ra điều gì vì không ai chịu giải thích nó cho đàng hoàng?</p>
+</li>
+<li><p>điều gì bây giờ bạn làm mất mười phút mà trước đây từng mất hàng tuần?</p>
+</li>
+<li><p>bạn đã thấy mọi người lãng phí tiền ở đâu khi làm một việc gì đó sai cách?</p>
+</li>
+<li><p>bạn biết điều gì mà người khác sẽ mất một năm để học từ đầu?</p>
+</li>
+</ol>
+<p>khi tôi đã trả lời cả năm câu, hãy làm điều này:</p>
+<p>rút ra mọi mảnh kiến thức cụ thể tôi đã cho bạn và vứt bỏ bất cứ điều gì chung chung.</p>
+<p>với mỗi mảnh, hãy cho tôi biết chính xác ai đang có vấn đề đó ngay lúc này, và người đó sẽ gõ gì vào google lúc 2 giờ sáng khi nó đang làm phiền họ.</p>
+<p>nêu tên các subreddit nơi những người đó ở.</p>
+<p>rồi cho tôi biết những cái nào trong số này đáng theo đuổi và những cái nào không, và hãy thẳng thắn về điều đó. nếu một cái không có lượng khán giả nào trả tiền cho bất cứ thứ gì, hãy nói vậy và cho tôi biết vì sao thay vì ép nó thành một sản phẩm.</p>
+<p>với những cái còn lại, hãy cho tôi một chuỗi tìm kiếm theo dạng site:reddit.com/r/[subreddit] &quot;how do i&quot; và bảo tôi đi đọc kết quả của ba tháng gần nhất trước khi tin bất cứ điều gì trong này.</p>
+<p>đừng cho tôi một tên doanh nghiệp, một kế hoạch, hay một landing page. dừng lại ở ý tưởng và bước kiểm chứng.&quot;</p>
+<p>chỉ dẫn cuối cùng khá quan trọng vì nó được cho là dừng lại ở một ý tưởng mà sau đó bạn tự đi kiểm chứng, bởi vì một ý tưởng xuất hiện từ một cửa sổ chat và chưa bao giờ được kiểm chứng với người thật thì về cơ bản chẳng có giá trị gì</p>
+<p>phiên bản nhanh là các toán tử tìm kiếm của google, vì chức năng tìm kiếm của chính reddit rất tệ. tìm kiếm site:reddit.com/r/subredditname &quot;how do i&quot; và bạn sẽ nhận được mọi thread bắt đầu theo cách đó. thay cụm từ đó bằng bất cứ điều gì mọi người nói khi họ bị kẹt. &quot;is there a tool that&quot;, &quot;does anyone know how to&quot;, &quot;i wish there was&quot;. rồi mở menu công cụ của google và lọc theo ba tháng qua,</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSGvD0a8AAaPD6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>điều đó cho bạn cảm nhận về nó, còn với phiên bản thực sự bạn muốn dữ liệu thật.</p>
+<p>kết nối apify MCP với claude. nó ở mcp.apify.com và sau đó nói cho claude biết bạn cần gì bằng tiếng Anh đơn giản. kiểu như: using the apify MCP, find me a good reddit scraper, i need every post and comment from r/whatever for the last three months. nó sẽ đi tìm actor phù hợp, chạy nó, và đưa lại dữ liệu cho bạn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSHsu7aoAAq_u9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>rồi bạn hướng nó vào đống dữ liệu đó. đưa cho nó thứ gì đó như thế này:</p>
+<p>&quot;đây là ba tháng bài đăng và bình luận từ r/[subreddit]. đọc tất cả và cho tôi biết:</p>
+<p>những vấn đề xuất hiện lặp đi lặp lại, xếp hạng theo tần suất mọi người nêu ra và mức độ khó chịu họ thể hiện khi nêu ra.</p>
+<p>với mỗi vấn đề, trích dẫn cho tôi hai hoặc ba dòng thật từ dữ liệu để tôi có thể thấy những người này thực sự mô tả nó như thế nào.</p>
+<p>những vấn đề nào trong số này mọi người đã đang cố trả tiền cho ai đó để giải quyết, và họ hiện đang dùng gì thay thế.</p>
+<p>rồi cho tôi biết tôi nên xây dựng cho vấn đề duy nhất nào, và sản phẩm nên là gì. một hướng dẫn PDF hoặc một bản tin trả phí, không phức tạp hơn thế. nếu không có vấn đề nào trong số này đáng để xây dựng, hãy nói vậy thay vì ép buộc một vấn đề.&quot;</p>
+<p>vậy toàn bộ nghiên cứu được xây dựng từ những gì mọi người đã viết công khai trong ba tháng qua.</p>
+<p>bán cho những người cần nó ngay bây giờ</p>
+<p>một điều tôi nhận thấy ở cả hai sản phẩm. nó hiệu quả hơn nhiều khi những người bạn bán cho muốn vấn đề biến mất ngay hôm nay.</p>
+<p>ai đó đang đối phó với một vấn đề sức khỏe ảnh hưởng đến tuần của họ đang tìm kiếm một câu trả lời ngay lúc này. một chủ doanh nghiệp đang mất khách hàng vì website của anh ta bị hỏng đang tìm kiếm ngay lúc này. hãy so sánh điều đó với ai đó đang mơ hồ tự hỏi liệu họ có nên học một kỹ năng vào một lúc nào đó không, người sẽ đọc bài của bạn, đồng ý với nó, và không làm gì cả.</p>
+<p>vậy khi bạn xem qua những subreddit đó, hãy chú ý đến cách các câu hỏi được viết. sự khẩn cấp thể hiện trong cách diễn đạt.</p>
+<p>tôi cũng sẽ nói nửa còn lại của điều này, vì nó quan trọng. những người ở trạng thái đó rất dễ bị lợi dụng và bạn không nên làm vậy. chỉ bán vào một vấn đề bạn thực sự hiểu và có thể thực sự giúp đỡ. nếu không thể, bạn sẽ bị phát hiện nhanh chóng trong một cộng đồng như vậy.</p>
+<p>xây dựng thứ đó:</p>
+<p>sản phẩm của bạn là một hướng dẫn PDF hoặc một bản tin trả phí. đừng xây dựng phần mềm cho sản phẩm đầu tiên của bạn. bạn đã có nghiên cứu từ bước trên, vậy hãy bảo claude viết hướng dẫn từ đó, sử dụng ngôn ngữ thực tế mọi người đã dùng trong những thread đó thay vì những từ bạn sẽ chọn. đó là điều khiến nó đọc như được viết cho họ.</p>
+<p>một bản tin đáng cân nhắc hơn một file PDF bán một lần nếu lượng khán giả ở phía nhỏ hơn, vì ít người mua hơn có nghĩa là bạn cần mỗi người có giá trị hơn một lần bán duy nhất. tôi tính $9 một tháng cho bản tin của mình, mức đủ thấp để ai đó đang tích cực đối phó với vấn đề không dừng lại suy nghĩ về nó.</p>
+<p>rồi bạn cần một nơi nào đó để gửi mọi người đến. phần đó tôi làm trong cursor với tiện ích mở rộng claude code, tôi có một file skill với stack và các component đã có sẵn trong đó, vậy bạn đính kèm nó, cho nó biết trang đó dùng để làm gì, và nó xây dựng landing page. bạn có thể tìm thấy file skill ở đây: <a href="https://t.me/+pbCBBtUEtu1lZDA1" target="_blank" rel="noopener">https://t.me/+pbCBBtUEtu1lZDA1</a></p>
+<p>mọi thứ khác trong bài viết này chạy trong claude trên web hoặc ứng dụng desktop. landing page là phần duy nhất cần cursor.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSG3bOa8AA_qeg.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>sau đó bạn có một sản phẩm và một nơi để mua nó, và điều duy nhất còn lại là đưa mọi người đến đó.</p>
+<p>reddit thực sự hoạt động như thế nào</p>
+<p>giờ là cơ chế, vì đây là nơi bài đăng đầu tiên của hầu hết mọi người chết</p>
+<p>người theo dõi gần như không có tác dụng gì trên reddit. hệ thống theo dõi tồn tại nhưng hầu như không ai thấy bài của bạn vì họ theo dõi bạn. tôi có 0 người theo dõi khi bắt đầu và tài khoản chỉ tích lũy được 174 người theo dõi qua các bài đăng đạt hàng triệu lượt xem. nó không tạo ra khác biệt gì cho bất cứ điều gì.</p>
+<p>điều quan trọng là karma. karma là điểm bạn tích lũy khi bài đăng và bình luận của bạn được upvote, và hầu hết các subreddit đáng đăng bài đều đặt mức tối thiểu trước khi họ cho phép bạn đăng bài.</p>
+<p>hai chi tiết mọi người bỏ lỡ. nhiều subreddit kiểm tra karma bình luận cụ thể, không phải tổng của bạn, vậy nên một tài khoản được nâng đỡ bởi một bài đăng phổ biến vẫn sẽ không đủ điều kiện. và nhiều subreddit trong số đó cũng yêu cầu tài khoản phải có một độ tuổi nhất định, điều mà không lượng karma nào sửa được.</p>
+<p>nếu bạn không đáp ứng được, automod sẽ xóa bài của bạn trong vài giây. bạn nhận được một tin nhắn giải thích bạn đã thiếu điều gì và không một con người nào đã thấy những gì bạn viết.</p>
+<p>để tham khảo, tài khoản tôi đã dùng có khoảng 6,800 karma và đã năm tuổi. đó không phải là một con số lớn. nó chỉ vừa đủ để trông thật.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPRiUJLakAA4OBk.png?format=jpg&amp;name=large" alt=""></p>
+<p>tài khoản lâu năm, và chúng thực sự là gì:</p>
+<p>vậy mọi người đi tìm mua một tài khoản đã đáp ứng những yêu cầu đó.</p>
+<p>một tài khoản cũ và một tài khoản có karma là hai sản phẩm khác nhau. thứ thường được bán là thứ gì đó được đăng ký trong quá khứ, được sử dụng trong vài tuần, rồi bị bỏ mặc. nó thực sự cũ và nó vẫn vô dụng, vì bạn đăng bài từ nó và automod xóa nó giống như nó sẽ xóa một tài khoản hoàn toàn mới.</p>
+<p>đó là điều không ai nói cho bạn biết. tuổi đời đơn thuần giúp bạn vượt qua gần như không gì cả.</p>
+<p>nếu bạn vẫn mua, hãy kiểm tra bốn điều. tài khoản bao nhiêu tuổi, có bao nhiêu karma trên đó, liệu karma đó đến từ bình luận hay từ bài đăng, và liệu tài khoản đã xong đời chưa.</p>
+<p>xong đời có nghĩa là bị shadowban, hoặc trước đây đã được người sở hữu nó dùng để spam. shadowban là loại khó chịu vì mọi thứ trông bình thường từ bên trong tài khoản. bài đăng của bạn xuất hiện trên hồ sơ của chính bạn và không ai khác có thể thấy nó. bạn sẽ cho rằng bài đăng đã thất bại trong khi nó chưa bao giờ hiển thị với bất kỳ ai. mở hồ sơ trong một cửa sổ riêng tư khi đã đăng xuất, và nếu các bài đăng ở đó thì bạn ổn, còn nếu trang trống thì tài khoản đã chết. làm điều đó trước khi bạn trả tiền cho bất kỳ ai.</p>
+<p>những tài khoản rẻ nhất được chào bán gần như luôn đã cày karma bằng cách đăng lại nội dung cũ, điều mà reddit giỏi phát hiện, và những tài khoản đó bị gắn cờ nhanh chóng. trả nhiều tiền hơn cũng không sửa được vấn đề cơ bản, vì bạn vẫn đang trả tiền cho tuổi đời trong khi thứ bạn cần là karma.</p>
+<p>nuôi tài khoản của chính bạn:</p>
+<p>đây là điều tôi thực sự sẽ bảo bạn làm. lấy một tài khoản cũ, hoặc mua một tài khoản chỉ vì tuổi đời, và tự đặt karma lên đó.</p>
+<p>trong hai tuần đầu tiên bạn không đăng bất cứ thứ gì. bạn bình luận. khoảng mười lăm bình luận một ngày trong các subreddit lớn, chung chung, trả lời những điều bạn thực sự có câu trả lời. nó không cần suy nghĩ và nó vượt qua gần như mọi yêu cầu karma bạn sẽ gặp.</p>
+<p>nó cũng làm một điều khác. nó để lại cho tài khoản một lịch sử đọc như một con người, điều quan trọng khi một moderator xem hồ sơ của bạn sau khi bạn đăng bài.</p>
+<p>tài khoản tôi đã dùng là một tài khoản của chính tôi từ nhiều năm trước. cuộn xuống đủ xa trên đó và có tôi đang hỏi các câu hỏi về sức khỏe vào năm 2021, không điều gì trong số đó liên quan đến bất cứ thứ gì tôi bán sau này. đó là diện mạo của một tài khoản thật.</p>
+<p>hãy rõ ràng về các quy tắc</p>
+<p>thỏa thuận người dùng của reddit không cho phép bán hoặc chuyển nhượng tài khoản, vậy nên việc mua một tài khoản vi phạm nó đối với cả hai người liên quan. vận hành nhiều tài khoản để đẩy cùng một sản phẩm cũng đi ngược lại cách hầu hết các subreddit này được dự định hoạt động.</p>
+<p>điều đó có nghĩa là trong thực tế, một lệnh cấm không phải là xui xẻo, nó là kết quả cuối cùng.</p>
+<p>tài khoản đó hiện đã bị cấm vĩnh viễn, nó năm tuổi, 6,800 karma, hàng triệu lượt xem qua những bài đăng đó. tôi biết nó sẽ đến và nó vẫn đến. vậy hãy coi mọi tài khoản là tạm thời và giữ một tài khoản khác đang xây dựng karma ở hậu trường.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPRjWMPasAAK_5z.png?format=jpg&amp;name=large" alt=""></p>
+<p>điều gì khiến bạn bị cấm khi bạn cố tự động hóa</p>
+<p>tôi đã bỏ tiền thật để kiểm chứng điều này để bạn không cần phải làm vậy.</p>
+<p>tôi đã thử vpn, private proxy rồi mọi kết hợp của những thứ đó mà tôi có thể nghĩ ra.</p>
+<p>mọi phiên bản đều kết thúc theo cùng một cách, với các tài khoản bị cấm, thường trong vòng vài ngày kể từ bài đăng tự động đầu tiên.</p>
+<p>địa chỉ ip của bạn là thứ ít nhất trong những gì họ đang xem xét. reddit đọc dấu vân tay trình duyệt, thời điểm các hành động của bạn, những gì tài khoản làm ở cả hai phía của việc đăng bài, và bao nhiêu tài khoản đã từng chạm vào cùng một thiết lập. tôi cứ tin rằng mình chỉ cách một cấu hình nữa là nó sẽ hoạt động và tôi chưa bao giờ đạt được điều đó.</p>
+<p>những gì bạn thực sự có thể tự động hóa:</p>
+<p>gần như mọi thứ khác, mặc dù vậy. nghiên cứu tự chạy. scraper và bản tóm tắt hàng tuần về những gì mọi người đang yêu cầu không cần bạn chút nào một khi chúng đã được thiết lập.</p>
+<p>việc viết phần lớn được tự động hóa. tôi đưa cho claude chủ đề và góc nhìn của tôi và để nó soạn thảo bài đăng, rồi tôi viết lại bằng lời của chính mình. văn phong AI giờ đã rõ ràng với mọi người và độc giả reddit đặc biệt giỏi phát hiện nó.</p>
+<p>phiên bản tốt hơn là khiến nó đọc subreddit trước khi nó viết một từ nào. bạn đã có ba tháng bài đăng đã scrape từ bước nghiên cứu, vậy hãy bảo claude xem những bài thực sự hiệu quả, tìm ra cách những người đó viết và định dạng nào tồn tại được ở đó, và biến điều đó thành một file skill để viết bài bằng giọng của cộng đồng đó. nó tự động lưu skill và mọi bản nháp sau đó đều ra đúng hình dạng thay vì giọng chung chung mà nó mặc định dùng.</p>
+<p>mỗi subreddit có giọng điệu riêng, đây là sự khác biệt giữa một bài đăng chạm được đến mọi người và một bài nhận được bốn bình luận nói rằng nó nghe giống AI.</p>
+<p>rồi bạn bàn giao chính việc đăng bài. việc này đơn giản để thuê trên upwork hoặc onlinejobs.ph, theo giờ hoặc trả tiền theo bài đăng. những gì họ cần là một tài liệu với thông tin đăng nhập tài khoản, một lịch trình tài khoản nào đăng ở đâu vào ngày nào, các bản nháp, và một trang câu trả lời cho những câu hỏi mọi người hỏi nhiều nhất. giữ email khôi phục trên một địa chỉ chỉ bạn kiểm soát và không bao giờ bàn giao mật khẩu đó.</p>
+<p>hãy làm thủ công trong vài tuần đầu tiên để bạn biết một bài đăng tốt trông như thế nào trong cộng đồng đó. một khi bạn biết, bạn có thể đặt các phần lặp lại lên một agent. tôi dùng hermes cho việc này vì nó chạy theo lịch trình tự thân và kết nối với các api, vậy nên nó có thể tiếp cận apify v.v. chỉ dẫn đại khái là: scrape những subreddit này mỗi tuần, xem điều gì đang hiệu quả, và có hai bài đăng đã viết sẵn chờ tôi mỗi ngày. rồi nó ping bạn khi chúng sẵn sàng và bạn đọc chúng, sửa bất cứ điều gì nghe không ổn, và tự đăng chúng.</p>
+<p>vậy hình dạng của nó là một agent tìm ra những gì mọi người muốn và viết các bài đăng, và bạn dành khoảng hai mươi phút một ngày để kiểm tra và gửi bài.</p>
+<p>các DM vẫn thủ công và tôi không nghĩ điều đó sẽ sớm thay đổi. đó là cùng một vấn đề phát hiện như việc đăng bài, và nó cũng là phần nơi tiền thực sự xảy ra, vậy nên đó là điều cuối cùng bạn muốn một bot làm tệ.</p>
+<p>những gì đi vào bài đăng</p>
+<p>hãy cho đi toàn bộ phương pháp. không phải một phiên bản đã loại bỏ phần hữu ích. phiên bản thật.</p>
+<p>với unloopa tôi sẽ viết ra cách tìm doanh nghiệp trên google maps, cách xây dựng cho họ một trang web bằng các công cụ miễn phí, cách kết nối trang web đó với một google sheet để chủ sở hữu có thể tự chỉnh sửa nó, và email chính xác để gửi. bất kỳ ai cũng có thể đọc bài đăng đó và đi vận hành toàn bộ mọi thứ mà không bao giờ nói chuyện với tôi.</p>
+<p>bản năng của bạn nói rằng điều đó phá hủy doanh số của bạn. nó làm điều ngược lại. cắt bỏ phần hữu ích là điều khiến một bài đăng cảm thấy giống một quảng cáo, và không ai đọc hay chia sẻ một quảng cáo. trao đi tất cả là điều duy nhất thuyết phục một người lạ rằng bạn biết chủ đề này.</p>
+<p>bán thông tin cũng không thay đổi điều này. sản phẩm của tôi là một file PDF và tôi vẫn trả lời mọi thứ miễn phí. không ai trả tiền cho một bí mật tôi đã giữ lại. họ trả tiền để có tất cả ở một nơi thay vì lắp ráp lại chúng</p>
+<p>tìm chi tiết duy nhất khiến mọi người dừng lại</p>
+<p>viết nó sao cho nó không đọc giống một quảng cáo</p>
+<p>bài đăng phải đọc giống sự giúp đỡ. khoảnh khắc nó nghe giống marketing, reddit xóa nó và các bình luận sẽ tấn công bạn.</p>
+<p>không có link trong bài đăng/bình luận là có chủ ý. reddit và các moderator sẽ giết một bài đăng có link trong đó, và một link biến toàn bộ mọi thứ thành một quảng cáo trong đầu người đọc nên không điều gì khác bạn viết chạm được đến họ. việc khiến mọi người nhắn tin cho bạn cũng lọc ra mọi người không nghiêm túc.</p>
+<p>trên các bài đăng về sức khỏe tôi sẽ kết thúc bằng một dòng nói rằng tôi đã viết xuống mọi thứ đã giúp tôi và tôi có thể gửi nó nếu ai đó muốn.</p>
+<p>khi nào đăng bài:</p>
+<p>đăng bài khi mọi người của bạn đang thức. với khán giả US điều đó có nghĩa là buổi sáng của họ, và nếu một bài đăng không đi đến đâu, hãy thử lại cùng bài đó vào buổi tối của họ khoảng 6pm hoặc 7pm.</p>
+<p>nhưng đừng chỉ lấy điều đó làm quy tắc. hãy ngồi và nghĩ về ngày thực tế của người bạn đang bán cho. khi nào họ cầm điện thoại, họ có thức đêm với vấn đề này không, họ có kiểm tra reddit tại nơi làm việc không. nghe có vẻ là một việc ngớ ngẩn để dành thời gian và đó là sự khác biệt giữa một bài đăng được nhìn thấy và một bài chết. thử vài lần và bạn sẽ tìm thấy khung giờ.</p>
+<p>các tin nhắn là công việc kinh doanh thực sự</p>
+<p>không doanh thu nào từng đến trực tiếp từ một bài đăng. nó đến từ những gì xảy ra sau đó.</p>
+<p>điều tôi sẽ làm thay vào đó là đặt một dòng ở cuối nói rằng tôi sẵn lòng trả lời các câu hỏi.</p>
+<p>mọi người đọc nó và nhắn tin cho bạn, và một bài đăng hiệu quả mang lại rất nhiều tin nhắn như vậy mỗi ngày. ai đó cho bạn biết họ đang đối phó với điều gì và hỏi phải làm gì về nó. vậy bạn giúp họ một cách đàng hoàng. tôi sẽ đi sâu 5-10 tin nhắn với mọi người, đưa ra lời khuyên thật cho tình huống cụ thể của họ.</p>
+<p>những người gửi DM là những người ấm [ghi chú dịch: &quot;warm&quot; ở đây chỉ những khách hàng tiềm năng đã có hứng thú]. hãy nghĩ về những gì họ đã phải làm để đến được đó. họ đọc toàn bộ bài đăng, vào hồ sơ của bạn, mở một cuộc trò chuyện và gõ tình huống của họ cho một người lạ. không ai làm điều đó trừ khi họ thực sự muốn vấn đề biến mất.</p>
+<p>sản phẩm xuất hiện sau đó, một khi cuộc trò chuyện đã đáng giá thời gian của họ. với hướng dẫn, đó là việc đề cập tôi đã viết toàn bộ mọi thứ xuống ở một nơi.</p>
+<p>không ai trải nghiệm điều đó như một lời chào hàng, vì đến lúc đó họ đã quyết định rằng tôi biết mình đang nói về điều gì.</p>
+<p>lượng truy cập cứ tiếp tục đến vì reddit xếp hạng tốt như vậy trên google, một thread/bài đăng bạn viết một lần vẫn tiếp tục kéo mọi người đến trong nhiều năm. tôi vẫn ở trang đầu cho một số tìm kiếm xung quanh hướng dẫn cũ đó và nó mang mọi người đến mỗi ngày mà không cần tôi làm gì.</p>
+<p>tóm tắt</p>
+<p>chạy các prompt/thiết lập ở trên, rồi đi đọc nơi những người đó đã ở và kiểm tra rằng các câu hỏi thực sự cứ tiếp tục xuất hiện. xây dựng câu trả lời cho một trong số chúng. có một tài khoản với karma thật trên đó, điều này mất vài tuần bình luận. đăng toàn bộ phương pháp miễn phí mà không có link trong đó. trả lời mọi tin nhắn một cách đàng hoàng và đề cập sản phẩm ở cuối.</p>
+<p>nghiên cứu và việc viết có thể tự chạy. việc đăng bài được làm thủ công hoặc bạn mất các tài khoản.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSTkMqbgAAgU3M.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>i was making about $1,000/ day on reddit just by posting and answering dms. </p>
+<p>here&#39;s the whole playbook:</p>
+<p>by the end of this you&#39;ll know how to find a problem people already pay to solve, how to build the thing that solves it, and how to get in front of those people for free. i&#39;ll also show you how to set up an agent that runs about 95% of this process for you.</p>
+<p>first, why reddit:</p>
+<p>there&#39;s a community for every problem a person can have. whatever you&#39;re thinking of selling, there are people with that exact problem already gathered in one place and talking about it every day. you don&#39;t have to find them or build an audience first.</p>
+<p>the posts also rank on google. reddit sits near the top of search results for almost every question people type in, so a post you write once keeps getting found by people who never open reddit at all.</p>
+<p>every one of these communities is a running list of things people want and can&#39;t find, sitting there in public. so you&#39;re not guessing at a product and then hunting for buyers afterwards. you read what they&#39;re already asking for, then sell it back to them in the same place.</p>
+<p>that&#39;s what i did with my saas, a tool that sold websites to local businesses on its own. reddit was the only marketing it ever had and it was doing around $1,000 a day from basically the first post. the post explaining the google sheet method did 1.1 million views and 1.4k upvotes. another one about a $9 PDF did 1.2 million. before that i sold a PDF guide about a health thing i&#39;d dealt with myself. smaller money, but i stopped posting about it almost two years ago and people still message me about it every week.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPRgQA1bMAMiOg_.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>so here&#39;s the whole thing in order, starting with what to sell.</p>
+<p>most people do it the wrong way, they build something first and then go looking for people to sell it to.</p>
+<p>do it the other way. go and read the subreddit before you make anything.</p>
+<p>the same questions come up over and over in every community. people asking how to deal with something, asking if a tool exists for a specific job, asking what worked for anyone else. you&#39;ll see the pattern in a few hours of scrolling. those repeated questions are a list of things people want and can&#39;t find, and that list is worth more than any idea you&#39;ll come up with on your own.</p>
+<p>your own knowledge matters here, but only because it lets you answer one of those questions properly.</p>
+<p>here&#39;s a prompt that brings it out of you</p>
+<p>the hard part isn&#39;t that you know nothing worth selling. it&#39;s that whatever you know stopped feeling like knowledge a long time ago.</p>
+<p>paste this into claude/chatgpt and answer it honestly. it&#39;ll ask you things, then tell you what&#39;s actually in there.</p>
+<p>&quot;you are helping me find something i can sell based on what i already know. ask me one question at a time and wait for my answer before moving on. don&#39;t summarise or encourage me between questions.</p>
+<p>ask me these in order, and follow up on anything vague or general:</p>
+<ol>
+<li><p>what do people come to you for help with, even in small ways?</p>
+</li>
+<li><p>what did you have to work out for yourself because nobody would explain it properly?</p>
+</li>
+<li><p>what takes you ten minutes now that used to take you weeks?</p>
+</li>
+<li><p>where have you watched people waste money doing something the wrong way?</p>
+</li>
+<li><p>what do you know that would take someone else a year to learn from scratch?</p>
+</li>
+</ol>
+<p>once i&#39;ve answered all five, do this:</p>
+<p>pull out every specific piece of knowledge i gave you and throw away anything generic.</p>
+<p>for each one, tell me exactly who has that problem right now, and what that person would type into google at 2am when it&#39;s bothering them.</p>
+<p>name the subreddits where those people are.</p>
+<p>then tell me which of these are worth pursuing and which aren&#39;t, and be blunt about it. if one of them has no audience that pays for anything, say so and tell me why instead of forcing it into a product.</p>
+<p>for the ones that survive, give me a search string in the form site:reddit.com/r/[subreddit] &quot;how do i&quot; and tell me to go read the last three months of results before i believe any of this.</p>
+<p>do not give me a business name, a plan, or a landing page. stop at the idea and the check.&quot;</p>
+<p>the last instruction kinda matters because it&#39;s supposed to stop at an idea you then go and verify yourself, because an idea that came out of a chat window and never got checked against real people is basically worth nothing</p>
+<p>the quick version is google search operators, because reddit&#39;s own search is bad. search site:reddit.com/r/subredditname &quot;how do i&quot; and you&#39;ll get every thread that starts that way. swap the phrase for whatever people say when they&#39;re stuck. &quot;is there a tool that&quot;, &quot;does anyone know how to&quot;, &quot;i wish there was&quot;. then open google&#39;s tools menu and filter to the past three months, </p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSGvD0a8AAaPD6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>that gives you a feel for it,  for the real version you want the actual data.</p>
+<p>connect the apify MCP to claude. it&#39;s at mcp.apify.com and then tell claude what you need in plain english. something like: using the apify MCP, find me a good reddit scraper, i need every post and comment from r/whatever for the last three months. it&#39;ll go and find the right actor, run it, and hand you back the data.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSHsu7aoAAq_u9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>then you point it at the pile. give it something like this:</p>
+<p>&quot;here is three months of posts and comments from r/[subreddit]. read all of it and tell me:</p>
+<p>the problems that come up over and over, ranked by how often people raise them and how upset they sound when they do.</p>
+<p>for each one, quote me two or three real lines from the data so i can see how these people actually describe it.</p>
+<p>which of these problems people are already trying to pay someone to solve, and what they&#39;re currently using instead.</p>
+<p>then tell me which single one i should build for, and what the product should be. a PDF guide or a paid newsletter, nothing more complicated than that. if none of these problems is worth building for, say that instead of forcing one.&quot;</p>
+<p>so the whole research is built from what people wrote in public over the last three months.</p>
+<p>sell to people who need it now</p>
+<p>one thing i&#39;ve noticed across both products. it works far better when the people you&#39;re selling to want the problem gone today.</p>
+<p>somebody dealing with a health thing that&#39;s affecting their week is looking for an answer right now. a business owner losing customers because his website is broken is looking right now. compare that to someone idly wondering if they should learn a skill at some point, who will read your post, agree with it, and do nothing.</p>
+<p>so when you&#39;re going through those subreddits, pay attention to how the questions are written. the urgency shows up in the wording. </p>
+<p>i&#39;ll say the other half of this too, because it matters. people in that state are easy to take advantage of and you shouldn&#39;t. only sell into a problem you actually understand and can genuinely help with. if you can&#39;t, you&#39;ll get found out fast in a community like that.</p>
+<p>building the thing:</p>
+<p>your product is a PDF guide or a paid newsletter. don&#39;t build software for your first one. you already have the research from the step above, so tell claude to write the guide from it, using the actual language people used in those threads rather than the words you&#39;d choose. that&#39;s what makes it read like it was written for them.</p>
+<p>a newsletter is worth considering over a one-off PDF if the audience is on the smaller side, because fewer buyers means you need each one to be worth more than a single sale. i charged $9 a month for mine, which is low enough that someone actively dealing with the problem doesn&#39;t stop to think about it.</p>
+<p>then you need somewhere to send people. that part i do in cursor with the claude code extension, i&#39;ve got a skill file with the stack and the components already in it, so you attach that, tell it what the page is for, and it builds the lander. you can find the skill file here: <a href="https://t.me/+pbCBBtUEtu1lZDA1" target="_blank" rel="noopener">https://t.me/+pbCBBtUEtu1lZDA1</a></p>
+<p>everything else in this article runs in claude on the web or the desktop app. the landing page is the only bit that needs cursor.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPSG3bOa8AA_qeg.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>after that you have a product and somewhere to buy it, and the only thing left is getting people to it.</p>
+<p>how reddit actually works</p>
+<p>now the mechanics, because this is where most people&#39;s first post dies </p>
+<p>followers do almost nothing on reddit. the follow system exists but hardly anyone sees your post because they follow you. i had zero followers when i started and the account only ever picked up 174 of them across posts that did millions of views. it made no difference to anything.</p>
+<p>what matters is karma. karma is the points you accumulate when your posts and comments get upvoted, and most subreddits worth posting in set a minimum before they&#39;ll let you post at all.</p>
+<p>two details people miss. plenty of subreddits check comment karma specifically, not your total, so an account carried by one popular post still won&#39;t qualify. and a lot of them also require the account to be a certain age, which no amount of karma fixes.</p>
+<p>if you don&#39;t meet it, automod removes your post within seconds. you get a message explaining what you missed and not one human being has seen what you wrote.</p>
+<p>for reference, the account i used had about 6,800 karma and was five years old. that&#39;s not a big number. it&#39;s just enough to look real.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPRiUJLakAA4OBk.png?format=jpg&amp;name=large" alt=""></p>
+<p>aged accounts, and what they actually are:</p>
+<p>so people go looking to buy an account that already meets those requirements.</p>
+<p>an old account and an account with karma are two different products. what&#39;s usually being sold is something registered in the past, used for a few weeks, then left alone. it is genuinely old and it is still useless, because you post from it and automod removes it the same as it would a brand new one.</p>
+<p>that&#39;s the thing nobody tells you. age alone gets you past almost nothing.</p>
+<p>if you&#39;re buying anyway, check four things. how old the account is, how much karma is on it, whether that karma came from comments or from posts, and whether the account is already finished.</p>
+<p>finished means shadowbanned, or previously used for spam by whoever had it. shadowbans are the nasty one because everything looks normal from inside the account. your posts appear on your own profile and nobody else can see it. you&#39;ll assume the post flopped when it was never visible to anyone. open the profile in a private window while logged out, and if the posts are there you&#39;re fine, and if the page is blank the account is dead. do it before you pay anyone.</p>
+<p>the cheapest accounts on offer have almost always farmed their karma by reposting old content, which reddit is good at detecting, and those get flagged quickly. paying more doesn&#39;t fix the underlying problem either, because you&#39;re still paying for age when what you need is karma.</p>
+<p>warming up your own:</p>
+<p>this is what i&#39;d actually tell you to do. get an old account, or buy one purely for the age, and put the karma on it yourself.</p>
+<p>for the first two weeks you don&#39;t post anything. you comment. around fifteen a day in the big general subreddits, replying to things you genuinely have an answer for. it takes no thought and it clears almost every karma requirement you&#39;ll hit.</p>
+<p>it does something else too. it leaves the account with a history that reads like a person, which matters when a moderator looks at your profile after you post.</p>
+<p>the account i used was one of my own from years back. scroll far enough down it and there&#39;s me asking health questions in 2021, none of it connected to anything i was selling later. that&#39;s what a real account looks like.</p>
+<p>be clear about the rules</p>
+<p>reddit&#39;s user agreement doesn&#39;t allow selling or transferring accounts, so buying one breaks it for both people involved. running several accounts to push the same product goes against how most of these subreddits are meant to work as well.</p>
+<p>what that means in practice is that a ban isn&#39;t bad luck, it&#39;s the eventual outcome.</p>
+<p>that account is permanently banned now, it&#39;s five years old, 6,800 karma, millions of views across those posts. i knew it was coming and it still went. so treat every account as temporary and keep another one building karma in the background.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HPRjWMPasAAK_5z.png?format=jpg&amp;name=large" alt=""></p>
+<p>what gets you banned when you try to automate</p>
+<p>i put real money into test this so you don&#39;t need to.</p>
+<p>i tried vpns., private proxies then every combination of those i could think of.</p>
+<p>every version ended the same way, with the accounts banned, usually within days of the first automated post.</p>
+<p>your ip address is the least of what they&#39;re looking at. reddit reads browser fingerprints, the timing of your actions, what the account does either side of posting, and how many accounts have ever touched the same setup. i kept believing i was one configuration away from it working and i never was.</p>
+<p>what you can actually automate:</p>
+<p>almost everything else, though. the research runs on its own. the scraper and the weekly summary of what people are asking for don&#39;t need you at all once they&#39;re set up.</p>
+<p>the writing is mostly automated. i give claude the topic and my angle and let it draft the post, then i rewrite it in my own words. AI writing is obvious to people now and reddit readers are unusually good at spotting it.</p>
+<p>the better version is to make it read the subreddit before it writes a word. you already have three months of scraped posts from the research step, so tell claude to look at the ones that actually performed, work out how those people write and what format survives in there, and turn that into a skill file for writing posts in that community&#39;s voice. it saves the skill automatically and every draft after that comes out in the right shape instead of the generic voice it defaults to.</p>
+<p>every subreddit has its own tone, this is the difference between a post that lands and one that gets four comments telling you it sounds like AI.</p>
+<p>then you hand off the posting itself. this is straightforward to hire for on upwork or onlinejobs.ph, either hourly or paid per post. what they need is a doc with the account logins, a schedule of which account posts where on which day, the drafts, and a page of answers to the questions people ask most. keep the recovery email on an address only you control and never hand over that password.</p>
+<p>do it by hand for a few weeks first so you know what a good post looks like in that community. once you do, you can put the repeated parts on an agent. i use hermes for this because it runs on a schedule on its own and connects to api&#39;s , so it can reach apify etc. the instruction is roughly: scrape these subreddits every week, look at what&#39;s performing, and have two posts written and waiting for me every day. then it pings you when they&#39;re ready and you read them, fix whatever sounds off, and post them yourself.</p>
+<p>so the shape of it is an agent that finds what people want and writes the posts, and you spending like twenty minutes a day checking and submitting.</p>
+<p>the dms stay manual and i don&#39;t think that changes soon. it&#39;s the same detection problem as the posting, and it&#39;s also the part where the money actually happens, so it&#39;s the last thing you&#39;d want a bot doing badly.</p>
+<p>what goes in the post</p>
+<p>give away the entire method. not a version with the useful part removed. the real one.</p>
+<p>with unloopa i&#39;d write out how to find businesses on google maps, how to build them a site with free tools, how to connect that site to a google sheet so the owner could edit it himself, and the exact email to send. anyone could read that post and go run the whole thing without ever speaking to me.</p>
+<p>your instinct says that destroys your sales. it does the opposite. cutting out the useful part is what makes a post feel like an advert, and nobody reads or shares an advert. handing over all of it is the only thing that convinces a stranger you know the subject.</p>
+<p>selling information doesn&#39;t change this either. my product was a PDF and i still answered everything for free. nobody was paying for a secret i&#39;d withheld. they were paying to have it all in one place instead of reassembling them</p>
+<p>find the one detail that makes people stop</p>
+<p>writing it so it doesn&#39;t read like an ad</p>
+<p>the post has to read like help. the moment it sounds like marketing, reddit removes it and the comments come for you.</p>
+<p>no link in the post/comments is deliberate. reddit and the moderators will kill a post with one in it, and a link turns the whole thing into an advert in the reader&#39;s head so nothing else you wrote lands. making people message you also filters out everyone who wasn&#39;t serious.</p>
+<p>on the health posts i&#39;d end with a line saying i&#39;d written down everything that helped me and i could send it over if anyone wanted it. </p>
+<p>when to post:</p>
+<p>post while your people are awake. for a US audience that means their morning, and if a post doesn&#39;t go anywhere, try the same one again in their evening around 6pm or 7pm.</p>
+<p>but don&#39;t just take that as a rule. sit and think about the actual day of the person you&#39;re selling to. when are they on their phone, are they up at night with this problem, do they check reddit at work. it sounds like a stupid thing to spend time on and it&#39;s the difference between a post that gets seen and one that dies. test a few times and you&#39;ll find the window.</p>
+<p>the messages are the actual business</p>
+<p>no revenue ever came from a post directly. it came from what happened afterwards.</p>
+<p>what i&#39;d do instead is put a line at the end saying i&#39;m happy to answer questions.</p>
+<p>people read it and message you, and a post that does well brings a lot of those in every day. someone tells you what they&#39;re dealing with and asks what to do about it. so you help them properly. i&#39;d go 5-10 messages deep with people, giving real advice for their specific situation.</p>
+<p>the ones who dm are the warm ones. think about what they had to do to get there. they read the whole post, went to your profile, opened a chat and typed out their situation to a stranger. nobody does that unless they actually want the problem gone.</p>
+<p>the product came up later, once the conversation had already been worth their time. with the guide it was mentioning i&#39;d written the whole thing down in one place.</p>
+<p>nobody experienced that as a pitch, because by then they&#39;d already decided i knew what i was talking about.</p>
+<p>the traffic that keeps arriving because reddit ranks so well on google, a thread /post you write once keeps pulling in people for years. i&#39;m still on the first page for some of the searches around that old guide and it brings people in every day with no input from me.</p>
+<p>the summary</p>
+<p>run the prompts/ setup above, then go and read where those people already are and check that the questions really keep coming up. build the answer to one of them. get an account with real karma on it, which takes a couple of weeks of commenting. post the entire method for free with no link in it. answer every message properly and mention the product at the end.</p>
+<p>the research and the writing can run on their own. the posting is done by hand or you lose the accounts.</p>
+</article>
+</div><script>
+const T={vi:"kiếm tiền với AI agent trên reddit (hướng dẫn đầy đủ)",en:"make money with AI agents on reddit (full guide)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

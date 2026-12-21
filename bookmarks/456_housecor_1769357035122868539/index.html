@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi thường cấu hình @playwrightweb để chạy các test end-to-end (E2E) và test dùng mock riêng biệt. — X Posts Tips</title>
+<meta name="description" content="Cory House chia sẻ cách cấu hình Playwright để chạy riêng test E2E và test dùng mock bằng hai thư mục, hai npm script và biến môi trường cho lệnh webServer, kèm đoạn code mẫu. Với test cần phản hồi mo">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/456_housecor_1769357035122868539/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi thường cấu hình @playwrightweb để chạy các test end-to-end (E2E) và test dùng mock riêng biệt.</h1>
+<p class="meta">Cory House (@housecor) · 2024-03-17 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/housecor/status/1769357035122868539" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/2</h2>
+<p>Tôi thường cấu hình @playwrightweb để chạy các test end-to-end (E2E) và test dùng mock riêng biệt.</p>
+<p>Cách làm như sau:</p>
+<ol>
+<li><p>Đặt các test e2e và test dùng mock vào các thư mục riêng biệt.</p>
+</li>
+<li><p>Tạo hai npm script riêng biệt. Thứ nhất, <code>playwright:e2e</code> khởi động ứng dụng và chạy các test trong thư mục e2e. Thứ hai, <code>playwright:mocked</code> chạy bản build prod (để các test chạy nhanh), chạy các test trong thư mục mocked, và khởi động Mock Service Worker (@ApiMocking) để mock tất cả các endpoint của chúng ta.</p>
+</li>
+<li><p>Cấu hình lệnh webserver của Playwright để đọc một biến môi trường (env var), để Playwright có thể khởi động ứng dụng có hoặc không có mock. Biến môi trường này được đặt trong các npm script được nhắc đến ở bước 2.</p>
+</li>
+</ol>
+<p>Kết quả: Các test E2E đảm bảo mỗi trang tải thành công và hiển thị nội dung cơ bản như kỳ vọng, như header và tiêu đề trang. Các test dùng mock đảm bảo mọi tính năng hoạt động như kỳ vọng với dữ liệu mock. 🔥</p>
+<p>Đây là đoạn code liên quan:</p>
+<p>![// package.json scripts
+&quot;start&quot;: &quot;vite --port 3000 --open --strictPort&quot;,
+&quot;start-mocked&quot;: &quot;cross-env VITE_ENABLE_MOCKS=TRUE npm run start&quot;,
+&quot;build&quot;: &quot;tsc &amp;&amp; vite build&quot;,
+&quot;build-and-serve-with-mocks&quot;: &quot;cross-env VITE_ENABLE_MOCKS=TRUE npm run build &amp;&amp; serve build -s&quot;,
+&quot;playwright:e2e&quot;: &quot;playwright test e2e&quot;,
+&quot;playwright:mocked&quot;: &quot;cross-env START_APP_COMMAND=build-and-serve-with-mocks playwright test mocked&quot;, 
+&quot;playwright:ci&quot;: &quot;npm run playwright:mocked &amp;&amp; npm run playwright:e2e&quot;,</p>
+<p>// playwright.config.json
+/* Run local dev server before starting the tests */
+webServer: {
+command: &quot;npm run &quot; + (process.env.START_APP_COMMAND ?? &quot;start&quot;),
+port: 3000,
+},](<a href="https://pbs.twimg.com/media/GI4DJs4WcAAHp7G.jpg?format=jpg&amp;name=large" target="_blank" rel="noopener">https://pbs.twimg.com/media/GI4DJs4WcAAHp7G.jpg?format=jpg&amp;name=large</a>)</p>
+<h2>Bài 2/2</h2>
+<p>Vấn đề: Nếu tôi muốn cấu hình Playwright để sử dụng các phản hồi mock khác nhau cho một test cụ thể thì sao?</p>
+<p>Giải pháp: playwright-msw</p>
+<p><a href="https://www.npmjs.com/package/playwright-msw" target="_blank" rel="noopener">https://www.npmjs.com/package/playwright-msw</a></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/2</h2>
+<p>I typically configure @playwrightweb to run end-to-end (E2E) and mocked tests separately.</p>
+<p>Here’s how:</p>
+<ol>
+<li><p>Put e2e and mocked tests in separate folders.</p>
+</li>
+<li><p>Create two separate npm scripts. First, <code>playwright:e2e</code> which starts the app and runs tests in the e2e folder. Second, <code>playwright:mocked</code> which runs the prod build (so tests run fast), runs tests in the mocked folder, and starts Mock Service Worker (@ApiMocking) to mock all our endpoints.</p>
+</li>
+<li><p>Configure Playwright’s webserver command to read an env var so Playwright can start the app with or without mocks. The env var is set in the npm scripts mentioned in step 2.</p>
+</li>
+</ol>
+<p>Result: E2E tests assure each page loads successfully and shows basic expected content like the header and page title. Mocked tests assure every feature works as expected against mock data. 🔥</p>
+<p>Here&#39;s the relevant code:</p>
+<p>![// package.json scripts
+&quot;start&quot;: &quot;vite --port 3000 --open --strictPort&quot;,
+&quot;start-mocked&quot;: &quot;cross-env VITE_ENABLE_MOCKS=TRUE npm run start&quot;,
+&quot;build&quot;: &quot;tsc &amp;&amp; vite build&quot;,
+&quot;build-and-serve-with-mocks&quot;: &quot;cross-env VITE_ENABLE_MOCKS=TRUE npm run build &amp;&amp; serve build -s&quot;,
+&quot;playwright:e2e&quot;: &quot;playwright test e2e&quot;,
+&quot;playwright:mocked&quot;: &quot;cross-env START_APP_COMMAND=build-and-serve-with-mocks playwright test mocked&quot;, 
+&quot;playwright:ci&quot;: &quot;npm run playwright:mocked &amp;&amp; npm run playwright:e2e&quot;,</p>
+<p>// playwright.config.json
+/* Run local dev server before starting the tests */
+webServer: {
+command: &quot;npm run &quot; + (process.env.START_APP_COMMAND ?? &quot;start&quot;),
+port: 3000,
+},](<a href="https://pbs.twimg.com/media/GI4DJs4WcAAHp7G.jpg?format=jpg&amp;name=large" target="_blank" rel="noopener">https://pbs.twimg.com/media/GI4DJs4WcAAHp7G.jpg?format=jpg&amp;name=large</a>)</p>
+<h2>Bài 2/2</h2>
+<p>Problem: What if I want to configure Playwright to use different mock responses for a specific test?</p>
+<p>Solution: playwright-msw</p>
+<p><a href="https://www.npmjs.com/package/playwright-msw" target="_blank" rel="noopener">https://www.npmjs.com/package/playwright-msw</a></p>
+</article>
+</div><script>
+const T={vi:"Tôi thường cấu hình @playwrightweb để chạy các test end-to-end (E2E) và test dùng mock riêng biệt.",en:"I typically configure @playwrightweb to run end-to-end (E2E) and mocked tests separately."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vận hành một Nhà máy Phần mềm hiệu quả ở quy mô Uber — X Posts Tips</title>
+<meta name="description" content="Bài của Uber Engineering trình bày cách vận hành &#39;Software Factory&#39; khi AI đã tích hợp vào mọi giai đoạn phát triển: hơn 70% PR do agent tạo, hơn 3.600 agent skill và hơn 30K lượt thực thi skill mỗi n">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/52_astaxie_2094037954180317186/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Vận hành một Nhà máy Phần mềm hiệu quả ở quy mô Uber</h1>
+<p class="meta">astaxie (@astaxie) · 2026-08-30 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/astaxie/status/2094037954180317186" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @astaxie chia sẻ (quote) ngày 2026-08-30 19:22:08 (Asia/Saigon): <a href="https://x.com/astaxie/status/2094037954180317186" target="_blank" rel="noopener">https://x.com/astaxie/status/2094037954180317186</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1LPdZasAAsgNT.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tác giả bài viết: @udaykiran</p>
+<hr>
+<h2>Giới thiệu</h2>
+<p>Các công cụ AI giờ đã được tích hợp vào mọi giai đoạn phát triển phần mềm tại Uber. Hơn 70% pull request được ghi nhận là do agent cục bộ hoặc trên cloud tạo ra. Các kỹ sư đã xây dựng hơn 3.600 agent skill xuyên suốt vòng đời phát triển phần mềm, và thực thi hơn 30K lượt agent skill mỗi ngày.</p>
+<p>Tại hội nghị AI Engineer 2026, chúng tôi đã chia sẻ <a href="https://youtu.be/17-YSUHo6Lk?si=EbqFAc2UwHX_3wSc" target="_blank" rel="noopener">tầm nhìn của mình</a> về Software Factory (Nhà máy Phần mềm) cùng các khối xây dựng và managed agent mà chúng tôi đang xây dựng xuyên suốt vòng đời. Khi chúng tôi tiến triển theo tầm nhìn đó, một tỷ trọng ngày càng lớn các session không còn do con người khởi tạo, mà do các managed agent tự động đảm nhiệm việc review code, tự sửa lỗi CI, hoàn thiện các PR E2E kèm kiểm tra trực quan, phân loại cảnh báo on-call, gỡ lỗi các bug mới đến, và xử lý nhiều tác vụ bảo trì code khác nhau với sự review/escalation của con người.</p>
+<p>Như thể hiện trong Hình 1, từ tháng 2 đến tháng 8 năm 2026, số người dùng hoạt động hàng tuần trên tất cả các sản phẩm agentic trong toàn bộ nhân viên của chúng tôi (kỹ sư và nhân viên không phải kỹ sư) đã tăng 7x, và số request agentic hàng tuần tăng 9,4x. Trong khi đó, tổng chi tiêu AI của chúng tôi tương đối ổn định kể từ tháng 4 nhờ các tối ưu hóa trên mọi mặt.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1lFqXbMAA58qf.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vì mức độ ứng dụng, cơ cấu khối lượng công việc và các lần nâng cấp model đều liên tục thay đổi, để tách riêng hiệu quả tối ưu hóa của chính chúng tôi thì cần giữ cố định một model, bởi hành vi thay đổi theo mỗi lần nâng cấp và mỗi họ model. Chúng tôi đã làm vậy từ tháng 2 đến tháng 7: chi phí trên 1.000 request model giảm gần 34% so với đỉnh, và chi phí trên mỗi session giảm 52% so với đỉnh tháng 6.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1lY8pa0AArbuP.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Bài blog này trình bày cách chúng tôi nhìn nhận nhà máy phần mềm của mình: bốn lớp mà các session agent chạy trong đó, phương trình chi phí chúng tôi dùng để phân rã chi tiêu, cách chúng tôi đo lường từng thành phần, và cách chúng tôi tối ưu các thành phần đó trên mọi lớp.</p>
+<p>Mọi mức giá và chỉ số nhà cung cấp trong bài so sánh này đều dựa trên thông tin công khai, với hiệu quả chi phí đến từ việc định tuyến các khối lượng công việc nội bộ của Uber một cách thông minh hơn trong khuôn khổ định giá theo bậc tiêu chuẩn. Dù mức giảm chi phí cụ thể mà chúng tôi đo được là riêng cho môi trường của chúng tôi và kết quả của bạn có thể khác tùy codebase, quy mô đội ngũ và workflow agent, phương pháp luận benchmark công việc thật và tối ưu cho độ chính xác lẫn chi phí thì áp dụng được ở mọi nơi.</p>
+<h3>Software Factory và phương trình chi phí của nó</h3>
+<p>Bốn lớp sử dụng agent</p>
+<p>Chúng tôi tổ chức việc sử dụng AI thành bốn lớp, từ chuyên biệt nhất đến tổng quát nhất. Như thể hiện trong Hình 3, lớp càng cao, chúng tôi càng kiểm soát nhiều hơn về chi phí, chất lượng và việc lựa chọn model.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1ll9tbIAAvJLX.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Phương trình chi phí</p>
+<p>Trên bất kỳ lớp nào ở trên, chúng tôi đều có thể phân rã chi phí của một session agentic thành các thành phần sau, mà chúng tôi có thể đo lường và tối ưu độc lập.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1lz7paIAACkM0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Hai thành phần đầu tiên đại diện cho mức độ ứng dụng &amp; tương tác, thứ chúng tôi muốn tiếp tục tăng trưởng trên toàn bộ cơ sở người dùng, dù người dùng dùng tương tác trực tiếp hay agent xử lý tác vụ thay họ. Ba thành phần ở giữa mang lại cơ hội tối ưu hóa: công việc agent tự làm cho chính nó, ngoài request mà kỹ sư thực sự đưa ra. Đó là nơi phần lớn nỗ lực của chúng tôi dồn vào. Điều này bao gồm các cơ chế giúp agent lập kế hoạch nhanh hơn, giảm các lượt đi không mong muốn hoặc lỗi, tối ưu input token, và nhiều thứ khác.</p>
+<h3>Cách chúng tôi đo lường</h3>
+<p>Dưới đây là toàn bộ các chỉ số chúng tôi theo dõi hàng tuần và hàng tháng, giúp chúng tôi dự báo &amp; lập kế hoạch cho các nỗ lực ngắn hạn và dài hạn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1d0cKaQAA8M73.png?format=jpg&amp;name=large" alt=""></p>
+<h3>Các đòn bẩy tối ưu hóa</h3>
+<p>Trong các phần tiếp theo, chúng tôi trình bày chi tiết các đòn bẩy chính chúng tôi đã dùng để tối ưu từng phần của phương trình chi phí. Một số đòn bẩy này tác động lên một hoặc nhiều hàng trong phương trình chi phí.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1Rux0a4AEEblw.png?format=jpg&amp;name=large" alt=""></p>
+<h3>Tối ưu Giá / Token</h3>
+<p>Nhà cung cấp đặt giá token. Chúng tôi chọn model nào chạy khối lượng công việc nào. Trên tất cả các lớp managed agent của mình, chúng tôi chọn model hiệu quả Pareto nhất cho khối lượng công việc đó. Với chúng tôi, hiệu quả Pareto nghĩa là chi phí/tác vụ hoàn thành, chất lượng đầu ra và độ tin cậy của model.</p>
+<p>Lựa chọn model dựa trên benchmark</p>
+<p>Việc lựa chọn model diễn ra theo bốn bước, giống nhau cho mọi managed agent chúng tôi vận hành.</p>
+<ul>
+<li><p>Xây dựng một benchmark từ công việc thật của agent.</p>
+</li>
+<li><p>Chạy agent trên một harness phục vụ được mọi model, frontier hay open-weight, qua một giao diện duy nhất.</p>
+</li>
+<li><p>Chuyển sang bất cứ thứ gì tối ưu Pareto, và tiếp tục chuyển. Frontier dịch chuyển mỗi vài tuần.</p>
+</li>
+</ul>
+<p>Nhìn về phía trước, chúng tôi liên tục tinh chỉnh hiệu năng khối lượng công việc bằng cách tận dụng các insight tổng hợp từ các managed agent của mình để thử nghiệm và triển khai nhiều chiến lược định tuyến model khác nhau.</p>
+<p>Ví dụ, chúng tôi dùng uReview, hệ thống xử lý review code bằng AI cho mọi pull request. Chúng tôi xây dựng benchmark của nó từ các pull request thật có bug đã biết và chấm độ khó dễ, trung bình và khó. Chúng tôi chấm precision, recall và F1 so với các bug đó, cộng với chi phí mỗi lượt review, độ trễ, timeout và nhiễu. Như thể hiện trong Hình 5, việc đổi model đã cải thiện F1 của chúng tôi đồng thời giảm mạnh chi phí/PR. Trong hình, đường đứt nét là biên Pareto. Mọi thứ nằm dưới và bên trái nó đều bị đánh bại bởi thứ gì đó rẻ hơn hoặc tốt hơn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mDZzasAAPKJn.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sử dụng hàng nghìn PR thực tế trên các monorepo lớn của mình, nội bộ chúng tôi còn có một Uber SWE Benchmark chạy các model frontier và open-weight trên nhiều loại tác vụ khác nhau. Chúng tôi dùng nó để định hướng lựa chọn model trên tất cả các agent quản lý SDLC của mình.</p>
+<p>Lựa chọn model mặc định</p>
+<p>Trong giao diện tương tác, chi phí đơn vị token vẫn cố định; tuy nhiên, bạn có thể quản lý chiến lược phân bổ token giữa các model. Hai thiết lập mặc định chủ yếu chi phối sự phân bổ này: model của session ban đầu và model của subagent.</p>
+<p>Thiết lập mặc định cho subagent đã chứng tỏ là đòn bẩy có tác động lớn nhất, và tầm quan trọng của nó tiếp tục tăng. Tỷ lệ session khởi tạo subagent đã tăng đều đặn khi khả năng của các model mới nhất cho phép điều phối đa agent hiệu quả hơn. Vì subagent thực hiện các tác vụ được định nghĩa rõ với đầu vào xác định, thường không cần suy luận ở mức frontier, chúng tôi mặc định cho chúng một model yếu hơn, hiệu quả chi phí hơn, đồng thời vẫn cho phép ghi đè thủ công. Model chính xử lý việc phân rã và đánh giá tác vụ, còn subagent thực thi công việc.</p>
+<h3>Tối ưu Token / Request</h3>
+<p>Mỗi lượt đều gửi lại toàn bộ lịch sử hội thoại, ngữ cảnh dự án và kết quả công cụ. Bất cứ thứ gì giảm payload mỗi request đều cộng dồn qua cả session.</p>
+<p>Các thiết lập mặc định</p>
+<p>Mọi harness tương tác đều dùng một wrapper thống nhất cho việc quản lý cài đặt, cấu hình, xác thực và khả năng nhìn thấy chi phí. Hai cấu hình mặc định được chuẩn hóa trực tiếp giảm lượng token tiêu thụ mỗi request:</p>
+<ul>
+<li><p>Compaction tự động được kích hoạt ở 400k token ngay cả với các model có context window 1M: Ngưỡng này cân bằng hiệu năng model với các đợt bùng nổ cache và chi phí input token lặp lại. Các đo lường của chúng tôi cho thấy mức giảm đáng kể input token mỗi request trên toàn bộ đội ngũ.</p>
+</li>
+<li><p>Reasoning effort mặc định ở mức Medium: Output token, bao gồm cả token suy luận nội bộ, được tính phí gấp nhiều lần input token trên các model chính; điều chỉnh chính sách này trực tiếp giảm chi tiêu ở hạng mục token đắt nhất. Với một nhóm lớn các tác vụ, suy luận Medium đạt cân bằng tốt giữa chi phí và chất lượng.</p>
+</li>
+</ul>
+<p>Chiến lược prompt caching</p>
+<p>Chiến lược prompt caching của chúng tôi được dẫn dắt bởi kinh tế học của việc đọc và ghi prompt cache của nhà cung cấp. Vì mỗi lượt truyền lại toàn bộ lịch sử hội thoại, việc cache ngữ cảnh trước đó tránh phải trả toàn bộ chi phí lặp đi lặp lại, giảm các lần đọc tiếp theo xuống chỉ còn 0,1x mức giá input token tiêu chuẩn. Tuy nhiên, phí ghi cache cao hơn thì khác nhau: mục cache 5 phút tốn 1,25x, trong khi mục 1 giờ tốn 2x. Do đó, chọn TTL (Time-to-Live) tối ưu phụ thuộc vào độ dài khoảng trống giữa các lượt. Các lựa chọn TTL khả dụng gồm 5 phút và 1 giờ từ Anthropic®, cùng với 30 phút từ OpenAI®.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mSBhakAAEMpx.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vì các kỹ sư thường để session tương tác nhàn rỗi hơn 5 phút, chúng tôi đã chuyển từ TTL mặc định 5 phút sang cửa sổ 1 giờ. Những khoảng trống nhàn rỗi thường xuyên này trước đây làm mất hiệu lực prefix cache, buộc phải xây dựng lại ngữ cảnh với giá đầy đủ tốn kém. Ngược lại, sub-agent giữ TTL cache 5 phút vì trọng tâm thực thi của chúng giới hạn ở các tác vụ đơn lẻ, ngắn hạn.</p>
+<p>Thực thi công cụ MCP qua shell</p>
+<p>Tại Uber, mọi tương tác MCP (Model Context Protocol) đều được định tuyến qua một gateway thống nhất. Điểm vào duy nhất này bao gồm hơn 1.000 MCP server trên các MCP nội bộ và SaaS bên thứ ba, cho phép xác thực và thực thi chính sách tập trung.</p>
+<p>Tuy nhiên, MCP tiêu chuẩn nạp mọi schema công cụ trực tiếp vào mỗi session, bất kể kỹ sư có bao giờ gọi chúng trong session đó hay không. Ví dụ, với hơn 100 công cụ được cài, việc nạp trước này cộng thêm khoảng 50K-70K token chi phí schema vào prompt ban đầu, rồi sau đó được gửi lại ở mọi lượt ngữ cảnh.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mfIPagAASfyo.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Để xử lý tình trạng phình ngữ cảnh này, chúng tôi giới thiệu hai cơ chế tối ưu bổ trợ cho nhau:</p>
+<ul>
+<li><p>Phân giải công cụ qua CLI: Thay thế tích hợp MCP trực tiếp bằng cách cho phép model thực thi một lệnh shell. CLI phân giải và gọi công cụ cần thiết tới gateway một cách động tại thời điểm gọi, loại bỏ schema MCP của Uber khỏi ngữ cảnh session. Mọi công cụ MCP 1K+ từ gateway MCP nội bộ của chúng tôi đều được chiếu thành các lệnh CLI.</p>
+</li>
+<li><p>Tìm kiếm công cụ: Mở rộng tới hàng nghìn công cụ bằng cách cho phép model tìm trong danh mục công cụ và chỉ nạp các công cụ cần thiết theo nhu cầu. Cách này giảm thiểu phình ngữ cảnh, thường giảm lượng token dùng cho định nghĩa công cụ, và duy trì độ chính xác lựa chọn cao ngay cả khi thư viện công cụ khả dụng mở rộng, ngăn sự suy giảm đi kèm với các bộ công cụ lớn.</p>
+</li>
+</ul>
+<p>Code-Mode</p>
+<p>Khi các công cụ gọi hàm trực tiếp dưới dạng lệnh shell, model có thể gộp nhiều hành động trong một script duy nhất. Việc gộp này đặc biệt có lợi cho các giao thức công cụ nhiều lượt qua lại. Theo workflow MCP tiêu chuẩn, mỗi hành động cần một lượt model riêng để phát request, nạp phản hồi thô vào context window và xử lý kết quả tuần tự. Chẳng hạn, thực thi một truy vấn SQL duy nhất cần gửi request, polling trạng thái 2 đến 5 lần và lấy đầu ra. Code-mode hợp lý hóa toàn bộ luồng này thành một vòng lặp Python tự động, giữ việc polling trung gian ngoài ngữ cảnh hoạt động của model. Như thể hiện trong Hình 8 ở bên trái, model tham gia vào vòng polling, và mọi phản hồi đều rơi vào ngữ cảnh của nó. Ở bên phải, vòng lặp chạy trong một subprocess, và chỉ bản tóm tắt được trả về.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mthGbgAAoz7D.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Chúng tôi đo điều này bằng cách chạy 5 truy vấn SQL giống hệt nhau qua cả hai đường trong cùng một session:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1QrckawAACSTT.png?format=jpg&amp;name=large" alt=""></p>
+<p>Ba hàng đầu tiên làm nổi bật phát hiện chính: ngay cả với các tập kết quả tối thiểu, thấp hơn nhiều so với giới hạn kích thước phản hồi, code-mode giảm lượng token sử dụng hơn 50%. Thay vì bỏ qua các payload dữ liệu lớn, những hiệu quả này đến từ việc loại bỏ chi phí thừa không cần thiết, bao gồm khởi tạo schema, polling nhiều lượt và suy luận từng bước dư thừa.</p>
+<p>Các workflow khối lượng lớn làm hiệu ứng cộng dồn, vì vòng lặp vốn sẽ là N lượt model trở thành một script và khoản tiết kiệm cộng dồn lên hơn 90%. Bằng cách triển khai hơn 25 code-mode skill dựng sẵn cho các MCP server được truy cập nhiều nhất, chúng tôi đảm bảo các workflow tiêu chuẩn mặc định đi theo đường hiệu quả chi phí nhất.</p>
+<p>Các MCP SaaS</p>
+<p>Quản lý phần mềm bên thứ ba hóa ra khó hơn đáng kể so với các server nội bộ của chúng tôi. Các nhà cung cấp thiết kế MCP server để phơi bày toàn bộ khả năng sản phẩm vì họ không thể lường trước cách dùng cụ thể của khách hàng. Chẳng hạn, một bộ ứng dụng workspace gộp 49 công cụ vào một server duy nhất, cần ~22K token schema, trong khi các nhà cung cấp nhắn tin và theo dõi dự án lần lượt đóng gói 34 và 46 công cụ. Nạp hai hoặc ba server của nhà cung cấp khiến agent phải mang nhiều chi phí schema hơn cả file đang được sửa, trước cả khi người dùng nhập prompt.</p>
+<p>Để xử lý việc này, chúng tôi định tuyến các MCP server SaaS qua gateway MCP của mình bằng cùng cơ chế như với MCP nội bộ. Chúng tôi cũng phơi bày mọi MCP này dưới dạng CLI mà bất kỳ bề mặt agentic nào cũng gọi được. Ngoài ra, chúng tôi viết các skill chuyên dụng trong plugin code-mode của mình cho từng server để đóng gói các workflow phổ biến. Điều này mở khóa các workflow agentic hiệu quả trên nhiều nhà cung cấp SaaS.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1m6-ga4AAxR4d.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tối ưu Request / Lượt</p>
+<p>Một agent không có căn cứ (ungrounded) thất bại chậm chạp thay vì rẻ, liên tục gửi một context window ngày càng phình để tìm thêm một vị trí nữa. Cung cấp thông tin phong phú hơn ngay từ đầu vẫn là đòn bẩy mạnh nhất duy nhất để giảm chi phí tìm kiếm này.</p>
+<p>Kỹ thuật ngữ cảnh (Context Engineering)</p>
+<p>Trên codebase và hệ sinh thái dữ liệu rộng lớn của Uber, gồm hàng trăm triệu dòng code và hàng nghìn bảng, agent dành phần lớn số lượt của chúng để định vị thông tin thay vì tạo code. Để xử lý việc này, chúng tôi đã thiết kế AI Context Graph: một mạng lưới thống nhất chứa 24 triệu node và 80 triệu cạnh trên 86 loại node và 117 loại cạnh [ghi chú dịch: nguyên văn &quot;across 86 nodes and 117 edge types&quot;, có thể ý là 86 loại node]. Nó tích hợp dữ liệu từ hơn 30 hệ thống nội bộ, bao gồm service, đội ngũ kỹ thuật, log sự cố, pull request, tài liệu thiết kế kiến trúc, deployment, dataset và các truy vấn lịch sử sử dụng bảng, và cho phép bất kỳ agent nào truy vấn nó bằng ngôn ngữ tự nhiên.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1nFogagAAh5yy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Agent có căn cứ đã truy vấn lịch sử sử dụng, xác định được bảng cụ thể được hơn 50 nhà phân tích dùng, và đưa ra đáp án trong 38 giây. Ngược lại, agent không có căn cứ không nhìn thấy bảng đó; nó dành 20 phút kiểm tra code service, tạo 2 subagent và gặp 3 lỗi trước khi kết luận sai rằng dataset không thể truy vấn được.</p>
+<h3>Khả năng nhìn thấy &amp; Giáo dục</h3>
+<p>Các đòn bẩy ở đây là khả năng nhìn thấy và các vòng phản hồi giúp kỹ sư và agent hội tụ nhanh hơn.</p>
+<p>Dòng trạng thái (Status Line)</p>
+<p>Chúng tôi đặt một bộ đếm chi phí trực tiếp trong dòng trạng thái của harness, theo dõi chi tiêu trực tiếp theo từng harness và trên mọi harness cho mỗi người dùng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1nQaybsAA_Hju.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Khả năng nhìn thấy và các bậc chi tiêu</p>
+<p>Để tránh áp đặt giới hạn cứng, chúng tôi triển khai theo dõi chi tiêu theo thời gian thực và các lời nhắc tự động:</p>
+<ul>
+<li><p>Bộ đếm trực tiếp trên statusline. Chi phí session đang chạy luôn hiển thị trong terminal.</p>
+</li>
+<li><p>Pool harness. Một bậc dùng chung trên mọi harness tương tác, không phải ngân sách theo từng công cụ. Và các bậc riêng cho managed agent.</p>
+</li>
+<li><p>Lời nhắc qua Slack. Cảnh báo ở mức 50/80/100% chi tiêu dự kiến để kỹ sư có thời gian lên kế hoạch.</p>
+</li>
+<li><p>Luồng phê duyệt dễ dàng. Quản lý ký duyệt cho việc nâng bậc với khả năng lan truyền nhanh.</p>
+</li>
+<li><p>Skill kiểm tra chi phí và các mẹo. Một skill dashboard để phân rã chi phí theo nhu cầu và huấn luyện trực tiếp trên dòng trạng thái.</p>
+</li>
+</ul>
+<p>Những điều này cho phép kỹ sư tự đánh giá ROI của tác vụ đồng thời giảm thiểu chi phí vượt kiểm soát.</p>
+<p>Dashboard phân tích session</p>
+<p>Trong khi dòng trạng thái làm nổi bật tổng chi tiêu của một session, nó thiếu khả năng nhìn thấy các yếu tố dẫn dắt chi phí hay các bước hiệu quả có thể hành động. Hướng dẫn chung đưa ra các nguyên tắc cấp cao, nhưng không thể đánh giá workflow của từng nhà phát triển. Dashboard phân tích session lấp khoảng trống này bằng cách kiểm tra trực tiếp các artifact của session.</p>
+<p>Được xây dựng trực tiếp vào runtime, nó không cần thiết lập hay đăng ký tham gia. Thực thi skill dashboard chi phí sẽ phân tích mọi trace session của người dùng trên các sandbox cloud cục bộ và từ xa, trên mọi harness họ dùng. Thay vì tạo ra một chỉ số tổng hợp, nó đánh dấu 16 anti-pattern riêng biệt trên các session, ghép mỗi cái với tác động tài chính và một biện pháp khắc phục có mục tiêu. Một số hạng mục bao gồm:</p>
+<ul>
+<li><p>Định tuyến model dưới tối ưu: Thực thi các session nhiều lượt đơn giản trên Opus mà Sonnet có thể dễ dàng đảm nhiệm.</p>
+</li>
+<li><p>Phình context window: Các payload MCP lớn (ví dụ phản hồi 40KB) tồn tại dai dẳng trong ngữ cảnh và phát sinh phí lặp lại ở các lượt tiếp theo.</p>
+</li>
+<li><p>Kém hiệu quả do cache hết hạn: Tiếp tục session sau những quãng nghỉ dài, nơi prompt cache đã hết hạn buộc phải xây dựng lại prefix với giá đầy đủ.</p>
+</li>
+<li><p>Chi phí khởi tạo prompt: Nạp trước 100.000 token hướng dẫn hệ thống và định nghĩa công cụ trước khi có bất kỳ đầu vào nào của người dùng.</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1PdF3a8AAqUHN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tiếp theo là gì?</p>
+<p>Các sáng kiến hiện đang triển khai bao gồm:</p>
+<ul>
+<li><p>Mở rộng đội managed agent: Với mỗi agent mới, chúng tôi tuân theo một lộ trình nhất quán: thiết lập các chỉ số kết quả mục tiêu, tập hợp các benchmark đánh giá, và xác định một model tối ưu Pareto. Cách tiếp cận hệ thống này nhằm nâng mỗi giai đoạn của SDLC lên cao hơn trong mô hình trưởng thành của nhà máy.</p>
+</li>
+<li><p>Định tuyến model động: Chúng tôi đang mở rộng phạm vi benchmark trên nhiều ngôn ngữ lập trình, repository code và phương thức agent khác nhau. Định tuyến model hiệu quả phụ thuộc nhiều vào đánh giá toàn diện, vì khả năng của các model khác nhau rất rộng.</p>
+</li>
+<li><p>Đào sâu tích hợp context-graph: Chúng tôi đang mở khóa khả năng truy vấn graph trên một lựa chọn rộng hơn các agent tự trị.</p>
+</li>
+<li><p>Tiến hóa phân tích session thành hướng dẫn nhà phát triển theo thời gian thực: Bằng cách chuyển từ phát hiện anti-pattern theo lô định kỳ sang giám sát trace liên tục, chúng tôi hướng tới đưa ra các khuyến nghị hiệu quả cá nhân hóa, theo thời gian thực trực tiếp cho kỹ sư.</p>
+</li>
+<li><p>Cải thiện skill liên tục: Chúng tôi đang làm một cách tự động để ghi lại các điểm khó chịu (papercut) từ các lần thực thi agent skill và tự động tạo bản cập nhật skill từ các trace thu thập được.</p>
+</li>
+</ul>
+<h2>Kết luận</h2>
+<p>Quản lý và kiềm chế chi phí coding AI đang tăng cũng là một thách thức kỹ thuật có thể xử lý được. Bằng cách loại bỏ lượng token tiêu thụ lãng phí, không tạo giá trị, thay vì chỉ dựa vào giá đơn vị thấp hơn hoặc hạ cấp công cụ, chúng tôi đã mở rộng mức sử dụng 7x đồng thời giảm chi phí đơn vị trên mọi chỉ số và cải thiện/duy trì chất lượng đầu ra.</p>
+<p>Sự dịch chuyển chiến lược cốt lõi là chuyển từ workflow nhà phát triển tương tác sang các managed agent hoàn toàn. Chuyển các khối lượng công việc SDLC vào môi trường được quản lý mang lại quyền kiểm soát hoàn toàn đối với định tuyến model, harness thực thi và chi tiêu vận hành. Tối ưu một đội managed agent chuyên biệt, mỗi agent đi kèm benchmark đánh giá chuyên dụng và một model hiệu quả Pareto, về bản chất hiệu quả chi phí và mở rộng tốt hơn tối ưu các session terminal cá nhân trên hàng nghìn kỹ sư.</p>
+<h3>Lời cảm ơn</h3>
+<p>Đây là nỗ lực tập thể của nhiều kỹ sư đang xây dựng những khối hiệu quả nhất để triển khai Software Factory ở quy mô Uber, đồng thời đảm bảo chúng tôi thu được ROI cho mỗi token chi ra. Chúng tôi xin cảm ơn đội cốt lõi tham gia nhiều nỗ lực khác nhau trên Software Factory được liệt kê tại đây: Abhishek Bhatia, Adam Huda, Aditya Patel, Alok Srivastava, Ameya Ketkar, Anil Purohit, Atakan Kandemir, Ben Chou, Brandon Barker, Danielle Yim, Deepanshu Mehndiratta, Gaurav Gill, Israel Marban, Jason Varbedian, Karen Xu, Lei Shi, Mager Mager, Meghana Somasundara, Peng Liu, Preet Inder, Qiushen Wang, Rush Tehrani, Shesh Patel, Shiven Tripathi, Shubham Gupta, Stas Khalup, Ting Chen, Tse-Shi Wang, Ty Smith, Vikram Hullukunte, Weiqiang Wang, Will Bond.</p>
+<p>Cũng xin cảm ơn Johannes Gehrke, Mattie Toia, Sumanth Sukumar và Praveen Neppalli Naga vì sự lãnh đạo của họ.</p>
+<p>Anthropic® là nhãn hiệu đã đăng ký của Anthropic PBC.
+Claude Code™ và Claude® là nhãn hiệu của Anthropic, PBC.
+OpenAI® và các logo của nó là nhãn hiệu đã đăng ký của OpenAI®.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @astaxie chia sẻ (quote) ngày 2026-08-30 19:22:08 (Asia/Saigon): <a href="https://x.com/astaxie/status/2094037954180317186" target="_blank" rel="noopener">https://x.com/astaxie/status/2094037954180317186</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1LPdZasAAsgNT.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Post author: @udaykiran</p>
+<hr>
+<h2>Introduction</h2>
+<p>AI tools are now embedded in every phase of software development at Uber. More than 70% of pull requests are attributed to local or cloud agents. Engineers have built over 3,600 agent skills across the software development life cycle, and executed more than 30K agent skill executions per day.</p>
+<p>At the AI Engineer 2026 conference, we shared <a href="https://youtu.be/17-YSUHo6Lk?si=EbqFAc2UwHX_3wSc" target="_blank" rel="noopener">our vision</a> for the Software Factory and the building blocks and managed agents we are building across the lifecycle. As we progress on that vision, a growing share of sessions aren’t initiated by humans, but by automated managed agents handling code review, self-healing CI failures, completing E2E PRs with visual validation, triaging on-call alerts, debugging incoming bugs, and handling a variety of code maintenance tasks with human reviews/escalations.</p>
+<p>As shown in Figure 1, from February to Aug 2026, weekly active users across all agentic offerings across all our employees (engineers &amp; non-engineers) grew 7x, and weekly agentic requests grew 9.4x. Meanwhile, our total AI spend has relatively stabilized since April due to optimizations across the board.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1lFqXbMAA58qf.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Since adoption, workload mix, and model upgrades are all continuously changing, isolating our own optimization gains means holding one model fixed, since behavior shifts with every upgrade and model family. We did that from February to July: cost per 1,000 model requests is down almost 34% from its peak, and cost per session is down 52% from its June peak. </p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1lY8pa0AArbuP.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>This blog walks through how we think about our software factory: the four layers agent sessions run in, the cost equation we use to decompose spend, how we measure each term, and how we optimize those terms across every layer.</p>
+<p>All pricing and vendor metrics in this comparison are based on publicly available information, with cost efficiency gains driven by routing our internal Uber workloads more intelligently within standard tier-pricing. While specific cost reductions we measure are unique to our environment and your mileage may vary depending on your codebase, team size, and agent workflows, the methodology of benchmarking real work and optimizing for accuracy and cost is universally applicable.</p>
+<h3>The Software Factory and Its Cost Equation</h3>
+<p>Four Layers of Agent Usage</p>
+<p>We organize AI usage into four layers, from the most specialized to the most general. As shown in Figure 3, the higher the layer, the more control we have over cost, quality, and model selection.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1ll9tbIAAvJLX.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The Cost Equation</p>
+<p>Across any of the layers above, we can decompose the cost of an agentic session into the following terms, which we could measure and optimize independently.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1lz7paIAACkM0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The first two terms represent adoption &amp; engagement, which we want to keep growing across our overall user base, whether users use it interactively or agents handle tasks on their behalf. The three middle terms provide opportunities for optimization: the work the agent does on its own behalf, on top of the request an engineer actually made. That is where most of our effort goes. This includes mechanisms that help agents plan faster, reduce unwanted turns or errors, optimize input tokens, and more.</p>
+<h3>How We Measure</h3>
+<p>Below is the full set of metrics we track weekly and monthly that enable us to forecast &amp; plan our efforts short-term and long-term.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1d0cKaQAA8M73.png?format=jpg&amp;name=large" alt=""></p>
+<h3>Optimization Levers</h3>
+<p>In the following sections, we detail the key levers we used to optimize each part of the cost equation. Some of these levers affect one or more rows in the cost equation.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1Rux0a4AEEblw.png?format=jpg&amp;name=large" alt=""></p>
+<h3>Optimizing Price / Token</h3>
+<p>The vendor sets the token price. We pick which model runs which workload. Across all our managed agents’ layers, we pick the model that’s most Pareto efficient for that workload. For us, Pareto efficient means cost/completed task, output quality, and model reliability.</p>
+<p>Benchmark-Driven Model Selection</p>
+<p>Model selection happens in four steps, the same for every managed agent we run.</p>
+<ul>
+<li><p>Build a benchmark out of the agent’s real work.</p>
+</li>
+<li><p>Run the agent on a harness that serves any model, frontier or open-weight, behind one interface.</p>
+</li>
+<li><p>Move to whatever is Pareto optimal, and keep moving. The frontier shifts every few weeks.</p>
+</li>
+</ul>
+<p>Looking ahead, we continually refine our workload performance by leveraging aggregated insights from our managed agents to test and deploy various model routing strategies.</p>
+<p>For example, we use uReview, which handles AI code review for all pull requests. We built its benchmark from real pull requests with known bugs and graded them easy, medium, and hard. We score precision, recall, and F1 against those bugs, plus cost per review, latency, timeouts, and noise. As shown in Figure 5, switching models improved our F1 while dramatically reducing cost/PR. In the figure, the dashed line is the Pareto frontier. Everything below and left of it is beaten by something cheaper or better.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mDZzasAAPKJn.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Using thousands of real-world PRs across our large monorepos, we internally also have an Uber SWE Benchmark that runs frontier and open-weight models across different task types. We use it to inform model selection across all our SDLC-managed agents.</p>
+<p>Default Model Selection</p>
+<p>In the interactive interface, token unit costs remain fixed; however, you can strategically manage token distribution across models. Two default settings primarily govern this distribution: the initial session model and the subagent model.</p>
+<p>The subagent default setting has proven to be the most impactful lever, and its significance continues to grow. The proportion of sessions initiating subagents has steadily increased as the latest model capabilities enable more effective multi-agent orchestration. Because subagents perform well-defined tasks with specified inputs that often do not require frontier-level reasoning, we default them to a weaker, more cost-effective model while still allowing manual overrides. The primary model handles task decomposition and evaluation while subagents execute the work.</p>
+<h3>Optimizing Tokens / Request</h3>
+<p>Every turn re-sends the full conversation history, project context, and tool results. Anything that reduces the per-request payload compounds across the session.</p>
+<p>Defaults</p>
+<p>All interactive harnesses use a unified wrapper for installation management, configuration, authentication, and cost visibility. Two standardized default configurations directly reduce token consumption per request:</p>
+<ul>
+<li><p>Automatic compaction is triggered at 400k tokens even for 1M context window models: This threshold balances model performance against cache bursts and repeated input token costs. Our measurements show a meaningful reduction in fleet-wide input tokens per request.</p>
+</li>
+<li><p>Reasoning effort defaulted to Medium: Output tokens, including internal reasoning tokens, are billed at multiples of the rate of input tokens on primary models; this policy adjustment directly reduces spend in the highest-cost token category. For a large category of tasks, Medium reasoning hits a good balance between cost vs quality.</p>
+</li>
+</ul>
+<p>Prompt Caching Strategy</p>
+<p>Our prompt caching strategy is driven by the economics of provider prompt cache reads and writes. Since each turn re-transmits the full conversation history, caching the preceding context avoids paying the full cost repeatedly, reducing subsequent reads to just 0.1x the standard input token rate. However, write premiums vary: 5-minute cache entries cost 1.25x, while 1-hour entries cost 2x. Choosing an optimal TTL (Time-to-Live) therefore depends on the duration of gaps between turns. Available TTL options include 5 minutes and 1 hour from Anthropic®, alongside 30 minutes from OpenAI®.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mSBhakAAEMpx.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Because engineers often leave interactive sessions idle for more than 5 minutes, we transitioned from the default 5-minute TTL to a 1-hour window. These frequent idle gaps previously invalidated the prefix cache, forcing costly full-price context rebuilds. Sub-agents, by contrast, retain a 5-minute cache TTL because their execution focus is limited to single, short-lived tasks.</p>
+<p>Executing MCP Tools via the Shell</p>
+<p>At Uber, all MCP (Model Context Protocol) interactions are routed through a unified gateway. This single entry point encompasses more than 1,000 MCP servers across internal and third-party SaaS MCP, enabling centralized authentication and policy enforcement.</p>
+<p>However, standard MCP loads all tool schemas directly into every session, regardless of whether an engineer will ever invoke them in that session or not. For example, with over 100 tools installed, this pre-loading added approximately 50K-70K tokens of schema overhead to the initial prompt, which was subsequently re-sent on every context turn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mfIPagAASfyo.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>To address this context bloat, we introduced two complementary optimization mechanisms:</p>
+<ul>
+<li><p>CLI tool resolution: Replaces direct MCP integration by allowing the model to execute a shell command. The CLI resolves and invokes the required tool against the gateway dynamically at call time, eliminating Uber MCP schemas from the session context. All 1K+ MCP tools from our internal MCP gateway are projected as CLI commands.</p>
+</li>
+<li><p>Tool search: Scales to thousands of tools by allowing the model to search the tool catalog and load only required tools on demand. This approach mitigates context bloat, typically reducing token usage for tool definitions, and maintains high selection accuracy even as the available tool library expands, preventing degradation associated with large tool sets.</p>
+</li>
+</ul>
+<p>Code-Mode</p>
+<p>When tools call functions directly as shell commands, models can batch multiple actions within a single script. This batching is particularly advantageous for chatty tool protocols. Under standard MCP workflows, each action requires a separate model turn to emit a request, load the raw response into the context window, and process the results sequentially. For instance, executing a single SQL query requires submitting the request, polling status 2 to 5 times, and retrieving the output. Code-mode streamlines this entire flow into an automated Python loop, keeping intermediate polling out of the model’s active context. As shown in Figure 8 on the left, the model participates in the polling loop, and every response lands in its context. On the right, the loop runs in a subprocess, and only the summary comes back.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1mthGbgAAoz7D.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>We measured this by running 5 identical SQL queries through both paths in the same session:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1QrckawAACSTT.png?format=jpg&amp;name=large" alt=""></p>
+<p>The initial three rows highlight the main finding: even for minimal result sets far below response-size limits, code-mode reduces token usage by more than 50%. Rather than bypassing large data payloads, these efficiencies stem from eliminating unnecessary overhead, including schema initialization, multi-turn polling, and redundant step-by-step reasoning.</p>
+<p>Bulk workflows compound the effect, because the loop that would have been N model turns becomes one script and the savings compound to more than 90%. By deploying more than 25 pre-built code-mode skills for our most-accessed MCP servers, we ensure standard workflows default to the most cost-effective path.</p>
+<p>SaaS MCPs</p>
+<p>Managing third-party software proved significantly more challenging than our internal servers. Vendors design MCP servers to expose full product capabilities because they can&#39;t anticipate specific customer usage. For instance, a workspace suite bundles 49 tools into a single server, requiring ~22K tokens of schema, while messaging and project tracking vendors ship 34 and 46 tools, respectively. Loading two or three vendor servers makes the agent carry more schema overhead than the file being edited before a user even enters a prompt.</p>
+<p>To address this, we route SaaS MCP servers through our MCP gateway using the same mechanism we do for our internal MCPs. We also expose all these MCPs as CLIs that any agentic surface can invoke. Additionally, we author dedicated skills within our code-mode plugin for each server to encapsulate common workflows. This unlocked efficient agentic workflows across many SaaS vendors.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1m6-ga4AAxR4d.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Optimizing Requests / Turn</p>
+<p>An ungrounded agent fails slowly rather than cheaply, repeatedly sending an expanding context window to search one more location. Providing richer information upfront remains the single most powerful lever to reduce this search overhead.</p>
+<p>Context Engineering</p>
+<p>Across Uber’s vast codebase and data ecosystem, comprising hundreds of millions of code lines and thousands of tables, agents spend most of their turns locating information rather than generating code. To address this, we engineered the AI Context Graph: a unified network containing 24 million nodes and 80 million edges across 86 nodes and 117 edge types. It integrates data from over 30 internal systems, including services, engineering teams, incident logs, pull requests, architectural design docs, deployments, datasets, and historical table usage queries, and lets any agent query it in natural language.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1nFogagAAh5yy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The grounded agent queried historical usage, identified the specific table used by over 50 analysts, and delivered the answer in 38 seconds. Conversely, the ungrounded agent lacked visibility into that table; it spent 20 minutes inspecting service code, spawning 2 subagents, and hitting 3 errors before incorrectly concluding the dataset was unqueryable.</p>
+<h3>Visibility &amp; Education</h3>
+<p>The levers here are visibility and feedback loops that help engineers and agents converge faster.</p>
+<p>The Status Line</p>
+<p>We put a live cost counter in the harness status line that tracks live spend per harness and across all harnesses for each user.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1nQaybsAA_Hju.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Visibility and Spend Tiers</p>
+<p>To avoid imposing strict caps, we implemented real-time spend tracking and automated nudges:</p>
+<ul>
+<li><p>Statusline live counter. Running session cost is always visible in the terminal.</p>
+</li>
+<li><p>Harness pool. One shared tier across all interactive harnesses, not per-tool budgets. And separate tiers for managed agents.</p>
+</li>
+<li><p>Slack nudges. Alerts at 50/80/100% of expected spend so engineers have time to plan.</p>
+</li>
+<li><p>Easy approval flows. Manager sign-off for tier upgrades with quick propagation.</p>
+</li>
+<li><p>Cost check skill and tips. A dashboard skill for on-demand cost breakdown and live status line coaching.</p>
+</li>
+</ul>
+<p>These enable engineers to evaluate task ROI independently while mitigating runaway expenses.</p>
+<p>Session Analysis Dashboard</p>
+<p>While the status line highlights a session&#39;s total expenditure, it lacks visibility into cost drivers or actionable efficiency steps. General guidance provides high-level principles, but can’t evaluate individual developer workflows. The session analysis dashboard bridges this gap by inspecting session artifacts directly.</p>
+<p>Built directly into the runtime, it requires zero setup or opt-in. Executing the cost dashboard skill analyzes all session traces for the user across local and remote cloud sandboxes across all harnesses they use. Rather than producing an aggregate metric, it flags 16 distinct anti-patterns across sessions, pairing each with its financial impact and a targeted remediation. Some of the categories include:</p>
+<ul>
+<li><p>Suboptimal model routing: Executing simple multi-turn sessions on Opus that Sonnet could easily fulfill.</p>
+</li>
+<li><p>Context window bloat: Large MCP payloads (for example, 40KB responses) persisting in context and incurring repeated billing on subsequent turns.</p>
+</li>
+<li><p>Cache expiration inefficiencies: Resuming sessions after extended breaks where expired prompt caches force full-price prefix rebuilds.</p>
+</li>
+<li><p>Prompt initialization overhead: Pre-loading 100,000 tokens of system instructions and tool definitions before any user input is provided.</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQ1PdF3a8AAqUHN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>What’s Next?</p>
+<p>Current initiatives in progress include:</p>
+<ul>
+<li><p>Growing the fleet of managed agents: For every new agent, we follow a consistent roadmap: establish target outcome metrics, assemble evaluation benchmarks, and identify a Pareto-optimal model. This systematic approach aims to elevate each stage of the SDLC higher up the factory maturity model.</p>
+</li>
+<li><p>Dynamic Model Routing: We’re expanding benchmark coverage across diverse programming languages, code repositories, and agent modalities. Effective model routing relies heavily on comprehensive evaluation, given that model capabilities vary widely.</p>
+</li>
+<li><p>Deepening context-graph integration: We’re unlocking graph query capabilities across a wider selection of autonomous agents.</p>
+</li>
+<li><p>Evolving session analytics into real-time developer guidance: By shifting from periodic batch detection of anti-patterns to continuous trace monitoring, we aim to deliver personalized, real-time efficiency recommendations directly to engineers.</p>
+</li>
+<li><p>Continuous Skill Improvement: We are working on an automated way to record papercuts from agent skill executions and auto-generate skill updates from the collected traces.</p>
+</li>
+</ul>
+<h2>Conclusion</h2>
+<p>Managing and curbing rising AI coding expenses is also a tractable engineering challenge. By eliminating wasted, zero-value token consumption rather than relying solely on lower unit prices or downgrading tooling, we scaled usage 7x while simultaneously reducing unit costs across all metrics and improving/maintaining output quality.</p>
+<p>The core strategic shift is moving from interactive developer workflows to fully managed agents. Transitioning SDLC workloads into managed environments grants complete control over model routing, execution harnesses, and operational spend. Optimizing a fleet of specialized managed agents, each paired with dedicated evaluation benchmarks and a Pareto-efficient model, is inherently more cost-effective and scalable than optimizing individual terminal sessions across thousands of engineers.</p>
+<h3>Acknowledgments</h3>
+<p>This is a collective effort by many engineers who are building the most efficient blocks to implement Software Factory at Uber scale, while ensuring we get ROI for every token we spend. We would like to thank our core team involved in various efforts across Software Factory listed here: Abhishek Bhatia, Adam Huda, Aditya Patel, Alok Srivastava, Ameya Ketkar, Anil Purohit, Atakan Kandemir, Ben Chou, Brandon Barker, Danielle Yim, Deepanshu Mehndiratta, Gaurav Gill, Israel Marban, Jason Varbedian, Karen Xu, Lei Shi, Mager Mager, Meghana Somasundara, Peng Liu, Preet Inder, Qiushen Wang, Rush Tehrani, Shesh Patel, Shiven Tripathi, Shubham Gupta, Stas Khalup, Ting Chen, Tse-Shi Wang, Ty Smith, Vikram Hullukunte, Weiqiang Wang, Will Bond.</p>
+<p>Also would like to thank Johannes Gehrke, Mattie Toia, Sumanth Sukumar, and Praveen Neppalli Naga for their leadership.</p>
+<p>Anthropic® is a registered trademark of Anthropic PBC.
+Claude Code™ and Claude® are trademarks of Anthropic, PBC.
+OpenAI® and its logos are registered trademarks of OpenAI®.</p>
+</article>
+</div><script>
+const T={vi:"Vận hành một Nhà máy Phần mềm hiệu quả ở quy mô Uber",en:"Running a Software Factory Efficiently at Uber Scale"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

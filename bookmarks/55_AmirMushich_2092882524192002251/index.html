@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách tôi thiết kế với AI. — X Posts Tips</title>
+<meta name="description" content="Một kỹ sư chia sẻ cách thiết kế sản phẩm với AI mà không tạo ra “slop” giống hệt nhau như mọi landing page và app khác. Ý chính là luôn nhìn toàn thể bằng cách liệt kê ràng buộc trước khi sửa từng điể">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/55_AmirMushich_2092882524192002251/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách tôi thiết kế với AI.</h1>
+<p class="meta">AmirMušić (@AmirMushich) · 2026-08-27 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/AmirMushich/status/2092882524192002251" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @AmirMushich chia sẻ (quote) ngày 2026-08-27 14:50:52 (Asia/Saigon): <a href="https://x.com/AmirMushich/status/2092882524192002251" target="_blank" rel="noopener">https://x.com/AmirMushich/status/2092882524192002251</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQqK_LMaEAAUXxC.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Với tư cách một kỹ sư không phải nhà thiết kế và ghét đồ rác (slop).</p>
+<p>Mọi landing page, app và tui đều trông giống nhau. Chúng là đồ rác và phần lớn đều không thể hiểu nổi.</p>
+<p>Đây là cách tôi khử rác khỏi thiết kế sản phẩm của mình.</p>
+<h2>1. Luôn xem xét toàn thể.</h2>
+<p>Quy trình thiết kế đại khái gồm 3 bước:</p>
+<ol>
+<li><p>Liệt kê mọi ràng buộc bạn đang thiết kế theo.</p>
+</li>
+<li><p>Xem xét một loạt giải pháp thỏa mãn những ràng buộc đó.</p>
+</li>
+<li><p>Nếu bạn nhận ra một ràng buộc phải được thêm vào hoặc một ràng buộc có thể bị loại bỏ, quay lại #1.</p>
+</li>
+</ol>
+<p>Điều này đến từ Notes on the Synthesis of Form của Christopher Alexander. Đó là một sự khám phá quy trình thiết kế nghiêm ngặt một cách dễ chịu.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQnzTLyasAEscbN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Ràng buộc có thể mang nhiều hình thức. Chúng có thể là quy tắc về font và kích thước, các workflow bạn phải hỗ trợ, hoặc các trạng thái logic nghiệp vụ. Điều quan trọng là bạn quyết định các ràng buộc.</p>
+<p>Vấn đề phổ biến là bỏ qua Bước 3 và chơi trò đập chuột chũi (wackamole) với thiết kế.</p>
+<p>Một người dùng bị bối rối và việc nhảy ngay vào chế độ giải pháp là điều tự nhiên. Đội của chúng tôi bị cuốn vào chuyện này suốt. Đặc biệt là với thanh sidebar bên trái, vì nó gói quá nhiều thông tin vào một không gian nhỏ. Cám dỗ là sửa điểm tại chỗ, nhưng con đường đó dẫn tới hủy hoại.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm3Eara4AENdjM.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vấn đề từ việc bỏ qua khâu liệt kê ràng buộc là bạn nhận được một mớ vá víu rời rạc, ưu tiên ngẫu nhiên một số tương tác này hơn những tương tác khác. AI làm trầm trọng thêm sức hút của thiết kế kiểu đập chuột chũi. Nó khuyến khích việc prompt &quot;Make X more prominent&quot; (&quot;Làm cho X nổi bật hơn&quot;) hoặc &quot;Add an affordance to do Y&quot; (&quot;Thêm một gợi ý thao tác để làm Y&quot;). Cuối cùng, càng nhiều người dùng bị bối rối.</p>
+<p>Khi phản hồi đến, hãy đánh giá xem nó có làm thay đổi các ràng buộc thiết kế của bạn hay không trước khi nhảy vào giải pháp. Cách chúng tôi xử lý việc này là giữ một tài liệu theo dõi các vết xước giấy (papercut) và những điều gây khó chịu. Chúng tôi xử lý nhanh các sửa chữa hiển nhiên nhưng theo dõi những cái nhỏ, để khi đến lúc thiết kế lại, chúng tôi có một bộ sưu tập để xử lý một cách gắn kết. Điều quan trọng là chúng tôi tránh phản ứng quá mức và tạo thêm mớ hỗn độn.</p>
+<h2>2. Loại bỏ bớt thứ.</h2>
+<p>Agent thích thêm thắt. Việc của bạn là loại bỏ những phần không cần thiết.</p>
+<p>Điều này hẳn rất quen thuộc, vì agent làm đúng y như vậy trong code và kế hoạch. Chúng thích thắt lưng kèm dây đeo quần (belt-and-suspenders), bọc thêm một lớp try-catch nữa, hoặc cài đặt lại cùng một utility hết lần này đến lần khác.</p>
+<p>Trong thiết kế UI, agent cũng làm y như vậy. Chúng thích thêm chữ, đường kẻ và icon thừa. Bạn kết thúc với những thiết kế thật trông đẹp hơn phần lớn những gì kỹ sư sẽ tạo ra bằng tay, nhưng thực ra lại hơi tệ.</p>
+<p>Một bước dễ dàng là cứ nhìn vào từng phần tử của một thiết kế và với mỗi phần tử, hỏi &quot;Mình có thực sự cần cái đó không?&quot;</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm31hHaAAAvzWN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>3. Lặp lại trong một công cụ thiết kế.</h2>
+<p>Bạn không nên lặp lại thiết kế ngay trong sản phẩm. Hãy dùng một công cụ cho bạn quyền kiểm soát tinh tế và cho phép bạn lặp lại nhanh với ngữ cảnh thừa tối thiểu.</p>
+<p>Lực hấp dẫn của nguyên mẫu (prototype gravity) là kẻ giết người thầm lặng. Đó là khi bạn để agent xây dựng phiên bản đầu tiên trong codebase của mình, rồi cảm thấy dễ hơn là cứ tinh chỉnh cái đó thay vì khám phá các lựa chọn khác. Thiết kế trong codebase thật của bạn cũng buộc agent xây dựng một phiên bản ghép nối vào cái thật của bạn [ghi chú dịch: câu gốc bị cắt cụt ở đây]</p>
+<p>Figma vẫn là GOAT và việc tích hợp AI đang tốt hơn mỗi tuần. Cursor Design Mode, Claude Design, một loạt startup mới và cả nguyên mẫu HTML cũng rất tốt.</p>
+<p>Chỉ xin hãy dùng một công cụ dành cho thiết kế và để AI tạo ra 3-4 biến thể của mọi thứ.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm4bQRbgAARCfY.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>4. Dùng component và thư viện.</h2>
+<p>Điều này có lẽ hiển nhiên với phần lớn kỹ sư, nhưng nó rất quan trọng nên tôi sẽ nói nhanh.</p>
+<p>Tách view và logic. Tạo các component tái sử dụng được.</p>
+<p>Việc đó không khó và nó mang lại lợi ích lâu dài. App của bạn sẽ gắn kết về mặt hình ảnh thay vì là một mớ vá víu của những nút bấm được cài đặt lại.</p>
+<p>Để làm việc này tại Ref, chúng tôi duy trì một trang /showcase. Chúng tôi để agent xây dựng component UI ở đó trước để nghịch với chúng trước khi kết nối vào app chính.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm4zRvbUAAsOow.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>5. Dùng preview deploy.</h2>
+<p>Cách tốt nhất để đánh giá một thiết kế là với dữ liệu thật. Preview deploy cho phép bạn thử các thiết kế mới với backend thật của mình.</p>
+<p>Điều quan trọng cần nhớ là sẽ luôn cần một chút đánh bóng và làm lại. Ngay cả khi agent xây dựng đúng y những gì bạn bảo, bạn vẫn có thể cầm nó trên tay với dữ liệu thật và nhận ra nó không ổn.</p>
+<p>Với một tính năng lớn liên quan đến frontend và backend, preview deploy có thể rắc rối. Tại Ref, chúng tôi giải quyết việc này bằng cách tách PR frontend và backend. Thay đổi backend có thể được kiểm chứng bằng unit test và integration test. Thay đổi frontend yêu cầu con người kiểm chứng, và preview deploy giúp việc chia sẻ một link trở nên dễ dàng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQnZTvBagAEM-3N.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>6. Ăn cắp thứ.</h2>
+<p>Phần lớn các vấn đề UX đã được giải quyết rồi, và bạn nên lấy các mảnh ghép lại với nhau. Hãy dành chút thời gian nhìn vào các sản phẩm giải quyết vấn đề tương tự hoặc truyền đạt ý tưởng tương tự.</p>
+<p>Mọi nhà thiết kế giỏi điên rồ (cracked) tôi từng làm việc cùng đều bắt đầu mọi dự án bằng việc gom lại một đống ảnh chụp màn hình. Bạn cũng nên làm y như vậy, nó tạo ngữ cảnh tuyệt vời để gửi cho agent của bạn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm5TvsaEAAgzOr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>7. Khám phá gu của bạn.</h2>
+<p>Đây là phần vui!</p>
+<p>Gu là việc suy ngẫm về phản ứng của chính bạn trước một thứ gì đó. Và xin lỗi <a href="https://kylechayka.substack.com/p/why-tech-bros-are-obsessed-with-taste" target="_blank" rel="noopener">Kyle Chayka</a>, nhưng việc suy ngẫm về trải nghiệm của một người không phải là đặc quyền của các bữa tiệc trong những căn gác xép ở Brooklyn. Nó cần thiết để sáng tạo và không tạo ra đồ rác.</p>
+<p>Kỹ sư sản phẩm rất giỏi nhận ra khi một thiết kế không hiệu quả, nhưng gặp khó khăn trong việc biết cách sửa nó. Điều kỹ sư thiếu là thư viện giải pháp từ kinh nghiệm để rút ra. Xây dựng điều đó chỉ cần nhiều lần thử (reps) — thử mọi thứ và suy ngẫm.</p>
+<p>Chơi đùa và khám phá thì vui. Nhưng nó cũng có thể cảm thấy khá tàn nhẫn, vì đó là một trận lũ phê bình cho đến khi một thứ gì đó đủ tốt.</p>
+<p>Tại Ref, chúng tôi không có nhà thiết kế toàn thời gian, nên chúng tôi dùng đến cách tiếp cận đập lúa kiểu nông nghiệp để tinh luyện gu của mình. Chúng tôi ném một thiết kế vào giữa và đập nó bằng gậy cho đến khi cảm thấy ổn với nó.</p>
+<p><a href="https://x.com/reactiverobot/status/2092638003789439075" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HQm5wBaagAEob4G.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>Đó là tất cả những gì tôi có. GLHF.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @AmirMushich chia sẻ (quote) ngày 2026-08-27 14:50:52 (Asia/Saigon): <a href="https://x.com/AmirMushich/status/2092882524192002251" target="_blank" rel="noopener">https://x.com/AmirMushich/status/2092882524192002251</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQqK_LMaEAAUXxC.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>As an engineer who is not a designer and hates slop. </p>
+<p>Every landing page, app and tui look the same. They&#39;re slop and most of them are incomprehensible. </p>
+<p>Here&#39;s how I de-slop my product design.</p>
+<h2>1. Always consider the whole.</h2>
+<p>The design process is roughly 3 steps:</p>
+<ol>
+<li><p>Lay out all the constraints you are designing for.</p>
+</li>
+<li><p>Consider an array of solutions that satisfy those constraints.</p>
+</li>
+<li><p>If you realize a constraint must be added or one can be removed, go to #1.</p>
+</li>
+</ol>
+<p>This is from Notes on the Synthesis of Form by Christopher Alexander. It&#39;s a pleasingly rigorous exploration of the design process.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQnzTLyasAEscbN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Constraints can take many forms. They could be font and sizing rules, workflows you must support or business-logic states. The important thing is that you decide the constraints.</p>
+<p>The common problem is skipping Step 3 and playing design wackamole. </p>
+<p>A user gets confused and it&#39;s natural to jump into solution mode. Our team gets nerd sniped by this all the time. Especially with the left sidebar because it packs so much information into a small space.  The temptation is to spot-fix but that road leads to ruin.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm3Eara4AENdjM.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The problem from skipping laying out the constraints is that you get a disjoint patchwork that randomly prioritizes some interactions over others. AI exacerbates the draw to wackamole design. It encourages prompting &quot;Make X more prominent&quot; or &quot;Add an affordance to do Y&quot;. In the end, more users are confused.</p>
+<p>When feedback arrives, evaluate if it changes your design constraints before jumping to solutions.  The way we handle this is keeping a document tracking papercuts and annoyances. We move fast on obvious fixes but track the minor ones so that when it comes time to redesign, we have a collection to address cohesively. The important thing is that we avoid being overly reactive and creating more mess.</p>
+<h2>2. Remove stuff.</h2>
+<p>Agents love to add stuff. Your job is to remove the unnecessary parts.</p>
+<p>This should be very familiar because agents do exactly the same thing in code and plans. They love belt-and-suspenders, wrapping an extra try-catch or re-implementing the same utility over and over.</p>
+<p>In UI designs, agents do the same thing. They love adding extra copy, lines and icons. You end up with real designs that look better than most engineers would create by hand but are actually kind of bad.</p>
+<p>An easy step is just look at every element of a design and for every element ask &quot;Do I actually need that?&quot;</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm31hHaAAAvzWN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>3. Iterate in a design tool.</h2>
+<p>You should not be iterating on design in the product. Use a tool that gives you fine control and lets you iterate quickly with minimal extra context.</p>
+<p>Prototype gravity is the silent killer. This is when you have the agent build the first version in your code base then it feels easier to just refine that instead of exploring other options. Designing in your real codebase also forces the agent to build a version that grafts onto your real </p>
+<p>Figma is still the GOAT and the AI integration is getting better every week. Cursor Design Mode, Claude Design, a bunch of new startups and even HTML prototypes are great too. </p>
+<p>Just please use a tool meant for design and have AI generate 3-4 variants of everything. </p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm4bQRbgAARCfY.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>4. Use components and libraries.</h2>
+<p>This one is probably obvious to most engineers but it&#39;s very important so I&#39;ll say it quickly.</p>
+<p>Separate views and logic. Create reusable components. </p>
+<p>It&#39;s not hard and it pays dividends. Your app will be visually cohesive rather than a patchwork of re-implemented buttons.</p>
+<p>To do this at Ref, we maintain a /showcase page. We have agents build the UI component there first to play with them before connecting to the main app.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm4zRvbUAAsOow.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>5. Use preview deploys.</h2>
+<p>The best way to evaluate a design is with real data.  Preview deploys allow you to try the new designs with your real backend.</p>
+<p>It&#39;s important to remember, there will always be some polish and re-work necessary. Even if the agent builds exactly what you told it, you may still hold it in your hands with real data and realize it&#39;s not right.</p>
+<p>For a large feature that involves frontend and backend, preview deploys can be tricky. At Ref we solve this by separating frontend and backend PRs. Backend changes can be verified with unit and integration tests. Frontend changes require human verification and preview deploys make it easy to share a link.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQnZTvBagAEM-3N.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>6. Steal stuff.</h2>
+<p>Most UX problems have been solved already and you should be taking pieces and putting them together. Spend some time looking at products solving a similar problems or communicating similar ideas.</p>
+<p>Every cracked designer I&#39;ve worked with starts every single project by pulling together a bunch of screenshots. You should do the same, it makes amazing context to send to your agent.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQm5TvsaEAAgzOr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>7. Explore your taste.</h2>
+<p>This is the fun part!</p>
+<p>Taste is reflecting on your own reaction to something. And my apologies to <a href="https://kylechayka.substack.com/p/why-tech-bros-are-obsessed-with-taste" target="_blank" rel="noopener">Kyle Chayka</a> but reflecting on one&#39;s experience is not proprietary to parties in Brooklyn lofts. It&#39;s necessary to create and not create slop.</p>
+<p>Product engineers are excellent at identifying when a design doesn&#39;t work but have a hard time knowing how to fix it. What engineers lack is the solution library from experience to pull from. Building that just takes reps trying things and reflecting.  </p>
+<p>It&#39;s fun to play and explore. But it can also feel pretty brutal because its a deluge of critique until something is good enough.</p>
+<p>At Ref we don&#39;t have a full-time designer so we resort to an agricultural threshing approach to refining our taste. We throw a design in the middle and beat it with sticks until we feel good about it.</p>
+<p><a href="https://x.com/reactiverobot/status/2092638003789439075" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HQm5wBaagAEob4G.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>That&#39;s all I&#39;ve got. GLHF.</p>
+</article>
+</div><script>
+const T={vi:"Cách tôi thiết kế với AI.",en:"How I Design with AI."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

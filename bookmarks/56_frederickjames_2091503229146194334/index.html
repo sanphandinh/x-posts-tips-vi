@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tự do tài chính từ ứng dụng di động. — X Posts Tips</title>
+<meta name="description" content="Tác giả kể cách scale app iOS lên 10k USD/tháng trong chưa tới hai tháng và hướng tới 30k USD/tháng, nhấn mạnh đây là bài về tận dụng thuật toán hơn là may mắn hay viral. Chiến lược gồm chọn app đánh ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/56_frederickjames_2091503229146194334/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tự do tài chính từ ứng dụng di động.</h1>
+<p class="meta">Frederick James (@frederickjames) · 2026-08-23 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/frederickjames/status/2091503229146194334" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQaAM1rWIAAHOZ_.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi đã scale app iOS của mình lên $10k/tháng.
+• Tôi mất chưa tới ~2 tháng.
+• Tôi đang kiếm ~$1k mỗi ngày.
+• Đang trên đà đạt $30k/tháng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQW0MtIXQAAwk76.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Có 3 điều bạn nên biết trước khi chúng ta bắt đầu.</p>
+<ol>
+<li><p>Chiến lược này có thể tốn từ $50 đến vài nghìn $.</p>
+</li>
+<li><p>Thành công không được đảm bảo, nhưng đây là cách gần với đảm bảo nhất có thể.</p>
+</li>
+</ol>
+<blockquote>
+<p>Chúng ta không dựa vào may mắn, thuốc tiên hay viral. Đây thực ra không phải hướng dẫn về app di động. Đây là hướng dẫn về cách tận dụng những thuật toán mạnh nhất từng được tạo ra.</p>
+</blockquote>
+<ol start="3">
+<li>Bạn có thể sẽ thấy biên lợi nhuận ~30% (nếu chỉ dùng quảng cáo trả phí).</li>
+</ol>
+<hr>
+<h3>Phần Một: App.</h3>
+<p>Nếu bạn là appmaxxer, hãy bỏ qua phần này: bạn sẽ biết hầu hết những điều này rồi.
+Nhưng nếu bạn mới vào lĩnh vực app, đây là kiến thức cực kỳ quan trọng.</p>
+<blockquote>
+<p>App không có gì đặc biệt, nhưng nó quan trọng.</p>
+</blockquote>
+<ol>
+<li><p>Bán cho một khao khát cốt lõi của con người.
+• Nếu bạn không nhớ gì khác, hãy nhớ điều này.
+• App của bạn nên là thuốc giảm đau, phục vụ một nhu cầu sâu xa của con người.
+• Địa vị, giàu có, tiền bạc, tôn giáo/ý nghĩa, sắc đẹp, sự thân mật, nghiện ngập.
+• Đây là chỗ hầu hết founder làm sai.
+• Định vị app là cực kỳ quan trọng để marketing của chúng ta phát huy tác dụng.
+• Mọi thứ đều cộng sinh với nhau.</p>
+</li>
+<li><p>Lúc đầu: chỉ build cho iOS.
+• 70% lượt mua app diễn ra trên iOS.
+• Mỹ chiếm ~35% trong số đó.
+• Chiến lược marketing này được tối ưu cho iOS.
+• Nếu app làm tốt, thì chắc chắn hãy build thêm cho Android, đó là tiền miễn phí $$$.
+• Nhưng mới bắt đầu? Hãy tăng bề mặt đón may mắn và tập trung vào iOS.
+• Build native bằng SwiftUI.</p>
+</li>
+</ol>
+<blockquote>
+<p>Hệ sinh thái thiết kế của Apple là cách dễ nhất để có thiết kế cao cấp &amp; đẹp một cách nhanh chóng. Liquid glass có sẵn mặc định, và các model của OpenAI nói riêng hoạt động cực kỳ tốt với iOS.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZbfczXIAAvglt.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol start="3">
+<li>Đi theo mô hình đã được chứng minh, nhưng đừng copy 1:1.
+• Bạn sẽ chỉ khiến app bị gỡ, và trông cũng rất tệ.
+• Dù bạn làm gì, hãy làm cho nó đẹp.
+• Nếu bạn quan tâm đến việc tồn tại lâu dài, hãy mang lại UX tốt.</li>
+</ol>
+<blockquote>
+<p>Lặp lại và cải thiện. Tôi nhận ra một app lớn đang thiếu một tính năng rất lớn và hiển nhiên. Tôi làm thiết kế của mình độc đáo hơn, tốt hơn, và xoay app quanh tính năng này. Bạn sẽ bất ngờ vì việc này dễ đến thế nào!</p>
+</blockquote>
+<ol start="4">
+<li><p>Ship MVP rồi lặp lại cải thiện.
+• Review của iOS có thể mất vài tuần.
+• Hãy submit bản build đầu tiên từ sớm, đúng bản MVP tối thiểu.
+• Sau đó, tiếp tục lặp lại và cải thiện.
+• Đừng làm bất cứ điều rủi ro nào trong bản build đầu tiên.</p>
+</li>
+<li><p>Cơ chế app: Paywall.
+• Tôi chỉ ship app với hard paywall.
+• Việc kiếm lượt tải đã đủ khó rồi.
+• Tôi sẽ không lãng phí sự chú ý vào bản dùng thử.
+• Nhưng cách đó hoàn toàn có thể hiệu quả.
+• Hãy dùng remote paywall. Mọi nhà cung cấp thanh toán hiện nay đều có tính năng này.
+• Điều này cho phép bạn chạy AB test, và cập nhật nó từ xa.
+• Hãy đảm bảo bạn tuân thủ quy định của Apple.</p>
+</li>
+</ol>
+<p>Đây là cấu trúc của một paywall chuyển đổi cao 👇</p>
+<p>TLDR:</p>
+<ol>
+<li>Bằng chứng xã hội.</li>
+<li>Bán tác động, không bán sản phẩm.</li>
+<li>Giải thích các tính năng chính.</li>
+<li>Giá rõ ràng, tuân thủ quy định.</li>
+<li>CTA tạo động lực.</li>
+</ol>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2085709435498807593" target="_blank" rel="noopener">https://x.com/i/status/2085709435498807593</a></p>
+</blockquote>
+<ol start="6">
+<li><p>Cơ chế app: Định giá.
+• Lúc đầu, hãy đặt giá theo đối thủ của bạn.
+• Sau đó, chạy AB test bằng nhà cung cấp thanh toán.
+• Lúc đầu sẽ thấy kỳ lạ, nhưng hãy thu giá &quot;cao&quot;.
+• Thông thường: 7.99/tuần, 14.99/tháng và 49.99/năm.
+• Thông thường: đừng đẩy gói năm lên trên $50.
+• Có dữ liệu tốt cho thấy điều này làm tăng hoàn tiền.</p>
+</li>
+<li><p>Cơ chế app: Onboarding.
+• Hãy dành kha khá thời gian cho onboarding.
+• Mục tiêu ở đây có hai phần:</p>
+<ol>
+<li>Nhắc người dùng rằng họ có một vấn đề.</li>
+<li>Giải thích rằng app của bạn có thể giải quyết nó.
+• Cơ chế phụ thuộc rất nhiều vào ngách.
+• Vậy nên hãy nghiên cứu một chút, và xem người khác làm gì.
+• Lấy các ý tưởng cốt lõi, đừng copy 1:1.
+• Khoảng 12 màn hình là con số định hướng tốt.
+• Onboarding dài hơn có thể:</li>
+<li>Tăng tỷ lệ bỏ dở.</li>
+<li>Tăng tỷ lệ chuyển đổi.
+• Hãy cố giảm ma sát ở mọi chỗ có thể.
+• Dùng bằng chứng xã hội, số liệu khoa học, v.v.
+• Dùng hình ảnh thay cho chữ: mọi người thích vậy hơn.
+• Quiz có thể tốt: tối đa 4 lựa chọn.
+• Khám phá việc xin quyền truy cập bên trong app.
+• Hãy đảm bảo bạn đo lường được funnel.
+• Mixpanel, PostHog, cái nào cũng được.</li>
+</ol>
+</li>
+</ol>
+<blockquote>
+<p>Trong onboarding, mỗi màn hình phải đấu tranh để giành vị trí của nó. Phải có lý do cho nó ở đó. Luôn là kết quả chứ không phải sản phẩm.</p>
+</blockquote>
+<p>Một số onboarding xuất sắc để học:</p>
+<ol>
+<li><p>CalAI: Thiết lập dựa trên dữ liệu.</p>
+</li>
+<li><p>Feeld &amp; Hinge: Ma sát cần thiết được làm tốt.</p>
+</li>
+<li><p>Trading212 &amp; Monzo: Những app rất phức tạp.</p>
+</li>
+<li><p>Cơ chế app: Chuyển đổi bổ sung.
+Thứ nhất: Thử ưu đãi khi bỏ dở thanh toán.</p>
+</li>
+</ol>
+<ul>
+<li>Chúng được phép, nhưng tùy thuộc vào người review.</li>
+<li>Nó phải RẤT RÕ RÀNG và được phê duyệt một cách rõ ràng.</li>
+<li>Thông thường: nếu app của bạn tinh tế và cao cấp.</li>
+<li>Tôi sẽ tránh thêm nó vào lần submit đầu tiên.</li>
+</ul>
+<p>Thứ hai: Dùng ưu đãi giữ chân trên App Store.</p>
+<ul>
+<li>Apple sẽ cho chúng ta hiển thị ưu đãi cho người dùng trong App Store.</li>
+<li>Hiện nó đang ở beta, bạn có thể yêu cầu quyền truy cập.</li>
+</ul>
+<p>Thứ ba: Dùng ưu đãi khi thoát.</p>
+<ul>
+<li>Đây là một flow bên trong app của bạn.</li>
+<li>Người dùng chạm nút hủy đăng ký.</li>
+<li>Bạn hiển thị cho họ một ưu đãi trước khi đưa tới App Store.</li>
+<li>Thông thường là ưu đãi giảm giá mạnh.</li>
+<li>Bạn có thể dùng remote paywall cho việc này.</li>
+<li>Một lần nữa, hãy giữ điều này tuân thủ quy định của Apple!</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZqzLSWEAAwLwA.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol start="9">
+<li>Cơ chế app: Các con số.</li>
+<li>Nhắm tới tỷ lệ hoàn thành onboarding 75%+</li>
+<li>Từ tải xuống đến trả tiền: 4% là khởi đầu, hãy nhắm 8%+.</li>
+<li>Tôi không nhìn vào tỷ lệ chuyển đổi paywall: D2P.</li>
+</ol>
+<p>Phê duyệt trên App Store [Mẹo bổ sung].</p>
+<ol>
+<li>Thêm video demo khi submit.</li>
+<li>Nếu mất một lúc, hãy yêu cầu Apple gọi điện.</li>
+<li>Hãy rất rõ ràng, mạnh dạn về việc app làm gì.</li>
+<li>Tuyệt đối không đánh lừa người dùng.</li>
+<li>Đừng tranh cãi hay bất đồng, trừ khi điều đó chính đáng.</li>
+<li>Yêu cầu review cấp tốc nếu điều đó chính đáng.</li>
+</ol>
+<p>Tôi có hướng dẫn đầy đủ về cách để app được phê duyệt 👇</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2086419927548809285" target="_blank" rel="noopener">https://x.com/i/status/2086419927548809285</a></p>
+</blockquote>
+<blockquote>
+<p>Apple chỉ muốn người dùng vui vẻ.
+Nếu app lừa họ, nó sẽ bị từ chối.
+Mọi điều khoản đều xoay quanh điều đó; đơn giản vậy thôi.</p>
+</blockquote>
+<ol start="10">
+<li>Trang App Store
+• Tiêu đề nên chứa từ khóa tốt.
+• Astro là cách tốt để tìm những từ khóa này.
+• Đừng lặp lại từ giữa:</li>
+</ol>
+<ul>
+<li>Tiêu đề, phụ đề &amp; từ khóa.
+• Review không quan trọng, trừ khi chúng tệ.
+• Nếu bạn có điểm đánh giá thấp, hãy reset trong một bản cập nhật.
+• Điều này chỉ áp dụng cho điểm đánh giá dạng số.
+• Review dạng chữ vẫn giữ nguyên giữa các bản cập nhật.
+• Nếu bạn có một review không công bằng, hãy báo cáo cho Apple.
+• Hãy nhờ agent của bạn viết một đơn khiếu nại chính thức, dùng ví dụ bằng dữ liệu khi có thể.</li>
+</ul>
+<p>Tôi có hướng dẫn đầy đủ về cách tạo screenshot tốt 👇</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2073727713928446362" target="_blank" rel="noopener">https://x.com/i/status/2073727713928446362</a></p>
+</blockquote>
+<p>Đây là một số screenshot tôi đã tạo cho app lookmaxxing của Clavicular.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQaBhyPXoAAwecl.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h3>Phần Hai: Các thuật toán</h3>
+<p>Năm 2007, Facebook Ads ra đời.</p>
+<p>Điều này đã thay đổi marketing mãi mãi (và, có thể nói, cả nền kinh tế toàn cầu).</p>
+<blockquote>
+<p>Các doanh nghiệp giờ đây có thể hiển thị quảng cáo của họ cho: những người đàn ông độc thân 34 tuổi ở London kiếm hơn £68,000, quan tâm đến xe máy và công nghệ.</p>
+<p>Không chỉ: bất cứ ai nhìn thấy quảng cáo trên báo.</p>
+</blockquote>
+<p>Bạn cần hiểu rằng đây là cách mọi nền tảng mạng xã hội kiếm phần lớn doanh thu. Mỗi giây, hàng đống đô la được chi cho không gian quảng cáo trên timeline, đấu giá để giành sự chú ý của chúng ta.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZ8uUOXcAE_aDO.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Các nền tảng có hàng nghìn tỷ terabyte dữ liệu hành vi người tiêu dùng. Họ trả tiền cho hàng nghìn người cực kỳ thông minh để xây dựng các hệ thống ML vượt xa trí tưởng tượng hoang dại nhất của chúng ta.</p>
+<p>Tất cả những gì chúng ta cần làm là cắm app của mình vào hệ thống. Và xem nó in ra $$$.</p>
+<p>Phương pháp tôi dùng là quảng cáo TikT0k. Nhưng các nguyên tắc có thể (và nên) được khái quát hóa trên các nền tảng, ví dụ Meta, Snapchat, v.v.</p>
+<blockquote>
+<p>Meta là OG trong lĩnh vực này, nhưng tôi cho rằng, ngày nay, thuật toán TikT0k là tinh vi nhất. Nếu người dùng mục tiêu của bạn ở trên TikT0k, tôi sẽ thử cách này trước.</p>
+</blockquote>
+<hr>
+<p>1: Thiết lập kỹ thuật.
+Bạn sẽ cần kết nối một MMP với app của mình.
+Hãy nghĩ về nó như một trung gian.
+Nằm giữa app của bạn và nền tảng quảng cáo.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZtaSUXwAEJZRV.png?format=jpg&amp;name=large" alt=""></p>
+<p>Một số MMP tốt: Appsflyer &amp; Singular.
+Tôi đã dùng Appsflyer và nó hiệu quả với tôi.
+Những app nhỏ dùng nó: TikT0k, Netflix, Pepsi, Barclays.
+Nó miễn phí năm đầu tiên &amp; sau đó 7 cent cho mỗi chuyển đổi.</p>
+<p>Thiết lập Appsflyer:</p>
+<ol>
+<li><p>Nhờ agent của bạn cài SDK với tài liệu mới nhất. Dùng bài kiểm tra tích hợp SDK để xem các sự kiện đến trực tiếp. Bạn sẽ muốn sự kiện mở app và đăng ký. Bạn có thể dùng server to server: tức là app của bạn gửi dữ liệu tới nhà cung cấp thanh toán rồi postback tới MMP. Tôi không làm vậy, nhưng sau này nó có thể tốt cho việc ghi nhận trực tiếp.</p>
+</li>
+<li><p>Khi bạn đã thấy các sự kiện đăng ký trong MMP, hãy kết nối MMP với nền tảng quảng cáo. Bạn sẽ muốn đảm bảo các sự kiện được ánh xạ đúng.</p>
+</li>
+<li><p>Bây giờ, hãy kiểm tra tích hợp bằng cách gửi sự kiện tới TikT0k. Khi bạn thấy một sự kiện đăng ký hoặc cài đặt app trong tab &quot;Events Manager&quot;, chúng ta đã sẵn sàng.</p>
+</li>
+<li><p>Điều này cụ thể cho TT, nhưng mọi nền tảng đều hoạt động tương tự.</p>
+</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZwr3OXQAAEAEg.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<p>2: Cài đặt chiến dịch.</p>
+<ol>
+<li><p>App Promotion -&gt; App install -&gt; chiến dịch dành riêng cho iOS.</p>
+</li>
+<li><p>Ngân sách chiến dịch -&gt; ít nhất $50/ngày. Tôi bắt đầu ở $70/ngày.</p>
+</li>
+<li><p>Goal Based Budget Increase.
+Cài đặt này là thứ đã cho tôi tự do tài chính. Tất cả những gì nó làm là tăng ngân sách hàng ngày của bạn, nếu nền tảng nhận được chuyển đổi ở CPA mục tiêu của bạn. Hãy nghĩ về điều này như hiệu ứng quả cầu tuyết. Nếu chiến dịch đang làm tuyệt vời, bạn không muốn nó dừng lại đúng không?</p>
+</li>
+</ol>
+<p>Tôi đặt nó tăng 20% lên tới 20 lần. Với mức chi $70, điều này scale lên $350/ngày. Tôi khuyên nên giữ nó quanh 20% đến 30%.</p>
+<ol>
+<li><p>Mục tiêu tối ưu hóa: Sự kiện trong app -&gt; Đăng ký HOẶC Cài đặt.</p>
+</li>
+<li><p>Loại chiến dịch: Có hai lựa chọn ở đây.
+Kết quả tối đa: Sẽ cố chi hết tiền của bạn, bất kể CPA mục tiêu (Cost Per Acquisition - Chi phí cho mỗi khách hàng). Tốt cho cách tiếp cận dùng sức mạnh brute force.</p>
+</li>
+</ol>
+<p>Chi phí mục tiêu cho mỗi kết quả: Sẽ chi chậm hơn và có thể không chi chút nào, nhưng sẽ cố gắng nhiều hơn để mang lại chuyển đổi ở CPA bạn đặt.</p>
+<ol>
+<li>Nhắm mục tiêu đối tượng: Chuyển sang &quot;Manual Targeting&quot;. Đây là điều lớn mà mọi người bỏ lỡ. Nếu bạn dùng tự động, các đề xuất của bạn chỉ là vậy: đề xuất.</li>
+</ol>
+<p>Chỉ Mỹ: Mỹ chi nhiều nhất trên iOS, và bạn không phải trả VAT. Nhiều người không nhận ra một lượt đăng ký ở châu Âu chỉ bằng khoảng 35% chi phí thực tế: nếu người dùng trả $10 bạn chỉ nhận $6.5.</p>
+<p>Thêm nhân khẩu học giới tính nếu điều đó quan trọng, rồi chọn nói tiếng Anh: có xu hướng thu nhập cao hơn. Cũng đặt độ tuổi ít nhất là tuổi trưởng thành. Chuyển đổi có thể cao hơn nhưng hoàn tiền cũng vậy, cá nhân tôi sẽ không nghịch ngợm với điều này. Bạn có thể thử nhắm mục tiêu chặt hơn: thu nhập, loại điện thoại, nghề nghiệp. Thông thường tôi thấy tốt nhất là để thuật toán quyết định.</p>
+<ol>
+<li><p>Vị trí hiển thị: Thủ công -&gt; chỉ TikT0k.</p>
+</li>
+<li><p>Tôi chỉ dùng một nhóm quảng cáo. Và sau đó có ~6 quảng cáo trong mỗi nhóm.</p>
+</li>
+</ol>
+<p>Đăng video lên trang của bạn trước, rồi chọn chúng trong bảng quản lý. Tắt các đề xuất tự động, chọn thủ công.</p>
+<p>CTA: Install now, Download now v.v. - chỉ dùng những cái hợp lý.</p>
+<p>Selling Points: Xóa hết những thứ này, trông kỳ lạ.</p>
+<p>Automatic Enhancements: Tắt hết những thứ này ngoại trừ CTA.</p>
+<p>Đích đến: Tôi đi thẳng tới App Store.</p>
+<p>Chia sẻ: Tôi cho phép bình luận, chia sẻ v.v.</p>
+<hr>
+<p>3: Nội dung quảng cáo.</p>
+<ol>
+<li>Đừng suy nghĩ quá nhiều về chính nội dung quảng cáo.
+Bạn cần suy nghĩ như người dùng lý tưởng, cách dễ nhất là đắm mình vào thế giới của họ, điều chỉnh feed của bạn theo feed của họ, lướt và học tiếng lóng cùng meme.</li>
+</ol>
+<p>Lưu lại các bài đăng viral tự nhiên khi bạn lướt. Bạn có thể nhận biết viral tự nhiên vì tỷ lệ bình luận trên lượt xem sẽ khá cao. Một bài đăng có hàng triệu lượt xem mà chỉ có ~10 bình luận là đã được trả tiền.</p>
+<ol>
+<li><p>Tạo lại các bài đăng.
+Seedance dễ dàng là model mạnh nhất hiện có. Nhưng điều tôi thích làm là đơn giản quay video cùng bạn bè. Mất thêm chút công sức nhưng nhìn chung những video này chuyển đổi tốt hơn một chút, tôi nghĩ vậy. Ngoài ra, các nền tảng đang siết chặt AI UGC.</p>
+</li>
+<li><p>Lọc bình luận trên tài khoản TT của bạn.
+Đây là điều cực kỳ quan trọng, bạn có thể lọc bình luận theo từ khóa: paid, cost, money, bad, fake, scam, v.v. Những bình luận này chắc chắn sẽ có tác động xấu đến ROAS của bạn. Vậy nên hãy lọc chúng trong cài đặt tài khoản TT của bạn. Tôi có lẽ có khoảng 50 từ bây giờ.</p>
+</li>
+<li><p>Tìm ít nhất 5 định dạng khác nhau.
+Vậy nên, slideshow là một định dạng, hook UGC rồi demo app là một định dạng khác. Trong chiến dịch đầu tiên, bạn muốn thử ít nhất 5 định dạng khác nhau.</p>
+</li>
+</ol>
+<hr>
+<p>4: Chạy quảng cáo &amp; Chi tiền $$$</p>
+<ol>
+<li><p>Khi tôi bắt đầu, tôi chạy 5 định dạng, mỗi định dạng một bài đăng.
+Tổng cộng năm video. Nhìn lại, tốt hơn là thử nghiệm với nhiều hơn, vì dù tôi có ý tưởng khá tốt về điều gì sẽ hiệu quả, bạn thực sự không bao giờ biết chắc được.</p>
+</li>
+<li><p>TT sẽ cố chi tiền ở nơi nó nghĩ sẽ nhận được lợi nhuận tốt nhất.</p>
+</li>
+</ol>
+<p>Hãy cho mỗi bài đăng ít nhất $50 chi tiêu, điều này nên đủ để kiểm tra nội dung quảng cáo. Lúc đầu, điều duy nhất quan trọng là CPA &lt; LTV: Chi phí để có được người dùng thấp hơn giá trị vòng đời của họ.</p>
+<p>Lúc đầu, có lẽ bạn sẽ không biết LTV của mình. Nếu bạn làm theo tất cả những điều trên, LTV của bạn có thể sẽ nằm trong khoảng $20-$30. Hãy đặt nó một cách thận trọng ở $20.</p>
+<ol>
+<li>Giai đoạn học tập.
+Nếu bạn lỗ một chút, hãy cứ chạy tiếp. Điều này cực kỳ quan trọng cho cái gọi là &quot;Giai đoạn học tập&quot;. Có một quan niệm sai lầm phổ biến rằng điều này chỉ áp dụng ở cấp chiến dịch. Điều này không đúng. Tài khoản của bạn cũng có giai đoạn học tập.</li>
+</ol>
+<p>Bỏ qua mọi chi tiết cụ thể, công việc duy nhất của bạn khi chạy quảng cáo trả phí là gửi cho nền tảng quảng cáo càng nhiều tín hiệu càng tốt; tín hiệu về loại người dùng nào có khả năng chi tiền trong app của bạn nhất. Điều này tạo ra một vòng lặp phản hồi cho nền tảng. Khi bạn chi nhiều tiền hơn, việc nhắm mục tiêu trở nên chính xác hơn. Cuối cùng, nền tảng có thể lọc hàng triệu người dùng đang lướt, và hiển thị app của bạn cho những người cực kỳ có khả năng mua.</p>
+<ol>
+<li><p>Nếu bạn lỗ lớn, hãy dừng chạy quảng cáo.
+Sau $50 mà không có chuyển đổi nào, hãy dừng quảng cáo và phân bổ lại chi tiêu. Nếu bạn không có chuyển đổi nào trên bất kỳ định dạng / bài đăng nào. Thì hãy thử lại từ đầu. Bạn đang đặt cược $50 mỗi lần. Khi bạn trúng một quảng cáo thắng, bạn có thể cưỡi nó trong vài tuần, và nếu may mắn, vài tháng.</p>
+</li>
+<li><p>Khi bạn đã có một quảng cáo thắng (ROAS có lãi), hãy scale nó.
+Nếu bạn dùng GBBI, việc này sẽ được xử lý cho bạn. Nếu bạn dùng kết quả tối đa, chỉ tăng chi tiêu TỐI ĐA 30% mỗi vài ngày. Chính các nền tảng khuyến nghị điều này. Điều này là vì chiến dịch của bạn đã được thiết lập cụ thể để mang lại khách hàng cho bạn ở các biến số bạn đặt. Thay đổi một biến số một cách drastic có thể mất vài ngày để hồi phục.</p>
+</li>
+</ol>
+<hr>
+<h3>Phần Ba: Apple Admaxxing</h3>
+<p>Tôi đạt $1k/tháng trong 25 ngày chỉ dùng quảng cáo Apple.
+Bạn nhận $100 credit MIỄN PHÍ từ Apple.
+Vậy nên, không thử thì thật vô lý.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQW75o2WoAAgr7q.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vài lời về Apple Ad Maxxing:
+• Tôi thấy ROAS cao hơn nhiều trên Apple Ads so với TT.
+• Apple Ads dựa (chủ yếu) vào ý định tìm kiếm.
+• Vậy nên, có một trần cho việc scale.
+• Nếu không ai tìm kiếm app của bạn, bạn không thể có người dùng.</p>
+<p>Phương pháp này sẽ không hiệu quả cho các ngách mà:</p>
+<ol>
+<li>Chi tiêu quảng cáo không khả thi cho indie (ví dụ tài chính).</li>
+<li>Bão hòa, bạn có thể sẽ cần chịu lỗ để có khách hàng.</li>
+</ol>
+<p>Tôi có hướng dẫn đầy đủ phân tích cách tiếp cận 👇</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2071187278286733629" target="_blank" rel="noopener">https://x.com/i/status/2071187278286733629</a></p>
+</blockquote>
+<p>TLDR:
+• Cho attribution chạy</p>
+<ul>
+<li>Apple Ads &amp; nhà cung cấp thanh toán.
+• Đảm bảo bạn có trang App Store tuyệt vời (screenshot, v.v.).
+• Chia chiến dịch thành các tầng:</li>
+<li>[US], [AU, UK, JP], [TH, DE...]
+• Chiến lược đấu giá: Manage Bids.
+• Search Match: TẮT.
+• Từ khóa cụ thể trên [tên đối thủ].
+• Dùng giá đấu được Apple đề xuất.
+• Ngân sách không quan trọng: có thể bắt đầu $20/ngày.
+• Ngân sách nhiều hơn = dữ liệu nhanh hơn.
+• Nếu nó không chi sau 48 giờ, scale nó 20%.
+• Xuất các tập dữ liệu, đưa cho agent của bạn.
+• Xác định những cái thắng và thêm ngân sách.</li>
+</ul>
+<hr>
+<h3>Phần Bốn: Các lưu ý miễn trừ</h3>
+<ol>
+<li>Tiền &amp; lợi nhuận.
+Quảng cáo trả phí cho app di động nhìn chung có biên lợi nhuận thấp vì chúng ta phải tính đến:
+• ~20% VAT địa phương (nếu ngoài Mỹ).
+• 15% phí App Store của Apple.
+• 1% cho RC, Superwall, v.v.
+• Đó là trước thuế doanh nghiệp của bạn!</li>
+</ol>
+<p>Nếu bạn đạt biên lợi nhuận ~30%, tôi sẽ gọi đó là thành công. Nếu bạn thực sự giỏi, bạn có thể đẩy điều này lên 40%. Trần giới hạn ở khoảng 50%, và điều này thường dành cho các công ty lớn đã tinh chỉnh funnel của họ ở quy mô khổng lồ. Tôi sẽ rất hoài nghi bất cứ ai tuyên bố hơn mức này.</p>
+<p>Có ít thứ trong đời đáng tin cậy tạo ra lợi nhuận 30%. Và hãy nhớ, chúng ta đang làm việc 10 giờ một tuần. Chúng ta bỏ tiền vào máy và nó tạo ra nhiều tiền hơn. Hãy nghĩ về toàn bộ chiến lược này ít như một sản phẩm, và nhiều hơn như một khoản đầu tư. Nếu có một cổ phiếu gần như đảm bảo lợi nhuận 30%, bạn sẽ mua đúng không?</p>
+<blockquote>
+<p>Cá nhân tôi, ~$11k/tháng của tôi, mang lại cho tôi khoảng $3,300 lợi nhuận mỗi tháng. Dù không phải số tiền thay đổi cuộc đời, đây là tự do tài chính ở nhiều nơi trên thế giới. Bao gồm cả SEA nơi tôi sắp đến!</p>
+<p>Tôi cũng đang trên đà đạt $9,000/tháng lợi nhuận khi tôi scale. CPA nhìn chung tăng với ngân sách cao hơn, vậy nên chúng ta sẽ xem bước tiếp theo này diễn ra thế nào. Điều đáng chú ý là tôi đã hết tiền, nên quảng cáo của tôi đang tạm dừng. Tôi sắp được Apple trả tiền, và điều đó sẽ làm mọi thứ chuyển động trở lại! Điều này quan trọng vì bạn cần dự trữ tiền mặt để làm cho việc này hiệu quả.</p>
+</blockquote>
+<ol start="2">
+<li><p>Bán app
+Nếu bạn từng muốn bán app của mình, việc chỉ dựa vào thu hút người dùng trả phí gần như luôn sẽ làm giảm hệ số định giá của bạn trừ khi bạn có nhiều tháng / năm lợi nhuận đáng tin cậy. Nếu bạn nhắm tới một thương vụ thoái vốn vài trăm nghìn đô, bạn sẽ muốn giảm mức độ phụ thuộc vào marketing trả phí.</p>
+</li>
+<li><p>Cách tiếp cận thành công của tôi.
+Nhiều điều tôi nói là ở cấp cao và bao gồm nhiều điều kiện kèm theo. Ví dụ, chỉ build trên iOS. Rõ ràng, có những ví dụ về người thành công chỉ build Android. Nhưng tôi không quan tâm đến những trường hợp ngoại lệ. Thời gian của tôi (và, có thể nói, của bạn) nên được dành cho cơ hội ROI cao nhất tại bất kỳ thời điểm nào.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nếu bạn mới bắt đầu, tôi khuyên bạn nên áp dụng tư duy này. Nếu có dữ liệu tốt cho thấy x hiệu quả, hãy thử điều đó trước, trước khi chuyển sang y.</p>
+</blockquote>
+<ol start="4">
+<li>Tuyên bố tuyệt đối.
+Đây là điều đã hiệu quả với tôi (và nhiều appmaxxer thành công khác). Dù tôi đã đùa trên timeline về việc quảng cáo trả phí giống như day trading, nó là một phương pháp tăng trưởng khá đáng tin cậy. Nhưng rõ ràng điều này vẫn mang tính giai thoại đối với cá nhân tôi. Tôi tin mạnh mẽ rằng mô hình này có thể tái tạo được, và sẽ tự thử lại với một app khác. Nói vậy, có vô số cách để thắng. Bạn nên luôn thử bất cứ thứ gì và mọi thứ. Hãy coi lời khuyên là định hướng, và tự kiểm chứng. Chỉ thông qua thử nghiệm với GBBI tôi mới tìm thấy thành công bùng nổ.</li>
+</ol>
+<hr>
+<p>Đây là hướng dẫn về $10k/tháng. Có nhiều cấp độ trong trò chơi này. $10k/tháng là một thành tựu đáng kinh ngạc, nhưng tôi chắc rằng khi nhìn lại ở mức $100k/tháng tôi sẽ thay đổi nhiều quan điểm này. Hãy thử bất cứ thứ gì và mọi thứ.</p>
+<p>Bạn sẽ thấy nhiều năm im lặng, và những ngày ồn ào
+Hãy tạo ra điều gì đó đẹp đẽ.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQaAM1rWIAAHOZ_.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I scaled my iOS app to $10k/m.
+• It took me less than ~2 months.
+• I&#39;m doing ~$1k per day.
+• On track to hit $30k/m.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQW0MtIXQAAwk76.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>There are 3 things you should know before we begin.</p>
+<ol>
+<li><p>This strategy can cost anywhere from $50 to a few thousand $.</p>
+</li>
+<li><p>Success is not guaranteed but this is about as close as it gets.</p>
+</li>
+</ol>
+<blockquote>
+<p>We&#39;re not relying on luck, snake oil or virality. This is not really a guide on mobile apps. It&#39;s a guide on leveraging the most powerful algorithms ever created.</p>
+</blockquote>
+<ol start="3">
+<li>You are likely to see ~30% profit margins (if solely using paid ads).</li>
+</ol>
+<hr>
+<h3>Part One: The App.</h3>
+<p>If you&#39;re an appmaxxer skip this section: you&#39;ll know most of this.
+But, if you&#39;re new to the app space this is crucial knowledge.</p>
+<blockquote>
+<p>The app ain&#39;t special, but it&#39;s important.</p>
+</blockquote>
+<ol>
+<li><p>Sell to a core human desire.
+• If you take nothing else, take this.
+• Your app should be a painkiller, serving a deep human need.
+• Status, wealth, money, religion/meaning, beauty, intimacy, addiction.
+• This is where most founders go wrong.
+• The app positioning is crucial to enable our marketing.
+• Everything is symbiotic.</p>
+</li>
+<li><p>At first: build for iOS only.
+• 70% of app purchases happen on iOS.
+• The US makes up ~35% of this.
+• This marketing strategy is optimised for iOS.
+• If the app does well, then absolutely build it for android, it&#39;s free $$$.
+• But just starting out? Increase your surface area for luck and focus on iOS.
+• Build native SwiftUI.</p>
+</li>
+</ol>
+<blockquote>
+<p>The apple design ecosystem is the easiest way to get a premium &amp; beautiful design fast. Liquid glass comes as standard, and OpenAI models in particular, work extremely well with iOS.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZbfczXIAAvglt.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol start="3">
+<li>Follow proven model, but do not copy 1:1.
+• You&#39;ll just get your app removed, and it&#39;s a bad look.
+• Whatever you make, make it beautiful.
+• If you care about longevity, deliver a good UX.</li>
+</ol>
+<blockquote>
+<p>Iterate and improve. I realised a big app was missing a huge and obvious feature. I made my design unique, better, and centered my app around this feature. You&#39;ll be surprised how easy this is!</p>
+</blockquote>
+<ol start="4">
+<li><p>Ship the MVP then iterate.
+• iOS reviews can take weeks.
+• Submit the first build early on, the absolute MVP.
+• Then, continue to iterate and improve.
+• Don&#39;t do any risky things in a first build.</p>
+</li>
+<li><p>App Mechanics: Paywall.
+• I only ship apps with hard paywalls.
+• Getting downloads is hard enough.
+• I would not waste attention on trials.
+• But it can absolutely work.
+• Use a remote paywall. All payment providers now give this.
+• This allows you to run AB tests, and update it remotely.
+• Ensure you stay compliant with Apple.</p>
+</li>
+</ol>
+<p>This is the anatomy of a high converting paywall 👇</p>
+<p>TLDR:</p>
+<ol>
+<li>Social proof.</li>
+<li>Sell impact not product.</li>
+<li>Explain key features.</li>
+<li>Clear compliant pricing.</li>
+<li>Motivational CTA.</li>
+</ol>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2085709435498807593" target="_blank" rel="noopener">https://x.com/i/status/2085709435498807593</a></p>
+</blockquote>
+<ol start="6">
+<li><p>App Mechanics: Pricing.
+• At first, set pricing to what your competitors use.
+• Later, run AB tests using your payment provider.
+• It will feel odd at first, but charge &quot;high&quot; prices.
+• Generally: 7.99/w, 14.99/m and 49.99/y.
+• Generally: don&#39;t push yearly above $50.
+• There&#39;s good data that this increases refunds.</p>
+</li>
+<li><p>App mechanics: Onboarding.
+• Spend a good amount of time on the onboarding.
+• The goal here is twofold:</p>
+<ol>
+<li>Remind the user they have an issue.</li>
+<li>Explain that your app can solve it.
+• Mechanics are highly dependent on niche.
+• So do some research, and see what others do.
+• Take the core ideas, do not copy it 1:1.
+• Around 12 screens is directionaly good.
+• Longer onboarding can:</li>
+<li>Increase drop off.</li>
+<li>Increase conversion.
+• Aim to reduce friction wherever possible.
+• Use social proof, scientific stats, etc.
+• Use images over text: people prefer it.
+• Quizzes can be good: 4 options max.
+• Explore permission access within the app.
+• Ensure you measure the funnel.
+• Mixpanel, PostHog, any will do.</li>
+</ol>
+</li>
+</ol>
+<blockquote>
+<p>In onboarding, every screen must fight for it&#39;s place. There must be a reason for it being there. Always the outcome and not the product.</p>
+</blockquote>
+<p>Some excellent onboardings to study:</p>
+<ol>
+<li><p>CalAI: Data driven setup.</p>
+</li>
+<li><p>Feeld &amp; Hinge: Necessary friction done well.</p>
+</li>
+<li><p>Trading212 &amp; Monzo: Very complex apps.</p>
+</li>
+<li><p>App Mechanics: Extra Conversions.
+First: Try an abandon checkout offers.</p>
+</li>
+</ol>
+<ul>
+<li>They are allowed, but it&#39;s up to the reviewer.</li>
+<li>It must be VERY CLEAR and explicitly approved.</li>
+<li>Generally: if your app is tasteful and premium.</li>
+<li>I&#39;d avoid adding one in your first submission.</li>
+</ul>
+<p>Second: Use App Store retention offers.</p>
+<ul>
+<li>Apple will let us show offers to users within the app store.</li>
+<li>It&#39;s currently in beta, you can request access.</li>
+</ul>
+<p>Third: Use exit offers.</p>
+<ul>
+<li>This is a flow within your app.</li>
+<li>User taps cancel sub button.</li>
+<li>You show them an offer before taking to app store.</li>
+<li>Generally heavily discounted offering.</li>
+<li>You can use remote paywalls for this.</li>
+<li>Again, keep this compliant with Apple!</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZqzLSWEAAwLwA.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol start="9">
+<li>App Mechanics: Numbers.</li>
+<li>Aim for onboarding completion of 75%+</li>
+<li>Download to paid: 4% is a start, aim for 8%+.</li>
+<li>I don&#39;t look at paywall conversion: D2P.</li>
+</ol>
+<p>App Store Approvals [Bonus Tips].</p>
+<ol>
+<li>Add a demo video of submission.</li>
+<li>If it&#39;s taking a while, request a call from apple.</li>
+<li>Be very bold about what the app does.</li>
+<li>Under no circumstances mislead your users.</li>
+<li>Don&#39;t fight or disagree, unless it&#39;s legit.</li>
+<li>Request an expedited review if it&#39;s legit.</li>
+</ol>
+<p>I have a full guide on getting an app approved 👇</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2086419927548809285" target="_blank" rel="noopener">https://x.com/i/status/2086419927548809285</a></p>
+</blockquote>
+<blockquote>
+<p>Apple only wants the user to be happy.
+If the app tricks them, it&#39;ll be rejected.
+All the ToS revolve around that; it&#39;s simple.</p>
+</blockquote>
+<ol start="10">
+<li>App Store Page
+• Title should contain good keywords.
+• Astro is a good way to find these.
+• Do not repeat words between:</li>
+</ol>
+<ul>
+<li>Title, subtitle &amp; keywords.
+• Reviews don&#39;t matter, unless they&#39;re bad.
+• If you have a low rating, reset in an update.
+• This only applies to the numeric ratings.
+• Text reviews stay between updates.
+• If you have an unfair one, report it to Apple.
+• Ask your agent to write an official complaint, use data examples where possible.</li>
+</ul>
+<p>I have a full guide on generating good screenshots 👇</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2073727713928446362" target="_blank" rel="noopener">https://x.com/i/status/2073727713928446362</a></p>
+</blockquote>
+<p>These are some I created for Clavicular&#39;s lookmaxxing app.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQaBhyPXoAAwecl.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h3>Part Two: The Algorithms</h3>
+<p>In 2007 Facebook Ads was born.</p>
+<p>This changed marketing forever (and, arguably, the global economy).</p>
+<blockquote>
+<p>Businesses could now show their ads to: single 34 year old men in London earning over £68,000 who are interested in motorbikes and technology.</p>
+<p>Not just: whoever sees an ad in a newspaper.</p>
+</blockquote>
+<p>You need to understand that this is how every social media platform makes most of their revenue. Every second, dollars are being spent on timeline ad space, bidding for our attention.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZ8uUOXcAE_aDO.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The platforms have trillions of terabytes of consumer behaviour data. They pay thousands of extremely intelligent people to build ML systems beyond our wildest imaginations.</p>
+<p>All we need to do, is plug our app into the system. And watch it print $$$.</p>
+<p>The method I used was TikT0k ads. But the principles can (and should) be abstracted across platforms, i.e Meta, Snapchat, etc.</p>
+<blockquote>
+<p>Meta is the OG in the space, but I&#39;d argue, today, the TikT0k algorithm is the most sophisticated. If your target user is on TikT0k, I would try this first.</p>
+</blockquote>
+<hr>
+<p>1: Technical Setup.
+You&#39;ll need to connect an MMP to your app.
+Think of this like a middleman.
+Sitting between your app and the ad platform.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZtaSUXwAEJZRV.png?format=jpg&amp;name=large" alt=""></p>
+<p>Some good MMPs: Appsflyer &amp; Singular.
+I&#39;ve used Appsflyer and it worked for me.
+Small apps that use it: TikT0k, Netflix, Pepsi, Barclays.
+It&#39;s free for the first year &amp; then 7 cents per conversion.</p>
+<p>Appsflyer Setup:</p>
+<ol>
+<li><p>Ask your agent to install the SDK with latest docs. Use the SDK integration test to see events as they come in live. You&#39;ll want app open and subscribe. You can use server to server: so your app sends data to your payment provider and then postback to the MMP. I didn&#39;t do this, but it can be good later on for direct attribution.</p>
+</li>
+<li><p>Once you&#39;re seeing sub events in the MMP, connect MMP to the ad platform. You&#39;ll want to ensure the events are mapped properly.</p>
+</li>
+<li><p>Now, test the integration by sending events to TikT0k. Once you see a subscribe or app isntall event in your &quot;Events Manager&quot; tab we&#39;re good to go.</p>
+</li>
+<li><p>This is specifically for TT, but all platforms behave similarly.</p>
+</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQZwr3OXQAAEAEg.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<p>2: Campaign Settings.</p>
+<ol>
+<li><p>App Promotion -&gt; App install -&gt; iOS dedicated campaign.</p>
+</li>
+<li><p>Campaign budget -&gt; at least $50/day. I start at $70/day.</p>
+</li>
+<li><p>Goal Based Budget Increase.
+This setting is what gave me financial freedom. All it does, is increase your daily budget, if the platform gets conversions at your target CPA. Think of this like the snowball effect. If the campaign is doing amazing, you don&#39;t want it to stop right?</p>
+</li>
+</ol>
+<p>I set it to 20% increase up to 20 times. On $70 of spend this scales to $350/day. I&#39;d recommend keeping it around 20% to 30%.</p>
+<ol>
+<li><p>Optimisation Goal: In-app event -&gt; Subscribe OR Install.</p>
+</li>
+<li><p>Campaign Type: There are two choices here.
+Maximum Results: Will try and spend all of your money, regardless of your target CPA (Cost Per Acquisition). Good for brute force approach.</p>
+</li>
+</ol>
+<p>Target Cost Per Result: Will spend slower and maybe not at all, but will try much harder to get you conversions at the CPA you set.</p>
+<ol>
+<li>Audience Targeting: Switch to &quot;Manual Targeting&quot;. Huge thing people miss. If you use automatic, your suggestions are just that: suggestions.</li>
+</ol>
+<p>US only: US spends the most on iOS, and you don&#39;t pay VAT. Many don&#39;t realise a subscribe in Europe is like 35% of the actual cost: if a user pays $10 you only get $6.5.</p>
+<p>Add gender demographics if it matters, and then English speaking: tends to have higher income. Also set age to at least adult ages. Conversion can be higher but so are refunds, personally I wouldn&#39;t mess around with this. You can play around with tighter targeting: income, phone type, occupation. Generally I&#39;ve found it best to let the algorithm decide.</p>
+<ol>
+<li><p>Placements: Manual -&gt; TikT0k only.</p>
+</li>
+<li><p>I only use one ad group. And then have ~6 ads within each group.</p>
+</li>
+</ol>
+<p>Post the videos on your page first, and then select them within the manager panel. Turn of auto recommendations, choose manually.</p>
+<p>CTA: Install now, Download now etc - only use ones that make sense.</p>
+<p>Selling Points: Remove all of these, looks weird.</p>
+<p>Automatic Enhancements: Turn all these off other than CTA.</p>
+<p>Destination: I go straight to the app store.</p>
+<p>Sharing: I allow comments, sharing etc.</p>
+<hr>
+<p>3: The Creatives.</p>
+<ol>
+<li>Don&#39;t overthink the actual creatives.
+You need to think like the ideal user, easiest way is to embed yourself in their world, curate your feed to theirs, scroll and learn the jargon and memes.</li>
+</ol>
+<p>Save organically viral posts as you go. You&#39;ll can tell organic viral because the comment to view ratio will be fairly high. A post with millions of views and only ~10 comments has been paid.</p>
+<ol>
+<li><p>Recreate the posts.
+Seedance is easily the most powerful model available right now. But, what I prefer to do is simply film the video with friends. Takes a bit more effort but generally these convert a bit better I think. Also, platforms are cracking down on AI UGC.</p>
+</li>
+<li><p>Filter comments on your TT account.
+This is a huge one, you can filter out comments by keywords: paid, cost, money, bad, fake, scam, etc. These comments will definitely have a bad effect on your ROAS. So filter them within your TT account settings. I have maybe 50 words now.</p>
+</li>
+<li><p>Find at least 5 different formats.
+So, slideshows are one format, UGC hook then app demo is another format. On your first campaign, you want to test out at least 5 different formats.</p>
+</li>
+</ol>
+<hr>
+<p>4: Running Ads &amp; Spending $$$</p>
+<ol>
+<li><p>When I started, I ran 5 formats, with one post each.
+Five videos total. Looking back, it&#39;s better to experiment with more, as while I had a good idea what would work, you really never quite know.</p>
+</li>
+<li><p>TT will try and spend where it thinks it&#39;ll get the best returns.</p>
+</li>
+</ol>
+<p>Give each post at least $50 of spend, this should be enough to test the creative. In the beginning, the only thing that matters is CPA &lt; LTV: Cost of acquiring the user is less than their lifetime value.</p>
+<p>At first, you probably won&#39;t know your LTV. If you&#39;re following all of the above, your LTV will likely be in the $20-$30 region. Conservatively set it to $20.</p>
+<ol>
+<li>The Learning Phase.
+If you make a small loss, keep running it. This is crucial for what&#39;s called the &quot;Learning Phase&quot;. There&#39;s a common misconception that this only applies at campaign level. This is incorrect. Your account also has a learning phase.</li>
+</ol>
+<p>Getting rid of all the specifics, your only job when running paid ads, is to send the ad platform as much signal as possible; signal about what kind of user is most likely to spend money in your app. This creates a feedback loop for the platform. As you spend more money, the targeting becomes more accurate. Eventually, the platform can filter the millions of users scrolling, and show your app to the ones that are extremely likely to buy.</p>
+<ol>
+<li><p>If you make a huge loss, stop running the ad.
+After $50 no conversions at all, stop the ad and reallocate spend. If you get no conversions on any of the formats / posts. They try again from the start. You&#39;re taking $50 bets each time. When you hit a winner, you can ride it for weeks, and if you&#39;re lucky, months.</p>
+</li>
+<li><p>Once you have a winner (profitable ROAS) scale it.
+If you&#39;re using GBBI, this will be handled for you. If you&#39;re using max results, only increase spend by MAX 30% each few days. The platforms themselves recommend this. This is because your campaign has been specifically set up in order to deliver you customers at the variables you set. Change one variable drastically can take days to recover.</p>
+</li>
+</ol>
+<hr>
+<h3>Part Three: Apple Admaxxing</h3>
+<p>I hit $1k/m in 25 days using just apple ads.
+You get $100 credit FREE from Apple.
+So, it&#39;s a no brainer to try.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HQW75o2WoAAgr7q.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>A few words on Apple Ad Maxxing:
+• I saw a much higher ROAS on Apple Ads than TT.
+• Apple Ads rely (mostly) search intent.
+• So, there was a ceiling for scale.
+• If no one searches for your app, you can&#39;t get users.</p>
+<p>This method will not work for niches where:</p>
+<ol>
+<li>Ad spend is non viable for indies (i.e finance).</li>
+<li>Saturated, you&#39;ll likely need to loss lead to acquire customers.</li>
+</ol>
+<p>I have a full guide breaking down the approach 👇</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2071187278286733629" target="_blank" rel="noopener">https://x.com/i/status/2071187278286733629</a></p>
+</blockquote>
+<p>The TLDR:
+• Get attribution running</p>
+<ul>
+<li>Apple Ads &amp; payment provider.
+• Ensure you have a great app store page (screenshots, etc).
+• Split campaigns into tiers:</li>
+<li>[US], [AU, UK, JP], [TH, DE...]
+• Bid strategy: Manage Bids.
+• Search Match: OFF.
+• Specific keywords on [competitor name].
+• Use apple&#39;s recommended bid.
+• Budget doesn&#39;t matter: can start $20/day.
+• More budget = data faster.
+• If it doesn&#39;t spend after 48hrs, scale it 20%.
+• Export data sets, give to your agent.
+• Identify winners and add budget.</li>
+</ul>
+<hr>
+<h3>Part Four: The Disclaimers</h3>
+<ol>
+<li>Money &amp; profit.
+Paid ads for mobile apps generally have low margins because we have to account for:
+• 20% ish Local VAT (if outside US).
+• 15% Apple store fee.
+• 1% to RC, Superwall, etc.
+• That&#39;s before your business tax!</li>
+</ol>
+<p>If you hit ~30% profit margin, I&#39;d call it a success. If you&#39;re really cracked you can push this to 40%. The ceiling caps at around 50%, and this is usually reserved for big companies who have fine tuned their funnel on a massive scale. I&#39;d be very skeptical of anyone claiming more than this.</p>
+<p>There are few things in life that reliably generate a 30% return. And remember, we&#39;re we&#39;re working 10hrs a week. We put money into the machine and it generates more money. Think of this entire strategy less as a product, and more of an investment. If there was a stock that almost guaranteed 30% profit, you&#39;d buy it right?</p>
+<blockquote>
+<p>Personally, my ~$11k/m, nets me roughly $3,300 in profit each month. While not life changing money, this is financial freedom in a lot of the world. Including SEA where I&#39;m going!</p>
+<p>I&#39;m also on track for $9,000/m profit as I scale. CPA generally rises with higher budgets, so we&#39;ll see how this next step goes. Notable mention is that I&#39;ve run out of money, so my ads are on pause. I get paid by Apple soon, and that&#39;ll get the ball rolling again! This is important because you need cash reserves in order to make this work.</p>
+</blockquote>
+<ol start="2">
+<li><p>App Acquisition
+If you ever want to sell your app, relying only on paid user acquisition will almost always lower your multiple unless you have many months / years of reliable profit. If you&#39;re aiming at a mutli six figure exit, you will want to reduce your exposure to paid marketing.</p>
+</li>
+<li><p>My approach to success.
+A lot of what I&#39;ve said is high level and includes a lot of caveats. For example, only building on iOS. Obviously, there are examples of people succeeding only building Android. But I&#39;m not interested in the outliers. My time (and, arguably, yours) should be spent on the highest chance for ROI at any given time.</p>
+</li>
+</ol>
+<blockquote>
+<p>If you&#39;re starting out, I&#39;d advise you to adopt this mindset. If there&#39;s good data that x works, try that first, before deviating to y.</p>
+</blockquote>
+<ol start="4">
+<li>Absolutist Claims.
+This is what worked for me (and a lot of other successful appmaxxers). While I&#39;ve joked on the timeline about paid ads being like day trading, it is a fairly reliable method for growth. But obviously this remains anecdotal for me personally. I strongly believe this pattern is reproducible, and will be trying myself again with another app. That being said, there are infinite ways to win. You should always try anything and everything. Take advice as directional, and test it yourself. It was only through experimenting with the GBBI that I found explosive success.</li>
+</ol>
+<hr>
+<p>This is a guide on $10k/m. There are levels to this game. $10k/m is an incredible achievement, but I&#39;m sure when I look back at $100k/m I&#39;ll change a lot of these views. Try anything and everything.</p>
+<p>You&#39;ll see years of silence, and days of noise
+Make something beautiful.</p>
+</article>
+</div><script>
+const T={vi:"Tự do tài chính từ ứng dụng di động.",en:"Financial freedom from mobile apps."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

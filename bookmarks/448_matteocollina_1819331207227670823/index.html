@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧵Trong 15 năm, @nodejs đã là một nền tảng cốt lõi của phát triển web, vận hành  &gt;6,3 triệu w — X Posts Tips</title>
+<meta name="description" content="Matteo Collina tập hợp các tài nguyên tốt nhất của Platformatic về Node.js, từ việc phá bỏ tin đồn Node suy thoái, Fastify, best practice, NODE_ENV, event loop đến stream và tối ưu API. Thread kết thú">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/448_matteocollina_1819331207227670823/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">🧵Trong 15 năm, @nodejs đã là một nền tảng cốt lõi của phát triển web, vận hành  &gt;6,3 triệu w</h1>
+<p class="meta">Matteo Collina (@matteocollina) · 2024-08-02 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/matteocollina/status/1819331207227670823" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/13</h2>
+<p>🧵Trong 15 năm, @nodejs đã là một nền tảng cốt lõi của phát triển web, vận hành  &gt;6,3 triệu website, vô số API &amp; được 98% doanh nghiệp trong Fortune 500 sử dụng.</p>
+<p>Tuy nhiên, thành thạo Node không dễ.</p>
+<p>Tại @Platformatic, chúng tôi sống và hít thở cùng Node, vì vậy chúng tôi đã tập hợp những tài nguyên tốt nhất của mình cho bạn👇</p>
+<h2>Bài 2/13</h2>
+<p>@nodejs @platformatic 1. Hãy bắt đầu với một chủ đề đang được bàn tán.</p>
+<p>Trong vài tháng qua, đã có những tin đồn về sự suy thoái của Node.js.</p>
+<p>Những tuyên bố này có đúng phần nào không? (TLDR; không)</p>
+<p>Chúng tôi đã phá bỏ những lầm tưởng phổ biến &amp; thảo luận về:
+‣ Hiệu năng
+‣ Các tính năng mới
+‣ Bảo mật</p>
+<p><a href="https://buff.ly/3yV3rSN" target="_blank" rel="noopener">https://buff.ly/3yV3rSN</a> <a href="https://x.com/matteocollina/status/1819331208297209990/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331208297209990/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFweWMAAZmzA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/13</h2>
+<p>@nodejs @platformatic 2. Trong video này, chúng tôi đã đi sâu vào:</p>
+<p>‣ Các nguyên tắc thiết kế &amp; triết lý ít overhead của Fastify
+‣ Cách xây dựng backend Node.js &amp; Fastify hiện đại
+‣ Các triết lý phát triển để tạo ứng dụng có tính mô-đun &amp; dễ bảo trì</p>
+<p><a href="https://buff.ly/4dsQwXi" target="_blank" rel="noopener">https://buff.ly/4dsQwXi</a></p>
+<h2>Bài 4/13</h2>
+<p>@nodejs @platformatic 3. Trong blog này, chúng tôi đã khám phá các best practice của Node.js với ví dụ code, quản lý module và package.</p>
+<p>Chúng ta cũng sẽ xem xét các nhược điểm của design pattern singleton khi dùng để giữ các biến trạng thái và khám phá dependency injection.</p>
+<p><a href="https://buff.ly/3AiZurB" target="_blank" rel="noopener">https://buff.ly/3AiZurB</a> <a href="https://x.com/matteocollina/status/1819331210990031291/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331210990031291/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFySXMAAsvyG.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/13</h2>
+<p>@nodejs @platformatic 4. NODE_ENV=production là....một lời nói dối.</p>
+<p>Từ file config đến ứng dụng 12-factor rồi đến NODE_ENV — hành trình config đã nhiều gập ghềnh và vẫn chưa kết thúc.</p>
+<p>Trong video này, tôi đã xem xét các best practice về config của Node, môi trường staging, QA, và hơn nữa.</p>
+<p><a href="https://buff.ly/3uXzy2a" target="_blank" rel="noopener">https://buff.ly/3uXzy2a</a></p>
+<h2>Bài 6/13</h2>
+<p>@nodejs @platformatic 5. Chúng tôi cũng đã viết blog này để khám phá sâu hơn:</p>
+<p>‣ NODE_ENV
+‣ Cách dùng các plugin quản lý secret của Fastify
+‣ Cách Platformatic hỗ trợ gốc các biến môi trường.</p>
+<p><a href="https://buff.ly/3YwrfqO" target="_blank" rel="noopener">https://buff.ly/3YwrfqO</a> <a href="https://x.com/matteocollina/status/1819331213611368955/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331213611368955/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFyKXMAAoJAy.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/13</h2>
+<p>@nodejs @platformatic 6. Event loop là cốt lõi đối với hiệu năng của Node, giúp nó thực hiện các thao tác bất đồng bộ &amp; không chặn bằng cách tận dụng kernel. Nhưng điều gì có thể xảy ra sai?</p>
+<p>Chúng tôi đã khám phá:
+‣Best practice
+‣Xử lý response đồng bộ
+‣Mức sử dụng event loop</p>
+<p><a href="https://buff.ly/3QUVTof" target="_blank" rel="noopener">https://buff.ly/3QUVTof</a> <a href="https://x.com/matteocollina/status/1819331215243038895/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331215243038895/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFyvWoAAl4CM.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/13</h2>
+<p>@nodejs @platformatic 7. Stream là huyết mạch của nhiều ứng dụng Node.js, cho phép xử lý &amp; thao tác dữ liệu hiệu quả.</p>
+<p>Chúng tôi đã khám phá:
+‣Sự tiến hóa của stream
+‣Vì sao stream quan trọng
+‣Cách tiêu thụ &amp; ghi một stream
+‣Cách xử lý dữ liệu chunky bằng stream</p>
+<p><a href="https://buff.ly/3Sx7BHo" target="_blank" rel="noopener">https://buff.ly/3Sx7BHo</a></p>
+<h2>Bài 9/13</h2>
+<p>@nodejs @platformatic 8. Stream của Node.js cho phép người dùng xử lý dữ liệu theo từng phần tăng dần và tối ưu việc sử dụng bộ nhớ.</p>
+<p>Trong blog này, chúng tôi đã khám phá cách tận dụng stream để xử lý dữ liệu thời gian thực, quản lý bộ nhớ và xây dựng các ứng dụng có khả năng mở rộng.</p>
+<p><a href="https://buff.ly/4dpg2g0" target="_blank" rel="noopener">https://buff.ly/4dpg2g0</a> <a href="https://x.com/matteocollina/status/1819331217960968266/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331217960968266/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFzBXAAAGpFz.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/13</h2>
+<p>@nodejs @platformatic API nhanh = UX tốt hơn &amp; ứng dụng hiệu quả. Nhưng làm sao bạn đạt được tốc độ khi đối mặt với các điểm nghẽn ở database?</p>
+<p>Chúng tôi đã khám phá cách dùng @Platformatic để làm API Node của bạn nhanh hơn 5 lần + cách tối ưu hiệu năng API &amp; cải thiện UX.</p>
+<p><a href="https://buff.ly/3SzPK2G" target="_blank" rel="noopener">https://buff.ly/3SzPK2G</a> <a href="https://x.com/matteocollina/status/1819331219915493443/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331219915493443/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFxaWQAA8lGA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/13</h2>
+<p>@nodejs @platformatic Giờ là lúc quảng cáo không biết xấu hổ, vì thật lòng, @Platformatic Command Center là nền tảng mà tôi ước mình đã có từ nhiều năm trước để giúp các doanh nghiệp xây dựng, vận hành, quản lý và mở rộng các hệ thống phân tán với Node.</p>
+<p>Command Center cung cấp: <a href="https://x.com/matteocollina/status/1819331221559578791/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331221559578791/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFytWoAAhiQt.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 12/13</h2>
+<p>@nodejs @platformatic 🧠 Autoscaling thông minh
+🪄 Môi trường preview tạm thời cho các PR của bạn, có sẵn ngay
+👀 Một dashboard tập trung dữ liệu hiệu năng &amp; metric của Node
+🚦Quản lý rủi ro triển khai
+🪵Kiểm tra log với Pino</p>
+<p>Hãy xem thử: <a href="http://PlatformaticHQ.com" target="_blank" rel="noopener">http://PlatformaticHQ.com</a></p>
+<h2>Bài 13/13</h2>
+<p>@nodejs @platformatic Cuối cùng nhưng không kém phần quan trọng, bạn có chủ đề nào quanh Node mà bạn muốn chúng tôi viết không?</p>
+<p>Hãy cho tôi biết bên dưới! 👇</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/13</h2>
+<p>🧵For 15 years, @nodejs has been a cornerstone of web development, powering  &gt;6.3 million websites, countless APIs &amp; used by 98% of the Fortune 500.</p>
+<p>However, mastering Node isn&#39;t easy.</p>
+<p>At @Platformatic, we live &amp; breathe Node, so we pulled together our best resources for you👇</p>
+<h2>Bài 2/13</h2>
+<p>@nodejs @platformatic 1. Let&#39;s start with something topical. </p>
+<p>Over the last few months, there have been rumors of Node.js&#39; decline. </p>
+<p>Is there any truth to these claims? (TLDR; no)  </p>
+<p>We debunked common myths &amp; discuss: 
+‣ Performance 
+‣ New features 
+‣ Security </p>
+<p><a href="https://buff.ly/3yV3rSN" target="_blank" rel="noopener">https://buff.ly/3yV3rSN</a> <a href="https://x.com/matteocollina/status/1819331208297209990/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331208297209990/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFweWMAAZmzA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/13</h2>
+<p>@nodejs @platformatic 2. In this video, we took a deep dive into:</p>
+<p>‣ Fastify’s design principles &amp; low-overhead philosophy
+‣ How to build modern Node.js &amp; Fastify backends
+‣ Development philosophies for creating modular &amp; maintainable apps</p>
+<p><a href="https://buff.ly/4dsQwXi" target="_blank" rel="noopener">https://buff.ly/4dsQwXi</a></p>
+<h2>Bài 4/13</h2>
+<p>@nodejs @platformatic 3. In this blog, we explored Node.js best practices with code examples, module management, and packages. </p>
+<p>We will also look into the drawbacks of the singleton design pattern for holding state variables and explore dependency injection.</p>
+<p><a href="https://buff.ly/3AiZurB" target="_blank" rel="noopener">https://buff.ly/3AiZurB</a> <a href="https://x.com/matteocollina/status/1819331210990031291/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331210990031291/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFySXMAAsvyG.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/13</h2>
+<p>@nodejs @platformatic 4. NODE_ENV=production is....a lie.</p>
+<p>From config files to 12-factor apps and then to NODE_ENV- the config journey has been bumpy and it&#39;s not over yet. </p>
+<p>In this video, I looked at Node config best practices, staging environments, QA, and more.</p>
+<p><a href="https://buff.ly/3uXzy2a" target="_blank" rel="noopener">https://buff.ly/3uXzy2a</a></p>
+<h2>Bài 6/13</h2>
+<p>@nodejs @platformatic 5. We’ve also written this blog to explore in more depth:</p>
+<p>‣ NODE_ENV
+‣ How to use Fastify secret management plugins
+‣ How Platformatic natively supports environment variables.</p>
+<p><a href="https://buff.ly/3YwrfqO" target="_blank" rel="noopener">https://buff.ly/3YwrfqO</a> <a href="https://x.com/matteocollina/status/1819331213611368955/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331213611368955/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFyKXMAAoJAy.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/13</h2>
+<p>@nodejs @platformatic 6. The event loop is core to the performance of Node, helping it perform asynchronous &amp; non-blocking operations by leveraging the kernel. But what can go wrong?</p>
+<p>We explored:
+‣Best practices
+‣Synchronous response processing<br>‣Event loop utilization</p>
+<p><a href="https://buff.ly/3QUVTof" target="_blank" rel="noopener">https://buff.ly/3QUVTof</a> <a href="https://x.com/matteocollina/status/1819331215243038895/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331215243038895/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFyvWoAAl4CM.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/13</h2>
+<p>@nodejs @platformatic 7. Streams are the lifeblood of many Node.js apps, enabling efficient data processing &amp; manipulation. </p>
+<p>We explored:
+‣The evolution of streams
+‣Why streams are important
+‣How to consume &amp; write a stream
+‣How to process chunky data with streams</p>
+<p><a href="https://buff.ly/3Sx7BHo" target="_blank" rel="noopener">https://buff.ly/3Sx7BHo</a></p>
+<h2>Bài 9/13</h2>
+<p>@nodejs @platformatic 8. Node.js streams allow users to process data incrementally and optimize memory usage. </p>
+<p>In this blog, we explored how to leverage streams for real-time data processing, memory management, and building scalable applications.</p>
+<p><a href="https://buff.ly/4dpg2g0" target="_blank" rel="noopener">https://buff.ly/4dpg2g0</a> <a href="https://x.com/matteocollina/status/1819331217960968266/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331217960968266/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFzBXAAAGpFz.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/13</h2>
+<p>@nodejs @platformatic Fast APIs= better UX &amp; efficient applications. But how can you achieve speed when dealing with database bottlenecks?</p>
+<p>We explored how to use @Platformatic to make your Node API 5x faster + how to optimize your API&#39;s performance &amp; improve UX.</p>
+<p><a href="https://buff.ly/3SzPK2G" target="_blank" rel="noopener">https://buff.ly/3SzPK2G</a> <a href="https://x.com/matteocollina/status/1819331219915493443/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331219915493443/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFxaWQAA8lGA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/13</h2>
+<p>@nodejs @platformatic Now it&#39;s time for a shameless plug, because truly, the @Platformatic Command Center is the platform I wish I had years ago helping enterprises build, operate, manage and scale distributed systems with Node.</p>
+<p>The Command Center offers: <a href="https://x.com/matteocollina/status/1819331221559578791/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/1819331221559578791/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GT-QFytWoAAhiQt.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 12/13</h2>
+<p>@nodejs @platformatic 🧠 Intelligent autoscaling
+🪄 Ephemeral preview environment for your PRs, out of the box
+👀 One dashboard for centralized performance data &amp; Node metrics
+🚦Deployment risk management
+🪵Log inspection with Pino </p>
+<p>Check it out: <a href="http://PlatformaticHQ.com" target="_blank" rel="noopener">http://PlatformaticHQ.com</a></p>
+<h2>Bài 13/13</h2>
+<p>@nodejs @platformatic Last but not least, do you have any topics around Node that you want us to write about? </p>
+<p>Let me know below! 👇</p>
+</article>
+</div><script>
+const T={vi:"🧵Trong 15 năm, @nodejs đã là một nền tảng cốt lõi của phát triển web, vận hành  >6,3 triệu w",en:"🧵For 15 years, @nodejs has been a cornerstone of web development, powering  >6.3 million w"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

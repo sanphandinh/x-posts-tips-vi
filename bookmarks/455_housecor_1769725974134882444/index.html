@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi kiểm thử các ứng dụng web bằng 3 loại test: — X Posts Tips</title>
+<meta name="description" content="Cory House mô tả ba loại test anh dùng cho ứng dụng web: E2E để kiểm tra nhanh mỗi trang tải thành công, test tích hợp để kiểm thử chi tiết tính năng với endpoint được mock, và unit test cho hàm hoặc ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/455_housecor_1769725974134882444/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi kiểm thử các ứng dụng web bằng 3 loại test:</h1>
+<p class="meta">Cory House (@housecor) · 2024-03-18 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/housecor/status/1769725974134882444" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Tôi kiểm thử các ứng dụng web bằng 3 loại test:</p>
+<ol>
+<li><p>End-to-end (E2E) - Mục tiêu: Kiểm tra nhanh (smoke test) mỗi trang để đảm bảo nó tải thành công. Chỉ kiểm tra các phần tử tĩnh. Tránh kiểm tra bất cứ thứ gì có thể thay đổi. Không dùng mock. Thường dùng @playwrightweb hoặc @Cypress_io.</p>
+</li>
+<li><p>Test tích hợp (Integration test): Mục tiêu: Kiểm thử chi tiết các tính năng và luồng công việc với các endpoint được mock thông qua @ApiMocking. Thường dùng @playwrightweb hoặc @Cypress_io.</p>
+</li>
+<li><p>Test đơn vị (Unit test) - Mục tiêu: Đảm bảo một hàm hoặc một component đơn lẻ hoạt động. Thường dùng @vitest_dev và tập trung vào các hàm thuần túy (pure functions). Dùng Vitest với @TestingLib và jsdom để kiểm thử các component React một cách độc lập. Tôi thường chỉ viết unit test cho các component React có thể tái sử dụng. Đôi khi tôi hướng các unit test đó vào một story của @storybookjs (để tôi biết story đó hoạt động, và có phản hồi trực quan)</p>
+</li>
+</ol>
+</article>
+<article id="body-en" hidden><p>I test web apps via 3 types of tests:</p>
+<ol>
+<li><p>End-to-end (E2E) - Goal: Smoke test each page to assure it loads successfully. Only check for static elements. Avoid checking for anything that might change. No mocks. Typically use @playwrightweb or @Cypress_io.</p>
+</li>
+<li><p>Integration test: Goal: Test features and workflows in detail against mocked endpoints via @ApiMocking. Typically use @playwrightweb or @Cypress_io.</p>
+</li>
+<li><p>Unit test - Goal: Assure a single function or component works. Typically use @vitest_dev and focus on pure functions. Use Vitest with @TestingLib and jsdom to test React components in isolation. I typically only unit test reusable React components. I sometimes point those unit tests against a @storybookjs story (so I know the Story works, and have visual feedback)</p>
+</li>
+</ol>
+</article>
+</div><script>
+const T={vi:"Tôi kiểm thử các ứng dụng web bằng 3 loại test:",en:"I test web apps via 3 types of tests:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

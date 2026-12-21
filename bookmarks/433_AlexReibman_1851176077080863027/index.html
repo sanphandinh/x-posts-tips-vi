@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tạo code tự động là một trong những trường hợp sử dụng lớn nhất của AI tạo sinh. — X Posts Tips</title>
+<meta name="description" content="Bài tổng kết Codegen Hackathon của Meta và Factory AI tại San Francisco, nơi các hacker có 24 giờ để xây dựng sản phẩm tạo code bằng AI. Tác giả giới thiệu 8 dự án nổi bật như EvilGPT, CoPlay cho Blen">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/433_AlexReibman_1851176077080863027/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tạo code tự động là một trong những trường hợp sử dụng lớn nhất của AI tạo sinh.</h1>
+<p class="meta">Alex Reibman (@AlexReibman) · 2024-10-29 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/AlexReibman/status/1851176077080863027" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/10</h2>
+<p>Tạo code tự động là một trong những trường hợp sử dụng lớn nhất của AI tạo sinh.</p>
+<p>Meta đã cho các hacker hàng đầu ở SF 24 giờ, hàng nghìn đô la tiền thưởng, và rất nhiều sức mạnh tính toán để xem điều gì là khả thi.</p>
+<p>Đây là những gì chúng tôi đã thấy tại @AIatMeta x @FactoryAI Codegen Hackathon ở SF (🧵): <a href="https://x.com/AlexReibman/status/1851176077080863027/photo/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851176077080863027/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCy1Bxa4AA9fB9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCy1BwbQAAJww6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCy1BxbQAIKc0j.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/10</h2>
+<p>1/ EvilGPT</p>
+<p>Phần mềm độc hại dạng agent. AI agent được xây dựng bằng @crewAIInc @OpenInterpreter @AgentOpsAI, chiếm quyền điều khiển một hệ thống, đánh cắp các file, và thay đổi hình nền</p>
+<p>AI agent kiểm thử xâm nhập (pentester)</p>
+<p>@AlexReibman @braelyn_ai @1999_karthik <a href="https://x.com/AlexReibman/status/1851176754670715343/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851176754670715343/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCzTaWbcAAFPvT.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851176754670715343" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851176592942522368/img/hBNQBlV3MqgoO50z.jpg" alt="Video"></a></p>
+<p><em>Video (121s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 3/10</h2>
+<p>2/ CoPlay - 🥇Giải nhất</p>
+<p>Cursor cho Blender</p>
+<p>AI copilot để thiết kế các lưới 3D (3d meshes), thực thể (entities), và đối tượng game (game objects)</p>
+<p>@JosvdWest <a href="https://x.com/AlexReibman/status/1851177117389897860/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177117389897860/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCzgIHbQAEz9dA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177117389897860" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851176811390226432/img/rbeYwxP0TnI5pkWX.jpg" alt="Video"></a></p>
+<p><em>Video (301s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 4/10</h2>
+<p>3/ PlotLlama </p>
+<p>Các mô hình llama được tinh chỉnh (fine tuned) cho khoa học dữ liệu </p>
+<p>@baladhurgesh97 @BarathAnandan7 <a href="https://x.com/AlexReibman/status/1851177384822915426/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177384822915426/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCzyEiacAAs3Ci.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177384822915426" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177119667404801/img/6M32O2M9vP-oHxJn.jpg" alt="Video"></a></p>
+<p><em>Video (240s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 5/10</h2>
+<p>4/ Profiler - 🥈 Giải nhì </p>
+<p>Code agent kiểm tra các pull request và xác định những cải tiến có thể giúp codebase chạy nhanh hơn</p>
+<p>Review agent để tối ưu độ trễ (latency)</p>
+<p>@zakariaornot <a href="https://x.com/AlexReibman/status/1851177452141494746/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177452141494746/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC0BnsbQAEAGBA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177452141494746" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177386802548736/img/cbRK8uOlC1QiGEWz.jpg" alt="Video"></a></p>
+<p><em>Video (241s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 6/10</h2>
+<p>5/ TBD</p>
+<p>Trình tạo nhạc AI theo thời gian thực, tự động tạo các bản nhạc và đoạn chuyển tiếp dựa trên không khí của bữa tiệc</p>
+<p>@nickponline @HenriRoussez <a href="https://x.com/AlexReibman/status/1851177955051098423/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177955051098423/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC0FkUbYAA7NGA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177955051098423" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177454616133633/img/fX5d-GnPWsJK10D-.jpg" alt="Video"></a></p>
+<p><em>Video (240s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 7/10</h2>
+<p>6/ CodeDetective</p>
+<p>Tính năng trò chuyện thông minh với codebase, giúp các kỹ sư mới làm quen (onboard) và các kỹ sư lâu năm điều hướng trong các repo khổng lồ</p>
+<p>@sagarsaija <a href="https://x.com/AlexReibman/status/1851178420627018027/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851178420627018027/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC0i06bkAAWdCJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851178420627018027" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177957303427072/img/pt7qbABNj1pf-9y9.jpg" alt="Video"></a></p>
+<p><em>Video (200s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/10</h2>
+<p>7/ LLaMutation - 🥉Giải ba</p>
+<p>Mô hình dịch code tiên tiến nhất hiện nay, dựa trên Qwen2.5-14B đã được tinh chỉnh</p>
+<p>Sử dụng EvoKit để tạo dữ liệu và Spectrum Full Fine Tune</p>
+<p>@Nottlespike @areeb_aaa @codercorgi <a href="https://x.com/AlexReibman/status/1851179023516516705/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851179023516516705/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC099LbUAAABeW.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851179023516516705" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851178423345094656/img/wcMso5QJDd8_Dhq1.jpg" alt="Video"></a></p>
+<p><em>Video (278s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/10</h2>
+<p>8/ COPEx</p>
+<p>Trình xây dựng ứng dụng được hỗ trợ bởi agent. Sử dụng nhiều mô hình kết hợp với nhau để xây dựng các ứng dụng React hoạt động được</p>
+<p>@pathuglife @milindp_ <a href="https://x.com/AlexReibman/status/1851179581916725553/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851179581916725553/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC1hAwbQAI2BfC.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851179581916725553" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851179025613668354/img/5f-2t6FoqJgfsRiR.jpg" alt="Video"></a></p>
+<p><em>Video (278s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 10/10</h2>
+<p>Đó là tất cả cho lần này! Cảm ơn rất nhiều các giám khảo + nhà tài trợ @AIatMeta @cerebral_valley @FactoryAI @TEDAI2024 @nebiusai @convex @brave @LambdaAPI </p>
+<p>Tôi thường xuyên đăng các thread về agent + hack, nhưng hãy theo dõi @braelyn_ai @AgentOpsAI nhé! Có những điều thú vị đang được chuẩn bị 👀</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/10</h2>
+<p>Automated code generation is one of the biggest use cases for generative AI.</p>
+<p>Meta gave SF’s top hackers 24 hours, thousands of dollars in prizes, and a ton of compute to see what’s possible.</p>
+<p>Here’s what we saw at the @AIatMeta x @FactoryAI Codegen Hackathon in SF (🧵): <a href="https://x.com/AlexReibman/status/1851176077080863027/photo/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851176077080863027/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCy1Bxa4AA9fB9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCy1BwbQAAJww6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCy1BxbQAIKc0j.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/10</h2>
+<p>1/ EvilGPT</p>
+<p>Agentic malware. AI agent built with @crewAIInc @OpenInterpreter @AgentOpsAI that takes control of a system, steals the files, and changes the wallpaper</p>
+<p>AI agent pentester</p>
+<p>@AlexReibman @braelyn_ai @1999_karthik <a href="https://x.com/AlexReibman/status/1851176754670715343/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851176754670715343/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCzTaWbcAAFPvT.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851176754670715343" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851176592942522368/img/hBNQBlV3MqgoO50z.jpg" alt="Video"></a></p>
+<p><em>Video (121s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 3/10</h2>
+<p>2/ CoPlay - 🥇1st place</p>
+<p>Cursor for Blender</p>
+<p>AI copilot for designing 3d meshes, entities, and game objects</p>
+<p>@JosvdWest <a href="https://x.com/AlexReibman/status/1851177117389897860/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177117389897860/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCzgIHbQAEz9dA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177117389897860" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851176811390226432/img/rbeYwxP0TnI5pkWX.jpg" alt="Video"></a></p>
+<p><em>Video (301s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 4/10</h2>
+<p>3/ PlotLlama </p>
+<p>Fine tuned llama models for data science </p>
+<p>@baladhurgesh97 @BarathAnandan7 <a href="https://x.com/AlexReibman/status/1851177384822915426/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177384822915426/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbCzyEiacAAs3Ci.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177384822915426" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177119667404801/img/6M32O2M9vP-oHxJn.jpg" alt="Video"></a></p>
+<p><em>Video (240s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 5/10</h2>
+<p>4/ Profiler - 🥈 2nd place </p>
+<p>Code agent that audits pull requests and identifies improvements that can make the codebase faster</p>
+<p>Review agent for optimizing latency</p>
+<p>@zakariaornot <a href="https://x.com/AlexReibman/status/1851177452141494746/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177452141494746/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC0BnsbQAEAGBA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177452141494746" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177386802548736/img/cbRK8uOlC1QiGEWz.jpg" alt="Video"></a></p>
+<p><em>Video (241s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 6/10</h2>
+<p>5/ TBD</p>
+<p>Realtime AI music generator that automatic creates tracks and transitions based on the mood of the party</p>
+<p>@nickponline @HenriRoussez <a href="https://x.com/AlexReibman/status/1851177955051098423/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851177955051098423/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC0FkUbYAA7NGA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851177955051098423" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177454616133633/img/fX5d-GnPWsJK10D-.jpg" alt="Video"></a></p>
+<p><em>Video (240s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 7/10</h2>
+<p>6/ CodeDetective</p>
+<p>Intelligent chat-with-codebase that helps new engineers onboard and longtime engineers navigate huge repos</p>
+<p>@sagarsaija <a href="https://x.com/AlexReibman/status/1851178420627018027/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851178420627018027/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC0i06bkAAWdCJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851178420627018027" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851177957303427072/img/pt7qbABNj1pf-9y9.jpg" alt="Video"></a></p>
+<p><em>Video (200s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/10</h2>
+<p>7/ LLaMutation - 🥉3rd place</p>
+<p>State of the art code translation model based on a fine-tuned Qwen2.5-14B</p>
+<p>Employed EvoKit for data generation and Spectrum Full Fine Tune</p>
+<p>@Nottlespike @areeb_aaa @codercorgi <a href="https://x.com/AlexReibman/status/1851179023516516705/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851179023516516705/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC099LbUAAABeW.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851179023516516705" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851178423345094656/img/wcMso5QJDd8_Dhq1.jpg" alt="Video"></a></p>
+<p><em>Video (278s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/10</h2>
+<p>8/ COPEx</p>
+<p>Agent-powered app builder. Use multiple models in conjunction to build functioning React apps</p>
+<p>@pathuglife @milindp_ <a href="https://x.com/AlexReibman/status/1851179581916725553/video/1" target="_blank" rel="noopener">https://x.com/AlexReibman/status/1851179581916725553/video/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GbC1hAwbQAI2BfC.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://x.com/AlexReibman/status/1851179581916725553" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1851179025613668354/img/5f-2t6FoqJgfsRiR.jpg" alt="Video"></a></p>
+<p><em>Video (278s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 10/10</h2>
+<p>That’s all for this time! Huge thanks to the judges + sponsors @AIatMeta @cerebral_valley @FactoryAI @TEDAI2024 @nebiusai @convex @brave @LambdaAPI </p>
+<p>I post threads all the time about agents + hacks, but go and give @braelyn_ai @AgentOpsAI a follow! Cool stuff in the works 👀</p>
+</article>
+</div><script>
+const T={vi:"Tạo code tự động là một trong những trường hợp sử dụng lớn nhất của AI tạo sinh.",en:"Automated code generation is one of the biggest use cases for generative AI."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

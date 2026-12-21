@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách tự động hóa việc tạo nội dung (Khóa học đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Bài trình bày toàn bộ hệ thống tự động hóa tạo nội dung cho doanh nghiệp, với luận điểm cốt lõi là content agent thực chất là pipeline nghiên cứu gắn thêm bước viết ở cuối, và sai lầm phổ biến là xây ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/42_EXM7777_2098453318381305946/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách tự động hóa việc tạo nội dung (Khóa học đầy đủ)</h1>
+<p class="meta">Machina (@EXM7777) · 2026-09-11 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/EXM7777/status/2098453318381305946" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @EXM7777 chia sẻ (quote) ngày 2026-09-11 23:47:13 (Asia/Saigon): <a href="https://x.com/EXM7777/status/2098453318381305946" target="_blank" rel="noopener">https://x.com/EXM7777/status/2098453318381305946</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RE-wbgAEkBMW.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Về cơ bản, tôi đang đưa cho bạn toàn bộ hệ thống mà tôi sẽ dùng để tự động hóa việc tạo nội dung cho BẤT KỲ doanh nghiệp nào... mọi công cụ trong chuỗi, mọi bước theo đúng thứ tự, và chỗ nó sẽ gãy</p>
+<p>vì một content agent thực chất chỉ là một pipeline nghiên cứu với một bước viết gắn thêm ở cuối</p>
+<p>và sai lầm mà gần như ai cũng mắc là xây bước viết trước</p>
+<p>đây là những gì có trong bài này:</p>
+<ul>
+<li><p>vì sao viết trước khi nghiên cứu lại cho ra nội dung rác</p>
+</li>
+<li><p>lối tắt nhanh: một nhân viên AI trong Slack chạy toàn bộ pipeline</p>
+</li>
+<li><p>bản tự xây trong Codex với GPT-6 Astra</p>
+</li>
+<li><p>khám phá bằng Last30Days, mở rộng hồ sơ bằng scraper, transcript, và phân tích video bằng Gemini</p>
+</li>
+<li><p>những giới hạn không ai đưa vào trang bán hàng</p>
+</li>
+<li><p>bảng hướng dẫn xây dựng bạn có thể chạy ngay tuần này</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RFKTaAAAWeOv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>sai lầm: viết trước khi nghiên cứu</h3>
+<p>một prompt trống yêu cầu một bài viral về sản phẩm của bạn không cho model điểm tựa nào, nên nó sẽ lấy mức trung bình của mọi thứ nó từng đọc... và mức trung bình của mọi thứ thì chung chung</p>
+<p>cách sửa là đảo ngược thứ tự: thu thập bằng chứng hiện tại về những gì đang hiệu quả trên từng nền tảng ngay lúc này, rồi để agent viết từ bằng chứng đó</p>
+<p>một lưu ý trước khi bắt đầu, và đây là lưu ý thật lòng: tương tác không phải sự thật, một quan điểm viral vẫn chỉ là một quan điểm được nhiều người thích</p>
+<p>nên pipeline bạn sắp xây sẽ xếp hạng sự chú ý, còn bạn vẫn là người đánh giá... nó không đảm bảo sự thật, không thay thế việc kiểm chứng nguồn, và không hiểu khán giả của bạn bằng chính bạn</p>
+<p>sự phân công đó là toàn bộ thiết kế: agent thu thập và soạn thảo, con người kiểm chứng và phê duyệt</p>
+<h3>lối tắt nhanh: xây bằng Viktor</h3>
+<p><a href="https://ref.viktor.com/machina-x-3" target="_blank" rel="noopener">Viktor</a> là một nhân viên AI dùng chung cho một workspace Slack: các đội thêm nó vào những kênh được chọn, bất kỳ ai trong đội cũng có thể giao việc cho nó, và nó xây dựng trên ngữ cảnh chung thay vì cấp cho mỗi người một trợ lý riêng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RFZPbsAAYITa.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>điều đó thay đổi cảm giác của công việc nội dung... bạn gõ công việc bằng tiếng Anh đơn giản, ngay trong kênh nơi công việc vốn diễn ra, và nó trả về một sản phẩm hoàn chỉnh: bản tóm tắt nghiên cứu, các bản nháp, báo cáo</p>
+<p>nó cũng xử lý phần lặp lại... lên lịch chạy nghiên cứu hàng tuần một lần và nó sẽ lặp lại mà không cần ai nhớ kích hoạt</p>
+<p>và bất cứ thứ gì nhạy cảm đều chờ con người, cơ chế phê duyệt xem-trước được tích hợp sẵn... nên không có gì được gửi đi chỉ vì một agent cảm thấy tự tin</p>
+<p>quyền truy cập đi theo tư cách thành viên kênh: nó chỉ đọc một kênh khi là thành viên, và việc tham gia hay rời một kênh cần phê duyệt rõ ràng</p>
+<p>phần mang lại lợi ích theo thời gian là kiến thức dùng chung... những gì nó học được sẽ được ghi vào các file cả đội chia sẻ, nên một sửa chữa của một người sẽ xuất hiện trong lần chạy tiếp theo của mọi người</p>
+<p>và nó kết nối với hàng nghìn công cụ qua các connector được quản lý sẵn, hầu hết chỉ một cú nhấp OAuth... bao gồm cả loại scraper bạn sẽ gặp bên dưới, nên toàn bộ pipeline nghiên cứu có thể chạy ngay trong Slack</p>
+<p>nếu bạn muốn con đường đơn giản nhất tới hệ thống này, đó chính là nó: <a href="https://ref.viktor.com/machina-x-3" target="_blank" rel="noopener">Viktor</a> trong Slack của bạn, các scraper làm đôi tay của nó, sự phê duyệt của bạn làm cổng kiểm soát</p>
+<p>đó là lối tắt nhanh... phần còn lại của bài là bản tự xây, bản bạn sở hữu từ đầu đến cuối</p>
+<h3>bản tự xây: Codex với GPT-6 Astra</h3>
+<p>phiên bản tự sở hữu của hệ thống này sống trong Codex với GPT-6 Astra làm agent</p>
+<p>vòng lặp nó chạy: khám phá những gì đang hiệu quả lúc này, mở rộng những bài thắng thành hồ sơ đầy đủ, biến nội dung nói thành bằng chứng văn bản, để Gemini xem video thật, nạp ngữ cảnh doanh nghiệp, soạn lô hàng tuần kèm bằng chứng đính kèm, chờ bạn phê duyệt</p>
+<p>bảy bước, theo thứ tự</p>
+<ol>
+<li>tìm những gì đang hiệu quả lúc này</li>
+</ol>
+<p>việc khám phá bắt đầu với Last30Days, một Agent Skill bạn cài thẳng vào Codex:</p>
+<pre><code>npx skills add mvanhorn/last30days-skill -g -a codex
+</code></pre>
+<p>Lệnh trên: cài đặt skill Last30Days vào Codex trên toàn cục.</p>
+<p>nó nghiên cứu một chủ đề trên X, Instagram Reels, TikTok và YouTube (cộng thêm Reddit và web), kéo về các bài đăng, mức tương tác và transcript của những gì đang thắng ngay lúc này</p>
+<p>với X, nó kéo timeline và xếp hạng theo mức liên quan tới chủ đề... và nó có thể tự tìm ra các handle và subreddit phù hợp cho một chủ đề</p>
+<p>với Instagram và TikTok, nó tìm theo từ khóa, lấy lượt xem, lượt thích và bình luận, rồi lấy transcript video cho các kết quả hàng đầu</p>
+<p>với YouTube, nó dùng yt-dlp cho cả tìm kiếm lẫn transcript, không cần API key</p>
+<p>một sự thật vận hành: nguồn có thể sập, thông tin xác thực hết hạn, nền tảng thay đổi markup... hãy coi khám phá là nỗ lực tối đa có thể và chạy lại những gì thất bại</p>
+<ol>
+<li>mở rộng mọi hồ sơ đang thắng</li>
+</ol>
+<p>khám phá cho bạn một danh sách rút gọn các tài khoản và bài đăng đang hiệu quả... giờ bạn biến danh sách rút gọn đó thành bằng chứng đầy đủ bằng scraper của từng nền tảng, những agent nhỏ bạn chỉ vào một hồ sơ và chạy theo yêu cầu</p>
+<p>có một scraper công khai cho mỗi nền tảng:</p>
+<ul>
+<li><p>X: hồ sơ và timeline với tương tác của mọi bài đăng, không cần tài khoản X hay cookie</p>
+</li>
+<li><p>Instagram: bài đăng, reel và bình luận cộng với góc nhìn ở cấp tài khoản</p>
+</li>
+<li><p>TikTok: mọi thứ một creator đã đăng, kèm số liệu của chúng</p>
+</li>
+<li><p>YouTube: dữ liệu video và kênh, cộng với phụ đề đã có sẵn</p>
+</li>
+</ul>
+<p>thứ content agent của bạn cần từ chúng luôn giống nhau: tài khoản đó là ai, họ đã đăng gì, mỗi bài đăng thể hiện ra sao, và chính media đó</p>
+<p>tôi chạy của mình qua Apify, nhưng bất kỳ scraper nào trả về dữ liệu có cấu trúc đều làm được việc</p>
+<p>đó là lớp mở rộng: danh sách rút gọn vào... hồ sơ, bài đăng, tương tác và media có cấu trúc ra</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RFnLbgAApQ57.png?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li>biến nội dung nói thành bằng chứng</li>
+</ol>
+<p>nội dung ngắn sống nhờ lời nói, nên transcript là bằng chứng giàu nhất của bạn... quy tắc là phụ đề trước, tạo mới sau cùng</p>
+<p>trên YouTube, phụ đề đã có sẵn cho hầu hết video, và yt-dlp tải cả phụ đề được tải lên lẫn track tự động tạo</p>
+<p>chuỗi dự phòng, theo thứ tự: phụ đề thủ công, rồi phụ đề tự động tạo, rồi phiên âm bằng AI... chỉ tạo mới khi không còn phụ đề nào dùng được</p>
+<p>vì nếu một video không có track phụ đề nào cả, không API phụ đề nào giúp được, văn bản chưa tồn tại và phải được tạo ra</p>
+<p>tuyến tạo mới: yt-dlp kéo audio, rồi Whisper biến lời nói thành văn bản, tại chỗ hoặc qua API... và có những scraper hosted chạy toàn bộ chuỗi này cho bạn, phụ đề trước, AI chỉ làm dự phòng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RF5FaYAA8xvf.png?format=jpg&amp;name=large" alt=""></p>
+<p>một chi tiết hạ tầng quyết định việc bất cứ thứ gì trong số này có hoạt động hay không: request của bạn đến từ đâu... một benchmark kéo thành công mọi transcript từ một kết nối dân cư, thất bại ở hầu hết từ một datacenter, và thất bại ở tất cả khi không có proxy</p>
+<ol>
+<li>để Gemini xem các video</li>
+</ol>
+<p>transcript cho bạn biết điều gì đã được nói... chúng bỏ lỡ khung hình hook, nhịp độ, nhịp cắt, bằng chứng hiển thị trên màn hình</p>
+<p>đó là việc của Gemini: nó có thể mô tả, phân đoạn và trích xuất thông tin từ video, trả lời câu hỏi về chúng, và tham chiếu tới các mốc thời gian cụ thể</p>
+<p>và nó nghe cũng như nhìn: phiên âm, phân biệt người nói, cảm xúc trong lời nói và âm nhạc... cả những âm thanh không phải lời nói</p>
+<p>bạn có thể đưa cho nó file đã tải lên hoặc chỉ một URL YouTube công khai</p>
+<p>nên prompt cho mỗi video đang thắng rất đơn giản: lập bản đồ hook, nhịp độ, các thay đổi cảnh, các khoảnh khắc bằng chứng và CTA, kèm một mốc thời gian cho mỗi thứ</p>
+<p>hai chế độ xử lý quan trọng ở đây</p>
+<p>static là mặc định: nó lấy mẫu video ở một khung hình mỗi giây trong một lượt duy nhất... ổn cho clip ngắn, và hành động nhanh có thể mất chi tiết ở tốc độ đó</p>
+<p>chế độ agentic, trên các model Flash mới hơn, để model tự di chuyển qua dòng thời gian video, xem lại những phần quan trọng ở tốc độ khung hình cao hơn... trên nội dung dài nó đốt ít token hơn nhiều và trả về kết quả chính xác hơn một chút</p>
+<p>nếu việc lấy mẫu mặc định bỏ lỡ nhịp độ của ngách của bạn, bạn có thể tăng tốc độ khung hình trong config</p>
+<p>hãy biết các trần giới hạn: ở gói miễn phí bạn không thể tải lên hơn 8 giờ video YouTube mỗi ngày, và chỉ video công khai mới hoạt động</p>
+<ol>
+<li>cấp cho agent ngữ cảnh doanh nghiệp</li>
+</ol>
+<p>bằng chứng về thị trường là một nửa đầu vào... nửa còn lại là bằng chứng về bạn</p>
+<p>xây một cơ sở kiến thức mà agent đọc trong mỗi lần chạy:</p>
+<ul>
+<li><p>sản phẩm chào bán, trong một đoạn văn, kèm giá và lời hứa</p>
+</li>
+<li><p>khán giả: ai mua, họ đã thử gì, họ lướt qua điều gì</p>
+</li>
+<li><p>giọng điệu: những bài thật bạn đã đăng, đánh dấu tốt hay xấu</p>
+</li>
+<li><p>ví dụ được phê duyệt và góc tiếp cận bị từ chối, để gu thẩm mỹ tích lũy dần</p>
+</li>
+<li><p>các sửa chữa vĩnh viễn... mọi ghi chú bạn sẽ phải lặp lại trở thành một quy tắc</p>
+</li>
+</ul>
+<p>đây là khác biệt giữa một agent soạn thảo cho doanh nghiệp của bạn và một agent soạn thảo cho một danh mục</p>
+<ol>
+<li>biến bằng chứng thành lô hàng tuần</li>
+</ol>
+<p>giờ Codex với GPT-6 Astra xứng đáng với chỗ ngồi của nó</p>
+<p>lần chạy hàng tuần: gom nghiên cứu thành các mẫu, đề xuất các góc khớp một mẫu với sản phẩm của bạn, soạn mỗi bài từ bằng chứng, đính kèm bằng chứng (các bài nguồn, các dòng transcript, các mốc thời gian của Gemini), và dừng lại</p>
+<p>nó chờ phê duyệt... không có gì tự đăng</p>
+<p>bằng chứng đính kèm là điểm mấu chốt: khi một bản nháp tuyên bố một kiểu hook đang hiệu quả, bạn có thể nhấp vào video chứng minh điều đó, và khi nó không đính kèm được bằng chứng, đó là tín hiệu dòng đó bị bịa ra</p>
+<ol>
+<li>làm cho mỗi lần chạy cải thiện lần tiếp theo</li>
+</ol>
+<p>một lần chạy là một lô, vòng lặp mới là tài sản</p>
+<p>làm mới nghiên cứu theo lịch, so sánh những bài thắng mới với thư viện, và lưu mọi sửa chữa bạn thực hiện thành quy tắc cho lần chạy tiếp theo... cùng ý tưởng kiến thức dùng chung Viktor dùng ở cấp workspace, áp dụng cho agent của chính bạn</p>
+<p>mỗi chu kỳ, các bản nháp bắt đầu gần với trạng thái có thể đăng hơn, vì cơ sở kiến thức đã hấp thụ các chỉnh sửa của chu kỳ trước</p>
+<h3>các giới hạn</h3>
+<p>mọi thứ ở trên đều thật, và tất cả đều có rìa... đây là chúng để bạn không phải học chúng trong môi trường thật</p>
+<ul>
+<li><p>phạm vi bao phủ X là một phần: một số tweet sẽ không xuất hiện trong kết quả tìm kiếm, và timeline bạn scrape là một feed công khai đã xếp hạng, không phải một kho lưu trữ đầy đủ</p>
+</li>
+<li><p>Instagram: hồ sơ riêng tư không thể scrape, và số liệu công khai là ảnh chụp khi đã đăng xuất</p>
+</li>
+<li><p>việc trích xuất bình luận TikTok không đảm bảo đầy đủ</p>
+</li>
+<li><p>việc trích xuất phụ đề YouTube có các kiểu thất bại đã biết... hãy thử trên các kênh mục tiêu của bạn trước khi tin tưởng nó</p>
+</li>
+<li><p>một số video không có track phụ đề nào cả... một phản hồi trống bạn có thể sửa bằng kết nối tốt hơn, một track bị thiếu bạn chỉ có thể sửa bằng cách tạo mới</p>
+</li>
+<li><p>Gemini ở một khung hình mỗi giây có thể bỏ lỡ chuyển động nhanh, và người dùng báo cáo việc trích xuất văn bản trên màn hình sai trong khi ảnh chụp màn hình của cùng video lại đúng</p>
+</li>
+<li><p>giới hạn thời lượng khác nhau theo nền tảng và model, nên hãy kiểm tra stack chính xác của bạn trước khi xử lý hàng loạt video dài</p>
+</li>
+<li><p>phân trang, giới hạn và giá của mọi scraper thay đổi mà không báo trước... hãy kiểm chứng lại hàng quý</p>
+</li>
+<li><p>và quy tắc thường trực: việc đăng vẫn nằm sau phê duyệt của con người, vì agent xếp hạng sự chú ý còn bạn sở hữu sự thật</p>
+</li>
+</ul>
+<p>các giới hạn trung thực là thứ làm hệ thống đủ đáng tin để thực sự vận hành</p>
+<h3>bảng hướng dẫn xây dựng</h3>
+<p>toàn bộ hệ thống trong một dòng:</p>
+<blockquote>
+<p>Last30Days để khám phá → scraper nền tảng để lấy hồ sơ đầy đủ → phụ đề rồi Whisper cho transcript → Gemini cho phân tích video có mốc thời gian → Codex với GPT-6 Astra để gom cụm, soạn thảo và đính kèm bằng chứng → bạn phê duyệt</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RGI2bgAA9kTl.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>thiết lập trong một buổi chiều, chạy hàng tuần, lưu mọi sửa chữa, và mỗi lô bắt đầu tốt hơn lô trước</p>
+<p>và nếu bạn muốn bỏ qua hoàn toàn việc đấu nối... Viktor là lối tắt nhanh: một nhân viên AI trong Slack của bạn, các scraper được kết nối làm đôi tay của nó, công việc gõ bằng tiếng Anh đơn giản, phê duyệt xem-trước, kiến thức dùng chung cho toàn đội của bạn</p>
+<p>dùng thử miễn phí @viktor_com - bạn nhận $100 credit, không cần thẻ tại viktor.com</p>
+<p>hợp tác trả phí</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @EXM7777 chia sẻ (quote) ngày 2026-09-11 23:47:13 (Asia/Saigon): <a href="https://x.com/EXM7777/status/2098453318381305946" target="_blank" rel="noopener">https://x.com/EXM7777/status/2098453318381305946</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RE-wbgAEkBMW.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I&#39;m basically giving you the full system i&#39;d use to automate content creation for ANY business... every tool in the chain, every step in order, and where it breaks</p>
+<p>because a content agent is just a research pipeline with a writing step bolted on the end</p>
+<p>and the mistake almost everyone makes is building the writing step first</p>
+<p>here&#39;s what&#39;s inside this article:</p>
+<ul>
+<li><p>why writing before research produces slop</p>
+</li>
+<li><p>the fast track: one AI employee in Slack that runs the whole pipeline</p>
+</li>
+<li><p>the custom build inside Codex with GPT-6 Astra</p>
+</li>
+<li><p>discovery with Last30Days, profile expansion with scrapers, transcripts, and Gemini video analysis</p>
+</li>
+<li><p>the limits nobody puts in the sales page</p>
+</li>
+<li><p>the build sheet you can run this week</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RFKTaAAAWeOv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>the mistake: writing before research</h3>
+<p>a blank prompt asking for a viral post about your product gives the model nothing to stand on, so it reaches for the average of everything it has ever read... and the average of everything is generic</p>
+<p>the fix is to invert the order: collect current evidence of what&#39;s working on each platform right now, then let the agent write from that evidence</p>
+<p>one caveat before we start, and it&#39;s the honest one: engagement is not truth, a viral take is still just a popular one</p>
+<p>so the pipeline you&#39;re about to build ranks attention, and you still do the judging... it does not guarantee truth, it does not replace source checking, and it does not know your audience as well as you do</p>
+<p>that division of labor is the whole design: the agent gathers and drafts, the human verifies and approves</p>
+<h3>the fast track: build it with Viktor</h3>
+<p><a href="https://ref.viktor.com/machina-x-3" target="_blank" rel="noopener">Viktor</a> is one shared AI employee for a Slack workspace: teams add it to selected channels, anyone on the team can put it to work, and it builds on shared context instead of giving each person a separate assistant</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RFZPbsAAYITa.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>that changes what content work feels like... you type the job in plain english, in the channel where the work already lives, and it comes back with a finished artifact: the research brief, the drafts, the report</p>
+<p>it handles the recurring part too... schedule the weekly research run once and it repeats without anyone remembering to trigger it</p>
+<p>and anything sensitive waits for a human, review-first approval is built in... so nothing goes out just because an agent felt confident</p>
+<p>access follows channel membership: it reads a channel only when it&#39;s a member, and joining or leaving a channel requires explicit approval</p>
+<p>the part that pays off over time is the shared knowledge... what it learns gets written to files the whole team shares, so a correction one person makes shows up in everyone&#39;s next run</p>
+<p>and it connects to thousands of tools through managed connectors, most on one-click OAuth... including the kind of scrapers you&#39;ll meet below, so the whole research pipeline can run from inside Slack</p>
+<p>if you want the simplest route to this system, that&#39;s it: <a href="https://ref.viktor.com/machina-x-3" target="_blank" rel="noopener">Viktor</a> in your Slack, the scrapers as its hands, your approval as the gate</p>
+<p>that&#39;s the fast track... the rest of the article is the custom build, the one you own end to end</p>
+<h3>the custom build: Codex with GPT-6 Astra</h3>
+<p>the owned version of this system lives inside Codex with GPT-6 Astra as the agent</p>
+<p>the loop it runs: discover what&#39;s working now, expand the winners into full profiles, turn spoken content into text evidence, let Gemini watch the actual videos, load the business context, draft the weekly batch with receipts attached, wait for your approval</p>
+<p>seven steps, in order</p>
+<ol>
+<li>find what is working now</li>
+</ol>
+<p>discovery starts with Last30Days, an Agent Skill you install straight into Codex:</p>
+<pre><code>npx skills add mvanhorn/last30days-skill -g -a codex
+</code></pre>
+<p>it researches a topic across X, Instagram Reels, TikTok and YouTube (plus Reddit and the web), pulling the posts, the engagement and the transcripts of what&#39;s winning right now</p>
+<p>for X it pulls the timeline and ranks by topic relevance... and it can figure out the right handles and subreddits for a topic on its own</p>
+<p>for Instagram and TikTok it searches by keyword, grabs views, likes and comments, and fetches the video transcripts for the top results</p>
+<p>for YouTube it uses yt-dlp for both search and transcripts, no API keys needed</p>
+<p>one operational truth: sources go down, credentials expire, platforms change their markup... treat discovery as best-effort and re-run what fails</p>
+<ol>
+<li>expand every winning profile</li>
+</ol>
+<p>discovery gives you a shortlist of accounts and posts that are working... now you turn that shortlist into full evidence with platform scrapers, small agents you point at a profile and run on demand</p>
+<p>there&#39;s a public scraper for each platform:</p>
+<ul>
+<li><p>X: profiles and timelines with every post&#39;s engagement, no X account or cookies needed</p>
+</li>
+<li><p>Instagram: posts, reels and comments plus the account-level view</p>
+</li>
+<li><p>TikTok: everything a creator has posted, with its numbers</p>
+</li>
+<li><p>YouTube: video and channel data, plus the subtitles that already exist</p>
+</li>
+</ul>
+<p>what your content agent needs from them is always the same: who the account is, what they posted, how each post performed, and the media itself</p>
+<p>i run mine through Apify, but any scraper that hands back structured data does the job</p>
+<p>that&#39;s the expansion layer: shortlist in... structured profiles, posts, engagement and media out</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RFnLbgAApQ57.png?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li>turn spoken content into evidence</li>
+</ol>
+<p>short-form runs on the spoken word, so transcripts are your richest evidence... the rule is captions first, generation last</p>
+<p>on YouTube, captions already exist for most videos, and yt-dlp downloads both uploaded subtitles and the auto-generated track</p>
+<p>the fallback chain, in order: manual captions, then auto-generated captions, then AI transcription... only generate when no usable caption remains</p>
+<p>because if a video has no caption track at all, no caption API can help, the text does not exist yet and has to be generated</p>
+<p>the generation route: yt-dlp pulls the audio, then Whisper turns the speech into text, locally or via an API... and there are hosted scrapers that run this whole chain for you, captions first, AI only as the fallback</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RF5FaYAA8xvf.png?format=jpg&amp;name=large" alt=""></p>
+<p>one infrastructure detail that decides whether any of this works: where your requests come from... one benchmark pulled every transcript successfully from a residential connection, failed on most from a datacenter, and failed on all of them with no proxy</p>
+<ol>
+<li>let Gemini watch the videos</li>
+</ol>
+<p>transcripts tell you what was said... they miss the hook frame, the pacing, the cut rhythm, the proof shown on screen</p>
+<p>that&#39;s what Gemini is for: it can describe, segment and extract information from videos, answer questions about them, and refer to specific timestamps</p>
+<p>and it hears as well as sees: transcription, telling speakers apart, emotion in speech and music... even non-speech sounds</p>
+<p>you can feed it uploaded files or just a public YouTube url</p>
+<p>so the prompt for each winning video is simple: map the hook, the pacing, the scene changes, the proof moments and the CTA, with a timestamp for each</p>
+<p>two processing modes matter here</p>
+<p>static is the default: it samples the video at one frame per second in a single pass... fine for short clips, and fast action can lose detail at that rate</p>
+<p>agentic mode, on the newer Flash models, lets the model move through the video timeline on its own, rewatching the parts that matter at higher frame rates... on long-form content it burns way fewer tokens and comes back slightly more accurate</p>
+<p>if the default sampling misses your niche&#39;s pacing, you can raise the frame rate in the config</p>
+<p>know the ceilings: on the free tier you can&#39;t upload more than 8 hours of YouTube video per day, and only public videos work</p>
+<ol>
+<li>give the agent the business context</li>
+</ol>
+<p>evidence about the market is half the input... the other half is evidence about you</p>
+<p>build a knowledge base the agent reads on every run:</p>
+<ul>
+<li><p>the offer, in one paragraph, with the price and the promise</p>
+</li>
+<li><p>the audience: who buys, what they already tried, what they scroll past</p>
+</li>
+<li><p>the voice: real posts you published, marked good or bad</p>
+</li>
+<li><p>approved examples and rejected angles, so taste accumulates</p>
+</li>
+<li><p>permanent corrections... every note you&#39;d otherwise repeat becomes a rule</p>
+</li>
+</ul>
+<p>this is the difference between an agent that drafts for your business and an agent that drafts for a category</p>
+<ol>
+<li>turn the evidence into the weekly batch</li>
+</ol>
+<p>now Codex with GPT-6 Astra earns its seat</p>
+<p>the weekly run: cluster the research into patterns, propose angles that match a pattern to your offer, draft each piece from the evidence, attach the receipts (the source posts, the transcript lines, the Gemini timestamps), and stop</p>
+<p>it waits for approval... nothing publishes on its own</p>
+<p>the receipts are the point: when a draft claims a hook style is working, you can click through to the video that proves it, and when it can&#39;t attach a receipt, that&#39;s your signal the line is invented</p>
+<ol>
+<li>make every run improve the next</li>
+</ol>
+<p>one run is a batch, the loop is the asset</p>
+<p>refresh the research on a schedule, compare the new winners against the library, and save every correction you make as a rule for the next run... the same shared-knowledge idea Viktor uses at the workspace level, applied to your own agent</p>
+<p>each cycle the drafts start closer to publishable, because the knowledge base absorbed last cycle&#39;s edits</p>
+<h3>the limits</h3>
+<p>everything above is real, and all of it has edges... here they are so you don&#39;t learn them in production</p>
+<ul>
+<li><p>X coverage is partial: some tweets won&#39;t appear in search results, and the timeline you scrape is a ranked public feed, not a complete archive</p>
+</li>
+<li><p>Instagram: private profiles can&#39;t be scraped, and public metrics are logged-out snapshots</p>
+</li>
+<li><p>TikTok comment extraction is not guaranteed to be complete</p>
+</li>
+<li><p>YouTube subtitle extraction has known failure modes... test it on your target channels before trusting it</p>
+</li>
+<li><p>some videos have no caption track at all... an empty response you can fix with a better connection, a missing track you can only fix by generating</p>
+</li>
+<li><p>Gemini at one frame per second can miss fast movement, and users report on-screen text extraction going wrong where screenshots of the same video work</p>
+</li>
+<li><p>duration limits differ by platform and model, so check your exact stack before batching long videos</p>
+</li>
+<li><p>pagination, caps and pricing on every scraper change without notice... re-verify quarterly</p>
+</li>
+<li><p>and the standing rule: publishing stays behind human approval, because the agent ranks attention and you own truth</p>
+</li>
+</ul>
+<p>honest limits are what make the system trustworthy enough to actually run</p>
+<h3>the build sheet</h3>
+<p>the whole system in one line:</p>
+<blockquote>
+<p>Last30Days for discovery → platform scrapers for full profiles → captions then Whisper for transcripts → Gemini for timestamped video analysis → Codex with GPT-6 Astra to cluster, draft and attach receipts → you approve</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HR8RGI2bgAA9kTl.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>set it up in an afternoon, run it weekly, save every correction, and each batch starts better than the last</p>
+<p>and if you&#39;d rather skip the wiring entirely... Viktor is the fast track: one AI employee in your Slack, the scrapers connected as its hands, tasks typed in plain english, review-first approvals, shared knowledge across your whole team</p>
+<p>try for free @viktor_com - you get $100 in credits, no card needed at viktor.com</p>
+<p>paid partnership</p>
+</article>
+</div><script>
+const T={vi:"Cách tự động hóa việc tạo nội dung (Khóa học đầy đủ)",en:"How to automate content creation (Full Course)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

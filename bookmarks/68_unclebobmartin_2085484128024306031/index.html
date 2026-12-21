@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tính năng: In Hello World — X Posts Tips</title>
+<meta name="description" content="Bài đăng trình bày một đặc tả tính năng và quy trình QA mẫu cho chương trình in “hello world.” theo phong cách BDD với kịch bản mẫu và bảng ví dụ. Tiêu chí đạt rất chặt: đầu ra phải chính xác tuyệt đố">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/68_unclebobmartin_2085484128024306031/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tính năng: In Hello World</h1>
+<p class="meta">Uncle Bob Martin (@unclebobmartin) · 2026-08-07 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/unclebobmartin/status/2085484128024306031" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Tính năng: In Hello World</p>
+<p>Kịch bản mẫu: In đầu ra quan sát được đã được phê duyệt
+Khi chương trình được chạy
+Thì đầu ra của chương trình chính xác là &quot;<output>&quot;</p>
+<pre><code>Ví dụ:
+  | đầu ra       |
+  | hello world. |
+</code></pre>
+<h1>Quy trình QA: In Hello World</h1>
+<h2>Story</h2>
+<ul>
+<li>ID của story: <code>hello-world-print</code></li>
+<li>Artifact của story: <code>stories/hello-world-print.md</code></li>
+</ul>
+<h2>Phạm vi</h2>
+<p>Xác minh đầu ra mà người dùng nhìn thấy của chương trình đối với story đã được phê duyệt. Hành vi duy nhất được yêu cầu là khi chạy chương trình sẽ in ra chính xác:</p>
+<pre><code class="language-text">hello world.
+</code></pre>
+<p>hello world.</p>
+<h2>Điều kiện tiên quyết</h2>
+<ul>
+<li>Chương trình có sẵn ở dạng mà người dùng được kỳ vọng sẽ chạy.</li>
+<li>Không yêu cầu tùy chọn dòng lệnh, prompt hay dữ liệu thiết lập nào cho story này.</li>
+<li>Môi trường QA có thể ghi lại toàn bộ đầu ra dạng text do chương trình tạo ra.</li>
+</ul>
+<h2>Quy trình</h2>
+<ol>
+<li><p>Bắt đầu ghi lại đầu ra bằng cơ chế QA thông thường dành cho giao diện người dùng của chương trình.</p>
+</li>
+<li><p>Chạy chương trình đúng như người dùng sẽ chạy, không thêm tùy chọn dòng lệnh hay nhập bất kỳ dữ liệu nào.</p>
+</li>
+<li><p>Chờ chương trình tạo xong đầu ra.</p>
+</li>
+<li><p>So sánh toàn bộ đầu ra đã ghi lại với đoạn text kỳ vọng:</p>
+<pre><code class="language-text">hello world.
+</code></pre>
+<p>hello world.</p>
+</li>
+</ol>
+<h2>Tiêu chí đạt</h2>
+<ul>
+<li>Đầu ra đã ghi lại chính xác là <code>hello world.</code></li>
+<li>Không có prompt, nhãn, banner, lời giải thích, text chẩn đoán hay bất kỳ đầu ra bổ sung nào khác trước hoặc sau <code>hello world.</code></li>
+<li>Đầu ra không chứa từ, dấu câu, khoảng trắng hay dòng trống thừa nào.</li>
+<li>Chương trình không yêu cầu người dùng nhập liệu để tạo ra đầu ra.</li>
+</ul>
+<h2>Tiêu chí không đạt</h2>
+<ul>
+<li>Chương trình không tạo ra đầu ra nào.</li>
+<li>Chương trình tạo ra text khác với chính xác <code>hello world.</code></li>
+<li>Chương trình thêm bất kỳ prompt, nhãn, text giải thích hay đầu ra chẩn đoán nào.</li>
+<li>Chương trình yêu cầu tùy chọn dòng lệnh hoặc dữ liệu nhập tương tác cho story này.</li>
+</ul>
+</article>
+<article id="body-en" hidden><p>Feature: Hello World Print</p>
+<p>Scenario Outline: Print the approved observable output
+When the program is run
+Then the program output is exactly &quot;<output>&quot;</p>
+<pre><code>Examples:
+  | output       |
+  | hello world. |
+</code></pre>
+<h1>QA Procedure: Hello World Print</h1>
+<h2>Story</h2>
+<ul>
+<li>Story ID: <code>hello-world-print</code></li>
+<li>Story artifact: <code>stories/hello-world-print.md</code></li>
+</ul>
+<h2>Scope</h2>
+<p>Verify the program&#39;s user-visible output for the approved story. The only
+required behavior is that running the program prints exactly:</p>
+<pre><code class="language-text">hello world.
+</code></pre>
+<h2>Preconditions</h2>
+<ul>
+<li>The program is available in the form a user is expected to run.</li>
+<li>No command-line options, prompts, or setup inputs are required for this story.</li>
+<li>The QA environment can capture the full text output produced by the program.</li>
+</ul>
+<h2>Procedure</h2>
+<ol>
+<li><p>Start output capture using the normal QA mechanism for the program&#39;s user
+interface.</p>
+</li>
+<li><p>Run the program exactly as a user would run it, without adding command-line
+options or entering any input.</p>
+</li>
+<li><p>Wait for the program to finish producing output.</p>
+</li>
+<li><p>Compare the complete captured output to the expected text:</p>
+<pre><code class="language-text">hello world.
+</code></pre>
+</li>
+</ol>
+<h2>Pass Criteria</h2>
+<ul>
+<li>The captured output is exactly <code>hello world.</code></li>
+<li>There is no prompt, label, banner, explanation, diagnostic text, or other
+additional output before or after <code>hello world.</code></li>
+<li>The output contains no extra words, punctuation, spaces, or blank lines.</li>
+<li>The program does not require user input to produce the output.</li>
+</ul>
+<h2>Fail Criteria</h2>
+<ul>
+<li>The program produces no output.</li>
+<li>The program produces text other than exactly <code>hello world.</code></li>
+<li>The program adds any prompt, label, explanatory text, or diagnostic output.</li>
+<li>The program requires command-line options or interactive input for this story.</li>
+</ul>
+</article>
+</div><script>
+const T={vi:"Tính năng: In Hello World",en:"Feature: Hello World Print"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>
