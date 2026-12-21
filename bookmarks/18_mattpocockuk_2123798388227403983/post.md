@@ -1,16 +1,9 @@
-# Bài đăng của @mattpocockuk
+# Prompt of the day (a long one):
 
 - **Tác giả:** Matt Pocock (will be back 1st Jan) (@mattpocockuk)
 - **Thời gian:** 2026-11-20 22:19:28 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/mattpocockuk/status/2123798388227403983
-- **ID:** 2123798388227403983
-- **Tương tác (lúc tải):** likes: 4,968, reposts: 228, replies: 187, quotes: 53, bookmarks: 9,149, impressions: 514,328
-- **Loại:** Bài viết thường
-- **Bookmark #:** 18/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-
-## Nội dung bài
+- **Bài gốc:** https://x.com/mattpocockuk/status/2123798388227403983
+- **Loại:** post
 
 Prompt of the day (a long one):
 
