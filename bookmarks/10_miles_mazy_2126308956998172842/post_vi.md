@@ -1,284 +1,255 @@
-# Kiếm tiền thì giản: cầm tutorial của Miller ném cho Claude Code làm phim ngắn
-
-- **Tác giả:** Miles Ma (@miles_mazy)
-- **Thời gian:** 2026-11-27 20:35:34 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/miles_mazy/status/2126308956998172842
-- **ID:** 2126308956998172842
-- **Tương tác (lúc tải):** likes: 1,714, reposts: 255, replies: 74, quotes: 7, bookmarks: 2,082, impressions: 228,214
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 10/99
-- **Ngôn ngữ gốc:** zh
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Bài gốc tiếng Trung; X Article được quote cũng tiếng Trung. Mọi prompt giữ nguyên văn, kèm bản dịch tiếng Việt ngay dưới. Số liệu (hơn 100.000 lượt đọc, một tháng cỡ mười nghìn tệ) là lời của các tác giả, dịch nguyên, không xác minh. Tên 阿基多 giữ nguyên như bản gốc.
-
-
-## Nội dung bài (bản dịch đầy đủ)
-
-Kiếm tiền thì giản mà:
-
-Cầm tutorial của Miller ném cho Claude Code làm phim ngắn
-
-Một tháng cỡ mười nghìn tệ thì vẫn nhẹ nhàng https://t.co/2H7hYCiCrB https://t.co/dkXhGpqjJH
-
-## Bài được quote
+# Copy một đoạn văn, một giờ quay xong phim ngắn điện ảnh 60 giây: màu sắc của 10 bậc thầy, kể câu chuyện của một người phụ nữ (kèm toàn bộ quy trình)
 
 - **Tác giả:** Miller (@TuyetloanP81840)
 - **Thời gian:** 2026-11-27 19:20:05 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/TuyetloanP81840/status/2126289958101295245
-- **ID:** 2126289958101295245
-- **Loại:** X Article
-- **Tiêu đề gốc:** 复制一段话，一小时拍出 60 秒电影短片：10 位大师的颜色，讲一个女人的故事（附全流程）
-- **Tiêu đề dịch:** Copy một đoạn, một giờ ra một phim ngắn 60 giây: màu của 10 bậc thầy, kể chuyện một người phụ nữ (kèm toàn quy trình)
+- **Bài gốc:** https://x.com/TuyetloanP81840/status/2126289958101295245
+- **Loại:** quote-article
 
-### Nội dung X Article được quote (bản dịch đầy đủ)
+> Bài viết được @miles_mazy chia sẻ (quote) ngày 2026-11-27 20:35:34 (Asia/Saigon): https://x.com/miles_mazy/status/2126308956998172842
 
-Bài dài về phối màu bậc thầy hôm qua, tới giờ đã được đọc hơn 100.000 lần
-Câu được hỏi nhiều nhất trong comment và tin nhắn là: những module này, thật sự quay ra được phim chứ?
-Tôi không giải thích nhiều, quay thẳng một case để tháo
-Một người phụ nữ, từ đời thường đi tới thức tỉnh, 10 nút cảm xúc, mỗi nút đổi màu của một bậc thầy. Từ viết kịch bản tới thành phẩm, hơn một giờ một chút
+![Ảnh bìa](image_01.jpg)
 
-Bài này tháo nó từ đầu: kịch bản màu viết thế nào, mặt khóa thế nào, module biến thành ống kính thế nào, lật xe hai lần nào, cuối cùng cắt thành trailer thế nào
-Đọc xong bạn sẽ nhận:
-Một kịch bản màu: 10 nút cảm xúc, mỗi nút gắn bậc thầy nào
-Prompt thẻ định trang và một câu khóa người: 10 bộ màu, cùng một gương mặt
-Prompt đầy đủ của 3 ống kính: có cả khung đầu và video, copy là dùng được
-Một câu giữ màu: chống video kéo màu về “bình thường”
-Hai lần lật xe và cách cứu
-Một cách cắt trailer: có nhạc trước, rồi mới cắt hình
-Một, viết kịch bản màu trước
-Mục năm của bài hai đã nói một công cụ: kịch bản màu. Cảnh ngộ nhân vật đổi, màu theo đó đổi, viết vào kịch bản trước khi quay
-Lần này tôi dùng y vậy một lượt. 10 nút, đúng lúc dùng cả 5 lối phối màu:
-Đời thường: là Kore-eda Hirokazu, ánh cửa sổ be ấm buổi chiều
-Mới gặp: Wes Anderson, tiệm hoa hồng, bố cục đối xứng
-Mơ hồ: Wong Kar-wai, hành lang đèn vonfram, đỏ ấm đè xanh lục đậm
-Yêu say: Ang Lee, vàng ấm và ôliu lục nhạt trên sườn đồi
-Rạn: Fincher, bếp đêm khuya, vàng lục nhạt bệnh hoạn
-Sụp: 阿基多, đèn đỏ và đèn xanh đối đầu
-Mất: Takeshi Kitano, xanh lạnh bờ biển trời âm
-Cô đơn: Deakins, bóng đen trong sương cam đặc
-Thức tỉnh: Trương Nghệ Mưu, một thân đỏ chính, đứng trong một mảng xám đen
-Phản đòn: Tarantino, đèn đỉnh nổ, vàng và đỏ đối va
+Bài viết dài về phối màu của các bậc thầy hôm qua, đến nay đã có hơn 100 nghìn lượt đọc
 
-Thứ tự có chủ ý. Bốn nút đầu ấm, mềm, bão hòa thấp; từ “Rạn” trở đi, màu trở bệnh, trở lạnh; hai nút cuối, bão hòa kéo hết cỡ
-Khán giả nói không ra màu đổi cái gì, nhưng cảm được, cô ấy đã đổi
-Ghi chú đạo diễn: định màu đi về đâu trước, rồi mới viết ống kính. Hướng màu đã định, mỗi ống dùng bậc thầy nào tự nhiên ra
+Câu được hỏi nhiều nhất trong bình luận và tin nhắn riêng là: những module này, thật sự quay ra phim được không?
 
-Hai, khóa cùng một gương mặt
-10 cảnh, 10 bộ màu, sợ nhất là mỗi cảnh cô ấy đổi một mặt
-Cách là làm trước một thẻ định trang: nền sạch, ánh sáng phẳng, chân dung nửa ngực chính diện
+Tôi không giải thích nhiều, trực tiếp quay luôn một case để mổ xẻ
 
-```
-一位二十八岁左右的中国女人，黑色长直发垂到锁骨下方，中分，鹅蛋脸，细长自然的眉毛，内双眼皮，左眼下方有一颗很小的泪痣，淡妆，皮肤有真实的纹理和毛孔，身材纤细。正面胸像，看向镜头，表情平静，穿简单的白色衬衫，干净的浅灰色背景，柔和均匀的正面光，真实摄影质感，细腻胶片颗粒
-```
+Một người phụ nữ, từ đời thường đi tới thức tỉnh, 10 nút cảm xúc, mỗi nút đổi màu của một bậc thầy. Từ viết kịch bản đến thành phẩm, hơn một giờ một chút
 
-Bản dịch tiếng Việt:
+[![Video](image_09.jpg)](https://x.com/TuyetloanP81840/status/2126289958101295245)
 
-```
-Một người phụ nữ Trung Quốc khoảng hai mươi tám tuổi, tóc đen dài thẳng rủ xuống dưới xương đòn, ngôi giữa, mặt trái xoan, lông mày thanh tự nhiên, mí trong, dưới mắt trái có một nốt ruồi nước mắt rất nhỏ, makeup nhẹ, da có vân và lỗ chân lông thật, dáng mảnh. Chân dung nửa ngực chính diện, nhìn vào ống kính, biểu cảm bình thản, mặc sơ mi trắng giản, nền xám nhạt sạch, ánh sáng chính diện mềm đều, chất cảm nhiếp ảnh thật, hạt phim tinh.
-```
+*Video — bấm vào ảnh để xem trên X.*
 
-Cùng một prompt chạy ra hai tấm. Chọn tấm nào, không nhìn tấm nào đẹp hơn, mà nhìn đặc điểm viết trong mô tả đã mọc đúng chưa. Tấm một nốt ruồi nước mắt ở dưới mắt trái, đúng; tấm hai nốt chạy sang má phải, không dùng
+Bài này mổ xẻ nó từ đầu một lượt: kịch bản màu sắc viết thế nào, khóa khuôn mặt ra sao, module biến thành cảnh quay thế nào, lật xe hai lần ở đâu, cuối cùng cắt thành trailer ra sao
 
+Đọc xong bạn sẽ nhận được:
 
-Sau đó mọi khung đầu của từng ống, đều lót thẻ định trang này làm ảnh tham chiếu, đầu prompt thêm một câu khóa người:
+- Một kịch bản màu sắc: 10 nút cảm xúc, mỗi nút phối với bậc thầy nào
 
-```
-画面里的女人和参考图是同一个人：黑色长直发垂到锁骨下方，中分，鹅蛋脸，左眼下方有一颗很小的泪痣，
-```
+- Prompt thẻ định trang và một câu khóa người: 10 bộ màu, cùng một khuôn mặt
 
-Bản dịch tiếng Việt:
+- Prompt đầy đủ của 3 cảnh quay: cả khung hình đầu và video đều có, copy là dùng được
 
-```
-Người phụ nữ trong khung hình và ảnh tham chiếu là cùng một người: tóc đen dài thẳng rủ xuống dưới xương đòn, ngôi giữa, mặt trái xoan, dưới mắt trái có một nốt ruồi nước mắt rất nhỏ,
-```
+- Một câu giữ màu: ngăn video kéo màu về "bình thường"
 
-Vì sao phải viết một nốt ruồi nước mắt? Vì nó nhỏ và cụ thể. Mỗi khung đầu ra, tôi nhìn trước nốt đó có còn dưới mắt trái không; còn, thì mặt cơ bản không chạy
-Tránh hố: thẻ định trang đừng mang phong cách. Màu, ánh sáng đều giao cho từng ống phía sau, thẻ định trang chỉ lo gương mặt
-Ba, từ module tới khung đầu
-Module ở bài hai không dán nguyên được, phải sửa 4 chỗ:
-Bỏ tên phim và tên đạo diễn. Bài hai đã nói, tên phim sẽ kéo theo diễn viên và phục trang của phim gốc; thêm nữa nhiều model video siết rất chặt mặt “giống người thật”, có khi sinh thất bại luôn
-Đầu thêm câu khóa người đó
-Thêm cảnh: cô ở đâu, mặc gì, đang làm gì
-Cuối thêm yêu cầu bố cục màn ảnh rộng, để chỗ cho mask hậu kỳ:
+- Hai lần lật xe và cách cứu
 
-```
-宽银幕构图，人物和重要内容都放在画面中间的横向区域，画面最上面和最下面的一小条只放背景。画面里没有任何文字、字幕、水印和招牌字
-```
+- Một cách cắt trailer: có nhạc trước, rồi mới cắt hình
 
-Bản dịch tiếng Việt:
+## Một, viết kịch bản màu sắc trước
 
-```
-Bố cục màn ảnh rộng, nhân vật và nội dung quan trọng đều đặt ở vùng ngang giữa khung, một dải hẹp trên cùng và dưới cùng của khung chỉ để nền. Trong khung không có bất kỳ chữ, phụ đề, watermark hay chữ biển hiệu nào
-```
+Phần năm của bài thứ hai đã nói về một công cụ: kịch bản màu sắc. Hoàn cảnh của nhân vật thay đổi, màu sắc thay đổi theo, viết vào kịch bản trước khi quay
 
-Dưới đây là prompt khung đầu đầy đủ của 3 ống, đầu đều nối câu khóa người ở trên, cuối đều nối yêu cầu bố cục này
-Wong Kar-wai · Mơ hồ
+Lần này tôi làm đúng theo nó một lượt. 10 nút, vừa khéo dùng hết 5 lối tư duy phối màu:
 
-```
-穿暗红色的连衣裙，靠在一条狭窄旧楼楼道的墨绿色墙纸上，昏黄的钨丝灯暖光，壁灯在墙上投下柔和光斑，以暖红为主、墨绿只在背景里压着，高饱和但色调沉郁，保留灯光本身的暖色偏色，细腻胶片颗粒，淡淡烟雾，前景是虚化的门框，画面左边前景有一个男人的肩膀和背影虚化着擦过，看不到他的脸，人物只占画面一侧，暧昧、克制又欲言又止的氛围
-```
+- Đời thường: Koreeda Hirokazu, ánh sáng cửa sổ màu kem ấm buổi chiều
 
-Bản dịch tiếng Việt:
+- Lần đầu gặp: Wes Anderson, tiệm hoa màu hồng, bố cục đối xứng
 
-```
-Mặc váy đỏ thẫm, dựa vào giấy dán tường xanh lục đậm của một hành lang nhà cũ hẹp, ánh ấm đèn vonfram vàng tối, đèn tường đổ loang sáng mềm trên tường, lấy đỏ ấm làm chủ, xanh lục đậm chỉ đè ở nền, bão hòa cao nhưng tông trầm, giữ lệch màu ấm của chính ánh đèn, hạt phim tinh, khói mỏng, tiền cảnh là khung cửa bị xóa nét, bên trái tiền cảnh có vai và bóng lưng một người đàn ông xóa nét lướt qua, không thấy mặt anh ta, nhân vật chỉ chiếm một phía khung, không khí mơ hồ, kiềm chế và như muốn nói rồi thôi
-```
+- Mập mờ: Wong Kar-wai, hành lang đèn sợi đốt, đỏ ấm đè lên xanh lục sẫm
 
-Nam chính cả phim không lộ mặt chính, chỉ cho vai, bóng lưng và tay. Khóa ít đi một mặt, rủi ro nhất quán đã giảm một nửa; và góc nhìn nữ chính, vốn phải quay vậy
-Fincher · Rạn
+- Yêu nồng nhiệt: Ang Lee, vàng ấm và xanh ô liu nhạt trên sườn đồi
 
-```
-穿灰色家居服，深夜一个人站在公寓厨房的流理台边，低头看着手里的手机，手机屏幕的光照亮她的脸，屏幕朝向她，画面里看不到屏幕内容，低光比的冷静布光，病态的淡黄绿色调，画面没有纯白高光，高光统一染成淡黄，中间调去饱和，阴影偏冷青、暗部细节清晰不死黑，柔和反差，细腻颗粒，稳定的中景，精准克制的构图，冷静、压抑又让人隐隐不安的氛围
-```
+- Vết nứt: Fincher, bếp đêm khuya, vàng xanh nhạt bệnh hoạn
 
-Bản dịch tiếng Việt:
+- Sụp đổ: Argento, ánh sáng đỏ và ánh sáng xanh đối đầu trực diện
 
-```
-Mặc đồ ở nhà màu xám, đêm khuya một mình đứng bên bàn bếp căn hộ, cúi nhìn điện thoại trong tay, ánh sáng màn hình chiếu lên mặt cô, màn hình hướng về cô, trong khung không thấy nội dung màn hình, bố sáng điềm với tương phản thấp, tông vàng lục nhạt bệnh hoạn, khung không có highlight trắng thuần, highlight nhuộm thống nhất thành vàng nhạt, tông giữa khử bão hòa, bóng nghiêng xanh lạnh, chi tiết vùng tối rõ không chết đen, tương phản mềm, hạt tinh, trung cảnh ổn định, bố cục chính xác kiềm chế, không khí điềm, đè nén và khiến người ta thoáng bất an
-```
+- Mất mát: Kitano Takeshi, xanh lạnh bên bờ biển ngày âm u
 
-Câu “màn hình hướng về cô, trong khung không thấy nội dung màn hình” nhất định phải viết. Không viết, model rất dễ vẽ một đống chữ rác lên màn hình
-Deakins · Cô đơn
+- Cô độc: Deakins, bóng người trong sương mù cam đặc
 
-```
-穿长风衣，一个人站在一座城市天桥的正中间，整座城市被浓厚的橙色雾霾笼罩，弥漫的橙色雾霾作为唯一光源，雾中的体积光，人物接近剪影，满画面单一的琥珀橙色，其余颜色全部降灰，只靠明度层次区分远近，黑位深沉，细腻胶片颗粒，对称的宽画幅构图，人物偏小，大面积留白，孤独、寂静又宏大的氛围
-```
+- Thức tỉnh: Zhang Yimou, một thân đỏ chính, đứng giữa một mảng xám đen
 
-Bản dịch tiếng Việt:
+- Phản công: Tarantino, ánh sáng từ trên đỉnh bùng nổ, vàng và đỏ va chạm
 
-```
-Mặc áo khoác dài, một mình đứng đúng giữa một cầu vượt trong thành phố, cả thành phố bị sương mù cam đặc bao phủ, sương cam lan tỏa là nguồn sáng duy nhất, volumetric light trong sương, nhân vật gần như bóng đen, cả khung một sắc cam hổ phách, mọi màu còn lại đều hạ xám, chỉ dựa lớp độ sáng để phân xa gần, mức đen sâu, hạt phim tinh, bố cục khung rộng đối xứng, nhân vật hơi nhỏ, để trống diện rộng, không khí cô đơn, tĩnh lặng và hoành tráng
-```
+![](image_02.jpg)
 
-Ống này gần như nguyên văn module Deakins ở bài hai, chỉ thêm người, cầu vượt và áo khoác. Module viết đủ cụ thể, đổi cảnh cũng dùng trực tiếp được
+Thứ tự là có chủ ý. Bốn nút đầu ấm, mềm, độ bão hòa thấp; từ "vết nứt" bắt đầu, màu trở nên bệnh, trở nên lạnh; hai nút cuối, độ bão hòa kéo lên hết cỡ
+
+Khán giả không nói được màu đã thay đổi cái gì, nhưng cảm nhận được, cô ấy đã thay đổi
+
+> Ghi chú đạo diễn: định hướng màu đi về đâu trước, rồi mới viết cảnh quay. Hướng màu đã định, mỗi cảnh dùng bậc thầy nào, tự nhiên sẽ lộ ra
+
+## Hai, khóa chặt cùng một khuôn mặt
+
+10 cảnh, 10 bộ màu, sợ nhất là mỗi cảnh cô ấy lại đổi một khuôn mặt
+
+Cách làm là làm trước một thẻ định trang: nền sạch, ánh sáng phẳng, ảnh chân dung nửa người chính diện
+
+Một người phụ nữ Trung Quốc khoảng hai mươi tám tuổi, tóc dài thẳng đen rủ xuống dưới xương quai xanh, rẽ ngôi giữa, mặt trái xoan, lông mày mảnh dài tự nhiên, mí mắt lót, dưới mắt trái có một nốt ruồi lệ rất nhỏ, trang điểm nhẹ, da có kết cấu và lỗ chân lông thật, vóc dáng mảnh mai. Chân dung nửa người chính diện, nhìn vào ống kính, biểu cảm bình tĩnh, mặc áo sơ mi trắng đơn giản, nền xám nhạt sạch sẽ, ánh sáng chính diện mềm và đều, chất cảm nhiếp ảnh thật, hạt phim mịn
+
+Cùng một prompt chạy hai tấm. Chọn tấm nào, không nhìn tấm nào đẹp hơn, mà nhìn các đặc điểm viết trong mô tả có mọc đúng không. Nốt ruồi lệ của tấm thứ nhất ở dưới mắt trái, đúng rồi; nốt ruồi của tấm thứ hai chạy sang má phải, không dùng
 
 
-14 khung đầu, 12 tấm qua một lần. Hai tấm còn lại vì sao chạy lại, mục năm nói
+![](image_03.jpg)
 
-Bốn, từ khung đầu tới video
-Video dùng Kling, chỉ nối khung đầu, mỗi clip 5 giây, máy cơ bản cố định
-Mỗi prompt video gồm ba phần: động tác + một câu nhắc lại màu + một kết cố định
-Prompt video của 3 ống:
+Sau đó khung hình đầu của mỗi cảnh, đều lót thẻ định trang này vào làm ảnh tham chiếu, đầu prompt lại thêm một câu khóa người:
 
-```
-镜头固定，动作放慢。前景男人的肩膀慢慢擦过画面，带起一点风，她的头发轻轻动了一下；她没有回头，只是眼神偏向他离开的方向。昏黄钨丝灯，暖红和墨绿，淡淡烟雾
-```
+Người phụ nữ trong hình và trong ảnh tham chiếu là cùng một người: tóc dài thẳng đen rủ xuống dưới xương quai xanh, rẽ ngôi giữa, mặt trái xoan, dưới mắt trái có một nốt ruồi lệ rất nhỏ,
 
-Bản dịch tiếng Việt:
+Vì sao phải viết một nốt ruồi lệ? Vì nó nhỏ mà cụ thể. Mỗi khung hình đầu ra, cái đầu tiên tôi nhìn là nốt ruồi lệ có ở dưới mắt trái không, có, thì khuôn mặt về cơ bản không chạy lệch
 
-```
-Máy cố định, động tác chậm lại. Vai người đàn ông ở tiền cảnh từ từ lướt qua khung, kéo một chút gió, tóc cô khẽ động; cô không quay đầu, chỉ đưa mắt về hướng anh ta rời đi. Đèn vonfram vàng tối, đỏ ấm và xanh lục đậm, khói mỏng
-```
+Tránh hố: thẻ định trang đừng mang phong cách. Màu sắc, ánh sáng đều giao cho mỗi cảnh phía sau, thẻ định trang chỉ lo diện mạo
 
-```
-镜头极慢地推近。她盯着手机，手指停住不动，下巴慢慢收紧，屏幕的光在她脸上闪了一下。病态的淡黄绿色调，阴影偏冷青
-```
+## Ba, từ module đến khung hình đầu
 
-Bản dịch tiếng Việt:
+Module của bài thứ hai không thể dán nguyên xi vào, phải sửa 4 chỗ:
 
-```
-Máy đẩy gần cực chậm. Cô nhìn chằm điện thoại, ngón tay đứng im, cằm từ từ siết, ánh sáng màn hình loé một cái trên mặt cô. Tông vàng lục nhạt bệnh hoạn, bóng nghiêng xanh lạnh
-```
+1. Bỏ tên phim và tên đạo diễn. Bài thứ hai đã nói, tên phim sẽ kéo theo diễn viên và trang phục của phim gốc vào; hơn nữa nhiều model video kiểm soát rất chặt khuôn mặt "giống người thật", có thể trực tiếp sinh thất bại
 
-```
-镜头缓慢后拉。她慢慢往前走了两步，停住，橙色的雾在她身边流动。满画面单一的琥珀橙色，人物接近剪影
-```
+1. Đầu prompt thêm câu khóa người đó
 
-Bản dịch tiếng Việt:
+1. Thêm bối cảnh: cô ấy ở đâu, mặc gì, đang làm gì
 
-```
-Máy kéo chậm ra sau. Cô từ từ bước thêm hai bước, dừng, sương cam chảy quanh cô. Cả khung một sắc cam hổ phách, nhân vật gần như bóng đen
-```
+1. Cuối prompt thêm yêu cầu bố cục màn ảnh rộng, chừa vị trí cho phần che khung ở hậu kỳ:
 
-Cuối mỗi clip, đều nối kết cố định này:
+Bố cục màn ảnh rộng, nhân vật và nội dung quan trọng đều đặt trong vùng ngang ở giữa khung hình, một dải nhỏ ở trên cùng và dưới cùng của khung hình chỉ để nền. Trong hình không có bất kỳ chữ, phụ đề, watermark và chữ biển hiệu nào
 
-```
-人物的长相、发型和衣服始终和第一帧一样。颜色和光线始终保持第一帧的样子，不要变得更自然、更正常。不切镜，画面里没有字幕和文字
-```
+Dưới đây là prompt khung hình đầu đầy đủ của 3 cảnh quay, đầu đều nối câu khóa người ở trên, cuối đều nối câu yêu cầu bố cục này
 
-Bản dịch tiếng Việt:
+Wong Kar-wai · Mập mờ
 
-```
-Gương mặt, kiểu tóc và quần áo của nhân vật luôn giống khung đầu. Màu và ánh sáng luôn giữ như khung đầu, đừng trở nên tự nhiên hơn, bình thường hơn. Không cắt cảnh, trong khung không có phụ đề và chữ
-```
+Mặc váy liền thân màu đỏ sẫm, tựa vào giấy dán tường xanh lục sẫm của hành lang một tòa nhà cũ hẹp, ánh sáng ấm vàng mờ của đèn sợi đốt, đèn tường hắt vệt sáng mềm lên tường, lấy đỏ ấm làm chủ, xanh lục sẫm chỉ đè ở nền, độ bão hòa cao nhưng tông màu trầm u, giữ lại độ lệch màu ấm của chính ánh đèn, hạt phim mịn, khói mờ nhạt, tiền cảnh là khung cửa mờ nhòe, tiền cảnh bên trái khung hình có vai và bóng lưng của một người đàn ông mờ nhòe lướt qua, không nhìn thấy mặt anh ta, nhân vật chỉ chiếm một phía của khung hình, bầu không khí mập mờ, kiềm chế mà như muốn nói lại thôi
 
-Vì sao khung đầu đã có màu rồi, trong video còn phải viết lại?
-Vì model video thường có một tật: chạy một lúc, kéo màu về “bình thường.” Vàng lục bệnh hoạn biến lại thành ánh trong nhà thường, đỏ chính nồng từ từ phai. Vậy nên sau động tác nhắc lại một câu màu, rồi thêm câu “đừng trở nên tự nhiên hơn, bình thường hơn,” chuyên để chống cái đó
-Bên trái là khung đầu, bên phải là khung cuối sau 5 giây. Cả ba bộ màu đều giữ được. 14 clip video, tất cả qua một lần
+Nam chính cả phim không lộ mặt chính diện, chỉ cho vai, bóng lưng và tay. Khóa ít đi một khuôn mặt, rủi ro nhất quán giảm đi một nửa; hơn nữa góc nhìn của nữ chính, vốn nên quay như vậy
 
-Tránh hố: động tác phải viết nhỏ. Trong trailer mỗi ống chỉ dùng 2 đến 3 giây, quay đầu, ngẩng mắt, gió thổi tóc là đủ. Chạy, nhảy, quay người biên độ lớn, dễ lộ nhất
-Năm, hai lần lật xe, và cách cứu
-Thứ nhất: model tự vẽ viền đen
-Hai close-up mắt ở đầu và cuối, lần chạy đầu, trên dưới khung thêm hai dải màu, một tấm be, một tấm viền đen dày
-Nguyên nhân chính là câu yêu cầu bố cục đó. “Một dải hẹp trên cùng và dưới cùng chỉ để nền,” ở toàn cảnh thì không sao; tới close-up lớn, model hiểu gọn thành “vẽ luôn một mask.” Hậu kỳ crop mask thêm lần nữa thì mắt bị cắt mất
-Cách cứu là close-up đổi riêng một câu yêu cầu bố cục:
+Fincher · Vết nứt
 
-```
-画面铺满整个 16:9 画框，没有黑边、色带、画框或遮幅。眼睛位于画面正中间。画面里没有任何文字、字幕、水印和招牌字
-```
+Mặc đồ ở nhà màu xám, đêm khuya một mình đứng bên bệ bếp trong bếp căn hộ, cúi đầu nhìn chiếc điện thoại trong tay, ánh sáng màn hình điện thoại chiếu sáng mặt cô ấy, màn hình hướng về phía cô ấy, trong hình không nhìn thấy nội dung màn hình, bố trí ánh sáng điềm tĩnh với tỷ lệ sáng thấp, tông vàng xanh nhạt bệnh hoạn, trong hình không có điểm sáng trắng tinh, điểm sáng thống nhất nhuộm thành vàng nhạt, tông giữa giảm bão hòa, bóng đổ ngả xanh lạnh, chi tiết vùng tối rõ ràng không chết đen, tương phản mềm, hạt mịn, cảnh trung ổn định, bố cục chính xác kiềm chế, bầu không khí điềm tĩnh, đè nén mà khiến người ta âm ỉ bất an
 
-Bản dịch tiếng Việt:
+Câu "màn hình hướng về phía cô ấy, trong hình không nhìn thấy nội dung màn hình" nhất định phải viết. Không viết, model rất dễ vẽ lên màn hình một đống chữ loạn mã
 
-```
-Hình phủ kín cả khung 16:9, không có viền đen, dải màu, khung hình hay mask. Mắt nằm đúng giữa khung. Trong khung không có bất kỳ chữ, phụ đề, watermark hay chữ biển hiệu nào
-```
+Deakins · Cô độc
+
+Mặc áo trench coat dài, một mình đứng chính giữa một cầu vượt thành phố, cả thành phố bị sương mù cam dày đặc bao phủ, sương mù cam lan tỏa làm nguồn sáng duy nhất, ánh sáng thể tích trong sương, nhân vật gần như bóng đen, toàn khung hình một màu cam hổ phách duy nhất, các màu còn lại toàn bộ giảm xuống xám, chỉ dựa vào cấp độ sáng tối để phân biệt xa gần, vùng đen sâu lắng, hạt phim mịn, bố cục khung rộng đối xứng, nhân vật hơi nhỏ, khoảng trống lớn, bầu không khí cô độc, tĩnh lặng mà hùng vĩ
+
+Cảnh này gần như là nguyên văn module Deakins của bài thứ hai, chỉ thêm người, cầu vượt và áo trench coat. Module viết đủ cụ thể, đổi một bối cảnh cũng dùng trực tiếp được
+
+
+![](image_04.jpg)
+
+14 khung hình đầu, 12 khung qua ngay lần đầu. Hai khung còn lại vì sao chạy lại, phần năm sẽ nói
+
+
+## Bốn, từ khung hình đầu đến video
+
+Video dùng Kling, chỉ nối khung hình đầu, mỗi đoạn 5 giây, ống kính về cơ bản cố định
+
+Mỗi prompt video gồm ba phần: hành động + một câu nhắc lại màu sắc + một đoạn kết cố định
+
+Prompt video của 3 cảnh quay:
+
+Ống kính cố định, hành động thả chậm. Vai của người đàn ông ở tiền cảnh chậm rãi lướt qua khung hình, kéo theo một chút gió, tóc cô ấy khẽ động một cái; cô ấy không quay đầu lại, chỉ là ánh mắt lệch về hướng anh ta rời đi. Đèn sợi đốt vàng mờ, đỏ ấm và xanh lục sẫm, khói mờ nhạt
+
+Ống kính đẩy gần cực chậm. Cô ấy nhìn chằm chằm điện thoại, ngón tay dừng lại không động, cằm chậm rãi siết chặt, ánh sáng màn hình lóe một cái trên mặt cô ấy. Tông vàng xanh nhạt bệnh hoạn, bóng đổ ngả xanh lạnh
+
+Ống kính kéo lùi chậm rãi. Cô ấy chậm rãi bước về phía trước hai bước, dừng lại, sương cam lưu động quanh người cô ấy. Toàn khung hình một màu cam hổ phách duy nhất, nhân vật gần như bóng đen
+
+Cuối mỗi đoạn, đều nối đoạn kết cố định này:
+
+Diện mạo, kiểu tóc và quần áo của nhân vật từ đầu đến cuối giống như khung hình đầu tiên. Màu sắc và ánh sáng từ đầu đến cuối giữ nguyên dáng vẻ của khung hình đầu tiên, đừng trở nên tự nhiên hơn, bình thường hơn. Không cắt cảnh, trong hình không có phụ đề và chữ
+
+Vì sao trong khung hình đầu đã có màu rồi, trong video còn phải viết lại một lần?
+
+Vì model video thường có một tật: chạy một hồi, sẽ kéo màu về phía "bình thường". Vàng xanh bệnh hoạn biến về ánh sáng trong nhà bình thường, đỏ chính nồng đậm chậm rãi phai đi. Cho nên sau hành động nhắc lại một câu màu sắc, lại thêm một câu "đừng trở nên tự nhiên hơn, bình thường hơn", chuyên để phòng cái này
+
+Bên trái là khung hình đầu, bên phải là khung hình cuối sau 5 giây. Ba bộ màu đều giữ được. 14 đoạn video, toàn bộ qua ngay lần đầu
+
+![](image_05.jpg)
+
+Tránh hố: hành động phải viết nhỏ. Mỗi cảnh trong trailer chỉ dùng 2 đến 3 giây, quay đầu, ngước mắt, gió thổi tóc là đủ rồi. Chạy, nhảy, xoay người biên độ lớn, dễ lộ tẩy nhất
+
+## Năm, hai lần lật xe, và cứu thế nào
+
+Lần thứ nhất: model tự vẽ viền đen
+
+Hai cảnh đặc tả lớn đôi mắt ở mở đầu và kết thúc, lần đầu chạy ra, trên dưới khung hình thêm hai dải màu, một tấm là màu kem, một tấm là viền đen thô
+
+Nguyên nhân chính là câu yêu cầu bố cục đó. "Một dải nhỏ ở trên cùng và dưới cùng của khung hình chỉ để nền", trong toàn cảnh thì không vấn đề; đến đặc tả lớn, model dứt khoát hiểu thành "trực tiếp vẽ một lớp che khung". Hậu kỳ lại cắt che khung một lần nữa, đôi mắt liền bị cắt mất
+
+Cách cứu là đặc tả đổi riêng một câu yêu cầu bố cục:
+
+Hình ảnh lấp đầy toàn bộ khung 16:9, không có viền đen, dải màu, khung tranh hay lớp che khung. Đôi mắt nằm chính giữa khung hình. Trong hình không có bất kỳ chữ, phụ đề, watermark và chữ biển hiệu nào
 
 Chạy lại một lần, cả hai tấm đều ổn
-Thứ hai: video tự cắt một nhát
-Ống cuối, prompt đã viết “không cắt cảnh,” vậy mà chạy tới giây 2,5, khung vẫn tự nhảy thành một close-up chặt hơn
-Clip này tôi không chạy lại. 2,5 giây sau nhát cắt, đúng lúc cô nhìn thẳng ống kính, khóe miệng cười, đúng cái ánh mắt cả phim cần nhất. Chỉ dùng nửa sau là đủ
 
-Ghi chú đạo diễn: lật xe rồi đừng vội chạy lại, hãy xem đã dùng được chưa. Nhiều khi, cái nhịp bạn cần đã nằm trong đó rồi
-Sáu, cắt thành trailer
-Bước dựng này, tôi dùng cách làm trailer Hollywood: có nhạc trước, rồi mới cắt hình
-Nhạc nền cũng do AI sinh. Tôi ra 3 bản, chọn bản có cấu trúc giống trailer nhất: trước yên, sau nhịp trống càng lúc càng dày. Rồi cắt hình theo nhịp nhạc
-Cấu trúc cả clip:
-0 đến 18 giây: close-up lớn đôi mắt cô mở lạnh, rồi đời thường, mới gặp, mơ hồ, yêu say. Chậm, ống dài
-18,5 giây: thẻ chữ nền đen, “cho tới một ngày”
-20 đến 31 giây: rạn, sụp, mất. Cắt càng lúc càng nhanh
-31,6 giây: nhịp nặng đầu tiên trong nhạc, đúng lúc cắt sang sương cam đặc của Deakins. Từ đây vào cao trào
-35,6 giây: thẻ chữ “cô quyết định, đổi một màu”
-37 đến 45 giây: thức tỉnh, váy đỏ, phản đòn
-45 đến 50 giây: theo nhịp trống, một nhịp cắt một màu, chớp liền 8 cái
-52,7 giây: nhạc rút hết, chỉ còn mắt cô
-55 giây: một nhịp nặng, đập ra tựa
+Lần thứ hai: video tự cắt một nhát
+
+Cảnh cuối cùng, trong prompt đã viết "không cắt cảnh", nhưng chạy đến giây 2,5, hình ảnh vẫn tự nhảy thành một đặc tả lớn chặt hơn
+
+Đoạn này tôi không chạy lại. 2,5 giây sau khi cắt, vừa khéo là cô ấy nhìn thẳng ống kính, khóe miệng mỉm cười, đúng là ánh mắt cả phim cần nhất. Chỉ dùng nửa sau là đủ rồi
+
+![](image_06.jpg)
+
+> Ghi chú đạo diễn: lật xe rồi đừng vội chạy lại, xem trước có dùng được không. Rất nhiều lúc, cái khoảnh khắc bạn muốn đã ở trong đó rồi
+
+## Sáu, cắt thành trailer
+
+Bước dựng phim này, tôi dùng cách làm trailer Hollywood: có nhạc trước, rồi mới cắt hình
+
+Nhạc nền cũng là AI sinh ra. Tôi ra 3 bản, chọn bản có cấu trúc giống trailer nhất: phía trước yên tĩnh, phía sau nhịp trống càng lúc càng dày. Rồi theo nhịp lên xuống của nhạc mà cắt hình
+
+Cấu trúc cả đoạn phim:
+
+- 0 đến 18 giây: đặc tả lớn đôi mắt cô ấy mở đầu lạnh, rồi đời thường, lần đầu gặp, mập mờ, yêu nồng nhiệt. Chậm, cảnh dài
+
+- 18,5 giây: thẻ chữ nền đen, "cho đến một ngày"
+
+- 20 đến 31 giây: vết nứt, sụp đổ, mất mát. Cắt càng lúc càng nhanh
+
+- 31,6 giây: cú đánh mạnh đầu tiên trong nhạc, vừa khéo cắt tới sương mù cam đặc của Deakins. Từ đây bước vào cao trào
+
+- 35,6 giây: thẻ chữ "cô ấy quyết định, đổi một màu sắc"
+
+- 37 đến 45 giây: thức tỉnh, váy đỏ, phản công
+
+- 45 đến 50 giây: theo nhịp trống, một phách cắt một màu, chớp liên tiếp 8 cái
+
+- 52,7 giây: nhạc rút đi toàn bộ, chỉ còn lại đôi mắt cô ấy
+
+- 55 giây: một tiếng đánh mạnh, đập ra tên phim
+
+![](image_07.jpg)
 
 Ba chi tiết:
-Đầu cuối hô ứng. Đầu và cuối đều là close-up lớn mắt cô, một cái là nắng be ấm, một cái là đèn đỉnh vàng đỏ. Cùng một con mắt, hai màu, đúng khớp tựa
-Mask 2.39. Khi dựng thêm viền đen trên dưới, nhìn một cái là điện ảnh. Vậy nên lúc sinh khung đầu ở trên, phải chừa chỗ cho mask
-Mỗi ống bậc thầy một dòng chữ nhỏ góc dưới trái. Ví dụ “Fincher ｜ Rạn”. Không cướp hình, nhưng người hiểu chuyện sẽ chụp màn. Video trên X tự phát khi tắt tiếng, thẻ chữ và nhãn phải làm sao không cần mở tiếng cũng hiểu được
-Ghi chú đạo diễn: hai giây tắt tiếng, là chỗ to nhất của cả clip
-Bảy, một giờ, đã tốn gì
-Sinh 39 lần: 2 thẻ định trang, 16 khung đầu (gồm 2 tấm chạy lại), 14 clip video, 3 bản nhạc, 4 clip hiệu ứng âm
-Tỷ lệ qua một lần: khung đầu 12/14, video 14/14
-Chỉnh màu hậu kỳ: 0. Màu toàn ở trong prompt. Dựng chỉ thêm mask, thẻ chữ và nhãn, không đụng màu của một khung nào
-Làm nhanh được vậy, không phải vì công cụ nhanh, mà vì màu đã định trước khi quay. Kịch bản màu xong, mỗi ống dùng module nào đã định; module viết đủ cụ thể, sinh ra không phải rút bài mãi
-Đó cũng là điều bài hai muốn nói: mã model không phải công thức, mô tả mới là. Mô tả viết rõ, một giờ, cũng quay ra được một clip có màu
-Gói kỹ thuật đầy đủ
-Bài này công bố 3 ống
-Prompt khung đầu và video đầy đủ của 14 ống, bảng phân cảnh, cấu trúc dựng, tôi đã sắp thành một gói kỹ thuật, sẽ để vào cộng đồng trả phí sắp mở. Ai muốn, để một “1” dưới comment, hoặc nhắn riêng tôi, lúc mở sẽ báo bạn ngay đầu
-Bản thân các module phối màu, nằm trong gói skill 「Nhà phối màu bậc thầy」 của bài hai, tải miễn phí:
+
+Đầu đuôi hô ứng. Mở đầu và kết thúc đều là đặc tả lớn đôi mắt cô ấy, một là ánh sáng ban ngày màu kem ấm, một là ánh sáng từ trên đỉnh màu vàng đỏ. Cùng một con mắt, hai màu sắc, vừa khéo ăn khớp với tên phim
+
+Che khung 2.39. Khi dựng phim trên dưới thêm viền đen, nhìn một cái là điện ảnh. Cho nên phía trước khi sinh khung hình đầu, phải chừa sẵn vị trí cho lớp che khung
+
+Góc dưới bên trái mỗi cảnh bậc thầy một dòng chữ nhỏ. Ví dụ "Fincher ｜ Vết nứt". Không tranh khung hình, nhưng người trong nghề sẽ chụp màn hình. Video trên X là tự động phát tắt tiếng, thẻ chữ và nhãn phải làm tới mức không mở tiếng cũng xem hiểu được
+
+> Ghi chú đạo diễn: hai giây tắt tiếng đó, là chỗ vang nhất của cả đoạn phim
+
+## Bảy, một giờ, đã tốn những gì
+
+- Sinh 39 lần: thẻ định trang 2 tấm, khung hình đầu 16 tấm (gồm 2 tấm chạy lại), video 14 đoạn, nhạc nền 3 bản, hiệu ứng âm thanh 4 đoạn
+
+- Tỷ lệ qua ngay lần đầu: khung hình đầu 12/14, video 14/14
+
+- Chỉnh màu hậu kỳ: 0. Màu sắc toàn bộ ở trong prompt. Dựng phim chỉ thêm lớp che khung, thẻ chữ và nhãn, không động vào màu của một khung hình nào
+
+Có thể nhanh như vậy, không phải vì công cụ nhanh, là vì màu sắc đã định xong trước khi bấm máy. Kịch bản màu sắc đã định, mỗi cảnh dùng module nào liền định; module viết đủ cụ thể, sinh ra liền không cần sinh lại nhiều lần để chọn tấm đẹp
+
+Đây cũng là điều bài thứ hai muốn nói: model không phải công thức, mô tả mới là. Mô tả viết rõ ràng rồi, một giờ, cũng quay ra được một đoạn phim có màu sắc
+
+## Gói dự án đầy đủ
+
+Bài này công khai 3 cảnh quay
+
+Prompt khung hình đầu và video đầy đủ của 14 cảnh, bảng phân cảnh, cấu trúc dựng phim, tôi tổng hợp thành một gói dự án, sẽ bỏ vào cộng đồng trả phí sắp mở. Ai muốn, khu bình luận để lại một "1", hoặc trực tiếp nhắn riêng cho tôi, lúc mở sẽ thông báo cho bạn đầu tiên
+
+Bản thân module phối màu, ở trong gói kỹ năng「Bậc thầy phối màu」 của bài thứ hai, tải miễn phí:
+
+![](image_08.jpg)
 
 👉 miliagent.com/library
-Hẹn kỳ sau
-Trong clip này, cô gần như không có biểu cảm lớn: quay đầu, ngẩng mắt, hạ ánh nhìn, cuối cùng khóe miệng cười
-Bài ba kỳ sau, sẽ nói đúng cái này: cách nói kịch cho diễn viên AI, diễn được vi biểu cảm có cảm giác người thật
-Mọi hình và nhạc trong phim đều do AI sinh, nhân vật là sáng tác gốc
 
-## Ảnh của bài được quote
+## Hẹn kỳ sau
 
-- `quoted_image_01.jpg` — 2200x880, nguồn: https://pbs.twimg.com/media/HYIY2rrbQAA-6Gz?format=jpg&name=orig
-- `quoted_image_02.jpg` — 1600x900, nguồn: https://pbs.twimg.com/media/HYIRSteaoAA_8wm?format=jpg&name=orig
-- `quoted_image_03.jpg` — 1920x1080, nguồn: https://pbs.twimg.com/media/HYIRLb3bQAASwdM?format=jpg&name=orig
-- `quoted_image_04.jpg` — 1920x1080, nguồn: https://pbs.twimg.com/media/HYIQLz7aQAAtIBh?format=jpg&name=orig
-- `quoted_image_05.jpg` — 1920x1080, nguồn: https://pbs.twimg.com/media/HYIQkOsbcAAwYQJ?format=jpg&name=orig
-- `quoted_image_06.jpg` — 1920x1080, nguồn: https://pbs.twimg.com/media/HYIRHRnaIAA1avd?format=jpg&name=orig
-- `quoted_image_07.jpg` — 1920x1080, nguồn: https://pbs.twimg.com/media/HYIQ_fHbUAAgBgJ?format=jpg&name=orig
-- `quoted_image_08.jpg` — 1920x1080, nguồn: https://pbs.twimg.com/media/HYIQ4ddbUAEemBE?format=jpg&name=orig
+Trong đoạn phim này, cô ấy gần như không có biểu cảm lớn: quay đầu, ngước mắt, rủ ánh nhìn xuống, cuối cùng khóe miệng mỉm cười
 
-### Video của bài được quote
+Kỳ sau bài thứ ba, sẽ nói cái này: chỉ đạo diễn xuất cho diễn viên AI thế nào, diễn ra vi biểu cảm có cảm giác người thật
 
-- `quoted_video_01.mp4` — video, 1920x1080, 63.2s, bitrate 10368000. Nguồn: https://video.twimg.com/amplify_video/2126278845406027776/vid/avc1/1920x1080/Fa6sKM4Y8nHmvSAg.mp4
-
-## Ảnh
-
-- `image_01.jpg` — 1206x1416, nguồn: https://pbs.twimg.com/media/HYIqsdzaAAEJfWK?format=jpg&name=orig
+Toàn bộ hình ảnh và nhạc nền của phim này đều do AI sinh ra, nhân vật là nguyên gốc
