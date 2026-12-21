@@ -1,163 +1,270 @@
-# Nếu không biết kỹ năng nào nên học — hãy học cách học, cách viết, và cách nói
-
-- **Tác giả:** DAN KOE (@thedankoe)
-- **Thời gian:** 2026-11-17 00:00:12 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/thedankoe/status/2122374187935523045
-- **ID:** 2122374187935523045
-- **Tương tác (lúc tải):** likes: 6,593, reposts: 695, replies: 135, quotes: 37, bookmarks: 7,157, impressions: 327,028
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 22/99
-- **Ngôn ngữ gốc:** en
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Anh, gồm cả X Article được quote của Hussain Ibarra. Các số liệu (hơn 400 người, 52.000 follower) là lời của tác giả, dịch nguyên, không xác minh. Ở một chỗ bản gốc viết 'You literally put'; bản dịch dùng 'bạn thực sự đưa' đã được sửa thành 'bạn thực sự đưa' nếu còn.
-
-
-## Nội dung bài (bản dịch đầy đủ)
-
-Nếu bạn không biết kỹ năng nào nên học — hãy học cách học, học cách viết, và học cách nói. Chúng lan sang mọi kỹ năng khác bạn có được. https://t.co/BmIwSPEqyI
-
-## Bài được quote
+# Cách trở nên giỏi ăn nói đến mức nguy hiểm (dùng 5 chiến lược này)
 
 - **Tác giả:** Hussain Ibarra (@HussainIbarra)
 - **Thời gian:** 2026-11-16 23:02:15 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/HussainIbarra/status/2122359603384238090
-- **ID:** 2122359603384238090
-- **Loại:** X Article
-- **Tiêu đề gốc:** How to become dangerously well-spoken (use these 5 strategies)
-- **Tiêu đề dịch:** Cách trở nên nói năng sắc đến mức nguy hiểm (dùng 5 chiến lược này)
+- **Bài gốc:** https://x.com/HussainIbarra/status/2122359603384238090
+- **Loại:** quote-article
 
-### Nội dung X Article được quote (bản dịch đầy đủ)
+> Bài viết được @thedankoe chia sẻ (quote) ngày 2026-11-17 00:00:12 (Asia/Saigon): https://x.com/thedankoe/status/2122374187935523045
 
-Không có gì nguy hiểm hơn việc biết nói cho giỏi.
-Nếu bạn biết đưa quan điểm của mình tới được, bạn có thể làm bất cứ điều gì. Bạn có thể lấy được việc bạn muốn. Tìm được người đồng hành bạn muốn. Ký được khách bạn muốn. Có được tài trợ bạn muốn.
-Thành công trong đời bạn hoàn toàn phụ thuộc vào việc bạn nói năng giỏi tới mức nào.
-Tôi đã vật lộn với lo âu xã hội suốt đời.
-Mỗi năm học mới, cho tới lớp 7, mỗi khi giáo viên bảo tôi tự giới thiệu trước lớp, tôi bật khóc vì thấy quá choáng.
-Tôi có thể đi hàng tuần trong trường mà không nói với ai. Tôi vụng về xã hội và rất hướng nội.
-Tôi nghĩ đời cứ thế.
-Bạn hoặc sinh ra đã giỏi nói, hoặc không. Có người trở thành chính trị gia, trong khi người khác nghiện chơi game.
-Nhưng lớn lên, tôi nhận ra chỉ vì tôi gặp lo âu xã hội, đó không phải cái cớ để vụng về xã hội hay nói rằng tôi không giữ được một cuộc trò chuyện.
-Rốt cuộc, mọi thứ đều học được. Cùng cách bạn học đi khi còn nhỏ, hoặc đi xe đạp, hoặc viết tên mình, bạn cũng có thể học nói và vượt lo âu xã hội.
-Và giờ, tôi đủ may để đã nói trước hơn 400 người, xây một khán giả 52.000 người theo dõi, và người ta trả tiền để nghe tôi nói và đọc tôi viết.
-Nghĩ lại thì điên thật...
-Và này, tuyệt nhiên tôi chưa đánh bại lo âu xã hội một lần là xong.
-Tôi vẫn thấy mình phải leo một ngọn núi chỉ để mở một cuộc trò chuyện, đôi khi cả với những người tôi đã biết.
-(Cứ hỏi bạn tôi, họ sẽ xác nhận)
-Nhưng ít ra giờ, tôi có thể nói với người ta và không còn vụng như trước (hoặc ít ra tôi hy vọng vậy).
-Vậy hôm nay, tôi muốn chia với bạn một số chiến lược đã giúp tôi nhiều nhất.
-Bắt đầu nào.
-I - Xây knowledge base của bạn (luyện việc nghĩ)
-Bạn chỉ có thể nói ở mức bạn có kiến thức.
-Nếu muốn nói với chiều sâu và ý nghĩa, bạn cần nghĩ sâu về các ý, góc nhìn, và quan điểm của mình.
-Hầu hết mọi người không bao giờ nghĩ về hay chất vấn các ý, góc nhìn, và niềm tin của họ.
-Khi bạn nói với hầu hết mọi người, bạn không nói với họ. Bạn đang nói với tin tức, truyền thông, nội dung, meme, và tuyên truyền họ đã tiêu thụ. Thế giới quan của hầu hết người bị meme định hình, nghĩ tới thì đáng sợ.
-Họ nghe một ý, đăng ký nó, rồi khai chiến với bất kỳ ai không đồng ý (dù họ chưa bao giờ thực sự chất vấn điều họ tin).
-Bạn không diễn đạt được vì bạn chưa nghĩ sâu về điều bạn muốn nói.
-Bạn cần chất vấn tâm trí mình.
-Cách tốt nhất?
+![Ảnh bìa](image_01.jpg)
+
+Không có gì nguy hiểm hơn việc biết cách ăn nói giỏi.
+
+Nếu bạn biết cách truyền đạt ý của mình, bạn có thể làm bất cứ điều gì. Bạn có thể có được công việc mình muốn. Tìm được người bạn đời mình muốn. Ký được khách hàng mình muốn. Có được nhà tài trợ mình muốn.
+
+Thành công của bạn trong cuộc sống hoàn toàn phụ thuộc vào việc bạn ăn nói giỏi đến đâu.
+
+Tôi đã vật lộn với chứng lo âu xã hội suốt cả đời.
+
+Mỗi năm học mới, cho đến lớp 7, mỗi khi giáo viên bảo tôi giới thiệu bản thân trước lớp, tôi lại òa khóc vì cảm thấy quá choáng ngợp.
+
+Tôi từng trải qua nhiều tuần ở trường mà không nói chuyện với bất kỳ ai. Tôi vụng về trong giao tiếp xã hội và rất hướng nội.
+
+Tôi nghĩ đó chỉ là cách cuộc sống vận hành.
+
+Hoặc bạn bẩm sinh giỏi ăn nói, hoặc không. Một số người trở thành chính trị gia, trong khi những người khác nghiện chơi game điện tử.
+
+Nhưng khi lớn lên, tôi nhận ra rằng chỉ vì tôi vật lộn với chứng lo âu xã hội, đó không phải là cái cớ để vụng về trong giao tiếp xã hội hay để nói rằng tôi không thể duy trì một cuộc trò chuyện.
+
+Suy cho cùng, mọi thứ đều có thể học được. Giống như cách bạn học đi khi còn nhỏ, hay đạp xe, hay viết tên mình, bạn cũng có thể học cách ăn nói và vượt qua chứng lo âu xã hội của mình.
+
+Và giờ đây, tôi may mắn được phát biểu trước hơn 400 người, xây dựng được lượng khán giả 52.000 người theo dõi, và mọi người trả tiền để nghe tôi nói và viết.
+
+Thật điên rồ khi nghĩ về điều đó...
+
+Và nghe này, tôi hoàn toàn chưa đánh bại được chứng lo âu xã hội của mình một lần và mãi mãi.
+
+Tôi vẫn thấy mình phải leo một ngọn núi chỉ để bắt đầu một cuộc trò chuyện, đôi khi ngay cả với những người tôi quen biết.
+
+(Cứ hỏi bạn bè tôi và họ sẽ xác nhận điều này)
+
+Nhưng ít nhất bây giờ, tôi có thể nói chuyện với mọi người và tôi không còn vụng về như trước nữa (hoặc ít nhất tôi hy vọng vậy).
+
+Vì vậy hôm nay, tôi muốn chia sẻ với bạn một số chiến lược đã giúp tôi nhiều nhất.
+
+Chúng ta bắt đầu nào.
+
+## I - Xây dựng nền tảng kiến thức của bạn (luyện tập tư duy)
+
+Bạn chỉ có thể nói ở cấp độ mà bạn am hiểu.
+
+Nếu bạn muốn nói có chiều sâu và ý nghĩa, bạn cần suy nghĩ sâu sắc về ý tưởng, góc nhìn và quan điểm của mình.
+
+Hầu hết mọi người không bao giờ suy nghĩ về hay đặt câu hỏi với ý tưởng, góc nhìn và niềm tin của họ.
+
+Khi bạn nói chuyện với hầu hết mọi người, bạn không nói chuyện với họ. Bạn đang nói chuyện với tin tức, truyền thông, nội dung, meme và tuyên truyền mà họ đã tiêu thụ. Thế giới quan của hầu hết mọi người được định hình bởi meme, điều này thật đáng sợ khi nghĩ đến.
+
+Họ nghe một ý tưởng, đăng ký theo nó, rồi gây chiến với bất kỳ ai không đồng ý với họ (mặc dù họ chưa bao giờ thực sự đặt câu hỏi về điều họ tin).
+
+> Bạn không diễn đạt rõ ràng vì bạn chưa suy nghĩ sâu sắc về điều bạn muốn nói.
+
+Bạn cần đặt câu hỏi với tâm trí của mình.
+
+Cách tốt nhất để làm điều đó?
+
 Viết.
-Bạn được khám, chất vấn, mổ, phân tích, phát triển, và thử các ý trước khi bắt đầu nói. Vậy khi nói với ai, bạn đã biết muốn nói gì và nói thế nào.
-Khi viết, bạn sẽ nhanh chóng nhận ra 1) bạn biết ít thế nào về một chủ đề và 2) hầu hết ý của bạn không phải ý của bạn. Bạn chỉ đang ợ lại những gì nghe từ mạng xã hội, tin tức, và người xung quanh.
-Nếu muốn đi thêm một bước, bạn có thể chia những gì đang học trên mạng xã hội để thu phản hồi.
-Bạn có thể dùng mạng xã hội như một công cụ để nghĩ công khai. Bạn sẽ giỏi hơn trong việc diễn đạt suy nghĩ, biết cách nói một điều sao cho có tác động, và cho người ta thấy giá trị các ý của bạn mang.
-Tôi đã viết hàng nghìn bài mạng xã hội, hàng trăm bản tin, và làm hàng chục workshop trực tiếp. Tôi biết ý nào chạy tốt và cách nói chúng sao cho có tác động.
-Tôi thực ra chỉ có 3–5 ý đại diện cho thương hiệu cá nhân (và kéo theo đó, nhiều phần tính cách của tôi). Không ngạc nhiên khi mỗi lần tôi nói về những ý đó với người khác, họ thấy chúng hấp dẫn.
-Tôi đã bỏ vô số giờ mài chúng.
-Đó là những ý sẽ khiến bạn được phát hiện.
-Đó là những ý người ta muốn nghe.
-Đó là những ý sẽ mang tới người nghe, người đọc mới, và thậm chí giới thiệu bạn bè mới tới bạn và điều bạn đứng về.
-Bạn không cần thuộc cả bài diễn văn và sách, hay những câu trích ngẫu nhiên, hay có cả kiến thức bách khoa trong đầu để nói giỏi.
-Bạn chỉ cần 5–9 ý lớn nhất và hay nhất của mình, những ý có thể nối với gần như mọi chủ đề. Vậy khi đến lúc nói, bạn đã biết bắt đầu từ đâu vì bạn đã nghĩ về nó và nói nó hàng trăm lần.
-Mọi người bạn ngưỡng mộ cứ lặp lại cùng những talking point hết lần này đến lần khác vì đó là những ý họ chất vấn nhiều nhất và đã chạy tốt trên các thị trường tự do (mạng xã hội).
-II - 5 chiến lược để nói năng giỏi
-1) Viết để được rõ
-Hầu hết người bảo bạn viết nhật ký.
-Tôi không thích viết nhật ký. Tôi đã thử vài lần và không thực sự thấy lợi gì.
+
+Bạn được khám phá, đặt câu hỏi, mổ xẻ, phân tích, phát triển và kiểm chứng ý tưởng của mình trước khi bắt đầu nói. Vì vậy khi bạn nói chuyện với ai đó, bạn đã biết mình muốn nói gì và nói như thế nào.
+
+Khi bạn viết, bạn sẽ nhanh chóng nhận ra 1) bạn biết ít đến thế nào về một chủ đề và 2) hầu hết ý tưởng của bạn không phải là ý tưởng của bạn. Bạn chỉ đang nhai lại những gì bạn nghe từ mạng xã hội, tin tức và những người xung quanh.
+
+Nếu bạn muốn tiến thêm một bước, bạn có thể chia sẻ những gì bạn đang học trên mạng xã hội để thu thập phản hồi.
+
+Bạn có thể dùng mạng xã hội như một công cụ để suy nghĩ công khai. Bạn sẽ giỏi hơn trong việc diễn đạt suy nghĩ của mình, biết cách nói điều gì đó một cách có sức ảnh hưởng, và cho mọi người thấy giá trị mà ý tưởng của bạn mang lại.
+
+Tôi đã viết hàng nghìn bài đăng trên mạng xã hội, hàng trăm bản tin, và thực hiện hàng chục workshop trực tiếp. Tôi biết ý tưởng nào hiệu quả và cách nói chúng một cách có sức ảnh hưởng.
+
+Tôi thực sự chỉ có 3-5 ý tưởng đại diện cho thương hiệu cá nhân của mình (và qua đó là phần lớn tính cách của tôi). Không có gì ngạc nhiên khi mỗi khi tôi nói về những ý tưởng đó với người khác, họ thấy chúng hấp dẫn.
+
+Tôi đã dành vô số giờ để tinh chỉnh chúng.
+
+Đó là những ý tưởng sẽ giúp bạn được phát hiện.
+
+Đó là những ý tưởng mà mọi người muốn nghe.
+
+Đó là những ý tưởng sẽ thu hút những người nghe mới, độc giả mới, và thậm chí giới thiệu những người bạn mới đến với bạn và điều bạn đại diện.
+
+Bạn không cần ghi nhớ toàn bộ bài phát biểu và sách, hay những câu trích dẫn ngẫu nhiên, hay có toàn bộ kiến thức của bộ bách khoa toàn thư trong đầu để nói giỏi.
+
+Bạn chỉ cần 5-9 ý tưởng lớn nhất và tốt nhất của mình, những ý tưởng có thể kết nối với gần như bất kỳ chủ đề nào. Vì vậy khi đến lúc nói, bạn đã biết bắt đầu từ đâu vì bạn đã suy nghĩ về nó và nói nó hàng trăm lần.
+
+Mỗi người bạn ngưỡng mộ đều lặp đi lặp lại cùng những luận điểm hết lần này đến lần khác vì đó là những ý tưởng họ đặt câu hỏi nhiều nhất và đã hoạt động tốt trên thị trường tự do (mạng xã hội).
+
+## II - 5 chiến lược để trở nên giỏi ăn nói
+
+### 1) Viết để rõ ràng
+
+Hầu hết mọi người bảo bạn viết nhật ký.
+
+Tôi không thích viết nhật ký. Tôi đã thử vài lần và không thực sự thấy lợi ích gì từ nó.
+
 Nhưng tôi thích viết (nếu bạn chưa biết).
-Viết cũng như nhật ký, nhưng ít về bạn hơn và nhiều về các ý của bạn hơn.
-Khi viết, bạn thực sự đưa suy nghĩ, trải nghiệm, và niềm tin ra dưới ánh đèn.
-Viết liên quan gì tới nói?
-Nó giúp hiểu nói thực ra là gì.
+
+Viết cũng giống như viết nhật ký, nhưng nó ít nói về bạn hơn và nói nhiều hơn về ý tưởng của bạn.
+
+Khi bạn viết, bạn thực sự đặt suy nghĩ, trải nghiệm và niềm tin của mình dưới ánh đèn sân khấu.
+
+Viết có liên quan gì đến nói?
+
+Nó giúp hiểu nói thực sự là gì.
+
 Nói không gì khác hơn là suy nghĩ của bạn được nói thành tiếng.
-Viết cũng vậy, nhưng thay vì phát ra những tiếng kỳ bằng miệng, bạn đặt chúng lên giấy (hoặc màn hình).
-Để nói năng giỏi, bạn phải nghĩ cho rõ.
-Cách tốt nhất để luyện tư duy rõ là viết. Đó là một môi trường an toàn và được kiểm soát để bạn luyện.
-Bạn có thể viết trong sổ giấy, app ghi chú, hoặc có một app viết riêng nơi bạn lưu mọi ý và bài viết một chỗ để không bao giờ quên.
-2) Ngồi trong im lặng
-Nền của lời nói tốt là ý nghĩ tốt.
-Nếu bạn đang dìm tâm trí trong nội dung, bạn không còn chỗ để những ý nghĩ tốt nổi lên.
-Đó là vì sao mọi ý hay đều tới với bạn khi tắm hoặc ngay trước khi đi ngủ. Đó là lúc duy nhất tâm trí bạn phải nghĩ.
-Tôi không nói bạn nên bỏ xã hội, từ bỏ mọi thứ, lên núi sống, trở thành nhà sư, thiền nhiều năm, và đạt khai sáng. Bạn có việc, có gia đình phải lo, và trách nhiệm phải đáp.
-Điều tôi đang nói là bạn cần tạo các khối thời gian cho mình để nghĩ. Có thể lúc cà phê sáng, lúc viết nhật ký, đi bộ, trên đường đi làm, hoặc lúc tập gym.
-Với tôi, thời gian nghĩ là ở gym hoặc khi chạy.
-Điểm của tôi: hãy làm điều gì đó giữ được sự bình yên của bạn.
-Hãy để tâm trí tiêu hóa mọi thông tin nó đã tiêu thụ. Chỉ khi đó, khi bạn tìm được một cảm giác bình yên, lời nói của bạn mới có nền vững hơn để làm việc.
-3) Làm quen với sự im lặng
-Hầu hết người không thoải mái với sự im lặng.
-Khi cuộc trò chuyện lặng 2 giây, tâm trí bạn bắt đầu nghĩ là có vấn đề nên bạn cố lấp khoảng trống bằng thứ gì đó, khiến bạn vội nói một điều.
-Giờ miệng bạn chạy nhanh hơn tâm trí. Bạn vấp lời, và bạn tự ý thức.
-Một mớ.
-Bạn ơi, im lặng là bạn của bạn.
-Bạn biết mình muốn nói gì. Bạn chỉ cần cho mình vài giây để những chữ đúng tới.
-“Nhưng Hussain, tôi thấy vụng trong khoảnh khắc im lặng đó”
-Được thôi.
-Cá nhân tôi thích làm 2 việc.
-Thứ nhất, nói rõ với người kia tôi cần thời gian để nghĩ. Điều này cho thấy bạn đang coi cuộc trò chuyện nghiêm túc và bạn quý người kia (vì bạn đang bỏ thêm công vào câu trả lời sắp đưa).
-Thứ hai, lặp lại câu hỏi của họ như một câu hỏi, hoặc bạn có thể nhờ họ cụ thể hơn.
-Việc này làm hai điều:
-Nó cho bạn một khoảnh khắc ngắn để nghĩ về câu trả lời.
-Người kia có thể giải thích câu hỏi, hoặc làm rõ ý họ, khiến việc trả lời dễ hơn.
-Còn nếu bạn chẳng có gì để nói?
+
+Viết cũng vậy nhưng thay vì tạo ra những âm thanh kỳ lạ bằng miệng, bạn đặt chúng lên giấy (hoặc màn hình).
+
+Để trở nên giỏi ăn nói, bạn phải suy nghĩ rõ ràng.
+
+Cách tốt nhất để luyện tập tư duy rõ ràng là viết. Đó là một môi trường an toàn và được kiểm soát, nơi bạn có thể luyện tập.
+
+Bạn có thể viết trong sổ tay vật lý, ứng dụng ghi chú của bạn, hoặc có một [ứng dụng viết chuyên dụng](https://eden.so/r/hussainibarra) nơi bạn lưu tất cả ý tưởng và bài viết của mình ở một nơi để bạn không bao giờ quên chúng.
+
+### 2) Ngồi trong im lặng
+
+Nền tảng của lời nói tốt là suy nghĩ tốt.
+
+Nếu bạn đang nhấn chìm tâm trí mình bằng nội dung, bạn không còn chỗ cho những suy nghĩ tốt xuất hiện.
+
+Đây là lý do tại sao mọi ý tưởng tuyệt vời của bạn đến với bạn khi bạn đang tắm hoặc ngay trước khi đi ngủ. Đó là thời gian duy nhất tâm trí bạn có để suy nghĩ.
+
+Tôi không nói rằng bạn nên từ bỏ xã hội, từ bỏ mọi thứ, đi sống trên núi, trở thành nhà sư, thiền trong nhiều năm và đạt được giác ngộ. Bạn có công việc, một gia đình để chăm sóc, và những trách nhiệm phải hoàn thành.
+
+Điều tôi đang nói là bạn cần tạo các khối thời gian cho bản thân để suy nghĩ. Đó có thể là trong lúc uống cà phê buổi sáng, thời gian bạn viết nhật ký, đi dạo, trên đường đi làm, hoặc đi tập gym.
+
+Đối với tôi, thời gian để suy nghĩ là ở phòng gym hoặc khi chạy bộ.
+
+Ý của tôi là: hãy làm điều gì đó bảo vệ sự bình yên của bạn.
+
+Hãy để tâm trí bạn tiêu hóa mọi thông tin nó đã tiêu thụ. Chỉ khi đó, khi bạn tìm thấy cảm giác bình yên, lời nói của bạn mới có nền tảng vững chắc hơn để dựa vào.
+
+### 3) Thoải mái với sự im lặng
+
+Hầu hết mọi người không thoải mái với sự im lặng.
+
+Khi cuộc trò chuyện im lặng trong 2 giây, tâm trí bạn bắt đầu nghĩ rằng có vấn đề và vì vậy bạn cố gắng lấp đầy khoảng trống bằng điều gì đó, khiến bạn vội vàng nói điều gì đó.
+
+Giờ miệng bạn di chuyển nhanh hơn tâm trí. Bạn vấp váp trong lời nói, và giờ bạn tự ý thức về bản thân.
+
+Thật là một mớ hỗn độn.
+
+Bạn của tôi, im lặng là bạn của bạn.
+
+Bạn biết mình muốn nói gì. Bạn chỉ cần cho bản thân vài giây để những từ ngữ đúng đắn đến với bạn.
+
+“Nhưng Hussain, tôi cảm thấy ngượng ngùng trong khoảnh khắc im lặng đó”
+
+Hợp lý.
+
+Cá nhân tôi, tôi thích làm 2 điều.
+
+Thứ nhất, nói rõ với người kia rằng tôi cần thời gian để suy nghĩ. Điều này cho thấy bạn đang nghiêm túc với cuộc trò chuyện và bạn coi trọng người kia (vì bạn đang nỗ lực thêm cho câu trả lời bạn sắp đưa ra).
+
+Thứ hai, lặp lại câu hỏi của họ dưới dạng một câu hỏi hoặc bạn có thể yêu cầu họ cụ thể hơn.
+
+Điều này làm hai việc:
+
+1. Nó cho bạn một khoảnh khắc ngắn để suy nghĩ về câu trả lời của mình.
+
+1. Người kia có thể giải thích câu hỏi của họ, hoặc chỉ rõ ý họ là gì, điều này giúp trả lời họ dễ dàng hơn.
+
+Và nếu bạn không có gì để nói?
+
 Hãy nói với họ.
-Hãy bình thường hóa việc không có ý kiến về mọi chủ đề hay câu trả lời cho mọi câu hỏi.
-Hầu hết người nghĩ điều này làm họ trông như thiếu trí, nhưng theo trải nghiệm của tôi, tôi thấy ngược lại.
-Nếu ai đó nói với tôi họ không biết, tôi nghĩ ngay họ thông minh hơn vì họ biết kiến thức của họ kết thúc ở đâu. Kẻ ngu không biết cái mình không biết.
-4) Chỉ huy các khoảng dừng
-Xã hội hiện đại đã giết các khoảng dừng.
-Mọi người muốn mọi thứ tức thì. Người ta xem video ở tốc độ 2x (đôi khi 4x). Não họ đã cháy.
-Nhưng nếu muốn nói năng giỏi và diễn đạt được, bạn cần biết khi nào dừng trong lời nói. Tôi vẫn đang cố giỏi hơn ở điểm này.
-Nếu bạn nhìn mọi nhân vật nói năng giỏi trong lịch sử, họ biết khi nào dừng.
-Hầu hết người nghĩ dừng khi đang nói là dấu hiệu trí tuệ thấp. Không phải. Ngược lại mới đúng.
-Dừng là một cách giản, nhưng cực kỳ hiệu quả, để thêm tác động cho lời nói. Nó cho thấy bạn quý những chữ bạn chọn nói và rằng bạn tính toán và có chủ ý với ngôn ngữ.
-Nó cũng ra tín hiệu cho người nghe chú ý vào điều sắp được nói. Và nếu bạn biết khi nào dừng trong lời nói, thì dễ hơn để chỉ huy sự tôn trọng và ảnh hưởng người khác.
-5) Dùng khung để nói
-Nghĩ giỏi là điều kiện tiên quyết để nói giỏi.
-Khung là bánh phụ cho tâm trí bạn.
-Có 2 khung tôi luôn quay lại.
-i) Khung của guru tâm linh
-Tôi học từ việc nghe các guru tâm linh. Nếu bạn từng để ý cách họ nói, bạn sẽ thấy họ đều nói cùng một cách.
+
+Hãy bình thường hóa việc không có quan điểm về mọi chủ đề hoặc câu trả lời cho mọi câu hỏi.
+
+Hầu hết mọi người nghĩ điều này khiến họ trông như không có trí tuệ, nhưng theo kinh nghiệm của tôi, tôi thấy ngược lại.
+
+Nếu ai đó nói với tôi rằng họ không biết, tôi lập tức nghĩ họ thông minh hơn vì họ biết kiến thức của họ kết thúc ở đâu. Kẻ ngu dốt không biết điều họ không biết.
+
+### 4) Làm chủ những khoảng dừng của bạn
+
+Xã hội hiện đại đã giết chết những khoảng dừng.
+
+Mọi người muốn mọi thứ ngay lập tức. Mọi người đang xem video ở tốc độ 2x (đôi khi 4x). Não bộ của họ đã bị chiên giòn.
+
+Nhưng nếu bạn muốn trở nên giỏi ăn nói và diễn đạt rõ ràng, bạn cần biết khi nào nên dừng lại trong lúc nói. Tôi vẫn đang cố gắng cải thiện điều này.
+
+Nếu bạn nhìn vào mọi nhân vật giỏi ăn nói trong lịch sử, họ biết khi nào nên dừng lại.
+
+Hầu hết mọi người nghĩ dừng lại khi nói là dấu hiệu của trí thông minh thấp. Không phải vậy. Ngược lại mới đúng.
+
+Dừng lại là một cách đơn giản, nhưng cực kỳ hiệu quả để tăng thêm sức ảnh hưởng cho lời nói của bạn. Nó cho thấy bạn coi trọng những từ bạn chọn để nói và bạn có tính toán và có chủ đích với ngôn ngữ của mình.
+
+Nó cũng ra hiệu cho người nghe chú ý đến điều sắp được nói. Và nếu bạn biết khi nào nên dừng lại trong lúc nói, thì dễ dàng hơn để ra lệnh cho sự tôn trọng và ảnh hưởng đến người khác.
+
+### 5) Dùng khung để nói
+
+Suy nghĩ tốt là điều kiện tiên quyết để nói tốt.
+
+Các khung là bánh xe tập đi cho tâm trí của bạn.
+
+Có 2 khung tôi luôn quay lại dùng.
+
+i) Khung của Đạo sư Tâm linh
+
+Tôi học được từ việc lắng nghe các đạo sư tâm linh. Nếu bạn từng chú ý đến cách họ nói, bạn sẽ nhận thấy tất cả họ đều nói theo cùng một cách.
+
 Nó có 3 phần:
-Claim (Tuyên bố) — bạn bắt đầu lời nói bằng một tuyên bố về điều bạn tin, một bài học, hoặc bất cứ thứ gì thực ra.
-Explanation (Giải thích) — giải thích ý bạn vừa nói. Đưa lý lẽ và góc nhìn.
-Examples (Ví dụ) — đóng đinh quan điểm bằng cách đưa ví dụ.
-Bạn sẽ thấy tôi dùng phương pháp này trong các bản tin. Đó là phương pháp hiệu quả và thẳng nhất tôi tìm được.
-ii) Câu chuyện siêu nhỏ
-Con người thích chuyện.
-Tâm trí người là một cái máy kể chuyện, sinh chuyện.
-Những đám mây bạn thấy không trông giống gì cả. Chính tâm trí bạn đang nói dối bạn, bảo bạn rằng nó trông giống giáo viên toán lớp 5.
-Con người không thể không chú ý tới chuyện.
-Khi bạn làm chủ khung này, bạn sẽ biết cách làm bất kỳ ai quan tâm tới bất kỳ chủ đề nào trong vài giây.
-Nền của một câu chuyện là sự biến đổi (đưa ai đó từ điểm A tới điểm B).
-Nếu muốn thú vị hơn, bạn có thể thêm một thung lũng (vấn đề lớn) hoặc một đồi (lợi lớn).
-Vì bài newsletter này, chúng ta sẽ thêm một thung lũng.
-Problem (điểm A) — nêu một vấn đề mà bạn và người nghe đã trải hoặc quan sát trước đó
-Amplify (thung lũng) — minh họa vấn đề đó lan sang các lĩnh vực đời sống khác của họ nếu không được giải.
-Solution (điểm B) — đưa lời giải cho vấn đề. Đây có thể là một bài học, một góc nhìn mới, hoặc (các) bước hành động người nghe có thể làm để giải vấn đề của họ.
-Nếu bạn quen copywriting hoặc marketing, bạn đã thấy người ta nói về khung này rồi.
-Đó là một trong những khung giản nhất (và hiệu quả nhất) bạn có thể học.
-Nếu bạn đang để ý sát cách tôi viết bản tin, tôi dùng Micro Story để phác khung bản tin, rồi dùng khung của guru để lấp từng mục.
-Nó chạy như phép.
-Trước khi kết, tôi muốn bạn nghĩ những cái này như các khối xây bạn có thể dùng để giỏi hơn trong nói (hoặc cả viết).
-Nó đã giúp tôi rất nhiều trong đời.
-Tôi hy vọng bạn thấy cái này hữu ích.
+
+- Tuyên bố — bạn bắt đầu bài nói của mình bằng cách đưa ra một tuyên bố về điều gì đó bạn tin, một bài học, hoặc bất cứ điều gì thực sự.
+
+- Giải thích — giải thích ý bạn là gì qua điều bạn vừa nói. Đưa ra lý lẽ và góc nhìn của bạn.
+
+- Ví dụ — nhấn mạnh luận điểm của bạn bằng cách đưa ra ví dụ.
+
+Bạn sẽ thấy tôi dùng phương pháp này trong các bản tin của mình. Đó là phương pháp hiệu quả và đơn giản nhất tôi tìm thấy.
+
+ii) Câu chuyện Vi mô
+
+Con người yêu những câu chuyện.
+
+Tâm trí con người là một cỗ máy kể chuyện, tạo ra câu chuyện.
+
+Những đám mây bạn thấy không trông giống bất cứ thứ gì. Chính tâm trí bạn đang nói dối bạn, bảo bạn rằng nó trông giống giáo viên toán lớp 5 của bạn.
+
+Con người không thể không chú ý đến những câu chuyện.
+
+Một khi bạn thành thạo khung này, bạn sẽ biết cách khiến bất kỳ ai quan tâm đến bất kỳ chủ đề nào trong vài giây.
+
+Nền tảng của một câu chuyện là sự biến đổi (đưa ai đó từ điểm A đến điểm B).
+
+Nếu bạn muốn làm nó thú vị hơn, bạn có thể thêm một thung lũng (vấn đề lớn) hoặc một ngọn đồi (lợi ích lớn).
+
+Vì mục đích của bản tin này, chúng ta sẽ thêm một thung lũng.
+
+- Vấn đề (điểm A) — nêu một vấn đề mà bạn và người nghe của bạn đã trải qua hoặc quan sát trước đây
+
+- Khuếch đại (thung lũng) — minh họa cách vấn đề đó lan sang các lĩnh vực khác trong cuộc sống của họ nếu nó không được giải quyết.
+
+- Giải pháp (điểm B) — đưa ra giải pháp cho vấn đề. Đây có thể là một bài học, một góc nhìn mới, hoặc (những) bước hành động mà người nghe của bạn có thể thực hiện để giải quyết vấn đề của họ.
+
+Nếu bạn quen thuộc với copywriting hoặc marketing, bạn đã thấy mọi người nói về khung này trước đây.
+
+Đó là một trong những khung đơn giản nhất (và hiệu quả nhất) bạn có thể học.
+
+Nếu bạn chú ý kỹ đến cách tôi viết các bản tin của mình, tôi dùng Câu chuyện Vi mô để phác thảo bản tin, rồi tôi dùng khung của đạo sư để lấp đầy mỗi phần.
+
+Nó hoạt động như phép thuật.
+
+Trước khi kết thúc, tôi muốn bạn nghĩ về những điều này như những khối xây dựng bạn có thể dùng để nói giỏi hơn (hoặc thậm chí viết giỏi hơn).
+
+Nó đã giúp tôi rất nhiều trong cuộc sống.
+
+Tôi hy vọng bạn thấy điều này hữu ích.
+
 Cảm ơn bạn đã đọc.
-Chúc phần còn lại của ngày vui.
+
+Chúc bạn tận hưởng phần còn lại của ngày.
+
 Hussain
+
 P.S.
-Cách nhanh nhất để nói năng giỏi là nghĩ công khai và dùng mạng xã hội như một cách khám các ý.
-The 30-Day Sprint là một thử thách 30 ngày giúp bạn tìm ý, mổ chúng, và diễn đạt chúng theo cách có tác động.
-Bạn sẽ nhận 1 bài học một ngày kèm các điểm hành động và prompt để bắt đầu.
-Bắt đầu thử thách 30 ngày tại đây.
 
-## Ảnh của bài được quote
+Cách nhanh nhất để trở nên giỏi ăn nói là suy nghĩ công khai và dùng mạng xã hội như một cách để khám phá ý tưởng.
 
-- `quoted_image_01.jpg` — 1500x600, nguồn: https://pbs.twimg.com/media/HXPsknObcAAw4e7?format=jpg&name=orig
+The 30-Day Sprint là một thử thách 30 ngày để giúp bạn tìm ý tưởng, mổ xẻ chúng, và diễn đạt chúng một cách có sức ảnh hưởng.
+
+Bạn sẽ nhận 1 bài học mỗi ngày với các điểm hành động và prompt để giúp bạn bắt đầu.
+
+[Bắt đầu thử thách 30 ngày tại đây.](https://eden.so/r/hussainibarra/sprint)
