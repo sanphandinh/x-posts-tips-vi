@@ -1,23 +1,11 @@
-# Bài đăng của @kei_monn
+# Museで稼ぐ方法20選
 
 - **Tác giả:** Kくんサブ (@kei_monn)
 - **Thời gian:** 2026-11-25 05:00:02 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/kei_monn/status/2125348745474605411
-- **ID:** 2125348745474605411
-- **Ngôn ngữ:** ja
-- **Tương tác (lúc tải):** likes: 1,640, reposts: 96, replies: 13, quotes: 6, bookmarks: 3,613, impressions: 290,357
+- **Bài gốc:** https://x.com/kei_monn/status/2125348745474605411
+- **Loại:** thread (7 bài)
 
-## Tóm tắt (tiếng Việt)
-
-Thread 20 cách kiếm tiền nhờ Muse (AI agent trên máy tính): affiliate A8/afb/Rakuten, đăng ảnh TikTok/Instagram, short video, note, Kindle, Mercari, v.v., có sẵn câu lệnh copy-paste. Tác giả khuyên bắt đầu với affiliate hoa hồng cao (đăng ký miễn phí, không cần tồn kho).
-
-## Thread đầy đủ (cùng tác giả)
-
-Bài gốc kết thúc bằng lời mời xem tiếp theo thứ tự trong thread. Dưới đây là toàn bộ chuỗi nội dung cùng tác giả (gồm 20 tấm thẻ và bài kết). Các trả lời ngắn của tác giả dưới bình luận người khác được ghi ở cuối, không phải phần nội dung chính.
-
-### https://x.com/kei_monn/status/2125348745474605411
-
-- **Thời gian:** 2026-11-25 05:00:02 (Asia/Saigon, UTC+7)
+## Bài 1/7
 
 Museで稼ぐ方法20選
 
@@ -66,11 +54,15 @@ Museの役割は「調べる・比べる・下書き」
 
 保存して、ツリーで上から順にどうぞ↓
 
-**Media:** `image_01.jpg`, `image_02.jpg`, `image_03.jpg`, `image_04.jpg`
+![](image_01.jpg)
 
-### https://x.com/kei_monn/status/2125349401279492177
+![](image_02.jpg)
 
-- **Thời gian:** 2026-11-25 05:02:39 (Asia/Saigon, UTC+7)
+![](image_03.jpg)
+
+![](image_04.jpg)
+
+## Bài 2/7
 
 5〜8枚目は
 「文章が苦手」「画像で見せたい」人向け
@@ -112,11 +104,15 @@ Museへのコピペ例
 
 どれも出口は楽天・Amazon・A8の案件なんよな
 
-**Media:** `image_05.jpg`, `image_06.jpg`, `image_07.jpg`, `image_08.jpg`
+![](image_05.jpg)
 
-### https://x.com/kei_monn/status/2125349749650018462
+![](image_06.jpg)
 
-- **Thời gian:** 2026-11-25 05:04:02 (Asia/Saigon, UTC+7)
+![](image_07.jpg)
+
+![](image_08.jpg)
+
+## Bài 3/7
 
 9〜12枚目は
 「発信を資産にしたい」人向け
@@ -161,11 +157,15 @@ Claudeに貼る1文
 
 体験まで作らせると一気に薄くなるんよな
 
-**Media:** `image_09.jpg`, `image_10.jpg`, `image_11.jpg`, `image_12.jpg`
+![](image_09.jpg)
 
-### https://x.com/kei_monn/status/2125350038876684631
+![](image_10.jpg)
 
-- **Thời gian:** 2026-11-25 05:05:11 (Asia/Saigon, UTC+7)
+![](image_11.jpg)
+
+![](image_12.jpg)
+
+## Bài 4/7
 
 13〜16枚目は
 「自分で作って売る」系
@@ -206,11 +206,15 @@ AIに丸ごと書かせると低評価レビューで止まる
 Museへのコピペ例
 「ココナラで〇〇を出品したいです。同じカテゴリの出品を15件調べ、タイトル・価格・納期・内容・評価数を表にしてください。そのうえでタイトル案10個と説明文800文字を作ってください。成果を約束する表現は使わないでください」
 
-**Media:** `image_13.jpg`, `image_14.jpg`, `image_15.jpg`, `image_16.jpg`
+![](image_13.jpg)
 
-### https://x.com/kei_monn/status/2125350331995635806
+![](image_14.jpg)
 
-- **Thời gian:** 2026-11-25 05:06:20 (Asia/Saigon, UTC+7)
+![](image_15.jpg)
+
+![](image_16.jpg)
+
+## Bài 5/7
 
 17〜20枚目
 ここが一番大事なところ
@@ -255,11 +259,15 @@ Museへのコピペ例
 「友達にこれを勧めるか」
 報酬が高いだけで悩みと関係ない案件は貼らないんよな
 
-**Media:** `image_17.jpg`, `image_18.jpg`, `image_19.jpg`, `image_20.jpg`
+![](image_17.jpg)
 
-### https://x.com/kei_monn/status/2125350549902229714
+![](image_18.jpg)
 
-- **Thời gian:** 2026-11-25 05:07:12 (Asia/Saigon, UTC+7)
+![](image_19.jpg)
+
+![](image_20.jpg)
+
+## Bài 6/7
 
 最後に1個だけ選ぶなら
 やっぱり高単価アフィ
@@ -271,7 +279,7 @@ Museへのコピペ例
 ④悩みの投稿を1本出す（紹介はまだいい）
 
 ②のコピペ用
-「https://www.a8.net (rút gọn gốc: https://t.co/Mrf8zvyr7H)で紹介できる転職エージェントとマッチングアプリの案件を、公式で確認できる範囲で比較してください。サービス名・どんな人向けか・無料で登録できるか・利用者の主な悩み・SNSで紹介する切り口を表にしてください。報酬額と成果条件は私が管理画面で確認するので空欄に。確認できない情報は『要確認』と書いてください」
+「http://A8.netで紹介できる転職エージェントとマッチングアプリの案件を、公式で確認できる範囲で比較してください。サービス名・どんな人向けか・無料で登録できるか・利用者の主な悩み・SNSで紹介する切り口を表にしてください。報酬額と成果条件は私が管理画面で確認するので空欄に。確認できない情報は『要確認』と書いてください」
 
 最初の30日の目安
 1〜7日目：悩み投稿を毎日2本
@@ -289,31 +297,12 @@ SNS掲載OKか・成果条件・年齢条件は案件ごとに違うので
 
 もっと詳しい手順は固定ポストにまとめてます↓
 
-### https://x.com/kei_monn/status/2125426789464096961
+🔗 [アフィリエイトのA8.net](https://t.co/Mrf8zvyr7H)
 
-- **Thời gian:** 2026-11-25 10:10:09 (Asia/Saigon, UTC+7)
+> A8.netは、PC・スマートフォン対応アフィリエイトサービスで広告主数約27,000社・アフィリエイトサイト数370万サイトに支持され、初心者でも簡単に副収入を得ることが可能な日本最大級の成果報酬型インターネット広告です。
 
-最初の1個を決めたい人は、プロフィールの固定ポストだけ見ておいてください https://t.co/UkfIjLNNKu
+## Bài 7/7
 
-**Media:** `image_21.jpg`
+最初の1個を決めたい人は、プロフィールの固定ポストだけ見ておいてください https://x.com/kei_monn/status/2125426789464096961/photo/1
 
-### Trả lời ngắn của tác giả dưới bình luận (không phải thread nội dung)
-
-- 2026-11-25 08:16:29 (Asia/Saigon, UTC+7) — https://x.com/kei_monn/status/2125398181848699176
-
-  @bcunrq 物販やってる人に言われると説得力ありますw
-
-- 2026-11-26 13:42:15 (Asia/Saigon, UTC+7) — https://x.com/kei_monn/status/2125842551467049396
-
-  @musubi1451 むしろ一緒にやる人増えた方が楽しい派です笑
-
-- 2026-11-26 19:16:12 (Asia/Saigon, UTC+7) — https://x.com/kei_monn/status/2125926594380439885
-
-  @kai_ai_brain LINEスタンプ実際に売ってるの強いですw
-  作る担当と検品担当分けるの、刺さりました,,,,
-
-- 2026-11-28 12:16:50 (Asia/Saigon, UTC+7) — https://x.com/kei_monn/status/2126545834821222466
-
-  @ai_gachi_oji ありがとうございます！！
-  無料登録だけで始められるのが一番の推しポイントですw
-
+![](image_21.jpg)
