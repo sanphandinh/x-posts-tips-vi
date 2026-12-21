@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn từng bước để Ralph hoạt động và ship code — X Posts Tips</title>
+<meta name="description" content="Ryan Carson hướng dẫn cài đặt Ralph, vòng lặp viết code bằng AI tự động chạy agent lặp lại cho đến khi mọi user story trong prd.json hoàn thành, với bộ nhớ lưu qua git, progress.txt và AGENTS.md. Bài ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/277_ryancarson_2008548371712135632/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Hướng dẫn từng bước để Ralph hoạt động và ship code</h1>
+<p class="meta">Ryan Carson (@ryancarson) · 2026-01-06 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/ryancarson/status/2008548371712135632" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-gtHmW0AE8pmK.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Mọi người đang khen Ralph hết lời. Nó là gì vậy?</p>
+<p>Ralph là một vòng lặp viết code bằng AI tự động, ship tính năng trong lúc bạn ngủ.</p>
+<p>Được tạo bởi @GeoffreyHuntley và giới thiệu trong <a href="https://ghuntley.com/ralph" target="_blank" rel="noopener">bài viết gốc của anh ấy</a>, nó chạy @AmpCode (hoặc agent tùy bạn chọn) lặp đi lặp lại cho đến khi mọi task hoàn thành.</p>
+<p>Mỗi vòng lặp là một context window mới (giữ các thread gọn và nhỏ). Bộ nhớ được lưu lại qua lịch sử git và các file text.</p>
+<p>Tôi chạy nó lần đầu và đã ship một tính năng tối qua. Tôi mê nó rồi.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2008383176339579040" target="_blank" rel="noopener">https://x.com/i/status/2008383176339579040</a></p>
+</blockquote>
+<hr>
+<h3>Cách nó hoạt động</h3>
+<p>(Đây là <a href="https://github.com/snarktank/ralph" target="_blank" rel="noopener">repo GitHub đầy đủ</a> để bạn tải về và thử.)</p>
+<p>Một vòng lặp bash:</p>
+<ol>
+<li><p>Đưa một prompt vào AI agent của bạn</p>
+</li>
+<li><p>Agent chọn story tiếp theo từ prd.json</p>
+</li>
+<li><p>Agent triển khai story đó</p>
+</li>
+<li><p>Agent chạy typecheck + test</p>
+</li>
+<li><p>Agent commit nếu đạt</p>
+</li>
+<li><p>Agent đánh dấu story đã xong</p>
+</li>
+<li><p>Agent ghi lại những điều học được</p>
+</li>
+<li><p>Vòng lặp lặp lại cho đến khi xong</p>
+</li>
+</ol>
+<p>Bộ nhớ chỉ được lưu qua:</p>
+<ul>
+<li><p>Các commit git</p>
+</li>
+<li><p>progress.txt (những điều học được)</p>
+</li>
+<li><p>prd.json (trạng thái task)</p>
+</li>
+</ul>
+<hr>
+<p>Cấu trúc file</p>
+<pre><code class="language-bash">scripts/ralph/
+├── ralph.sh
+├── prompt.md
+├── prd.json
+└── progress.txt
+</code></pre>
+<blockquote>
+<p>Dịch: Thư mục <code>scripts/ralph/</code> gồm các file <code>ralph.sh</code>, <code>prompt.md</code>, <code>prd.json</code> và <code>progress.txt</code> (tên file giữ nguyên).</p>
+</blockquote>
+<hr>
+<h3>ralph.sh</h3>
+<p>Vòng lặp:</p>
+<pre><code class="language-bash">#!/bin/bash
+set -e
+
+MAX_ITERATIONS=${1:-10}
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname \
+  &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+
+echo &quot;🚀 Starting Ralph&quot;
+
+for i in $(seq 1 $MAX_ITERATIONS); do
+  echo &quot;═══ Iteration $i ═══&quot;
+  
+  OUTPUT=$(cat &quot;$SCRIPT_DIR/prompt.md&quot; \
+    | amp --dangerously-allow-all 2&gt;&amp;1 \
+    | tee /dev/stderr) || true
+  
+  if echo &quot;$OUTPUT&quot; | \
+    grep -q &quot;&lt;promise&gt;COMPLETE&lt;/promise&gt;&quot;
+  then
+    echo &quot;✅ Done!&quot;
+    exit 0
+  fi
+  
+  sleep 2
+done
+
+echo &quot;⚠️ Max iterations reached&quot;
+exit 1
+</code></pre>
+<blockquote>
+<p>Dịch: &quot;🚀 Bắt đầu Ralph&quot;; &quot;═══ Vòng lặp $i ═══&quot;; &quot;✅ Xong!&quot;; &quot;⚠️ Đã đạt số vòng lặp tối đa&quot;. Script đọc <code>prompt.md</code>, đưa vào agent <code>amp</code> với quyền cho phép tất cả, và dừng khi đầu ra chứa <code>&lt;promise&gt;COMPLETE&lt;/promise&gt;</code>.</p>
+</blockquote>
+<p>Cấp quyền thực thi:</p>
+<pre><code class="language-bash">chmod +x scripts/ralph/ralph.sh
+</code></pre>
+<blockquote>
+<p>Dịch: Cấp quyền thực thi cho file <code>scripts/ralph/ralph.sh</code>.</p>
+</blockquote>
+<p>Các agent khác:</p>
+<ul>
+<li>Claude Code: <code>claude --dangerously-skip-permissions</code></li>
+</ul>
+<hr>
+<h3>prompt.md</h3>
+<p>Hướng dẫn cho mỗi vòng lặp:</p>
+<pre><code class="language-markdown"># Ralph Agent Instructions
+
+## Your Task
+
+1. Read `scripts/ralph/prd.json`
+2. Read `scripts/ralph/progress.txt`
+   (check Codebase Patterns first)
+3. Check you&#39;re on the correct branch
+4. Pick highest priority story 
+   where `passes: false`
+5. Implement that ONE story
+6. Run typecheck and tests
+7. Update AGENTS.md files with learnings
+8. Commit: `feat: [ID] - [Title]`
+9. Update prd.json: `passes: true`
+10. Append learnings to progress.txt
+
+## Progress Format
+
+APPEND to progress.txt:
+
+## [Date] - [Story ID]
+- What was implemented
+- Files changed
+- **Learnings:**
+  - Patterns discovered
+  - Gotchas encountered
+---
+
+## Codebase Patterns
+
+Add reusable patterns to the TOP 
+of progress.txt:
+
+## Codebase Patterns
+- Migrations: Use IF NOT EXISTS
+- React: useRef&lt;Timeout | null&gt;(null)
+
+## Stop Condition
+
+If ALL stories pass, reply:
+&lt;promise&gt;COMPLETE&lt;/promise&gt;
+
+Otherwise end normally.
+</code></pre>
+<blockquote>
+<p>Dịch: <strong>Hướng dẫn cho Ralph Agent</strong> — <strong>Nhiệm vụ của bạn:</strong> 1. Đọc <code>scripts/ralph/prd.json</code>; 2. Đọc <code>scripts/ralph/progress.txt</code> (kiểm tra mục Codebase Patterns trước); 3. Kiểm tra bạn đang ở đúng branch; 4. Chọn story có ưu tiên cao nhất mà <code>passes: false</code>; 5. Triển khai MỘT story đó; 6. Chạy typecheck và test; 7. Cập nhật các file AGENTS.md với những điều học được; 8. Commit: <code>feat: [ID] - [Title]</code>; 9. Cập nhật prd.json: <code>passes: true</code>; 10. Ghi thêm những điều học được vào progress.txt. <strong>Định dạng tiến độ:</strong> GHI THÊM vào progress.txt theo mẫu &quot;[Ngày] - [ID story]&quot;, gồm những gì đã triển khai, các file đã thay đổi, và <strong>Những điều học được:</strong> các pattern phát hiện được, các bẫy đã gặp. <strong>Codebase Patterns:</strong> Thêm các pattern tái sử dụng được lên ĐẦU file progress.txt, ví dụ: Migrations: dùng IF NOT EXISTS; React: useRef&lt;Timeout | null&gt;(null). <strong>Điều kiện dừng:</strong> Nếu TẤT CẢ story đều đạt, trả lời <code>&lt;promise&gt;COMPLETE&lt;/promise&gt;</code>; nếu không, kết thúc bình thường.</p>
+</blockquote>
+<hr>
+<h3>prd.json</h3>
+<p>Danh sách task của bạn:</p>
+<pre><code class="language-json">{
+  &quot;branchName&quot;: &quot;ralph/feature&quot;,
+  &quot;userStories&quot;: [
+    {
+      &quot;id&quot;: &quot;US-001&quot;,
+      &quot;title&quot;: &quot;Add login form&quot;,
+      &quot;acceptanceCriteria&quot;: [
+        &quot;Email/password fields&quot;,
+        &quot;Validates email format&quot;,
+        &quot;typecheck passes&quot;
+      ],
+      &quot;priority&quot;: 1,
+      &quot;passes&quot;: false,
+      &quot;notes&quot;: &quot;&quot;
+    }
+  ]
+}
+</code></pre>
+<blockquote>
+<p>Dịch: Branch tên là <code>ralph/feature</code>; story <code>US-001</code> có tiêu đề &quot;Thêm form đăng nhập&quot;, tiêu chí chấp nhận gồm &quot;Các trường email/mật khẩu&quot;, &quot;Kiểm tra định dạng email&quot;, &quot;typecheck đạt&quot;, độ ưu tiên 1, chưa đạt (<code>passes: false</code>), ghi chú trống.</p>
+</blockquote>
+<p>Các trường chính:</p>
+<ul>
+<li><p><code>branchName</code> — branch sẽ dùng</p>
+</li>
+<li><p><code>priority</code> — càng thấp càng làm trước</p>
+</li>
+<li><p><code>passes</code> — đặt thành true khi xong</p>
+</li>
+</ul>
+<hr>
+<h3>progress.txt</h3>
+<p>Bắt đầu với ngữ cảnh:</p>
+<pre><code class="language-markdown"># Ralph Progress Log
+Started: 2024-01-15
+
+## Codebase Patterns
+- Migrations: IF NOT EXISTS
+- Types: Export from actions.ts
+
+## Key Files
+- db/schema.ts
+- app/auth/actions.ts
+---
+</code></pre>
+<blockquote>
+<p>Dịch: <strong>Nhật ký tiến độ của Ralph</strong>, bắt đầu: 2024-01-15. <strong>Codebase Patterns:</strong> Migrations: IF NOT EXISTS; Types: export từ actions.ts. <strong>Các file chính:</strong> db/schema.ts, app/auth/actions.ts.</p>
+</blockquote>
+<p>Ralph ghi thêm vào sau mỗi story.</p>
+<p>Các pattern tích lũy qua các vòng lặp.</p>
+<hr>
+<h3>Chạy Ralph</h3>
+<pre><code class="language-bash">./scripts/ralph/ralph.sh 25
+</code></pre>
+<blockquote>
+<p>Dịch: Chạy script <code>ralph.sh</code> với tối đa 25 vòng lặp.</p>
+</blockquote>
+<p>Chạy tối đa 25 vòng lặp.</p>
+<p>Ralph sẽ:</p>
+<ul>
+<li><p>Tạo branch tính năng</p>
+</li>
+<li><p>Hoàn thành từng story một</p>
+</li>
+<li><p>Commit sau mỗi story</p>
+</li>
+<li><p>Dừng khi tất cả đều đạt</p>
+</li>
+</ul>
+<hr>
+<h3>Các yếu tố quyết định thành công</h3>
+<ol>
+<li>Story nhỏ</li>
+</ol>
+<p>Phải vừa trong một context window.</p>
+<pre><code class="language-plaintext">❌ Too big:
+&gt; &quot;Build entire auth system&quot;
+✅ Right size:
+&gt; &quot;Add login form&quot;
+&gt; &quot;Add email validation&quot;
+&gt; &quot;Add auth server action&quot;
+</code></pre>
+<blockquote>
+<p>Dịch: ❌ Quá lớn: &quot;Xây dựng toàn bộ hệ thống xác thực&quot;. ✅ Đúng kích thước: &quot;Thêm form đăng nhập&quot;, &quot;Thêm kiểm tra email&quot;, &quot;Thêm server action cho xác thực&quot;.</p>
+</blockquote>
+<ol start="2">
+<li>Vòng phản hồi</li>
+</ol>
+<p>Ralph cần phản hồi nhanh:</p>
+<ul>
+<li><p><code>npm run typecheck</code></p>
+</li>
+<li><p><code>npm test</code></p>
+</li>
+</ul>
+<p>Không có những thứ này, code lỗi sẽ chồng chất.</p>
+<ol start="3">
+<li>Tiêu chí rõ ràng</li>
+</ol>
+<pre><code class="language-plaintext">❌ Vague:
+&gt; &quot;Users can log in&quot;
+✅ Explicit:
+&gt; - Email/password fields
+&gt; - Validates email format
+&gt; - Shows error on failure
+&gt; - typecheck passes
+&gt; - Verify at localhost:$PORT/login (PORT defaults to 3000)
+</code></pre>
+<blockquote>
+<p>Dịch: ❌ Mơ hồ: &quot;Người dùng đăng nhập được&quot;. ✅ Rõ ràng: các trường email/mật khẩu; kiểm tra định dạng email; hiện lỗi khi thất bại; typecheck đạt; kiểm chứng tại localhost:$PORT/login (PORT mặc định là 3000).</p>
+</blockquote>
+<ol start="4">
+<li>Những điều học được tích lũy</li>
+</ol>
+<p>Đến story thứ 10, Ralph đã biết các pattern từ story 1-9.</p>
+<p>Có hai nơi lưu những điều học được:</p>
+<ol>
+<li><p>progress.txt — bộ nhớ phiên cho các vòng lặp của Ralph</p>
+</li>
+<li><p>AGENTS.md — tài liệu vĩnh viễn cho con người và các agent sau này</p>
+</li>
+</ol>
+<p>Trước khi commit, Ralph cập nhật các file AGENTS.md trong các thư mục có file đã sửa nếu nó phát hiện các pattern tái sử dụng được (bẫy, quy ước, phụ thuộc).</p>
+<ol start="5">
+<li>Cập nhật AGENTS.md</li>
+</ol>
+<p>Ralph cập nhật AGENTS.md khi nó học được điều gì đáng lưu lại:</p>
+<pre><code class="language-plaintext">✅ Good additions:
+- &quot;When modifying X, also update Y&quot;
+- &quot;This module uses pattern Z&quot;
+- &quot;Tests require dev server running&quot;
+❌ Don&#39;t add:
+- Story-specific details
+- Temporary notes
+- Info already in progress.txt
+</code></pre>
+<blockquote>
+<p>Dịch: ✅ Bổ sung tốt: &quot;Khi sửa X, cũng cập nhật Y&quot;; &quot;Module này dùng pattern Z&quot;; &quot;Test yêu cầu dev server đang chạy&quot;. ❌ Đừng thêm: chi tiết riêng của story; ghi chú tạm thời; thông tin đã có trong progress.txt.</p>
+</blockquote>
+<ol start="6">
+<li>Test trên trình duyệt</li>
+</ol>
+<p>Với các thay đổi giao diện, hãy dùng <a href="https://github.com/SawyerHood/dev-browser" target="_blank" rel="noopener">dev-browser skill</a> của @sawyerhood. Nạp nó bằng <code>Load the dev-browser skill</code> (Dịch: Nạp dev-browser skill), rồi:</p>
+<pre><code class="language-bash"># Start the browser server
+~/.config/amp/skills/dev-browser/server.sh &amp;
+# Wait for &quot;Ready&quot; message
+
+# Write scripts using heredocs
+cd ~/.config/amp/skills/dev-browser &amp;&amp; npx tsx &lt;&lt;&#39;EOF&#39;
+import { connect, waitForPageLoad } from &quot;@/client.js&quot;;
+
+const client = await connect();
+const page = await client.page(&quot;test&quot;);
+await page.setViewportSize({ width: 1280, height: 900 });
+const port = process.env.PORT || &quot;3000&quot;;
+await page.goto(`http://localhost:${port}/your-page`);
+await waitForPageLoad(page);
+await page.screenshot({ path: &quot;tmp/screenshot.png&quot; });
+await client.disconnect();
+EOF
+</code></pre>
+<blockquote>
+<p>Dịch: Khởi động server trình duyệt; chờ thông báo &quot;Ready&quot; (Sẵn sàng); viết script bằng heredoc: kết nối trình duyệt, mở trang &quot;test&quot;, đặt kích thước viewport 1280×900, vào <code>http://localhost:${port}/your-page</code>, chờ trang tải xong, chụp màn hình lưu vào <code>tmp/screenshot.png</code>, rồi ngắt kết nối.</p>
+</blockquote>
+<p>Chưa hoàn thành cho đến khi kiểm chứng bằng ảnh chụp màn hình.</p>
+<hr>
+<h3>Các bẫy thường gặp</h3>
+<p>Migration có tính idempotent (chạy lại nhiều lần vẫn an toàn):</p>
+<pre><code class="language-sql">ADD COLUMN IF NOT EXISTS email TEXT;
+</code></pre>
+<blockquote>
+<p>Dịch: Thêm cột <code>email</code> kiểu TEXT nếu cột đó chưa tồn tại.</p>
+</blockquote>
+<p>Prompt tương tác:</p>
+<pre><code class="language-bash">echo -e &quot;\n\n\n&quot; | npm run db:generate
+</code></pre>
+<blockquote>
+<p>Dịch: Gửi ba dòng trống vào lệnh <code>npm run db:generate</code> để trả lời các prompt tương tác.</p>
+</blockquote>
+<p>Thay đổi schema:</p>
+<p>Sau khi sửa schema, hãy kiểm tra:</p>
+<ul>
+<li><p>Server action</p>
+</li>
+<li><p>Component giao diện</p>
+</li>
+<li><p>API route</p>
+</li>
+</ul>
+<p>Sửa các file liên quan là được:</p>
+<p>Nếu typecheck yêu cầu thay đổi khác, cứ làm. Đó không phải mở rộng phạm vi.</p>
+<hr>
+<h3>Theo dõi</h3>
+<pre><code class="language-bash"># Story status
+cat scripts/ralph/prd.json | \
+jq &#39;.userStories[] | {id, passes}&#39;
+# Learnings
+cat scripts/ralph/progress.txt
+# Commits
+git log --oneline -10
+</code></pre>
+<blockquote>
+<p>Dịch: Xem trạng thái story trong <code>prd.json</code>; xem những điều học được trong <code>progress.txt</code>; xem 10 commit gần nhất.</p>
+</blockquote>
+<hr>
+<h3>Kết quả thực tế</h3>
+<p>Chúng tôi đã xây dựng một hệ thống đánh giá:</p>
+<ul>
+<li><p>13 user story</p>
+</li>
+<li><p>~15 vòng lặp</p>
+</li>
+<li><p>Mỗi vòng 2-5 phút</p>
+</li>
+<li><p>Tổng cộng ~1 giờ</p>
+</li>
+</ul>
+<p>Những điều học được tích lũy dần. Đến story thứ 10, Ralph đã biết các pattern của chúng tôi.</p>
+<hr>
+<h3>Khi nào KHÔNG nên dùng</h3>
+<ul>
+<li><p>Công việc khám phá</p>
+</li>
+<li><p>Refactor lớn mà không có tiêu chí</p>
+</li>
+<li><p>Code nhạy cảm về bảo mật</p>
+</li>
+<li><p>Bất cứ thứ gì cần con người xem xét</p>
+</li>
+</ul>
+<hr>
+<p>Để xem video hướng dẫn cách dùng Ralph rất hay, hãy xem video của @mattpocockuk ...</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2008200878633931247" target="_blank" rel="noopener">https://x.com/i/status/2008200878633931247</a></p>
+</blockquote>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-gtHmW0AE8pmK.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Everyone is raving about Ralph. What is it?</p>
+<p>Ralph is an autonomous AI coding loop that ships features while you sleep.</p>
+<p>Created by @GeoffreyHuntley and announced in <a href="https://ghuntley.com/ralph" target="_blank" rel="noopener">his original post</a>, it runs @AmpCode (or your agent of choice) repeatedly until all tasks are complete.</p>
+<p>Each iteration is a fresh context window (keeping Threads nice and small). Memory persists via git history and text files.</p>
+<p>I ran it for the first time and shipped a feature last night. I love it.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2008383176339579040" target="_blank" rel="noopener">https://x.com/i/status/2008383176339579040</a></p>
+</blockquote>
+<hr>
+<h3>How It Works</h3>
+<p>(Here&#39;s a <a href="https://github.com/snarktank/ralph" target="_blank" rel="noopener">complete GitHub repo</a> for you to download and try.)</p>
+<p>A bash loop that:</p>
+<ol>
+<li><p>Pipes a prompt into your AI agent</p>
+</li>
+<li><p>Agent picks the next story from prd.json</p>
+</li>
+<li><p>Agent implements it</p>
+</li>
+<li><p>Agent runs typecheck + tests</p>
+</li>
+<li><p>Agent commits if passing</p>
+</li>
+<li><p>Agent marks story done</p>
+</li>
+<li><p>Agent logs learnings</p>
+</li>
+<li><p>Loop repeats until done</p>
+</li>
+</ol>
+<p>Memory persists only through:</p>
+<ul>
+<li><p>Git commits</p>
+</li>
+<li><p>progress.txt (learnings)</p>
+</li>
+<li><p>prd.json (task status)</p>
+</li>
+</ul>
+<hr>
+<p>File Structure</p>
+<pre><code class="language-bash">scripts/ralph/
+├── ralph.sh
+├── prompt.md
+├── prd.json
+└── progress.txt
+</code></pre>
+<hr>
+<h3>ralph.sh</h3>
+<p>The loop:</p>
+<pre><code class="language-bash">#!/bin/bash
+set -e
+
+MAX_ITERATIONS=${1:-10}
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname \
+  &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+
+echo &quot;🚀 Starting Ralph&quot;
+
+for i in $(seq 1 $MAX_ITERATIONS); do
+  echo &quot;═══ Iteration $i ═══&quot;
+  
+  OUTPUT=$(cat &quot;$SCRIPT_DIR/prompt.md&quot; \
+    | amp --dangerously-allow-all 2&gt;&amp;1 \
+    | tee /dev/stderr) || true
+  
+  if echo &quot;$OUTPUT&quot; | \
+    grep -q &quot;&lt;promise&gt;COMPLETE&lt;/promise&gt;&quot;
+  then
+    echo &quot;✅ Done!&quot;
+    exit 0
+  fi
+  
+  sleep 2
+done
+
+echo &quot;⚠️ Max iterations reached&quot;
+exit 1
+</code></pre>
+<p>Make executable:</p>
+<pre><code class="language-bash">chmod +x scripts/ralph/ralph.sh
+</code></pre>
+<p>Other agents:</p>
+<ul>
+<li>Claude Code: <code>claude --dangerously-skip-permissions</code></li>
+</ul>
+<hr>
+<h3>prompt.md</h3>
+<p>Instructions for each iteration:</p>
+<pre><code class="language-markdown"># Ralph Agent Instructions
+
+## Your Task
+
+1. Read `scripts/ralph/prd.json`
+2. Read `scripts/ralph/progress.txt`
+   (check Codebase Patterns first)
+3. Check you&#39;re on the correct branch
+4. Pick highest priority story 
+   where `passes: false`
+5. Implement that ONE story
+6. Run typecheck and tests
+7. Update AGENTS.md files with learnings
+8. Commit: `feat: [ID] - [Title]`
+9. Update prd.json: `passes: true`
+10. Append learnings to progress.txt
+
+## Progress Format
+
+APPEND to progress.txt:
+
+## [Date] - [Story ID]
+- What was implemented
+- Files changed
+- **Learnings:**
+  - Patterns discovered
+  - Gotchas encountered
+---
+
+## Codebase Patterns
+
+Add reusable patterns to the TOP 
+of progress.txt:
+
+## Codebase Patterns
+- Migrations: Use IF NOT EXISTS
+- React: useRef&lt;Timeout | null&gt;(null)
+
+## Stop Condition
+
+If ALL stories pass, reply:
+&lt;promise&gt;COMPLETE&lt;/promise&gt;
+
+Otherwise end normally.
+</code></pre>
+<hr>
+<h3>prd.json</h3>
+<p>Your task list:</p>
+<pre><code class="language-json">{
+  &quot;branchName&quot;: &quot;ralph/feature&quot;,
+  &quot;userStories&quot;: [
+    {
+      &quot;id&quot;: &quot;US-001&quot;,
+      &quot;title&quot;: &quot;Add login form&quot;,
+      &quot;acceptanceCriteria&quot;: [
+        &quot;Email/password fields&quot;,
+        &quot;Validates email format&quot;,
+        &quot;typecheck passes&quot;
+      ],
+      &quot;priority&quot;: 1,
+      &quot;passes&quot;: false,
+      &quot;notes&quot;: &quot;&quot;
+    }
+  ]
+}
+</code></pre>
+<p>Key fields:</p>
+<ul>
+<li><p><code>branchName</code> — branch to use</p>
+</li>
+<li><p><code>priority</code> — lower = first</p>
+</li>
+<li><p><code>passes</code> — set true when done</p>
+</li>
+</ul>
+<hr>
+<h3>progress.txt</h3>
+<p>Start with context:</p>
+<pre><code class="language-markdown"># Ralph Progress Log
+Started: 2024-01-15
+
+## Codebase Patterns
+- Migrations: IF NOT EXISTS
+- Types: Export from actions.ts
+
+## Key Files
+- db/schema.ts
+- app/auth/actions.ts
+---
+</code></pre>
+<p>Ralph appends after each story.</p>
+<p>Patterns accumulate across iterations.</p>
+<hr>
+<h3>Running Ralph</h3>
+<pre><code class="language-bash">./scripts/ralph/ralph.sh 25
+</code></pre>
+<p>Runs up to 25 iterations.</p>
+<p>Ralph will:</p>
+<ul>
+<li><p>Create the feature branch</p>
+</li>
+<li><p>Complete stories one by one</p>
+</li>
+<li><p>Commit after each</p>
+</li>
+<li><p>Stop when all pass</p>
+</li>
+</ul>
+<hr>
+<h3>Critical Success Factors</h3>
+<ol>
+<li>Small Stories</li>
+</ol>
+<p>Must fit in one context window.</p>
+<pre><code class="language-plaintext">❌ Too big:
+&gt; &quot;Build entire auth system&quot;
+✅ Right size:
+&gt; &quot;Add login form&quot;
+&gt; &quot;Add email validation&quot;
+&gt; &quot;Add auth server action&quot;
+</code></pre>
+<ol start="2">
+<li>Feedback Loops</li>
+</ol>
+<p>Ralph needs fast feedback:</p>
+<ul>
+<li><p><code>npm run typecheck</code></p>
+</li>
+<li><p><code>npm test</code></p>
+</li>
+</ul>
+<p>Without these, broken code compounds.</p>
+<ol start="3">
+<li>Explicit Criteria</li>
+</ol>
+<pre><code class="language-plaintext">❌ Vague:
+&gt; &quot;Users can log in&quot;
+✅ Explicit:
+&gt; - Email/password fields
+&gt; - Validates email format
+&gt; - Shows error on failure
+&gt; - typecheck passes
+&gt; - Verify at localhost:$PORT/login (PORT defaults to 3000)
+</code></pre>
+<ol start="4">
+<li>Learnings Compound</li>
+</ol>
+<p>By story 10, Ralph knows patterns from stories 1-9.</p>
+<p>Two places for learnings:</p>
+<ol>
+<li><p>progress.txt — session memory for Ralph iterations</p>
+</li>
+<li><p>AGENTS.md — permanent docs for humans and future agents</p>
+</li>
+</ol>
+<p>Before committing, Ralph updates AGENTS.md files in directories with edited files if it discovered reusable patterns (gotchas, conventions, dependencies).</p>
+<ol start="5">
+<li>AGENTS.md Updates</li>
+</ol>
+<p>Ralph updates AGENTS.md when it learns something worth preserving:</p>
+<pre><code class="language-plaintext">✅ Good additions:
+- &quot;When modifying X, also update Y&quot;
+- &quot;This module uses pattern Z&quot;
+- &quot;Tests require dev server running&quot;
+❌ Don&#39;t add:
+- Story-specific details
+- Temporary notes
+- Info already in progress.txt
+</code></pre>
+<ol start="6">
+<li>Browser Testing</li>
+</ol>
+<p>For UI changes, use the <a href="https://github.com/SawyerHood/dev-browser" target="_blank" rel="noopener">dev-browser skill</a> by @sawyerhood. Load it with <code>Load the dev-browser skill</code>, then:</p>
+<pre><code class="language-bash"># Start the browser server
+~/.config/amp/skills/dev-browser/server.sh &amp;
+# Wait for &quot;Ready&quot; message
+
+# Write scripts using heredocs
+cd ~/.config/amp/skills/dev-browser &amp;&amp; npx tsx &lt;&lt;&#39;EOF&#39;
+import { connect, waitForPageLoad } from &quot;@/client.js&quot;;
+
+const client = await connect();
+const page = await client.page(&quot;test&quot;);
+await page.setViewportSize({ width: 1280, height: 900 });
+const port = process.env.PORT || &quot;3000&quot;;
+await page.goto(`http://localhost:${port}/your-page`);
+await waitForPageLoad(page);
+await page.screenshot({ path: &quot;tmp/screenshot.png&quot; });
+await client.disconnect();
+EOF
+</code></pre>
+<p>Not complete until verified with screenshot.</p>
+<hr>
+<h3>Common Gotchas</h3>
+<p>Idempotent migrations:</p>
+<pre><code class="language-sql">ADD COLUMN IF NOT EXISTS email TEXT;
+</code></pre>
+<p>Interactive prompts:</p>
+<pre><code class="language-bash">echo -e &quot;\n\n\n&quot; | npm run db:generate
+</code></pre>
+<p>Schema changes:</p>
+<p>After editing schema, check:</p>
+<ul>
+<li><p>Server actions</p>
+</li>
+<li><p>UI components</p>
+</li>
+<li><p>API routes</p>
+</li>
+</ul>
+<p>Fixing related files is OK:</p>
+<p>If typecheck requires other changes, make them. Not scope creep.</p>
+<hr>
+<h3>Monitoring</h3>
+<pre><code class="language-bash"># Story status
+cat scripts/ralph/prd.json | \
+jq &#39;.userStories[] | {id, passes}&#39;
+# Learnings
+cat scripts/ralph/progress.txt
+# Commits
+git log --oneline -10
+</code></pre>
+<hr>
+<h3>Real Results</h3>
+<p>We built an evaluation system:</p>
+<ul>
+<li><p>13 user stories</p>
+</li>
+<li><p>~15 iterations</p>
+</li>
+<li><p>2-5 min each</p>
+</li>
+<li><p>~1 hour total</p>
+</li>
+</ul>
+<p>Learnings compound. By story 10, Ralph knew our patterns.</p>
+<hr>
+<h3>When NOT to Use</h3>
+<ul>
+<li><p>Exploratory work</p>
+</li>
+<li><p>Major refactors without criteria</p>
+</li>
+<li><p>Security-critical code</p>
+</li>
+<li><p>Anything needing human review</p>
+</li>
+</ul>
+<hr>
+<p>For a great video walkthrough of how to use Ralph, checkout the video from @mattpocockuk ...</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2008200878633931247" target="_blank" rel="noopener">https://x.com/i/status/2008200878633931247</a></p>
+</blockquote>
+</article>
+</div><script>
+const T={vi:"Hướng dẫn từng bước để Ralph hoạt động và ship code",en:"Step-by-step guide to get Ralph working and shipping code"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

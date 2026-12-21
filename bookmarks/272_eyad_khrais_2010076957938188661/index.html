@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn Claude Code đầy đủ — X Posts Tips</title>
+<meta name="description" content="Eyad, kỹ sư từng làm ở Amazon, Disney và Capital One, chia sẻ cẩm nang Claude Code cho người mới: nghĩ và lập kế hoạch trước khi gõ, giữ CLAUDE.md ngắn và cụ thể, quản lý ngữ cảnh trước khi nó xuống c">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/272_eyad_khrais_2010076957938188661/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Hướng dẫn Claude Code đầy đủ</h1>
+<p class="meta">Eyad (@eyad_khrais) · 2026-01-11 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/eyad_khrais/status/2010076957938188661" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G-U5_YwWMAA7Ulv.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi đã làm SWE được 7 năm, qua Amazon, Disney và Capital One. Code tôi đã ship chạm tới hàng triệu người dùng, và tôi đã xây dựng những hệ thống không được phép hỏng. Giờ tôi là CTO của một startup xây dựng agent cho doanh nghiệp, và Claude Code là công cụ hằng ngày của tôi.</p>
+<p>Đây là một cẩm nang cho người mới mà bạn có thể thấy hữu ích, chứa mọi thứ tôi đã học về Claude sau khi dùng nó để xây dựng các hệ thống mạnh mẽ xử lý khối lượng công việc phức tạp từ các công ty lớn. Hãy cho tôi biết ở dưới nếu nó giúp ích cho bạn.</p>
+<h3>Nghĩ trước</h3>
+<p>Hầu hết mọi người cho rằng với Claude Code và các công cụ AI khác, điều đầu tiên bạn cần làm là gõ (hoặc bắt đầu nói). Nhưng đó có lẽ là một trong những sai lầm lớn nhất bạn có thể mắc ngay từ đầu. Điều đầu tiên bạn thực sự cần làm là nghĩ.</p>
+<p>10 trên 10 lần, kết quả tôi nhận được với plan mode tốt hơn đáng kể so với khi tôi chỉ bắt đầu nói và tuôn mọi thứ vào Claude Code. Thậm chí không hề sát nút.</p>
+<p>Giờ với một số bạn, nói thì dễ hơn làm. Bạn có thể không có nhiều năm kinh nghiệm kỹ thuật phần mềm để tự mình nghĩ về việc này. Về điểm này tôi có hai lời khuyên:</p>
+<ol>
+<li><p>Bắt đầu học. Bạn đang tự làm mình thiệt thòi nếu không bao giờ nắm bắt điều này, dù chỉ mỗi lần một ít.</p>
+</li>
+<li><p>Hãy trao đổi sâu qua lại với ChatGPT/Gemini/Claude, trong đó bạn mô tả chính xác thứ mình muốn xây dựng, bạn hỏi LLM về các lựa chọn khác nhau bạn có thể đi theo về mặt thiết kế hệ thống, và cuối cùng hai bên chốt một giải pháp. Bạn và LLM nên hỏi lẫn nhau, không chỉ là đường một chiều. .</p>
+</li>
+</ol>
+<p>Điều này áp dụng cho mọi thứ. Nó cũng bao gồm những nhiệm vụ rất nhỏ như tóm tắt email. Trước khi yêu cầu Claude xây dựng một tính năng, hãy nghĩ về kiến trúc. Trước khi yêu cầu nó refactor thứ gì đó, hãy nghĩ trạng thái cuối cùng nên trông như thế nào. Trước khi yêu cầu nó debug, hãy nghĩ về những gì bạn thực sự biết về vấn đề. Bạn càng có nhiều thông tin trong plan mode, kết quả của bạn thực sự càng tốt vì đầu vào càng tốt.</p>
+<p>Mẫu hình rất nhất quán: nghĩ trước, rồi mới gõ, cho kết quả tốt hơn hẳn so với gõ trước và hy vọng Claude tự hiểu ra.</p>
+<p>Điều này đưa tôi tới điểm tiếp theo về kiến trúc. Kiến trúc, đặc biệt trong kỹ thuật phần mềm, hơi giống như đưa cho một người kết quả đầu ra và không gì hơn. Điều này để lại RẤT NHIỀU khoảng trống trong cách đi tới kết quả đầu ra, đó về cơ bản là vấn đề của code do AI tạo ra. Nếu bạn nói điều gì đó siêu chung chung như “build me an auth system”
+(Bản dịch: “xây cho tôi một hệ thống xác thực”)
+thay vì “Build email/password authentication using the existing User model, store sessions in Redis with 24-hour expiry, and add middleware that protects all routes under /api/protected.”
+(Bản dịch: “Xây dựng xác thực email/mật khẩu bằng model User hiện có, lưu session trong Redis với thời hạn 24 giờ, và thêm middleware bảo vệ mọi route dưới /api/protected.”),
+bạn có thể thấy sự khác biệt.</p>
+<p>Bạn nhấn shift + tab hai lần, và bạn đang ở plan mode. Tin tôi đi, việc này sẽ tốn 5 phút của bạn, nhưng sẽ tiết kiệm hàng giờ debug về sau.</p>
+<h3><a href="http://claude.md/" target="_blank" rel="noopener">CLAUDE.md</a></h3>
+<p>CLAUDE.md là một file markdown. Markdown là một định dạng văn bản mà các model AI xử lý cực kỳ tốt, và Claude đặc biệt xử lý nó tốt hơn hầu hết các model khác tôi đã thử.</p>
+<p>Khi bạn bắt đầu một phiên Claude Code, điều đầu tiên Claude làm là đọc file CLAUDE.md của bạn. Mọi chỉ dẫn trong file đó định hình cách Claude tiếp cận dự án của bạn. Về cơ bản đó là tài liệu onboarding mà Claude đọc trước mỗi cuộc trò chuyện.</p>
+<p>Hầu hết mọi người hoặc bỏ qua nó hoàn toàn hoặc nhồi vào đó rác khiến Claude tệ hơn thay vì tốt hơn. Có một ngưỡng mà quá nhiều hoặc quá ít thông tin đồng nghĩa với kết quả model tệ hơn.</p>
+<p>Đây là những gì thực sự quan trọng:</p>
+<p>Giữ nó ngắn. Claude chỉ có thể tuân thủ đáng tin cậy khoảng 150 đến 200 chỉ dẫn cùng lúc, và system prompt của Claude Code đã dùng khoảng 50 trong số đó. Mỗi chỉ dẫn bạn thêm vào đều cạnh tranh sự chú ý. Nếu CLAUDE.md của bạn là một cuốn tiểu thuyết, Claude sẽ bắt đầu bỏ qua mọi thứ một cách ngẫu nhiên và bạn sẽ không biết là thứ gì.</p>
+<p>Làm cho nó cụ thể với dự án của bạn. Đừng giải thích thư mục components là gì. Claude biết components là gì. Hãy nói cho nó những thứ kỳ lạ, như các lệnh bash thực sự quan trọng. Mọi thứ thuộc quy trình của bạn nên đưa vào đó.</p>
+<p>Nói cho nó biết vì sao, không chỉ cái gì. Claude hơi giống con người ở điểm này. Khi bạn đưa ra lý do đằng sau một chỉ dẫn, Claude triển khai nó tốt hơn so với khi bạn chỉ bảo nó phải làm gì. &quot;Use TypeScript strict mode&quot;
+(Bản dịch: &quot;Dùng TypeScript strict mode&quot;)
+là ổn. &quot;Use TypeScript strict mode because we&#39;ve had production bugs from implicit any types&quot;
+(Bản dịch: &quot;Dùng TypeScript strict mode vì chúng ta đã có bug production từ các kiểu any ngầm&quot;)
+thì tốt hơn. Lý do cho Claude ngữ cảnh để đưa ra các phán đoán mà bạn không lường trước. Bạn sẽ ngạc nhiên việc này thực sự hiệu quả đến mức nào.</p>
+<p>Cập nhật nó liên tục. Nhấn phím # trong khi làm việc và Claude sẽ tự động thêm chỉ dẫn vào CLAUDE.md của bạn. Mỗi lần bạn thấy mình sửa Claude về cùng một điều hai lần, đó là dấu hiệu nó nên có trong file. Theo thời gian CLAUDE.md của bạn trở thành một tài liệu sống về cách codebase của bạn thực sự hoạt động.</p>
+<p>CLAUDE.md tệ trông như tài liệu viết cho nhân viên mới. CLAUDE.md tốt trông như ghi chú bạn để lại cho chính mình nếu bạn biết ngày mai mình sẽ mất trí nhớ.</p>
+<h3>Giới hạn của cửa sổ ngữ cảnh</h3>
+<p>Ví dụ, Opus 4.5 có cửa sổ ngữ cảnh 200.000 token. Nhưng đây là điều hầu hết mọi người không nhận ra: model bắt đầu xuống cấp rất lâu trước khi bạn chạm 100%. (điều này thay đổi tùy bạn dùng qua API hay ứng dụng desktop)</p>
+<p>Ở khoảng 20-40% mức sử dụng ngữ cảnh là lúc chất lượng kết quả bắt đầu mòn đi, dù không đáng kể. Nếu bạn từng trải qua việc Claude Code compact rồi sau đó vẫn cho kết quả tệ hại, đó là lý do. Model đã xuống cấp trước khi việc compact xảy ra, và compact không kỳ diệu khôi phục chất lượng. (nhấn /compact để compact)</p>
+<p>Mỗi tin nhắn bạn gửi, mỗi file Claude đọc, mỗi đoạn code nó tạo ra, mỗi kết quả công cụ - tất cả tích lũy lại. Và một khi chất lượng bắt đầu giảm, thêm ngữ cảnh khiến nó tệ hơn, không tốt hơn. Vì vậy đây là một số điều thực sự giúp tránh ngữ cảnh tệ hại</p>
+<p>Giới hạn phạm vi các cuộc trò chuyện của bạn. Một cuộc trò chuyện cho mỗi tính năng hoặc nhiệm vụ. Đừng dùng cùng một cuộc trò chuyện để xây dựng hệ thống xác thực rồi cũng refactor lớp cơ sở dữ liệu. Các ngữ cảnh sẽ chảy lẫn vào nhau và Claude sẽ bối rối. Tôi biết ít nhất một người trong số các bạn đang đọc bài này mắc lỗi đó.</p>
+<p>Dùng bộ nhớ ngoài. Nếu bạn đang làm việc gì đó phức tạp, hãy để Claude viết kế hoạch và tiến độ vào các file thực tế (tôi dùng SCRATCHPAD.md hoặc plan.md). Chúng tồn tại qua các phiên. Khi bạn quay lại vào ngày mai, Claude có thể đọc file và tiếp tục từ nơi bạn dừng lại thay vì bắt đầu từ số không. Lưu ý bên lề: nếu bạn có hệ thống phân cấp file, giữ những file này ở trên cùng là cách bạn có thể khiến chúng hoạt động cho mọi nhiệm vụ / tính năng bạn quyết định xây dựng.</p>
+<p>Cách reset bằng copy-paste. Đây là mẹo tôi dùng liên tục. Khi ngữ cảnh phình to, tôi copy mọi thứ quan trọng từ terminal, chạy /compact để lấy bản tóm tắt, rồi /clear toàn bộ ngữ cảnh, và dán lại chỉ những gì quan trọng. Ngữ cảnh mới với thông tin then chốt được giữ lại. Tốt hơn nhiều so với để Claude vật lộn qua ngữ cảnh đã xuống cấp.</p>
+<p>Biết khi nào nên clear. Nếu một cuộc trò chuyện đã đi chệch hướng hoặc tích lũy một đống ngữ cảnh không liên quan, cứ /clear và bắt đầu mới. Tốt hơn là cố gắng làm việc xuyên qua sự bối rối. Claude vẫn sẽ có CLAUDE.md của bạn, nên bạn không mất ngữ cảnh dự án. Chín trên mười lần, dùng clear thực sự tốt hơn không dùng, dù nghe có vẻ ngược đời.</p>
+<p>Mô hình tư duy hiệu quả: Claude không có trạng thái. Mỗi cuộc trò chuyện bắt đầu từ hư không ngoại trừ những gì bạn đưa cho nó một cách rõ ràng. Hãy lên kế hoạch cho phù hợp.</p>
+<h3>Prompt là tất cả</h3>
+<p>Mọi người dành hàng tuần học framework và công cụ. Họ dành không chút thời gian nào học cách giao tiếp với thứ thực sự tạo ra code của họ.</p>
+<p>Viết prompt không phải nghệ thuật huyền bí nào. Nó có lẽ là hình thức giao tiếp cơ bản nhất. Và như mọi giao tiếp, rõ ràng cho kết quả tốt hơn mơ hồ. Mỗi. Lần. Đều vậy.</p>
+<p>Điều thực sự giúp ích:</p>
+<p>Cụ thể về điều bạn muốn. &quot;Build an auth system&quot;
+(Bản dịch: &quot;Xây dựng một hệ thống xác thực&quot;)
+cho Claude tự do sáng tạo mà nó sẽ dùng một cách tệ hại. &quot;Build email/password authentication using this existing User model, store sessions in Redis, and add middleware that protects routes under /api/protected&quot;
+(Bản dịch: &quot;Xây dựng xác thực email/mật khẩu bằng model User hiện có này, lưu session trong Redis, và thêm middleware bảo vệ các route dưới /api/protected&quot;)
+cho Claude một mục tiêu rõ ràng. Ngay cả điều này vẫn chưa hoàn hảo.</p>
+<p>Nói cho nó biết điều KHÔNG nên làm. Claude có những xu hướng. Claude 4.5 đặc biệt thích overengineer - thêm file thừa, trừu tượng không cần thiết, tính linh hoạt bạn không yêu cầu. Nếu bạn muốn thứ gì đó tối thiểu, hãy nói &quot;Keep this simple. Don&#39;t add abstractions I didn&#39;t ask for. One file if possible.&quot;
+(Bản dịch: &quot;Giữ việc này đơn giản. Đừng thêm các trừu tượng tôi không yêu cầu. Một file nếu có thể.&quot;)
+Ngoài ra, luôn kiểm tra chéo những gì Claude tạo ra vì bạn không muốn kết thúc với nợ kỹ thuật, đặc biệt nếu bạn đang xây dựng thứ gì đó siêu đơn giản mà nó lại xây 12 file khác nhau cho một nhiệm vụ thực tế có thể đã sửa bằng vài dòng code.</p>
+<p>Một điều bạn phải nhớ là AI được thiết kế để tăng tốc cho chúng ta chứ không hoàn toàn thay thế chúng ta, đặc biệt trong kỷ nguyên kỹ thuật phần mềm rất chuyên nghiệp. Claude vẫn mắc lỗi. Tôi chắc nó sẽ tiếp tục mắc lỗi, ngay cả khi nó sẽ tốt hơn theo thời gian. Vì vậy khả năng nhận ra những lỗi này thực sự sẽ giải quyết nhiều vấn đề của bạn.</p>
+<p>Cho nó ngữ cảnh về lý do. &quot;We need this to be fast because it runs on every request&quot;
+(Bản dịch: &quot;Chúng ta cần cái này nhanh vì nó chạy trên mọi request&quot;)
+thay đổi cách Claude tiếp cận vấn đề. &quot;This is a prototype we&#39;ll throw away&quot;
+(Bản dịch: &quot;Đây là một prototype chúng ta sẽ bỏ đi&quot;)
+thay đổi những đánh đổi nào là hợp lý. Claude không thể đọc suy nghĩ của bạn về các ràng buộc bạn chưa nhắc tới.</p>
+<p>Hãy nhớ: kết quả đầu ra là tất cả, nhưng nó chỉ đến từ đầu vào. Nếu kết quả của bạn tệ, đầu vào của bạn tệ. Không có cách nào tránh được điều này.</p>
+<h3>Đầu vào tệ == Đầu ra tệ</h3>
+<p>Mọi người đổ lỗi cho model khi họ nhận kết quả tệ. &quot;Claude isn&#39;t smart enough&quot;
+(Bản dịch: &quot;Claude không đủ thông minh&quot;)
+hoặc &quot;I need a better model.&quot;
+(Bản dịch: &quot;Tôi cần một model tốt hơn.&quot;)</p>
+<p>Kiểm tra thực tế: bạn tệ. Nếu bạn đang nhận kết quả tệ với một model tốt như Opus 4.5, điều đó có nghĩa đầu vào và cách viết prompt của bạn tệ. Chấm hết.</p>
+<p>Model quan trọng. Rất nhiều, thực ra. Nhưng chất lượng model là điều kiện tối thiểu ở thời điểm này. Điểm nghẽn gần như luôn ở phía con người: cách bạn cấu trúc prompt, cách bạn cung cấp ngữ cảnh, mức độ rõ ràng bạn truyền đạt điều mình thực sự muốn.</p>
+<p>Nếu bạn liên tục nhận kết quả tệ, cách sửa không phải là đổi model. Cách sửa là giỏi hơn ở:</p>
+<p>Cách bạn viết prompt. Cụ thể &gt; mơ hồ. Ràng buộc &gt; mở. Ví dụ &gt; mô tả.</p>
+<p>Cách bạn cấu trúc yêu cầu. Chia nhiệm vụ phức tạp thành các bước. Thống nhất về kiến trúc trước khi triển khai. Review kết quả và lặp lại.</p>
+<p>Cách bạn cung cấp ngữ cảnh. Claude cần biết gì để làm việc này tốt? Bạn đang đưa ra những giả định nào mà Claude không thể thấy?</p>
+<p>Nói vậy, có những khác biệt thực sự giữa các model:</p>
+<p>Sonnet nhanh hơn và rẻ hơn. Nó xuất sắc cho các nhiệm vụ thực thi nơi con đường đã rõ ràng - viết boilerplate, refactor dựa trên một kế hoạch cụ thể, triển khai tính năng nơi bạn đã đưa ra các quyết định kiến trúc.</p>
+<p>Opus chậm hơn và đắt hơn. Nó tốt hơn cho suy luận phức tạp, lập kế hoạch, và các nhiệm vụ nơi bạn cần Claude nghĩ sâu về các đánh đổi.</p>
+<p>Một quy trình hiệu quả: dùng Opus để lập kế hoạch và đưa ra quyết định kiến trúc, rồi chuyển sang Sonnet (Shift+Tab trong Claude Code) để triển khai. Điều này sẽ phụ thuộc vào nhiệm vụ của bạn, đôi khi bạn cũng có thể dùng opus 4.5 để triển khai. Hãy nghĩ đến việc bán thận nếu bạn làm việc này qua tab sử dụng API nhé. CLAUDE.md của bạn đảm bảo cả hai model hoạt động dưới cùng các ràng buộc, nên việc bàn giao rất sạch.</p>
+<h3>MCP, Công cụ và Cấu hình</h3>
+<p>Claude có một lượng tính năng điên rồ. MCP server. Hook. Custom slash command. Cấu hình Settings.json. Skill. Plugin.</p>
+<p>Bạn không cần tất cả chúng. Nhưng bạn thực sự nên thử chúng và thử nghiệm, vì nếu bạn không thử nghiệm, bạn có lẽ đang để lại thời gian hoặc tiền trên bàn. Tôi hứa có ít nhất một tính năng mới ra mắt trong Claude mà bạn không biết, mà bạn thực sự có thể tìm hiểu nếu bạn theo dõi Boris, người sáng lập Claude Code.</p>
+<p>MCP (Model Context Protocol) cho phép Claude kết nối tới các dịch vụ bên ngoài. Slack, GitHub, cơ sở dữ liệu, API. Nếu bạn thấy mình liên tục copy thông tin từ một nơi vào Claude, có lẽ có một MCP server có thể làm việc đó tự động. Có rất nhiều chợ MCP, và nếu không có MCP, nó chỉ là cách lấy dữ liệu có cấu trúc, nên bạn có thể tự tạo MCP server của riêng mình cho bất kỳ công cụ nào bạn cần thêm mà hiện chưa tồn tại. Tôi sẽ rất ngạc nhiên nếu bạn tìm thấy một cái không tồn tại đấy.</p>
+<p>Hook cho phép bạn chạy code tự động trước hoặc sau khi Claude thực hiện thay đổi. Muốn Prettier chạy trên mọi file Claude chạm vào? Hook. Muốn kiểm tra kiểu sau mỗi lần sửa? Hook. Điều này bắt lỗi ngay lập tức thay vì để chúng chất đống. Đây thực sự cũng là điều giúp loại bỏ nợ kỹ thuật. Nếu bạn đặt một hook cụ thể sau mỗi nghìn dòng, bạn có tính năng bảo mật có khả năng dọn dẹp code của mình. Sẽ rất hữu ích khi Claude review PR của bạn.</p>
+<p>Custom slash command chỉ là prompt bạn dùng lặp đi lặp lại, được đóng gói thành command. Tạo thư mục .claude/commands, thêm các file markdown với prompt của bạn, và giờ bạn có thể chạy chúng bằng /commandname. Nếu bạn thường chạy cùng một loại nhiệm vụ - debug, review, deploy - hãy biến nó thành một command.</p>
+<p>Nếu bạn có gói Pro Max (tôi trả 200 đô la/tháng), tại sao không thử mọi thứ Claude cung cấp? Xem cái gì hiệu quả và cái gì không. Dù sao bạn cũng đang trả tiền cho nó.</p>
+<p>Và đây là điều: đừng nản nếu điều gì đó không hiệu quả ngay lần đầu. Những model này đang cải thiện về cơ bản mỗi tuần. Điều gì đó không hiệu quả một tháng trước có thể hiệu quả bây giờ. Là người dùng sớm có nghĩa là giữ sự tò mò và kiểm tra lại mọi thứ.</p>
+<h3>Khi Claude bị kẹt</h3>
+<p>Đôi khi Claude cứ lặp vòng. Nó thử cùng một điều, thất bại, thử lại, thất bại, và cứ tiếp tục. Hoặc nó tự tin triển khai điều gì đó hoàn toàn sai và bạn dành hai mươi phút cố giải thích vì sao.</p>
+<p>Khi điều này xảy ra, bản năng là cứ cố đẩy tiếp. Thêm chỉ dẫn. Thêm sửa chữa. Thêm ngữ cảnh. Nhưng thực tế là động thái tốt hơn chỉ là thay đổi hoàn toàn cách tiếp cận.</p>
+<p>Bắt đầu đơn giản - clear cuộc trò chuyện. Ngữ cảnh tích lũy có thể đang làm nó bối rối. /clear cho bạn một khởi đầu mới.</p>
+<p>Đơn giản hóa nhiệm vụ. Nếu Claude đang vật lộn với một nhiệm vụ phức tạp, hãy chia nó thành các mảnh nhỏ hơn. Làm từng mảnh hoạt động trước khi kết hợp chúng. Nhưng trong thực tế, nếu Claude đang vật lộn với một nhiệm vụ phức tạp, điều đó có nghĩa plan mode của bạn chưa đủ.</p>
+<p>Cho xem thay vì nói. Nếu Claude cứ hiểu sai điều bạn muốn, hãy tự viết một ví dụ tối thiểu. &quot;Here&#39;s what the output should look like. Now apply this pattern to the rest.&quot;
+(Bản dịch: &quot;Đây là kết quả đầu ra nên trông như thế nào. Giờ áp dụng mẫu này cho phần còn lại.&quot;)
+Claude cực kỳ giỏi trong việc hiểu các chỉ số thành công trông như thế nào và thực sự có thể tuân theo chúng, của một ví dụ tốt là gì.</p>
+<p>Hãy sáng tạo. Thử một góc độ khác. Đôi khi cách bạn đóng khung vấn đề không khớp tốt với cách Claude nghĩ. Đóng khung lại - &quot;implement this as a state machine&quot;
+(Bản dịch: &quot;triển khai cái này như một máy trạng thái&quot;)
+so với &quot;handle these transitions&quot;
+(Bản dịch: &quot;xử lý các chuyển đổi này&quot;)</p>
+<ul>
+<li>có thể mở khóa tiến triển.</li>
+</ul>
+<p>Kỹ năng meta ở đây là nhận ra sớm khi bạn đang ở trong vòng lặp. Nếu bạn đã giải thích cùng một điều ba lần và Claude vẫn không hiểu, giải thích thêm sẽ không giúp ích. Hãy thay đổi điều gì đó.</p>
+<h3>Xây dựng hệ thống</h3>
+<p>Những người nhận được nhiều giá trị nhất từ Claude không dùng nó cho các nhiệm vụ một lần. Họ đang xây dựng hệ thống nơi Claude là một thành phần. Nhưng claude code còn tốt hơn thế nhiều. Nó có cờ -p cho chế độ headless. Nó chạy prompt của bạn và xuất kết quả mà không vào giao diện tương tác. Điều này có nghĩa bạn có thể viết script cho nó. Pipe kết quả sang công cụ khác. Nối nó với các lệnh bash. Tích hợp nó vào quy trình tự động.</p>
+<p>Các doanh nghiệp đang dùng điều này cho review PR tự động, phản hồi ticket hỗ trợ tự động, cập nhật log và tài liệu tự động. Tất cả đều được ghi log, kiểm toán được, và cải thiện theo thời gian dựa trên điều gì hiệu quả và điều gì không.</p>
+<p>Bánh đà: Claude mắc lỗi, bạn review log, bạn cải thiện CLAUDE.md hoặc công cụ, Claude tốt hơn lần sau. Điều này cộng dồn. Ngay bây giờ tôi đang trong quá trình để Claude đã tự cải thiện các file Claude.md của chính nó. Sau nhiều tháng lặp lại, các hệ thống xây dựng theo cách này tốt hơn đáng kể so với khi ra mắt - cùng model, chỉ được cấu hình tốt hơn.</p>
+<p>Nếu bạn chỉ dùng Claude một cách tương tác, bạn đang để lại giá trị trên bàn. Hãy nghĩ về nơi trong quy trình của bạn Claude có thể chạy mà không cần bạn theo dõi.</p>
+<h3>TLDR</h3>
+<p>Nghĩ trước khi gõ. Lập kế hoạch cho kết quả tốt hơn hẳn so với chỉ bắt đầu nói.</p>
+<p>CLAUDE.md là điểm đòn bẩy của bạn. Giữ nó ngắn, cụ thể, nói cho nó biết vì sao, và cập nhật liên tục. File duy nhất này ảnh hưởng đến mọi tương tác.</p>
+<p>Ngữ cảnh xuống cấp ở 30%, không phải 100%. Dùng bộ nhớ ngoài, giới hạn phạm vi cuộc trò chuyện, và đừng sợ clear và bắt đầu lại với mẹo reset copy-paste.</p>
+<p>Kiến trúc quan trọng hơn mọi thứ. Bạn không thể bỏ qua lập kế hoạch. Nếu bạn không nghĩ kỹ cấu trúc trước, kết quả sẽ tệ.</p>
+<p>Đầu ra đến từ đầu vào. Nếu bạn đang nhận kết quả tệ với một model tốt, cách viết prompt của bạn cần cải thiện. Hãy giỏi hơn trong giao tiếp.</p>
+<p>Thử nghiệm với công cụ và cấu hình. MCP, hook, slash command. Nếu bạn đang trả tiền cho Pro Max, hãy thử mọi thứ. Giữ sự tò mò ngay cả khi mọi thứ không hiệu quả lần đầu.</p>
+<p>Khi bị kẹt, hãy thay đổi cách tiếp cận. Đừng lặp vòng. Clear, đơn giản hóa, cho xem, đóng khung lại.</p>
+<p>Xây dựng hệ thống, không phải việc một lần. Chế độ headless, tự động hóa, cải tiến được ghi log theo thời gian.</p>
+<p>Nếu bạn đang xây dựng với Claude - dù là dự án của riêng bạn hay hệ thống production - đây là những điều quyết định bạn đang chiến đấu với công cụ hay trôi chảy cùng nó.</p>
+<p>Công nghệ hiện đại có khả năng phi lý. Nếu bạn muốn thêm mẹo về cách tận dụng tối đa AI cho bản thân hoặc doanh nghiệp của mình, hãy đăng ký bản tin AI hàng tuần miễn phí của tôi: <a href="https://varickagents.com/newsletter" target="_blank" rel="noopener">https://varickagents.com/newsletter</a></p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G-U5_YwWMAA7Ulv.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I’ve been a SWE for 7 years, between Amazon, Disney, and Capital One. The code I’ve shipped touches millions of users, and I built systems that couldn’t afford to break. Now I’m the CTO of a startup that builds agents for enterprise, and Claude Code is my daily driver.</p>
+<p>Here’s a beginners playbook you might find useful, containing everything I’ve learned about Claude after using it to build robust systems that handle complex workloads from large companies. Let me know if it helps below.</p>
+<h3>Think First</h3>
+<p>Most people assume that with Claude Code and other AI tools, the first thing you need to do is type (or start talking). But that&#39;s probably one of the biggest mistakes that you can make straight off the bat. The first thing that you actually need to do is think.</p>
+<p>10 out of 10 times, the output I&#39;ve gotten with plan mode did significantly better than when I just started talking and spewing everything into Claude Code. It&#39;s not even close.</p>
+<p>Now for some of you, this is easier said than done. You might not have years of software engineering experience that would allow you to think about this on your own. To this extent I have two pieces of advice:</p>
+<ol>
+<li><p>Start learning. You are handicapping yourself if you never pick up on this, even if just a little bit at a time.</p>
+</li>
+<li><p>Have a deep back and forth with ChatGPT/Gemini/Claude, where you describe exactly what you want to build, you ask the LLM for the various options you can take in terms of system design, and ultimately the two of you settle on a solution. You and the LLM should be asking each other questions, not just a one way street. .</p>
+</li>
+</ol>
+<p>This applies to everything. This also includes very small tasks like summarizing emails. Before you ask Claude to build a feature, think about the architecture. Before you ask it to refactor something, think about what the end state should look like. Before you ask it to debug, think about what you actually know about the problem. The more information that you have in plan mode, the better your output is actually going to be because the better the input is going to be.</p>
+<p>The pattern is consistent: thinking first, then typing, produces dramatically better results than typing first and hoping Claude figures it out.</p>
+<p>This brings me onto my next point of architecture. Architecture, especially in software engineering, is a little bit like giving a person the output and nothing more. This leaves for A LOT of wiggle room in how to get to the output, which is essentially what the problem with AI generated code is. If you say something super broad like “build me an auth system” as opposed to “Build email/password authentication using the existing User model, store sessions in Redis with 24-hour expiry, and add middleware that protects all routes under /api/protected.”, you can see the difference.</p>
+<p>You click shift + tab twice, and you’re in plan mode. Trust me when I say this, this is going to take 5 minutes of your time, but will save you hours upon hours of debugging later on.</p>
+<h3><a href="http://claude.md/" target="_blank" rel="noopener">CLAUDE.md</a></h3>
+<p>CLAUDE.md is a markdown file. Markdown is a text format that AI models process extremely well, and Claude in particular handles it better than most other models I&#39;ve tested.</p>
+<p>When you start a Claude Code session, the first thing Claude does is read your CLAUDE.md file. Every instruction in that file shapes how Claude approaches your project. It&#39;s essentially onboarding material that Claude reads before every single conversation.</p>
+<p>Most people either ignore it completely or stuff it with garbage that makes Claude worse instead of better. There is a threshold where too much or too little information means worse model output.</p>
+<p>Here&#39;s what actually matters:</p>
+<p>Keep it short. Claude can only reliably follow around 150 to 200 instructions at a time, and Claude Code&#39;s system prompt already uses about 50 of those. Every instruction you add competes for attention. If your CLAUDE.md is a novel, Claude will start ignoring things randomly and you won&#39;t know which things.</p>
+<p>Make it specific to your project. Don&#39;t explain what a components folder is. Claude knows what components are. Tell it the weird stuff, like the bash commands that actually matter. Everything that is part of your flow should go into it.</p>
+<p>Tell it why, not just what. Claude is a little bit like a human in this way. When you give it the reason behind an instruction, Claude implements it better than if you just tell it what to do. &quot;Use TypeScript strict mode&quot; is okay. &quot;Use TypeScript strict mode because we&#39;ve had production bugs from implicit any types&quot; is better. The why gives Claude context for making judgment calls you didn&#39;t anticipate. You&#39;ll be surprised how effective this actually is.</p>
+<p>Update it constantly. Press the # key while you&#39;re working and Claude will add instructions to your CLAUDE.md automatically. Every time you find yourself correcting Claude on the same thing twice, that&#39;s a signal it should be in the file. Over time your CLAUDE.md becomes a living document of how your codebase actually works.</p>
+<p>Bad CLAUDE.md looks like documentation written for a new hire. Good CLAUDE.md looks like notes you&#39;d leave yourself if you knew you&#39;d have amnesia tomorrow.</p>
+<h3>The Limitations of Context Windows</h3>
+<p>For example, Opus 4.5 has a 200,000 token context window. But here&#39;s what most people don&#39;t realize: the model starts to deteriorate way before you hit 100%. (this is varying dependent on whether you use through API vs desktop app)</p>
+<p>At around 20-40% context usage is where the quality of the output starts to chip away, even if not significantly.  If you&#39;ve ever experienced Claude Code compacting and then still giving you terrible output afterwards, that&#39;s why. The model was already degraded before the compaction happened, and compaction doesn&#39;t magically restore quality. (hit /compact for compacting)</p>
+<p>Every message you send, every file Claude reads, every piece of code it generates, every tool result - all of it accumulates. And once quality starts dropping, more context makes it worse, not better. So here are some things that actually help with not having terrible context</p>
+<p>Scope your conversations. One conversation per feature or task. Don&#39;t use the same conversation to build your auth system and then also refactor your database layer. The contexts will bleed together and Claude will get confused. I know at least one of you reading this is guilty of that.</p>
+<p>Use external memory. If you&#39;re working on something complex, have Claude write plans and progress to actual files (I use SCRATCHPAD.md or plan.md). These persist across sessions. When you come back tomorrow, Claude can read the file and pick up where you left off instead of starting from zero. Sidenote: if you have a hierarchy system of files, keeping these at thievery top is how you can get these to work for every task / feature that you decide to build out.</p>
+<p>The copy-paste reset. This is a trick I use constantly. When context gets bloated, I copy everything important from the terminal, run /compact to get a summary, then /clear the context entirely, and paste back in only what matters. Fresh context with the critical information preserved. Way better than letting Claude struggle through degraded context.</p>
+<p>Know when to clear. If a conversation has gone off the rails or accumulated a bunch of irrelevant context, just /clear and start fresh. It&#39;s better than trying to work through confusion. Claude will still have your CLAUDE.md, so you&#39;re not losing your project context. Nine times out of ten, using clear is actually better than not using it, as counterintuitive as that sounds.</p>
+<p>The mental model that works: Claude is stateless. Every conversation starts from nothing except what you explicitly give it. Plan accordingly.</p>
+<h3>Prompts Are Everything</h3>
+<p>People spend weeks learning frameworks and tools. They spend zero time learning how to communicate with the thing that&#39;s actually generating their code.</p>
+<p>Prompting isn&#39;t some mystical art. It’s probably the most fundamental form of communication there is. And like any communication, being clear gets you better results than being vague. Every. Single. Time.</p>
+<p>What actually helps:</p>
+<p>Be specific about what you want. &quot;Build an auth system&quot; gives Claude creative freedom it will use poorly. &quot;Build email/password authentication using this existing User model, store sessions in Redis, and add middleware that protects routes under /api/protected&quot; gives Claude a clear target. Even this is still not perfect.</p>
+<p>Tell it what NOT to do. Claude has tendencies. Claude 4.5 in particular likes to overengineer - extra files, unnecessary abstractions, flexibility you didn&#39;t ask for. If you want something minimal, say &quot;Keep this simple. Don&#39;t add abstractions I didn&#39;t ask for. One file if possible.&quot; Also, always cross-reference what Claude produces because you don&#39;t want to end up having technical debt, especially if you&#39;re building something super simple and it ends up building 12 different files for a task that realistically could have been fixed with a couple of lines of code.</p>
+<p>Something that you have to remember is that AI is designed to speed us up and not completely replace us, especially in the era of very professional software engineering. Claude still makes mistakes. I&#39;m sure that it will keep making mistakes, even if it&#39;s going to get better over time. So being able to recognize these mistakes will actually solve a lot of your problems.</p>
+<p>Give it context about why. &quot;We need this to be fast because it runs on every request&quot; changes how Claude approaches the problem. &quot;This is a prototype we&#39;ll throw away&quot; changes what tradeoffs make sense. Claude can&#39;t read your mind about constraints you haven&#39;t mentioned.</p>
+<p>Remember: output is everything, but it only comes from input. If your output sucks, your input sucked. There&#39;s no way around this.</p>
+<h3>Bad Input == Bad Output</h3>
+<p>People blame the model when they get bad results. &quot;Claude isn&#39;t smart enough&quot; or &quot;I need a better model.&quot;</p>
+<p>Reality check: you suck. If you&#39;re getting bad output with a good model like Opus 4.5, that means your input and your prompting sucks. Full stop.</p>
+<p>The model matters. A lot, actually. But model quality is table stakes at this point. The bottleneck is almost always on the human side: how you structure your prompts, how you provide context, how clearly you communicate what you actually want.</p>
+<p>If you&#39;re consistently getting bad results, the fix isn&#39;t switching models. The fix is getting better at:</p>
+<p>How you write prompts. Specific &gt; vague. Constraints &gt; open-ended. Examples &gt; descriptions.</p>
+<p>How you structure requests. Break complex tasks into steps. Get agreement on architecture before implementation. Review outputs and iterate.</p>
+<p>How you provide context. What does Claude need to know to do this well? What assumptions are you making that Claude can&#39;t see?</p>
+<p>That said, there are real differences between models:</p>
+<p>Sonnet is faster and cheaper. It&#39;s excellent for execution tasks where the path is clear - writing boilerplate, refactoring based on a specific plan, implementing features where you&#39;ve already made the architectural decisions.</p>
+<p>Opus is slower and more expensive. It&#39;s better for complex reasoning, planning, and tasks where you need Claude to think deeply about tradeoffs.</p>
+<p>A workflow that works: use Opus to plan and make architectural decisions, then switch to Sonnet (Shift+Tab in Claude Code) for implementation. This will depend on your task, sometimes you can use opus 4.5 for implementation as well. Think about selling your kidney if you’re doing this through the API usage tab though. Your CLAUDE.md ensures both models operate under the same constraints, so the handoff is clean.</p>
+<h3>MCP, Tools, and Configurations</h3>
+<p>Claude has a ridiculous amount of features. MCP servers. Hooks. Custom slash commands. Settings.json configurations. Skills. Plugins.</p>
+<p>You don&#39;t need all of them. But you should actually try them and experiment, because if you&#39;re not experimenting, you&#39;re probably leaving time or money on the table. I promise you there&#39;s at least one new feature coming out in Claude that you don&#39;t know about, that you can actually learn about if you follow Boris, the founder of Claude Code.</p>
+<p>MCP (Model Context Protocol) lets Claude connect to external services. Slack, GitHub, databases, APIs. If you find yourself constantly copying information from one place into Claude, there&#39;s probably an MCP server that can do it automatically. There&#39;s a ton of MCP marketplaces, and if there is not an MCP, it&#39;s just a way of getting structured data, so you can just create your own MCP server for whatever tool that you need added that doesn&#39;t exist at the moment. I will be very surprised if you find one that doesn&#39;t exist though.</p>
+<p>Hooks let you run code automatically before or after Claude makes changes. Want Prettier to run on every file Claude touches? Hook. Want type checking after every edit? Hook. This catches problems immediately instead of letting them pile up. This is actually what helps remove technical debt as well. If you set a specific hook after every thousand lines, you have the security feature potentially cleaning up your code. Should be very helpful when Claude reviews your PRs.</p>
+<p>Custom slash commands are just prompts you use repeatedly, packaged as commands. Create a .claude/commands folder, add markdown files with your prompts, and now you can run them with /commandname. If you&#39;re running the same kind of task often - debugging, reviewing, deploying - make it a command.</p>
+<p>If you have the Pro Max plan (I pay the $200/month), why not try everything Claude has to offer? See what works and what doesn&#39;t. You&#39;re paying for it anyway.</p>
+<p>And here&#39;s the thing: don&#39;t get shut off if something doesn&#39;t work on the first try. These models are improving basically every week. Something that didn&#39;t work a month ago might work now. Being an early adopter means staying curious and re-testing things.</p>
+<h3>When Claude Gets Stuck</h3>
+<p>Sometimes Claude just loops. It tries the same thing, fails, tries again, fails, and keeps going. Or it confidently implements something that&#39;s completely wrong and you spend twenty minutes trying to explain why.</p>
+<p>When this happens, the instinct is to keep pushing. More instructions. More corrections. More context. But the reality is that the better move is just to change the approach entirely.</p>
+<p>Start off simple - clear the conversation. The accumulated context might be confusing it. /clear gives you a fresh start.</p>
+<p>Simplify the task. If Claude is struggling with a complex task, break it into smaller pieces. Get each piece working before combining them. But in reality, if Claude is struggling with a complex task, that means that your plan mode is insufficient.</p>
+<p>Show instead of tell. If Claude keeps misunderstanding what you want, write a minimal example yourself. &quot;Here&#39;s what the output should look like. Now apply this pattern to the rest.&quot; Claude is extremely good at understanding what success metrics look like and actually being able to follow them, of what a good example is.</p>
+<p>Be creative. Try a different angle. Sometimes the way you framed the problem doesn&#39;t map well to how Claude thinks. Reframing - &quot;implement this as a state machine&quot; vs &quot;handle these transitions&quot; - can unlock progress.</p>
+<p>The meta-skill here is recognizing when you&#39;re in a loop early. If you&#39;ve explained the same thing three times and Claude still isn&#39;t getting it, more explaining won&#39;t help. Change something.</p>
+<h3>Build Systems</h3>
+<p>The people who get the most value from Claude aren&#39;t using it for one-off tasks. They&#39;re building systems where Claude is a component. But claude code is way better than that. It has a -p flag for headless mode. It runs your prompt and outputs the result without entering the interactive interface. This means you can script it. Pipe output to other tools. Chain it with bash commands. Integrate it into automated workflows.</p>
+<p>Enterprises are using this for automatic PR reviews, automatic support ticket responses, automatic logging and documentation updates. All of it logged, auditable, and improving over time based on what works and what doesn&#39;t.</p>
+<p>The flywheel: Claude makes a mistake, you review the logs, you improve the CLAUDE.md or tooling, Claude gets better next time. This compounds. Right now I&#39;m in the process of being able to have Claude already improve its own Claude.md files though. After months of iteration, systems built this way are meaningfully better than they were at launch - same models, just better configured.</p>
+<p>If you&#39;re only using Claude interactively, you&#39;re leaving value on the table. Think about where in your workflow Claude could run without you watching.</p>
+<h3>TLDR</h3>
+<p>Think before you type. Planning produces dramatically better results than just starting to talk.</p>
+<p>CLAUDE.md is your leverage point. Keep it short, specific, tell it why, and update constantly. This single file affects every interaction.</p>
+<p>Context degrades at 30%, not 100%. Use external memory, scope conversations, and don&#39;t be afraid to clear and restart with the copy-paste reset trick.</p>
+<p>Architecture matters more than anything. You cannot skip planning. If you don&#39;t think through structure first, output will be bad.</p>
+<p>Output comes from input. If you&#39;re getting bad results with a good model, your prompting needs work. Get better at communicating.</p>
+<p>Experiment with tools and configuration. MCP, hooks, slash commands. If you&#39;re paying for Pro Max, try everything. Stay curious even when things don&#39;t work the first time.</p>
+<p>When stuck, change the approach. Don&#39;t loop. Clear, simplify, show, reframe.</p>
+<p>Build systems, not one-shots. Headless mode, automation, logged improvements over time.</p>
+<p>If you&#39;re building with Claude - whether it&#39;s your own projects or production systems - these are the things that determine whether you&#39;re fighting the tool or flowing with it.</p>
+<p>Modern day technology is absurdly capable. If you want more tips on how to get the most out of AI for yourself or your business, subscribe to my free weekly AI newsletter: <a href="https://varickagents.com/newsletter" target="_blank" rel="noopener">https://varickagents.com/newsletter</a></p>
+</article>
+</div><script>
+const T={vi:"Hướng dẫn Claude Code đầy đủ",en:"The complete claude code tutorial "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

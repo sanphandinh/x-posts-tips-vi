@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cùng phân tích sâu vì sao React có INP tốt hơn ở đây — X Posts Tips</title>
+<meta name="description" content="Ricky phân tích bản demo 10.000 hàng để giải thích vì sao React có INP 80ms so với 210ms của Solid: React ưu tiên render số đếm trên nút trước rồi mới xử lý bảng kết quả bằng Transition. Solid cập nhậ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/281_rickyfm_2002127904160071891/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cùng phân tích sâu vì sao React có INP tốt hơn ở đây</h1>
+<p class="meta">Ricky (@rickyfm) · 2025-12-20 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/rickyfm/status/2002127904160071891" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/24</h2>
+<p>Cùng phân tích sâu vì sao React có INP tốt hơn ở đây:</p>
+<h2>Bài 2/24</h2>
+<p>Trong bản demo này, có một nút hiển thị số đếm, và một bảng hiển thị kết quả (chúng ta sẽ chạy với cài đặt 10.000 hàng):</p>
+<p><a href="https://solid-react-demo.vercel.app/" target="_blank" rel="noopener">https://solid-react-demo.vercel.app/</a> <a href="https://x.com/rickyfm/status/2002128141163413818/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002128141163413818/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j8yzVWYAAZize.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/24</h2>
+<p>Để có thêm ngữ cảnh, Interaction to Next Paint (INP) đo thời gian từ lúc bắt đầu một cú nhấp chuột đến khi hiển thị bất cứ điều gì cho người dùng:</p>
+<p><a href="https://web.dev/articles/inp" target="_blank" rel="noopener">https://web.dev/articles/inp</a> <a href="https://x.com/rickyfm/status/2002128368108777917/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002128368108777917/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j9HXbWIAEL4D6.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/24</h2>
+<p>Nếu bạn có điểm INP kém, bạn có thể cải thiện bằng cách giới hạn các cập nhật trong một sự kiện chỉ còn phần phản hồi cần thiết để cho người dùng thấy hành động của họ đã được áp dụng:</p>
+<p><a href="https://web.dev/articles/optimize-inp#yield_to_allow_rendering_work_to_occur_sooner" target="_blank" rel="noopener">https://web.dev/articles/optimize-inp#yield_to_allow_rendering_work_to_occur_sooner</a> <a href="https://x.com/rickyfm/status/2002128485058552260/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002128485058552260/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j9OO4WYAA1Y1J.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/24</h2>
+<p>Với bản demo, điều này có nghĩa là INP chỉ bao gồm việc cập nhật số đếm trên nút. INP không bao gồm toàn bộ kết quả của cú nhấp chuột được cập nhật, như tweet này đang đo:</p>
+<p><a href="https://x.com/ryanflorence/status/2001385390058750329?s=20" target="_blank" rel="noopener">https://x.com/ryanflorence/status/2001385390058750329?s=20</a></p>
+<h2>Bài 6/24</h2>
+<p>Để có phép đo đáng tin cậy, hãy dùng chế độ ẩn danh để loại bỏ mọi tiện ích mở rộng có thể đang lắng nghe các sự kiện như 1Password.</p>
+<p>Sau đó chúng ta sẽ theo dõi một tương tác bằng tab Lighthouse của DevTools: <a href="https://x.com/rickyfm/status/2002129099855470947/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129099855470947/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j9q44W8AAL6mP.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/24</h2>
+<p>Với React, INP là 80ms, chia ra thành:</p>
+<ul>
+<li>20ms độ trễ đầu vào</li>
+<li>1ms xử lý sự kiện</li>
+<li>60ms độ trễ trình bày <a href="https://x.com/rickyfm/status/2002129341753561187/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129341753561187/photo/1</a></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j963VXMAIFY7s.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/24</h2>
+<p>Chúng ta có thể nhấp vào &quot;view trace&quot; rồi &quot;INP breakdown&quot; ở thanh bên trái để xem một lớp phủ trên bản theo dõi về cách INP được tính: <a href="https://x.com/rickyfm/status/2002129455876354057/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129455876354057/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-GxSWMAAhFVK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 9/24</h2>
+<p>Điều này cho thấy độ trễ trước khi React nhận được sự kiện, và độ trễ khi trình bày kết quả, nhưng sự kiện và cập nhật được xử lý nhanh.</p>
+<p>Nhìn vào một bản theo dõi ở chế độ dev, chúng ta có thể thấy React đã render một bản cập nhật Blocking nhanh cho số đếm, rồi lên lịch một Transition cho phần còn lại: <a href="https://x.com/rickyfm/status/2002129617684214207/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129617684214207/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-QEeWEAADuNf.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/24</h2>
+<p>Và nếu bạn chỉ nhìn vào thời gian từ khi React nhận được sự kiện đến lần vẽ đầu tiên, chúng ta có thể thấy thời gian đó chỉ khoảng ~24ms <a href="https://x.com/rickyfm/status/2002129768335225000/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129768335225000/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-XxgWsAAJqYW.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/24</h2>
+<p>Vậy còn các độ trễ trước và sau sự kiện thì sao?</p>
+<p>Chúng ta có thể tìm hiểu bằng cách di chuột qua &quot;Input Delay&quot; để xem các phần chậm: <a href="https://x.com/rickyfm/status/2002129880595726455/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129880595726455/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-gdrXIAA054B.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 12/24</h2>
+<p>Tương tự với việc di chuột qua &quot;Presentation Delay&quot;: <a href="https://x.com/rickyfm/status/2002129967728181389/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129967728181389/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-lV6WcAE9RfN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 13/24</h2>
+<p>Đầu vào bị trễ vì các khung hình hoạt ảnh tốn kém để render Clock trên trang, được nêu là một vấn đề ở đây:</p>
+<p><a href="https://web.dev/articles/optimize-input-delay#be_mindful_of_interaction_overlap" target="_blank" rel="noopener">https://web.dev/articles/optimize-input-delay#be_mindful_of_interaction_overlap</a> <a href="https://x.com/rickyfm/status/2002130121298489566/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002130121298489566/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-uGXW4AAjRgW.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 14/24</h2>
+<p>Độ trễ trình bày là vì kích thước khổng lồ của DOM, được nêu là một vấn đề ở đây:</p>
+<p><a href="https://web.dev/articles/optimize-inp#minimize_presentation_delay" target="_blank" rel="noopener">https://web.dev/articles/optimize-inp#minimize_presentation_delay</a> <a href="https://x.com/rickyfm/status/2002130236427939979/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002130236427939979/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-0GHWMAAC7RA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 15/24</h2>
+<p>Vậy ứng dụng React được tối ưu để ưu tiên INP bằng cách render số đếm của nút trước, trong dưới 1ms. Phần còn lại của độ trễ INP do những thứ ngoài tầm kiểm soát của React gây ra.</p>
+<h2>Bài 16/24</h2>
+<p>Sau tương tác, React lập tức bắt đầu render kết quả. Việc này có tính nhường (yieldy), nên các khung hình hoạt ảnh từ đồng hồ làm kết quả bị trễ nhiều hơn các phiên bản không phải React, nhưng chính việc nhường này cho phép Clock giữ được sự mượt mà và các cú nhấp chuột tiếp theo được xử lý: <a href="https://x.com/rickyfm/status/2002130818232430861/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002130818232430861/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j_U8xWIAAYjdC.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 17/24</h2>
+<p>Giờ hãy xem phiên bản của Solid (không có ý chê bai, bạn cũng có thể làm điều này trong React, tôi chỉ giải thích sự khác biệt trong bản demo).</p>
+<p>INP của Solid là 210ms, chia ra thành:</p>
+<ul>
+<li>10ms độ trễ đầu vào</li>
+<li>30ms xử lý sự kiện</li>
+<li>180ms độ trễ trình bày <a href="https://x.com/rickyfm/status/2002131166938472546/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131166938472546/photo/1</a></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j_fX8XIAAsyAo.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 18/24</h2>
+<p>Nhìn vào bản theo dõi giống như trước, chúng ta có thể thấy thời gian được dùng ở đâu.</p>
+<p>Có một độ trễ đầu vào vì cùng lý do như React, nhưng bản cập nhật mất lâu hơn (30ms) và độ trễ xử lý từ layout/paint mất lâu hơn (180ms): <a href="https://x.com/rickyfm/status/2002131345791988109/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131345791988109/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j_wOEXIAA9EcD.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 19/24</h2>
+<p>Điều này là vì trong mã ứng dụng Solid, không có sự tách biệt giữa việc cập nhật số đếm trên nút và việc cập nhật bảng kết quả.</p>
+<p>Vì vậy Solid phải cập nhật mọi thứ để hiển thị bất cứ điều gì cho người dùng. Điều đó có nghĩa là phải trả chi phí trong việc xử lý sự kiện, và trong độ trễ trình bày.</p>
+<h2>Bài 20/24</h2>
+<p>Sự đánh đổi là ứng dụng Solid cập nhật bảng nhanh hơn nhiều so với ứng dụng React (như @ryanflorence đã nhắc trong thread ở trên) nhưng phải bỏ khung hình để làm điều đó.</p>
+<p>Trong Solid, mất 212ms để cập nhật bảng: <a href="https://x.com/rickyfm/status/2002131649853817180/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131649853817180/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8kAF7FXYAARNyE.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 21/24</h2>
+<p>@ryanflorence Trong React, mất 850ms, nhưng ít khung hình bị bỏ hơn, giữ cho Clock và các tương tác mượt mà.</p>
+<p>Đây là cái giá của việc giữ đồng hồ chạy hoạt ảnh và các cú nhấp chuột vẫn tương tác được trong khi bảng đang cập nhật: <a href="https://x.com/rickyfm/status/2002131812852904161/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131812852904161/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8kAMKqWkAIhgmr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 22/24</h2>
+<p>@ryanflorence Điều đó có thể nghe tệ, nhưng đây là một ví dụ hoàn toàn bịa ra. Trong thực tế, cả React và Solid đều bị giới hạn bởi kích thước khổng lồ của DOM và trong cả hai trường hợp cách khắc phục là giảm kích thước DOM bằng các kỹ thuật như virtualization. Khi bạn làm vậy, cả hai đều nhanh.</p>
+<h2>Bài 23/24</h2>
+<p>@ryanflorence tl;dr: trong bản demo bịa ra này, ứng dụng React có INP tốt hơn ứng dụng Solid và giữ cho các khung hình hoạt ảnh cùng tương tác liên tục, nhưng ứng dụng Solid hiển thị kết quả nhanh hơn về tổng thể vì nó chặn luồng để xử lý mọi thứ cùng một lúc. Đó là một sự đánh đổi.</p>
+<h2>Bài 24/24</h2>
+<p>@ryanflorence Phòng khi chưa rõ, đây không phải là một so sánh Solid với React. Bạn có thể xây cả hai phiên bản trong bất kỳ thư viện nào. Ví dụ, bạn có thể trì hoãn kết quả trong Solid như thế này:</p>
+<hr>
+<h2>Bài được quote — Sergei Garin 🇷🇺 (@MrFlashAccount)</h2>
+<p><a href="https://x.com/MrFlashAccount/status/2001380927923278144" target="_blank" rel="noopener">https://x.com/MrFlashAccount/status/2001380927923278144</a></p>
+<blockquote>
+<p>@ryanflorence @RyanCarniato @en_JS May mắn là tôi đã có sẵn: <a href="https://solid-react-demo.vercel.app/" target="_blank" rel="noopener">https://solid-react-demo.vercel.app/</a></p>
+<p>React chạy ở chế độ concurrent, trong khi solid (rõ ràng) thì không</p>
+<p>Chậm hơn 6 lần, 10k phần tử, INP 29ms với react so với 145ms với solidjs.</p>
+<p>Tuy nhiên hãy coi đó chỉ để tham khảo, luôn tự kiểm tra <a href="https://x.com/MrFlashAccount/status/2001380927923278144/photo/1" target="_blank" rel="noopener">https://x.com/MrFlashAccount/status/2001380927923278144/photo/1</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8ZVUAAX0AA5tOD.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8ZVT_7W8AIWuXy.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/24</h2>
+<p>Let&#39;s deep dive on why the React gets better INP here:</p>
+<h2>Bài 2/24</h2>
+<p>In this demo, there&#39;s a button that shows a count, and then a table that shows the results (we&#39;ll run this with the settings set to 10,000 rows):</p>
+<p><a href="https://solid-react-demo.vercel.app/" target="_blank" rel="noopener">https://solid-react-demo.vercel.app/</a> <a href="https://x.com/rickyfm/status/2002128141163413818/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002128141163413818/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j8yzVWYAAZize.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/24</h2>
+<p>For some context, Interaction to Next Paint (INP) measures the time it takes from the start of a click to show anything to the user:</p>
+<p><a href="https://web.dev/articles/inp" target="_blank" rel="noopener">https://web.dev/articles/inp</a> <a href="https://x.com/rickyfm/status/2002128368108777917/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002128368108777917/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j9HXbWIAEL4D6.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/24</h2>
+<p>If you have a bad INP score, you can improve it by limiting the updates in a event to only the feedback needed to show the user their action was applied:</p>
+<p><a href="https://web.dev/articles/optimize-inp#yield_to_allow_rendering_work_to_occur_sooner" target="_blank" rel="noopener">https://web.dev/articles/optimize-inp#yield_to_allow_rendering_work_to_occur_sooner</a> <a href="https://x.com/rickyfm/status/2002128485058552260/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002128485058552260/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j9OO4WYAA1Y1J.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/24</h2>
+<p>For the demo, this means INP only includes the button count updating. INP does not include all of the results of the click updating, like this tweet is measuring:</p>
+<p><a href="https://x.com/ryanflorence/status/2001385390058750329?s=20" target="_blank" rel="noopener">https://x.com/ryanflorence/status/2001385390058750329?s=20</a></p>
+<h2>Bài 6/24</h2>
+<p>To get a reliable measurement, let&#39;s use incognito mode to remove any extensions that might be listening to events like 1Password. </p>
+<p>Then we&#39;ll trace an interaction with Lighthouse tab of DevTools: <a href="https://x.com/rickyfm/status/2002129099855470947/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129099855470947/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j9q44W8AAL6mP.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/24</h2>
+<p>For React, INP is 80ms, broken down to:</p>
+<ul>
+<li>20ms input delay</li>
+<li>1ms event processing</li>
+<li>60ms presentation delay <a href="https://x.com/rickyfm/status/2002129341753561187/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129341753561187/photo/1</a></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j963VXMAIFY7s.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/24</h2>
+<p>We can click &quot;view trace&quot; and then &quot;INP breakdown&quot; on the left sidebar to see an overlay on the trace of how INP was computed: <a href="https://x.com/rickyfm/status/2002129455876354057/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129455876354057/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-GxSWMAAhFVK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 9/24</h2>
+<p>This shows the delay before React got the event, and a delay presenting the result, but the event and update were handled fast.</p>
+<p>Looking at a trace in dev mode, we can see that React rendered a quick Blocking update for the count, and then scheduled a Transition for the rest: <a href="https://x.com/rickyfm/status/2002129617684214207/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129617684214207/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-QEeWEAADuNf.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/24</h2>
+<p>And if you look at only the time from when React got the event to the first paint, we can see that time is only ~24ms <a href="https://x.com/rickyfm/status/2002129768335225000/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129768335225000/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-XxgWsAAJqYW.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/24</h2>
+<p>So what&#39;s with the delays before and after the event?</p>
+<p>We can investigate it by hovering over &quot;Input Delay&quot; to see the slow parts: <a href="https://x.com/rickyfm/status/2002129880595726455/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129880595726455/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-gdrXIAA054B.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 12/24</h2>
+<p>Same with hovering over &quot;Presentation Delay&quot;: <a href="https://x.com/rickyfm/status/2002129967728181389/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002129967728181389/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-lV6WcAE9RfN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 13/24</h2>
+<p>The input is is delayed because of the expensive animation frames to render the Clock on the page, called out as a problem here: </p>
+<p><a href="https://web.dev/articles/optimize-input-delay#be_mindful_of_interaction_overlap" target="_blank" rel="noopener">https://web.dev/articles/optimize-input-delay#be_mindful_of_interaction_overlap</a> <a href="https://x.com/rickyfm/status/2002130121298489566/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002130121298489566/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-uGXW4AAjRgW.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 14/24</h2>
+<p>The presentation delay is because of the massive size of the DOM, called out as a problem here:</p>
+<p><a href="https://web.dev/articles/optimize-inp#minimize_presentation_delay" target="_blank" rel="noopener">https://web.dev/articles/optimize-inp#minimize_presentation_delay</a> <a href="https://x.com/rickyfm/status/2002130236427939979/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002130236427939979/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j-0GHWMAAC7RA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 15/24</h2>
+<p>So the React app is optimized to prioritize INP by rendering the count of the button first, in under 1ms. The rest of the INP delay is caused by things outside React&#39;s control.</p>
+<h2>Bài 16/24</h2>
+<p>After the interaction, React immediately starts rendering the results. This is yieldy, so the animation frames from the clock delay the results more than non-React versions, but this yielding is what allows the Clock to stay fluid and additional clicks to be handed: <a href="https://x.com/rickyfm/status/2002130818232430861/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002130818232430861/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j_U8xWIAAYjdC.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 17/24</h2>
+<p>Now let&#39;s look at Solid&#39;s version (no shade intended, you can do this in React too, I&#39;m just explaining the differences in the demo).</p>
+<p>Solid INP is 210ms, broken down to:</p>
+<ul>
+<li>10ms input delay</li>
+<li>30ms event processing</li>
+<li>180ms presentation delay <a href="https://x.com/rickyfm/status/2002131166938472546/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131166938472546/photo/1</a></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j_fX8XIAAsyAo.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 18/24</h2>
+<p>Looking at the trace the same as before, we can see where the time is spent. </p>
+<p>There&#39;s an input delay for the same reason as React, but the update takes longer (30ms) and the processing delay from layout/paint takes longer (180ms): <a href="https://x.com/rickyfm/status/2002131345791988109/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131345791988109/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8j_wOEXIAA9EcD.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 19/24</h2>
+<p>This is because in the Solid app code, there&#39;s no separation between updating the button count, and updating the results table. </p>
+<p>So solid has to update everything to show anything to the user. That means paying the cost in processing the event, and in the presentation delay.</p>
+<h2>Bài 20/24</h2>
+<p>The trade off is that the Solid app updates the table much faster than the React app (as @ryanflorence mentioned in the thread above) but drops frames to do it.</p>
+<p>In Solid, it takes 212ms to update the table: <a href="https://x.com/rickyfm/status/2002131649853817180/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131649853817180/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8kAF7FXYAARNyE.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 21/24</h2>
+<p>@ryanflorence In React, it takes 850ms, but there are less dropped frames, keeping the Clock and interactions smooth. </p>
+<p>This is the tax of keeping the clock animating and clicks interactive while the table is updating: <a href="https://x.com/rickyfm/status/2002131812852904161/photo/1" target="_blank" rel="noopener">https://x.com/rickyfm/status/2002131812852904161/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8kAMKqWkAIhgmr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 22/24</h2>
+<p>@ryanflorence That might sound bad, but this is a completely contrived example. In practice, both React and Solid are bound by the massive size of the DOM and in both cases the fix is to reduce the DOM size with techniques like virtualization. When you do that, both are fast.</p>
+<h2>Bài 23/24</h2>
+<p>@ryanflorence tl;dr: in the contrived demo, the React app has better INP than the Solid app and keeps the animation frames and interaction continuous, but the Solid app shows the results faster overall because it blocks the thread to processes everything at once. It&#39;s a tradeoff.</p>
+<h2>Bài 24/24</h2>
+<p>@ryanflorence In case it wasn’t clear, isn’t a Solid vs React comparison. You can build both versions in either library. For example, you can defer the results in Solid like this:</p>
+<hr>
+<h2>Bài được quote — Sergei Garin 🇷🇺 (@MrFlashAccount)</h2>
+<p><a href="https://x.com/MrFlashAccount/status/2001380927923278144" target="_blank" rel="noopener">https://x.com/MrFlashAccount/status/2001380927923278144</a></p>
+<blockquote>
+<p>@ryanflorence @RyanCarniato @en_JS Fortunately I have it already: <a href="https://solid-react-demo.vercel.app/" target="_blank" rel="noopener">https://solid-react-demo.vercel.app/</a></p>
+<p>React runs in concurrent mode, while solid (obviously) is not</p>
+<p>6x slowdown, 10k elements, 29ms inp react vs 145ms solidjs. </p>
+<p>Take it with a grain of salt though, always test yourself <a href="https://x.com/MrFlashAccount/status/2001380927923278144/photo/1" target="_blank" rel="noopener">https://x.com/MrFlashAccount/status/2001380927923278144/photo/1</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8ZVUAAX0AA5tOD.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G8ZVT_7W8AIWuXy.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+</div><script>
+const T={vi:"Cùng phân tích sâu vì sao React có INP tốt hơn ở đây",en:"Let's deep dive on why the React gets better INP here:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

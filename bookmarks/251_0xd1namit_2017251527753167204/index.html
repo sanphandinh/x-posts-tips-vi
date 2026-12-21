@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mọi cách kiếm tiền trên Polymarket — X Posts Tips</title>
+<meta name="description" content="Bài viết phân tích 16 cách kiếm tiền trên Polymarket, từ arbitrage, tìm điểm kém hiệu quả, giao dịch theo tin tức và bonding đến các hoạt động trên Uma, copytrading, giao dịch tự động và thao túng thị">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/251_0xd1namit_2017251527753167204/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Mọi cách kiếm tiền trên Polymarket</h1>
+<p class="meta">d1namit (@0xd1namit) · 2026-01-30 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/0xd1namit/status/2017251527753167204" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_0xN-ibEAA7rwd.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Trong bài viết này, tôi sẽ phân tích mọi cách có thể để kiếm tiền trên @Polymarket</p>
+<p>Đây là hướng dẫn hoàn hảo cho người mới, nơi bạn có thể có cái nhìn rộng hơn về Polymarket và hiểu rằng nó không phải lúc nào cũng là cờ bạc. Thực sự có những người ở đây kiếm lợi nhuận một cách hệ thống và tôi sẽ chỉ cho bạn cách</p>
+<p>Các trader giàu kinh nghiệm cũng sẽ thấy điều này thú vị vì tôi có ít nhất 1 điểm mà bạn hoặc không biết, hoặc biết rất ít</p>
+<p>Trước khi bắt đầu, đừng quên theo dõi tôi và Kênh Telegram của tôi, nó sẽ ở trong phần bình luận. Tôi thường chia sẻ các ý tưởng giao dịch nhanh ở đó mà tôi không có thời gian đăng ở đây trên X</p>
+<hr>
+<p>Thời gian đọc ~10-15 phút</p>
+<p>Mục lục:</p>
+<ol>
+<li><p>Arbitrage (kinh doanh chênh lệch giá)</p>
+</li>
+<li><p>Tìm lợi thế và phát hiện các điểm kém hiệu quả</p>
+</li>
+<li><p>Giao dịch theo tin tức/Đi trước tin (Frontrunning)</p>
+</li>
+<li><p>Bonding</p>
+</li>
+<li><p>Các hoạt động trên Uma</p>
+</li>
+<li><p>Cờ bạc</p>
+</li>
+<li><p>Tìm người trong cuộc (insider)</p>
+</li>
+<li><p>MM + LP</p>
+</li>
+<li><p>Copytrading (sao chép giao dịch)</p>
+</li>
+<li><p>Các chiến lược delta neutral</p>
+</li>
+<li><p>Giao dịch tự động</p>
+</li>
+<li><p>Trở thành người trong cuộc</p>
+</li>
+<li><p>Thao túng thị trường</p>
+</li>
+<li><p>Chương trình affiliate (tiếp thị liên kết)</p>
+</li>
+<li><p>Farm 4% APY</p>
+</li>
+<li><p>Xây dựng (Building)</p>
+</li>
+</ol>
+<h2>1. Arbitrage</h2>
+<hr>
+<p>Đây là phương pháp lập tức hiện lên trong đầu mọi người, vì nó rõ ràng nhất. Đặc biệt là khi ngày càng có nhiều thị trường dự đoán xuất hiện</p>
+<p>Phần thú vị nhất ở đây là các đội khác không muốn tự tạo ra thứ gì mới và họ chỉ sao chép mọi thứ từ Polymarket. Đó là lý do chúng ta có rất nhiều bản sao với cùng các thị trường và cùng các quy tắc</p>
+<p>Tôi đã xác định 3 loại arbitrage</p>
+<h3>1.1 Arbitrage với các PM khác</h3>
+<p>Đơn giản thôi. Bạn cần mua các kết quả đối lập của cùng một sự kiện trên các thị trường dự đoán khác nhau</p>
+<p>Tôi đã nói về phương pháp này trong một bài đăng và thậm chí đã cho thấy một ví dụ thực tế khi bạn có thể đã kiếm được tiền. Trong trường hợp đó, lợi nhuận tiềm năng là ~200 đô</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2003865043369066990" target="_blank" rel="noopener">https://x.com/i/status/2003865043369066990</a></p>
+</blockquote>
+<p>Rủi ro:</p>
+<ol>
+<li><p>Thoạt nhìn các thị trường giống nhau, nhưng quy tắc giải quyết (resolution) có thể khác nhau. Đó chính là lý do giá có thể khác nhau</p>
+</li>
+<li><p>Mua một kết quả nhưng không kịp mua kết quả thứ hai do giá thay đổi nhanh</p>
+</li>
+</ol>
+<p>Nhưng việc tìm những cơ hội như vậy bằng tay là khó, nên tôi dùng Alertpilot. Gói đăng ký dễ dàng tự hoàn vốn trong 1 ngày giao dịch</p>
+<p><a href="https://alertpilot.io/arb?ref=d1namit" target="_blank" rel="noopener">https://alertpilot.io/arb?ref=d1namit</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_5pyFvWcAAQaqg.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>1.2 Arbitrage trong Polymarket</h3>
+<p>Đôi khi bạn thậm chí không cần sang một nền tảng khác để arb vì Polymarket có vô số thị trường khác nhau và chúng thường chồng chéo nhau</p>
+<p>Bạn thực sự có thể tìm thấy các thị trường nghe có vẻ khác nhau nhưng có cùng cách giải quyết trong quy tắc</p>
+<p>Đôi khi nó có thể khó hơn một chút, như một sự kiện chắc chắn sẽ dẫn đến một sự kiện khác xảy ra. Về lý thuyết 2 thị trường giải quyết theo cùng một cách, nhưng mọi người không thấy điều này trước</p>
+<p>Ví dụ:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2000248634852413669" target="_blank" rel="noopener">https://x.com/i/status/2000248634852413669</a></p>
+</blockquote>
+<p>Ở đây tôi đã mua các kết quả đối lập với tổng chi phí 98c. Khi thị trường giải quyết, một bên sẽ có giá trị 100c và bên kia là 0. Vậy đó là 2% lợi nhuận</p>
+<p>Nhân tiện, một giờ trước bài đăng, tôi đã chia sẻ điều này trên Telegram và những ai chú ý có thể kiếm tiền cùng tôi</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_DkFG_XQAEHlKg.png?format=jpg&amp;name=large" alt=""></p>
+<h3>1.3 Arbitrage với các nhà cái thể thao (sportbook)</h3>
+<p>Để hiểu những điều cơ bản, bạn cần biết RTP là gì</p>
+<p>RTP là viết tắt của Return to Player (Hoàn trả cho người chơi), thể hiện tỷ lệ phần trăm của toàn bộ số tiền đã đặt cược mà nhà cái sẽ trả lại cho người chơi theo thời gian. Ví dụ, một nhà cái thể thao với RTP 96% về lý thuyết sẽ hoàn trả 96 đô cho mỗi 100 đô đã đặt cược</p>
+<p>Ảnh chụp màn hình với các chỉ số RTP của các nhà cái khác nhau</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_5rhYZXEAAevhT.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Như bạn thấy, nó thường là 90-93% ở những nhà cái phổ biến nhất</p>
+<p>Polymarket thắng vì RTP là 100%, ở đây không có phí</p>
+<p>Vì vậy chúng ta có thể dùng điều này và kiếm lợi nhuận mà không rủi ro. Ví dụ:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1986776754178900471" target="_blank" rel="noopener">https://x.com/i/status/1986776754178900471</a></p>
+</blockquote>
+<p>Thuật toán là:</p>
+<ol>
+<li><p>Lấy bất kỳ trận đấu nào để phân tích</p>
+</li>
+<li><p>Xem tỷ lệ cược tốt nhất ở các nhà cái, tôi dùng Oddsportal</p>
+</li>
+<li><p>Lấy kết quả đối lập trên Polymarket</p>
+</li>
+<li><p>Tính trên một máy tính arb</p>
+</li>
+<li><p>Nếu sau khi tính toán bạn có lợi nhuận, bạn có thể làm việc</p>
+</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_Dp1FyXoAAkHr9.png?format=jpg&amp;name=large" alt=""></p>
+<p>Thường chúng ta có thể nhận được 0,3 - 3% lợi nhuận, nhưng tùy thuộc vào thị trường bạn chọn</p>
+<p>Rủi ro: nhà cái thể thao có thể dễ dàng cấm bạn, vì vậy điều quan trọng là dùng những nhà cái đáng tin cậy</p>
+<h2>2.Tìm lợi thế và phát hiện các điểm kém hiệu quả</h2>
+<hr>
+<p>Đây là một chủ đề rất rộng và phức tạp trong giao dịch Polymarket. Nó là nền tảng của các chiến lược được các trader thành công nhất sử dụng</p>
+<p>Nếu chúng ta đơn giản hóa mọi thứ, cách tiếp cận này liên quan đến việc nghiên cứu mọi thông tin liên quan đến thị trường để tìm các điểm kém hiệu quả</p>
+<p>Điểm kém hiệu quả trong trường hợp này là khi thị trường ước tính sai xác suất một sự kiện nào đó xảy ra</p>
+<p>Nếu sau nghiên cứu của bạn, bạn nghĩ xác suất của một sự kiện nào đó cao hơn mức thị trường ước tính, bạn mua cổ phần ở mức giá có lợi cho bạn</p>
+<p>Điều rất quan trọng cần xem xét là bạn có thể thua ở 1 thị trường, thua ở 5 thị trường. Nhưng với nghiên cứu đúng đắn, theo đường dài bạn sẽ là một trader có lợi nhuận</p>
+<p>Ừ, nó nhàm chán. Nó không phải là viết một bot mua các kết quả đối lập với tổng chi phí &lt;100</p>
+<p>Nhưng đây là thứ mà tất cả các trader có lợi nhuận phổ biến nhất trên polymarket sử dụng</p>
+<p>Ví dụ hoàn hảo và đơn giản trong bài đăng này:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2011102147564159065" target="_blank" rel="noopener">https://x.com/i/status/2011102147564159065</a></p>
+</blockquote>
+<p>Tôi sẽ mô tả tình huống một chút để bạn có thể hiểu</p>
+<p>Cơ hội sự kiện X xảy ra là 21%</p>
+<p>Polymarket ra mắt một thị trường phái sinh Y, nói rằng nếu trong 3 ngày, cơ hội của sự kiện X đạt 20% ít nhất một lần trong ngày, thị trường Y giải quyết là Yes</p>
+<p>Đồng thời cơ hội của thị trường Y chỉ là 29%, mặc dù sự kiện X chỉ cần giữ nguyên giá để thị trường Y trở nên có giá trị 100c (100%)</p>
+<p>Theo đó, cơ hội thực sự nên là ~ trên 50%</p>
+<p>Đó là điều đã xảy ra, trong vài phút cơ hội đã tăng vọt lên 50 và sau đó còn cao hơn nữa</p>
+<p>Một vài trader dùng chiến lược này:</p>
+<p><a href="https://polymarket.com/@ImJustKen?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@ImJustKen?via=d1namit</a></p>
+<p><a href="https://polymarket.com/@Euan?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@Euan?via=d1namit</a></p>
+<p><a href="https://polymarket.com/@HolyMoses7?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@HolyMoses7?via=d1namit</a></p>
+<h2>3. Giao dịch theo tin tức/Đi trước tin</h2>
+<hr>
+<p>Cách kiếm tiền phổ biến trên Polymarket, nhưng khá khó và mang rủi ro lớn nếu bạn không hiểu thị trường bạn đang giao dịch</p>
+<p>Cách tiếp cận rất đơn giản:</p>
+<ol>
+<li><p>Thấy tin tức</p>
+</li>
+<li><p>Tìm thị trường</p>
+</li>
+<li><p>Mua cổ phần trước khi người khác kịp làm vậy</p>
+</li>
+</ol>
+<p>Rủi ro ở đây là bạn có thể hiểu sai tin tức và mua sai kết quả</p>
+<p>Bạn cũng có thể bị rekt [cháy tài khoản] nếu bạn không đọc quy tắc thị trường. Bạn tuyệt đối luôn cần làm điều này</p>
+<p>Ví dụ:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2012173943113744694" target="_blank" rel="noopener">https://x.com/i/status/2012173943113744694</a></p>
+</blockquote>
+<p>Nikita Bier đăng rằng InfoFi đang bị chặn trên X. Trong một câu, nó nói các dự án không còn quyền truy cập API nữa</p>
+<p>Đồng thời chúng ta có thị trường này: <a href="https://polymarket.com/event/will-polymarket-mindshare-hit-70?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/event/will-polymarket-mindshare-hit-70?via=d1namit</a></p>
+<p>Dự án sẽ không thể tính mindshare nếu không có quyền truy cập API, khi đó mọi kết quả sẽ giải quyết là No theo quy tắc. Những ai hiểu ra nhanh hơn mọi người có thể kiếm tiền</p>
+<p>Ừ, cuối cùng mọi thứ hoạt động và thị trường đã không giải quyết thành No. Nhưng theo tin tức, bạn có thể đã lướt sóng nó rất tốt</p>
+<p>Một trong những trader tin tức giỏi nhất - @CarOnPolymarket</p>
+<p>Hồ sơ Polymarket của anh ấy: <a href="https://polymarket.com/@Car?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@Car?via=d1namit</a></p>
+<p>Nhân tiện, trong @Poly_Helper chúng tôi đang thêm một nguồn cấp tin tức ngay trong giao diện Polymarket. Đây là hình dáng của nó:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_50ov-WMAECdGM.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>4. Bonding</h2>
+<hr>
+<p>Cách tiếp cận rất gây tranh cãi trong giới trader Polymarket, nhưng nó vẫn là một trong những cách yêu thích của tôi</p>
+<p>Tôi chân thành tin rằng nó bị đánh giá thấp và nó thực sự là một cơ hội tốt để kiếm tiền mà không mạo hiểm vốn</p>
+<p>Toàn bộ ý tưởng là bạn mua một lượng cổ phần khổng lồ khi bạn hoàn toàn chắc chắn về kết quả. Thường lợi suất ở đây nhỏ, thậm chí có thể &lt;1%, nhưng lợi thế chính của phương pháp này là dùng vốn lớn</p>
+<p>Đã viết một bài đăng về điều này ở đây:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2010715131580199331" target="_blank" rel="noopener">https://x.com/i/status/2010715131580199331</a></p>
+</blockquote>
+<p>Vì vậy bạn có thể mua cổ phần trong một sự kiện đã xảy ra rồi. Các thị trường thể thao, crypto và tương tự hoạt động tốt nhất cho việc này, nơi kết quả được hiểu rõ ràng và không thể có các tình huống tranh chấp</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_SEMgoW8AAWU7o.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Việc vào lệnh thường ở giá 99,9 vì mọi cổ phần đã được mua hết. Các lệnh giới hạn của bạn được khớp bởi những người không muốn chờ giải quyết hơn 2 giờ</p>
+<p>Nếu bạn bond ở 99,9 mỗi ngày trong một năm, bạn sẽ nhận được 36,5% APY</p>
+<p>Nếu bạn làm điều đó 2 lần một ngày, bạn nhận được 73% APY</p>
+<p>Điều chính là phải xem xét rất cẩn thận thứ bạn đang vào, vì một sai lầm sẽ lấy đi toàn bộ tiền gửi của bạn</p>
+<p>Một ông vua của các bond, đã kiếm được 1,3 triệu đô từ nó:</p>
+<p><a href="https://polymarket.com/@bobe2?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@bobe2?via=d1namit</a></p>
+<h2>5. Các hoạt động trên Uma</h2>
+<hr>
+<p>Ừ, đây không phải là kiếm tiền trực tiếp trên Polymarket, nhưng tôi quyết định thêm điểm này vào đây vì về cơ bản nó là cùng một thứ</p>
+<p>@UMAprotocol là oracle giải quyết các thị trường trên Polymarket. Nhìn chung, toàn bộ quá trình đi đến việc để đề xuất một cách giải quyết thị trường, bạn cần bond 750 USDC.e trong Uma</p>
+<p>Sau đó các token bị khóa trong 2 giờ, trong thời gian này ai đó có thể tranh chấp nếu họ nghĩ cách giải quyết là sai. Để [tranh chấp, câu gốc thiếu chữ] bạn cũng cần bond 750 USDC.e</p>
+<p>Ai cuối cùng đúng sẽ nhận lại tiền của mình + một nửa bond của đối thủ</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_mJO-HWIAAiR2z.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Làm thế nào để quyết định ai cuối cùng đúng? Nếu thị trường bị tranh chấp 2 lần, thì việc bỏ phiếu bởi những người nắm giữ token Uma bắt đầu</p>
+<p>Mỗi người nắm giữ token có thể bỏ phiếu, trọng lượng của mỗi phiếu bầu về mặt logic phụ thuộc vào số lượng token đang nắm giữ. Sau đó thị trường giải quyết theo hướng mà đa số đã bỏ phiếu</p>
+<p>Dựa trên tất cả điều này, tôi xác định 2 cách kiếm tiền trên Uma</p>
+<h3>5.1 Đề xuất các thị trường</h3>
+<p>Trên trang của mỗi thị trường có một phần với các quy tắc. Ở phía dưới luôn có nút &quot;Propose resolution&quot; (Đề xuất cách giải quyết)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_nDrupWkAAyvDX.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nhấp vào nó, bạn sẽ đến trang web của Uma, nơi mọi chi tiết về quy tắc, đề xuất và các thứ khác được trình bày</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_nD15cXUAAhPor.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vì vậy chúng ta đi đến việc có một phần thưởng cho đề xuất. Tổng cộng có 2 loại phần thưởng: 2 USDC và 5 USDC</p>
+<p>Tôi đã giải thích quá trình ở trên. Bạn có thể chọn một kết quả và gửi 750 USDC.e làm bond. Sau đó giai đoạn thách thức 2 giờ bắt đầu, khi cách giải quyết của bạn có thể bị tranh chấp</p>
+<p>Nếu cách giải quyết của bạn bị tranh chấp và cuối cùng hóa ra nó thực sự sai, thì người tranh chấp nhận được một phần bond của bạn</p>
+<p>Và nếu không ai tranh chấp, bạn nhận lại bond + phần thưởng</p>
+<p>Quan trọng: có các thị trường với danh sách trắng những người đề xuất</p>
+<p>Để vào danh sách trắng, bạn cần:</p>
+<ul>
+<li><p>Thực hiện 5 đề xuất trong 6 tháng gần nhất</p>
+</li>
+<li><p>Độ chính xác của các đề xuất trên 95%</p>
+</li>
+</ul>
+<h3>5.2 Giao dịch tranh chấp</h3>
+<p>Đây là một trong những phương pháp khó nhất. Nếu một đề xuất xảy ra trên một thị trường và sau đó bị tranh chấp 2 lần liên tiếp, việc bỏ phiếu bởi những người nắm giữ token Uma bắt đầu</p>
+<p>Nhiều token hơn = quyền bỏ phiếu lớn hơn</p>
+<p>Sau khi bỏ phiếu, giai đoạn tiết lộ (reveal) bắt đầu, trong đó phiếu bầu của những người tham gia dần dần được tiết lộ. Vào cuối giai đoạn tiết lộ, thị trường giải quyết tùy thuộc vào các phiếu bầu</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_xCs2UWgAACuo9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tôi sẽ xác định 2 lựa chọn kiếm tiền ở đây:</p>
+<ol>
+<li>Giao dịch theo tranh chấp</li>
+</ol>
+<p>Thị trường có thể phản ứng tiêu cực với một tranh chấp. Điều này khiến mọi trader xem lại các quy tắc và nghi ngờ liệu họ đã làm mọi thứ đúng chưa</p>
+<ol start="2">
+<li>Giao dịch theo bỏ phiếu</li>
+</ol>
+<p>@betmoardotfun hoạt động tốt nhất cho quá trình này</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_xBkS6WgAAxuyy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Có một tab riêng cho các phiếu bầu Uma, cũng trên mỗi thị trường có cùng thông tin nếu việc bỏ phiếu đang diễn ra ngay bây giờ</p>
+<p>Nhân tiện, @Poly_Helper và tôi cũng sẽ sớm thêm hỗ trợ Uma, nhưng bạn thậm chí sẽ không cần rời Polymarket để nhận mọi thông tin</p>
+<p>Mẹo: đừng đọc bình luận trên Polymarket để đưa ra quyết định giao dịch. Thường nhất ở đó là những người đã mua cổ phần sau lời giải thích từ Polymarket và đang hy vọng một phép màu. Phép màu không bao giờ xảy ra</p>
+<h2>6. Cờ bạc</h2>
+<hr>
+<p>Nghe buồn cười, vì tôi luôn cố chứng minh rằng Polymarket không phải cờ bạc. Nhưng nó thực sự có thể dễ dàng là cờ bạc nếu người dùng muốn vậy</p>
+<p>Ngay cả trong kịch bản này, Polymarket vẫn tốt hơn mọi sòng bạc và nhà cái thể thao vì nó không có phí (trừ các thị trường 15 phút)</p>
+<p>RTP = 100%</p>
+<p>Trong khi các nhà cái thể thao có 90-97%</p>
+<p>Và hóa ra có người kiếm tiền ngay cả từ cờ bạc. Nhưng tôi không khuyên bạn làm điều này. Bạn chắc chắn sẽ thua về lâu dài</p>
+<h2>7. Tìm người trong cuộc</h2>
+<hr>
+<p>Về mặt logic, trên một nền tảng như Polymarket sẽ có những người trong cuộc. Hơn nữa tôi sẽ nói có rất nhiều người như vậy ở đây</p>
+<p>Ví dụ, đó có thể là ai đó từ Nhà Trắng, biết rằng Hoa Kỳ trong vài giờ nữa sẽ bắt đầu một chiến dịch để bắt cóc Maduro khỏi đất nước</p>
+<p>Nhân tiện, đây không phải hư cấu, đây là một bài đăng về nó:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2007474023542751571" target="_blank" rel="noopener">https://x.com/i/status/2007474023542751571</a></p>
+</blockquote>
+<p>Làm thế nào để tìm người trong cuộc? Có 2 lựa chọn:</p>
+<ol>
+<li>Tìm kiếm thủ công</li>
+</ol>
+<p>Bạn có thể phân tích những người nắm giữ hàng đầu, tạo các trình phân tích cho hoạt động đáng ngờ, thực hiện nghiên cứu onchain</p>
+<p>Điều này phù hợp hơn với các trader chuyên nghiệp, khi bạn đã học mọi thứ và biết bạn đang tìm gì</p>
+<ol start="2">
+<li>Dùng @Polysights</li>
+</ol>
+<p>Những người này đã học cách nhận dạng các mẫu của người trong cuộc và chia sẻ điều này miễn phí. Tôi đã dùng dự án của họ ngay từ đầu khi giao dịch trên Polymarket và đã kiếm tiền nhiều lần với sự giúp đỡ của họ</p>
+<p>Đây là những trường hợp tốt nhất của họ:</p>
+<p>Chính phủ đóng cửa:</p>
+<p><a href="https://x.com/Polysights/status/1976843903488999840" target="_blank" rel="noopener">https://x.com/Polysights/status/1976843903488999840</a></p>
+<p>Ra mắt GPT-5:</p>
+<p><a href="https://x.com/Polysights/status/1976843903488999840" target="_blank" rel="noopener">https://x.com/Polysights/status/1976843903488999840</a></p>
+<p>Eric Adams rút lui:</p>
+<p><a href="https://x.com/Polysights/status/1972347824655483044" target="_blank" rel="noopener">https://x.com/Polysights/status/1972347824655483044</a></p>
+<p>Để bắt đầu tìm người trong cuộc, hãy vào trang web của họ và nhấp nút &quot;Insider Finder&quot;</p>
+<p>Sau đó tôi khuyên bạn nên chơi một chút với các bộ lọc để loại bỏ các giao dịch rác và bạn đã sẵn sàng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_xaQp4XgAAlkbC.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nhưng hãy cẩn thận, luôn rất quan trọng phải hiểu ngữ cảnh thị trường. Nếu một ví đang đặt cược ví dụ vào giá của một token nào đó 24 giờ sau khi niêm yết, thì đó chắc chắn không phải người trong cuộc, chỉ là trùng hợp</p>
+<h2>8. MM + LP</h2>
+<p>Nó có nghĩa là tạo lập thị trường (market-making) và cung cấp thanh khoản (liquidity providing). Chúng luôn gắn liền với nhau, bạn thậm chí có thể nói rằng theo một cách nào đó chúng là cùng một thứ. Nhưng tôi sẽ chia chúng tùy thuộc vào góc nhìn</p>
+<p>Tạo lập thị trường là một khái niệm từ giao dịch thông thường, nó có nghĩa là giao dịch tần suất cao và kiếm tiền giữa giá mua và giá bán. Nếu bạn nhìn vào sổ lệnh của sàn giao dịch, nó có nghĩa là mua từ phía dưới và bán từ phía trên</p>
+<p>Cung cấp thanh khoản là một khái niệm từ DeFi, nhưng trong Polymarket nó có nghĩa là đặt các lệnh giới hạn trong sổ lệnh để làm thị trường thanh khoản hơn, tức là giúp người dùng mua và bán cổ phần</p>
+<p>Kiếm tiền từ cái gì:</p>
+<ol>
+<li>Chênh lệch giữa giá mua và giá bán</li>
+</ol>
+<p>Ở đâu đó nó có thể là lợi nhuận rất nhỏ ngay cả khi dùng vốn lớn, vì thị trường rất thanh khoản</p>
+<p>Và ở đâu đó nó có thể là x2 trên quy mô nhỏ, nếu thị trường vừa được tạo và giao dịch của bạn sẽ là một trong những giao dịch đầu tiên</p>
+<ol start="2">
+<li>Phần thưởng cho việc cung cấp LP</li>
+</ol>
+<p>Khi bạn đặt các lệnh giới hạn theo quy tắc, bạn nhận được một phần từ quỹ</p>
+<p>Tôi khuyên bạn nên đọc thêm trong tài liệu của Polymarket và tốt nhất là dùng AI để làm rõ các công thức cho bạn</p>
+<p>Polymarket phân phối ~15 nghìn đô phần thưởng mỗi ngày và những người đã học cách làm mọi thứ đúng đang kiếm 10-30 nghìn đô mỗi tháng chỉ từ phần thưởng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_1w6u_XcAET10y.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Farmer hàng đầu kiếm ~1 nghìn đô mỗi ngày. Tổng cộng anh ấy đã kiếm 562 nghìn đô trên hai tài khoản</p>
+<p>Hồ sơ của anh ấy: <a href="https://polymarket.com/@ArmageddonRewardsBilly?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@ArmageddonRewardsBilly?via=d1namit</a></p>
+<p>Thông tin thêm có thể được tìm thấy trên @betmoardotfun trong tab &quot;Rewards&quot;</p>
+<h2>9. Copytrading</h2>
+<hr>
+<p>Đây là một chủ đề tôi đã viết vào mùa xuân khi tôi mới bắt đầu đi sâu vào hệ sinh thái Polymarket. Bây giờ mọi thứ đã trở nên phức tạp hơn nhiều, nhưng cùng với điều này, nhiều dự án giúp đỡ việc này đã xuất hiện</p>
+<p>Toàn bộ ý tưởng của copytrading là tìm các trader có lợi nhuận và sao chép hành động của họ để trích xuất lợi nhuận cùng họ</p>
+<p>Nhưng có một vấn đề lớn</p>
+<p>Bạn không thể thấy các lệnh giới hạn của người dùng khác trên Polymarket</p>
+<p>Nếu ví bạn đang copytrade giao dịch qua lệnh giới hạn, bạn chỉ có thể mua ngay lập tức theo giá thị trường</p>
+<p>Đặc biệt đáng sợ trong các thị trường kém thanh khoản, bạn có thể ngay lập tức mất 5-70% vốn của mình</p>
+<p>Công cụ tự động hóa copytrading tốt nhất: t.me/PolyGunSniperBot?start=ref_lildinamit</p>
+<p>Nhưng cá nhân tôi làm hơi khác. Tôi chọn mọi trader thú vị đối với tôi và chỉ theo dõi các giao dịch của họ</p>
+<p>Đôi khi tôi có thể vào cùng với một trader, đôi khi tôi chỉ xem các cá voi đang đặt cược vào gì. Phương pháp này dường như hữu ích hơn nhiều đối với tôi</p>
+<p>Để theo dõi, tôi dùng @StandDOTtrade</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_17RMuXwAEhgTj.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>10. Các chiến lược delta neutral</h2>
+<p>Rất có thể đây là cách ít được chú ý nhất trong bài viết này. Tôi biết đúng vài người làm điều này</p>
+<p>Nếu bạn không hiểu điều này nói về gì, đây là một ví dụ:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1974472979644924280" target="_blank" rel="noopener">https://x.com/i/status/1974472979644924280</a></p>
+</blockquote>
+<p>Đây là các chiến lược mà bạn trích xuất lợi nhuận bất kể giá tài sản đi đâu</p>
+<p>Có các chiến lược cho biến động cao, có các chiến lược cho biến động thấp. Bài đăng ở trên dùng một chiến lược biến động thấp</p>
+<p>Các chiến lược này khó hiểu hơn các cách khác trong bài viết, nhưng nó thực sự đáng giá vì ít người biết về điều này</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_199aqX0AI2CU0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Bậc thầy thực sự của các chiến lược này là @shtanga0x, tôi đã học mọi thứ này từ anh ấy</p>
+<p>Anh ấy hiếm khi đăng gì trên X, nhưng tôi nghĩ bạn vẫn có thể tìm thấy alpha nếu bạn lướt qua các bài đăng</p>
+<p>Nếu bạn quan tâm đến việc tìm hiểu thêm về các chiến lược này, hãy cho tôi biết trong kênh TG của tôi</p>
+<h2>11. Giao dịch tự động</h2>
+<hr>
+<p>Chủ đề phổ biến nhất gần đây. Tạo một bot giao dịch tự động giao dịch các thị trường crypto ngắn hạn</p>
+<p>Cá nhân tôi nghĩ sự cường điệu không chính đáng. Bạn có thể cường điệu bất kỳ hướng nào theo cùng một cách</p>
+<p>Toàn bộ ý tưởng là bot tìm các điểm kém hiệu quả trong giá cổ phần và mua chúng với giá trị kỳ vọng dương (+EV)</p>
+<p>Nó thậm chí có thể thua, nhưng do giá trị kỳ vọng, theo đường dài nó sẽ có lợi nhuận</p>
+<p>Ví dụ, hãy lấy thị trường &quot;Bitcoin Up or Down on January 29?&quot; (Bitcoin tăng hay giảm vào ngày 29 tháng 1?)</p>
+<p>Giá của cổ phần Down là 80c</p>
+<p>Bot xác định giá công bằng ở 84c</p>
+<p>Nó mua cổ phần ở 80c và tự động tạo +EV dương cho chính nó (nếu chiến lược đúng)</p>
+<p>Tài khoản phổ biến nhất giao dịch theo cách này:</p>
+<p><a href="https://polymarket.com/@gabagool22?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@gabagool22?via=d1namit</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2BT6mWYAUXNlL.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Ngoài ra còn có nhiều hướng mà bot không tồn tại, nhưng có khả năng chúng sẽ xuất hiện ở đó rất sớm. Ai chiếm ngách trước rất có thể sẽ có lợi thế</p>
+<p>Ví dụ làm cùng một thứ nhưng trên các thị trường cổ phiếu. Có phần thưởng LP khổng lồ ở đó và thị trường rất kém hiệu quả. Ai có thể xác định tốt nhất giá trị công bằng của cổ phần sẽ có khả năng kiếm được nhiều</p>
+<h2>12. Trở thành người trong cuộc</h2>
+<hr>
+<p>Không, đây không phải trò đùa. Bạn có thể không tìm người trong cuộc như trong điểm 7, mà chỉ tự mình trở thành người trong cuộc</p>
+<p>Nhược điểm là chỉ 1% mọi người có thể làm điều này</p>
+<p>Nhưng Polymarket càng lớn, càng nhiều thị trường và thanh khoản xuất hiện. Và số lượng người trong cuộc tiềm năng tăng lên mỗi ngày</p>
+<p>Tôi sẽ đưa ra một vài ví dụ:</p>
+<ul>
+<li><p>Bạn là biên tập viên của MrBeast, và trên Polymarket có các cược về điều anh ấy sẽ nói trong video</p>
+</li>
+<li><p>Bạn làm việc trong chính phủ xung quanh đó hiện có một tin tức rất ồn ào. Bạn có thể nhận thông tin quý giá sớm hơn nhiều</p>
+</li>
+<li><p>Bạn là khán giả tại một trận đấu NBA, và trên Polymarket có một cược về việc liệu ai đó sẽ ném một chiếc dildo lên sân hay không. Bạn biết phải làm gì</p>
+</li>
+</ul>
+<h2>13. Thao túng thị trường</h2>
+<p>Polymarket là một hướng rất mới, trẻ. Không có nhiều thanh khoản, ít nhà tạo lập thị trường, các trader chưa thấy nhiều</p>
+<p>Các thị trường phổ biến nhất cho việc thao túng là các thị trường về tổng cam kết bán của dự án</p>
+<p>Khi có các lựa chọn hoàn tiền trong đợt bán, các cá voi có thể chỉ ném vào hàng triệu để thắng trên Polymarket, và sau đó chỉ lấy lại tiền của họ</p>
+<p>Ví dụ về việc thao túng như vậy:</p>
+<p><a href="https://x.com/0xd1namit/status/2017251527753167204" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2016917471580569600/img/2a1enixPUA6r-7y4.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>Ngoài ra gần đây các trader bắt đầu thao túng các thị trường crypto ngắn hạn</p>
+<p>Đơn giản thôi: bơm giá vài giây trước hạn chót của thị trường</p>
+<p>Ví dụ:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2012882758587101591" target="_blank" rel="noopener">https://x.com/i/status/2012882758587101591</a></p>
+</blockquote>
+<p>Đã mua 77 nghìn cổ phần với giá 37 nghìn đô</p>
+<p>Đã mua XRP trên binance với giá 1 triệu đô và ngay lập tức bán. Chi phí 6,2 nghìn đô</p>
+<p>Tổng lợi nhuận: ~33,8 nghìn đô</p>
+<p>Tài khoản Polymarket của anh ấy:</p>
+<p><a href="https://polymarket.com/profile/0x506bce138df20695c03cd5a59a937499fb00b0fe?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/profile/0x506bce138df20695c03cd5a59a937499fb00b0fe?via=d1namit</a></p>
+<h2>14. Chương trình affiliate</h2>
+<p>Polymarket có một chương trình mà họ trả 5-20 đô cho mỗi người dùng mới thực hiện khoản gửi 20 đô+</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2O0rHXwAA0ZOG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Bạn có thể đăng ký tại đây:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1992639143164424479" target="_blank" rel="noopener">https://x.com/i/status/1992639143164424479</a></p>
+</blockquote>
+<p>Ngay lập tức dường như khoản chi trả rất nhỏ, nhưng tôi biết một vài người kiếm 5 con số/tháng từ việc này</p>
+<h2>15. Farm 4% APY</h2>
+<hr>
+<p>Ở đây mọi thứ đơn giản, Polymarket trả 4% APY cho việc nắm giữ cổ phần trong các thị trường đủ điều kiện</p>
+<p>Phổ biến nhất là &quot;Presidential Election Winner 2028&quot; (Người thắng cử Tổng thống 2028)</p>
+<p>Để farm lợi suất này, bạn chỉ cần thực hiện một split</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2PjmeX0AAN5f5.png?format=jpg&amp;name=large" alt=""></p>
+<p>Hiện tại polymarket chi trả ~2500 đô phần thưởng như vậy mỗi ngày, nhưng có những đợt tăng vọt khi ai đó nắm giữ quy mô rất lớn</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2QDcPXIAEBNdQ.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>16. Xây dựng</h2>
+<p>Polymarket đang tích cực phát triển hệ sinh thái của mình, các dự án mới xuất hiện mỗi ngày</p>
+<p>Hiện tại đội ngũ đã phân bổ 2,5 triệu đô cho các khoản tài trợ</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_6FRcuW4AA6qMA.png?format=jpg&amp;name=large" alt=""></p>
+<p>Có 2 loại tài trợ:</p>
+<ol>
+<li>Cho các dự án có giao dịch qua API</li>
+</ol>
+<p>Đối với các dự án như vậy, có một bảng xếp hạng cho khối lượng giao dịch. Quỹ giải thưởng được phân phối mỗi tuần tùy thuộc vào vị trí trong bảng xếp hạng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_6F1sBXsAA_WLN.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol start="2">
+<li>Cho các dự án không có giao dịch</li>
+</ol>
+<p>Các dự án như vậy có thể điền một biểu mẫu tài trợ, các điều kiện rất riêng biệt</p>
+<p>Kiểm tra thêm tại đây:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1984636606330880192" target="_blank" rel="noopener">https://x.com/i/status/1984636606330880192</a></p>
+</blockquote>
+<p>Nhân tiện, tôi cũng đang ra mắt dự án của mình @Poly_Helper. Nó là một tiện ích mở rộng cho Polymarket thêm nguồn cấp tin tức, biểu đồ, bộ lọc, chỉ báo và nhiều hơn nữa trực tiếp vào giao diện Polymarket</p>
+<p>Hôm nay chúng tôi đã bắt đầu cấp cho người dùng từ danh sách chờ quyền truy cập công cụ. Nếu bạn cũng muốn thử, hãy điền biểu mẫu trên trang web</p>
+<hr>
+<p>Cảm ơn bạn đã đọc bài viết này, hy vọng bạn đã học được điều gì mới ở đây và sẽ dùng kiến thức này trong thực tế</p>
+<p>Điều chính là không dừng lại ở một thứ và kết hợp các phương pháp khác nhau. Khi đó bạn sẽ có thể kiếm tiền hiệu quả nhất</p>
+<p>Và đừng quên quản lý rủi ro, nó là nền tảng</p>
+<p>Tôi sẽ vui nếu bạn đăng ký kênh TG của tôi, nó sẽ ở trong phần bình luận</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_0xN-ibEAA7rwd.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>In this article I&#39;m gonna break down every possible way to make money on @Polymarket</p>
+<p>This is the perfect guide for newbies where you can get a broader look at Polymarket and understand that it&#39;s not always gambling. There are literally people here making systematic profits and I&#39;ll show you how</p>
+<p>Experienced traders will also find this interesting because I have at least 1 point that you either don&#39;t know about or know very little </p>
+<p>Before we start, don&#39;t forget to follow me and my Telegram Channel, it&#39;ll be in the comments. I often share quick trading ideas there that I don&#39;t have time to post here in X</p>
+<hr>
+<p>Reading time ~10-15 minutes</p>
+<p>Contents:</p>
+<ol>
+<li><p>Arbitrage</p>
+</li>
+<li><p>Find an edge and spot inneficienties</p>
+</li>
+<li><p>News trading/Frontrunning</p>
+</li>
+<li><p>Bonding</p>
+</li>
+<li><p>Uma activities</p>
+</li>
+<li><p>Gambling</p>
+</li>
+<li><p>Find insiders</p>
+</li>
+<li><p>MM + LP</p>
+</li>
+<li><p>Copytrading</p>
+</li>
+<li><p>Delta neutral startegies</p>
+</li>
+<li><p>Automated trading</p>
+</li>
+<li><p>Be an insider</p>
+</li>
+<li><p>Manipulate markets</p>
+</li>
+<li><p>Affiliate program</p>
+</li>
+<li><p>4% APY farm</p>
+</li>
+<li><p>Building</p>
+</li>
+</ol>
+<h2>1. Arbitrage</h2>
+<hr>
+<p>This is the method that immediately comes to everyone&#39;s mind, because it&#39;s the most obvious. Especially since more and more prediction markets are popping up now</p>
+<p>The most interesting part here is that other teams don&#39;t want to create something new themselves and they just copy everything from Polymarket. That&#39;s why we have lots of clones with the same markets and the same rules</p>
+<p>I&#39;ve identified 3 types of arbitrage</p>
+<h3>1.1 Arbitrage with other PMs</h3>
+<p>It&#39;s simple. You need to buy opposite outcomes of the same event on different prediction markets</p>
+<p>I already talked about this method in a post and even showed a real example when you could&#39;ve made money. In that case the potential profit was ~$200 </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2003865043369066990" target="_blank" rel="noopener">https://x.com/i/status/2003865043369066990</a></p>
+</blockquote>
+<p>Risks: </p>
+<ol>
+<li><p>At first glance the markets are the same, but the resolution rules might be different. That&#39;s exactly why prices can differ </p>
+</li>
+<li><p>Buying one outcome but not managing to buy the second due to fast price changes</p>
+</li>
+</ol>
+<p>But finding such opportunities manually is tough, so I use Alertpilot. The subscription easily pays for itself in 1 day of trading </p>
+<p><a href="https://alertpilot.io/arb?ref=d1namit" target="_blank" rel="noopener">https://alertpilot.io/arb?ref=d1namit</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_5pyFvWcAAQaqg.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>1.2 Arbitrage in Polymarket</h3>
+<p>Sometimes you don&#39;t even need to go to another platform to arb because Polymarket has tons of different markets and they often overlap</p>
+<p>You can literally find markets that sound different but have the same resolution in the rules</p>
+<p>Sometimes it can be a bit trickier, like one event will inevitably lead to another event happening. Theoretically 2 markets resolve the same way, but people don&#39;t see this in advance</p>
+<p>Example: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2000248634852413669" target="_blank" rel="noopener">https://x.com/i/status/2000248634852413669</a></p>
+</blockquote>
+<p>Here I bought opposite outcomes with a total cost of 98c. When the market resolves, one side will be worth 100c and the other 0. So that&#39;s 2% profit</p>
+<p>Btw, an hour before the post I shared this on Telegram and those who were paying attention could make money with me</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_DkFG_XQAEHlKg.png?format=jpg&amp;name=large" alt=""></p>
+<h3>1.3 Arbitrage with sportbooks</h3>
+<p>To understand the basics, you need to know what RTP is</p>
+<p>RTP stands for Return to Player, representing the percentage of all wagered money which bookmaker will pay back to players over time. For example, a sportbook with 96% RTP will theoretically return $96 for every $100 wagered</p>
+<p>Screenshot with RTP indicators of different bookmakers</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_5rhYZXEAAevhT.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>As you can see, it&#39;s usually 90-93% at the most popular ones</p>
+<p>Polymarket wins because RTP is 100%, there are no fees here</p>
+<p>So we can use this and make profit without risking. Example: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1986776754178900471" target="_blank" rel="noopener">https://x.com/i/status/1986776754178900471</a></p>
+</blockquote>
+<p>The algorithm is: </p>
+<ol>
+<li><p>Take any match for analysis </p>
+</li>
+<li><p>Look at the best odds on bookmakers, I use Oddsportal</p>
+</li>
+<li><p>Take the opposite outcome on Polymarket </p>
+</li>
+<li><p>Calculate on an arb calculator </p>
+</li>
+<li><p>If after calculations you get profit, you can work</p>
+</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_Dp1FyXoAAkHr9.png?format=jpg&amp;name=large" alt=""></p>
+<p>Usually we can get 0.3 - 3% profit, but depends on the market you choose</p>
+<p>Risk: sportbook can easily ban you, so it&#39;s important to use trusted ones</p>
+<h2>2.Find an edge and spot inneficienties</h2>
+<hr>
+<p>This is a very broad and complex topic in Polymarket trading. It&#39;s the foundation of strategies used by the most successful traders</p>
+<p>If we simplify everything, this approach involves researching all information related to the market to find inefficiencies</p>
+<p>Inefficiency in this case is when the market incorrectly estimates the probability of some event happening</p>
+<p>If after your research you think the probability of some event is higher than the market estimates it, you buy shares at a price that&#39;s favorable for you</p>
+<p>It&#39;s very important to consider that you can lose in 1 market, lose in 5 markets. But with proper research over distance you&#39;ll be a profitable trader</p>
+<p>Yeah, it&#39;s boring. It&#39;s not writing a bot that buys opposite outcomes with a total cost &lt;100</p>
+<p>But this is what all the most popular profitable traders on polymarket use</p>
+<p>Perfect and simple example in this post: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2011102147564159065" target="_blank" rel="noopener">https://x.com/i/status/2011102147564159065</a></p>
+</blockquote>
+<p>I&#39;ll describe the situation a bit so you can understand</p>
+<p>The chance of event X happening is 21%</p>
+<p>Polymarket launches a derivative market Y, which says that if in 3 days the chance of X event reaches 20% at least once during the day, market Y resolves as Yes</p>
+<p>At the same time the chance of market Y is only 29%, even though event X just needs to stay in the same price for market Y to become worth 100c (100%)</p>
+<p>Accordingly the real chance should be ~ above 50%</p>
+<p>That&#39;s what happened, in a few minutes the chance pumped to 50 and then even higher</p>
+<p>A few traders using this strategy:</p>
+<p><a href="https://polymarket.com/@ImJustKen?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@ImJustKen?via=d1namit</a></p>
+<p><a href="https://polymarket.com/@Euan?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@Euan?via=d1namit</a></p>
+<p><a href="https://polymarket.com/@HolyMoses7?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@HolyMoses7?via=d1namit</a></p>
+<h2>3. News trading/Frontrunning</h2>
+<hr>
+<p>Common way to make money on Polymarket, but quite difficult and carries big risks if you don&#39;t understand the market you&#39;re trading</p>
+<p>The approach is very simple: </p>
+<ol>
+<li><p>See news </p>
+</li>
+<li><p>Find the market </p>
+</li>
+<li><p>Buy shares before others manage to do it</p>
+</li>
+</ol>
+<p>The risk here is that you can interpret the news wrong and buy the wrong outcome</p>
+<p>You can also rekt if you don&#39;t read the market rules. You absolutely always need to do this</p>
+<p>Example: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2012173943113744694" target="_blank" rel="noopener">https://x.com/i/status/2012173943113744694</a></p>
+</blockquote>
+<p>Nikita Bier posts that InfoFi is being blocked on X. In one of the sentences it says projects no longer have access to the API</p>
+<p>At the same time we have this market: <a href="https://polymarket.com/event/will-polymarket-mindshare-hit-70?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/event/will-polymarket-mindshare-hit-70?via=d1namit</a></p>
+<p>The project won&#39;t be able to calculate mindshare without API access, then all outcomes will resolve as No according to the rules. Those who figured it out faster than everyone could make money</p>
+<p>Yeah, in the end everything works and the market didn&#39;t resolve to No. But on the news you could&#39;ve flipped it well</p>
+<p>One of the best news traders - @CarOnPolymarket </p>
+<p>His Polymarket profile: <a href="https://polymarket.com/@Car?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@Car?via=d1namit</a></p>
+<p>Btw, in @Poly_Helper we&#39;re adding a news feed right in Polymarket UX. Here&#39;s how it looks like:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_50ov-WMAECdGM.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>4. Bonding</h2>
+<hr>
+<p>Very controversial approach in Polymarket traders circles, but it&#39;s still one of my favourites</p>
+<p>I sincerely believe it&#39;s underrated and it&#39;s a really good opportunity to make money without risking capital</p>
+<p>The whole point is that you buy a huge amount of shares when you&#39;re completely sure of the outcome. Usually the yield here is small, can even be &lt;1%, but the main advantage of this method is using large capital</p>
+<p>Wrote a post about this here: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2010715131580199331" target="_blank" rel="noopener">https://x.com/i/status/2010715131580199331</a></p>
+</blockquote>
+<p>So you can buy shares in an event that&#39;s already happened. Sports, crypto and other similar markets work best for this, where the outcome is clearly understood and there can&#39;t be disputed situations</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_SEMgoW8AAWU7o.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Entry is usually at 99.9 price because all shares are already bought out. Your limit orders are filled by those who don&#39;t want to wait for resolution 2+ hours</p>
+<p>If you bond at 99.9 every day for a year, you&#39;ll get 36.5% APY</p>
+<p>If you do it 2 times a day, you get 73% APY</p>
+<p>The main thing is to look very carefully at what you&#39;re entering, because one mistake will take your entire deposit</p>
+<p>A king of bonds, earned $1.3m on it:</p>
+<p><a href="https://polymarket.com/@bobe2?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@bobe2?via=d1namit</a></p>
+<h2>5. Uma activities</h2>
+<hr>
+<p>Yeah, this isn&#39;t earning directly on the Polymarket, but I decided to add this point here because it&#39;s basically the same thing</p>
+<p>@UMAprotocol is the oracle that resolves markets on Polymarket. Overall the whole process comes down to the fact that to propose a market resolution, you need to bond 750 USDC.e in Uma</p>
+<p>Then tokens are locked for 2 hours, during this time someone can dispute if they think the resolution is wrong. For  you also need to bond 750 USDC.e</p>
+<p>Whoever turns out to be right in the end gets their money back + half of the opponent&#39;s bond</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_mJO-HWIAAiR2z.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>How to decide who&#39;s right in the end? If the market was disputed 2 times, then voting by Uma token holders begins</p>
+<p>Each token holder can vote, the weight of each vote logically depends on the number of tokens in hold. Then market resolves in the direction that the majority voted for</p>
+<p>Based on all this I identify 2 ways to earn on Uma</p>
+<h3>5.1 Proposing markets</h3>
+<p>On each market&#39;s page there&#39;s a section with rules. At the bottom there&#39;s always a &quot;Propose resolution&quot; button</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_nDrupWkAAyvDX.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Clicking it, you&#39;ll get to the Uma website where all details about rules, proposal and other things are laid out</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_nD15cXUAAhPor.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>So we came to the fact that there&#39;s a reward for proposal. There are 2 types of rewards in total: 2 USDC and 5 USDC</p>
+<p>I already explained the process above. You can choose an outcome and send 750 USDC.e as a bond. Then the 2-hour challenge period begins when your resolution can be disputed</p>
+<p>If your resolution was disputed and in the end it turned out to be really wrong, then disputer gets part of your bond</p>
+<p>And if no one disputed, you get back your bond + reward</p>
+<p>Important: there are markets with a whitelist of proposers</p>
+<p>To get on the whitelist you need to: </p>
+<ul>
+<li><p>Make 5 proposals in the last 6 months </p>
+</li>
+<li><p>Proposals accuracy above 95%</p>
+</li>
+</ul>
+<h3>5.2 Disputes trading</h3>
+<p>This is one of the most difficult methods. If a proposal happens on a market and after that disputed 2 times in a row, voting by Uma token holders begins</p>
+<p>More tokens = more voting power</p>
+<p>After voting the reveal phase begins, during which participants&#39; votes are gradually revealed. At the end of reveal phase the market resolves depending on the votes</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_xCs2UWgAACuo9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>I&#39;d identify 2 earning options here: </p>
+<ol>
+<li>Trading on disputes</li>
+</ol>
+<p>Market can react negatively to a dispute. This makes all traders look at the rules again and doubt whether they did everything right </p>
+<ol start="2">
+<li>Trading on voting</li>
+</ol>
+<p>@betmoardotfun works best for this process</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_xBkS6WgAAxuyy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>There&#39;s a separate tab for Uma votes, also on each market there&#39;s the same information if voting is happening right now</p>
+<p>Btw, @Poly_Helper and I will also soon add Uma support, but you won&#39;t even need to leave Polymarket to get all the information</p>
+<p>Tip: don&#39;t read comments on Polymarket to make trading decisions. Most often there are people who bought shares after clarification from Polymarket and are hoping for a miracle. Miracles never happen</p>
+<h2>6. Gambling</h2>
+<hr>
+<p>Sounds funny, cause I always trying to prove that Polymarket isn&#39;t gambling. But it can really easily be gambling if the user wants it</p>
+<p>Even in this scenario Polymarket is better than all casinos and sportbooks because it has no fees (except for 15 minute markets)</p>
+<p>RTP = 100%</p>
+<p>While sportbooks have 90-97%</p>
+<p>And turns out that someone makes money even on gambling. But I don&#39;t advise you to do this. You&#39;ll definitely lose in the long run</p>
+<h2>7. Find insiders</h2>
+<hr>
+<p>Logically, on a platform like Polymarket there will be insiders. Moreover I&#39;ll say there are very many of them here</p>
+<p>For example it could be someone from the white house, knowing that the USA in a few hours will begin an operation to steal Maduro from the country</p>
+<p>Btw this isn&#39;t fiction, here&#39;s a post about it: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2007474023542751571" target="_blank" rel="noopener">https://x.com/i/status/2007474023542751571</a></p>
+</blockquote>
+<p>How to find insiders? There are 2 options: </p>
+<ol>
+<li>Search manually</li>
+</ol>
+<p>You can analyze top holders, create parsers for suspicious activity, do onchain research </p>
+<p>This is more suitable for pro traders, when you&#39;ve already learned everything and know what you&#39;re looking for</p>
+<ol start="2">
+<li>Use @Polysights</li>
+</ol>
+<p>These guys learned to recognize insider patterns and share this for free. I&#39;ve been using their project since the very beginning of trading on Polymarket and have made money multiple times with their help</p>
+<p>Here are their best cases: </p>
+<p>Government shutdown:</p>
+<p><a href="https://x.com/Polysights/status/1976843903488999840" target="_blank" rel="noopener">https://x.com/Polysights/status/1976843903488999840</a></p>
+<p>GPT-5 release: </p>
+<p><a href="https://x.com/Polysights/status/1976843903488999840" target="_blank" rel="noopener">https://x.com/Polysights/status/1976843903488999840</a></p>
+<p>Eric Adams drop out:</p>
+<p><a href="https://x.com/Polysights/status/1972347824655483044" target="_blank" rel="noopener">https://x.com/Polysights/status/1972347824655483044</a></p>
+<p>To start looking for insiders, go to their site and click the &quot;Insider Finder&quot; button</p>
+<p>Then I recommend playing a bit with filters to remove trash transactions and you&#39;re all set</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_xaQp4XgAAlkbC.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>But be careful, it&#39;s always very important to understand the market context. If a wallet is betting for example on the price of some token 24 hours after listing, then it&#39;s definitely not an insider, just a coincidence</p>
+<h2>8. MM + LP</h2>
+<p>It means market-making and liquidity providing. They&#39;re always connected, you could even say that in some way they&#39;re the same thing. But I&#39;d divide them depending on the point of view</p>
+<p>Market-making is a concept from regular trading, it means high-frequency trading and earning between buy and sell price. If you look at the exchange order book, it means buying from the bottom and selling from the top</p>
+<p>Liquidity providing is a concept from DeFi, but in Polymarket it means placing limit orders in the orderbook to make the market more liquid, i.e. helping users to buy and sell shares</p>
+<p>What&#39;s the earning on: </p>
+<ol>
+<li>Difference between buy and sell prices</li>
+</ol>
+<p>Somewhere it can be very small profit even using large capital, because the market is very liquid </p>
+<p>And somewhere it can be x2 on small size, if the market just got created and your trade will be one of the first</p>
+<ol start="2">
+<li>Rewards for LP providing</li>
+</ol>
+<p>When you place limit orders according to the rules, you get a share from the pool </p>
+<p>I recommend reading more in Polymarket docs and best to use AI to clarify the formulas for you</p>
+<p>Polymarket distributes ~15k$ in rewards every day and people who learned to do everything right are now earning 10-30k$ per month just on rewards</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_1w6u_XcAET10y.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Top farmer earns ~1k$ per day. In total he&#39;s earned 562k$ on two accounts</p>
+<p>His profile: <a href="https://polymarket.com/@ArmageddonRewardsBilly?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@ArmageddonRewardsBilly?via=d1namit</a></p>
+<p>More info can be found on @betmoardotfun in the &quot;Rewards&quot; tab</p>
+<h2>9. Copytrading</h2>
+<hr>
+<p>This is a topic I wrote about back in spring when I was just starting to dive into the Polymarket ecosystem. Now everything has become much more complicated, but along with this many projects helping with this have appeared</p>
+<p>The whole point of copytrading is to find profitable traders and copy their actions to extract profit with them</p>
+<p>But there&#39;s one big problem</p>
+<p>You can&#39;t see other users&#39; limit orders on Polymarket</p>
+<p>If the wallet you&#39;re copytrading trades via limit order, you can only immediately buy at market</p>
+<p>Especially scary in illiquid markets, you can instantly lose 5-70% of your bankroll</p>
+<p>Best copytrading automation: t.me/PolyGunSniperBot?start=ref_lildinamit</p>
+<p>But personally I do it a bit differently. I chose all traders interesting to me and just track their trades</p>
+<p>Sometimes I can enter together with a trader, sometimes I just watch what whales are betting on. This method seems much more useful to me</p>
+<p>For tracking I use @StandDOTtrade</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_17RMuXwAEhgTj.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>10. Delta neutral startegies</h2>
+<p>Most likely this is the most under-radar way in this article. I know literally a few people who do this</p>
+<p>If you don&#39;t understand what this is about, here&#39;s an example: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1974472979644924280" target="_blank" rel="noopener">https://x.com/i/status/1974472979644924280</a></p>
+</blockquote>
+<p>These are strategies where you extract profit regardless of where the asset price goes</p>
+<p>There are strategies for high volatility, there are for low. The post above uses a low volatility strategy</p>
+<p>These strategies are harder to understand than other ways from the article, but it&#39;s really worth it because few people know about this</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_199aqX0AI2CU0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The real master of these strategies is @shtanga0x, I learned all this from him</p>
+<p>He rarely posts anything on X, but I think you can still find alpha if you scroll through posts</p>
+<p>If you&#39;re interested in learning more about these strategies, let me know in my TG channel</p>
+<h2>11. Automated trading</h2>
+<hr>
+<p>The most popular topic lately. Create a trading bot that automatically trades short-term crypto markets</p>
+<p>Personally I think the hype isn&#39;t justified. You can hype up any direction the same way</p>
+<p>The whole point is that the bot looks for inefficiencies in share prices and buys them with positive expected value (+EV)</p>
+<p>It can even lose, but due to expected value over distance it&#39;ll be profitable</p>
+<p>For example let&#39;s take the market &quot;Bitcoin Up or Down on January 29?&quot;</p>
+<p>The price on Down shares is 80c</p>
+<p>The bot determines fair price at 84c</p>
+<p>It buys shares at 80c and automatically creates positive +EV for itself (if the strategy is correct)</p>
+<p>The most popular account trading this way: </p>
+<p><a href="https://polymarket.com/@gabagool22?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/@gabagool22?via=d1namit</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2BT6mWYAUXNlL.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Also there are many directions where bots don&#39;t exist, but potentially they&#39;ll appear there very soon. Whoever takes the niche first will most likely have an advantage</p>
+<p>For example doing the same thing but on stocks markets. There are huge LP rewards there and the market is very inefficient. Whoever can best determine the fair value of shares will potentially earn a lot</p>
+<h2>12. Be an insider</h2>
+<hr>
+<p>No, this isn&#39;t a joke. You can not look for insiders like in point 7, but just be an insider yourself</p>
+<p>The downside is that only 1% of people can do this</p>
+<p>But the bigger Polymarket gets, the more markets and liquidity appears. And the number of potential insiders grows every day</p>
+<p>I&#39;ll give a few examples: </p>
+<ul>
+<li><p>You&#39;re MrBeast&#39;s editor, and on Polymarket there are bets on what he&#39;ll say in the video </p>
+</li>
+<li><p>You work in government around which there&#39;s a very loud news now. You can get valuable information much earlier </p>
+</li>
+<li><p>You&#39;re a spectator at an NBA game, and on Polymarket there&#39;s a bet on whether someone will throw a dildo on the court. You know what to do</p>
+</li>
+</ul>
+<h2>13. Manipulate markets</h2>
+<p>Polymarket is a very new, young direction. There&#39;s not much liquidity, few market-makers, traders haven&#39;t seen much yet</p>
+<p>The most popular markets for manipulation are markets about project&#39;s sale total commitments</p>
+<p>When there are refund options in the sale, whales can just throw in millions to win on Polymarket, and then just get their money back</p>
+<p>Example of such manipulation:</p>
+<p><a href="https://x.com/0xd1namit/status/2017251527753167204" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2016917471580569600/img/2a1enixPUA6r-7y4.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>Also recently traders started manipulating short-term crypto markets</p>
+<p>It&#39;s simple: pump the price a few seconds before the market deadline</p>
+<p>Example: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2012882758587101591" target="_blank" rel="noopener">https://x.com/i/status/2012882758587101591</a></p>
+</blockquote>
+<p>Bought 77k shares for 37k$</p>
+<p>Bought XRP on binance for 1 million$ and immediately sold. Costs 6.2k$</p>
+<p>Total profit: ~33.8k$</p>
+<p>His Polymarket account:</p>
+<p><a href="https://polymarket.com/profile/0x506bce138df20695c03cd5a59a937499fb00b0fe?via=d1namit" target="_blank" rel="noopener">https://polymarket.com/profile/0x506bce138df20695c03cd5a59a937499fb00b0fe?via=d1namit</a></p>
+<h2>14. Affiliate program</h2>
+<p>Polymarket has a program where they pay 5-20$ for each new user who makes a deposit of 20$+</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2O0rHXwAA0ZOG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>You can apply here: </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1992639143164424479" target="_blank" rel="noopener">https://x.com/i/status/1992639143164424479</a></p>
+</blockquote>
+<p>It immediately seems the payout is very small, but I know a few people who make 5 figs/month on this</p>
+<h2>15. 4% APY farm</h2>
+<hr>
+<p>Here everything is simple, Polymarket pays 4% APY for holding shares in eligible markets</p>
+<p>The most popular is &quot;Presidential Election Winner 2028&quot;</p>
+<p>To farm this yield you just need to make a split</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2PjmeX0AAN5f5.png?format=jpg&amp;name=large" alt=""></p>
+<p>At the moment polymarket pays out ~2500$ of such rewards every day, but there are spikes when someone holds very large size</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2QDcPXIAEBNdQ.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>16. Building</h2>
+<p>Polymarket is actively developing its ecosystem, new projects appear every day</p>
+<p>At the moment team allocated 2.5 million$ for grants</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_6FRcuW4AA6qMA.png?format=jpg&amp;name=large" alt=""></p>
+<p>There are 2 types of grants: </p>
+<ol>
+<li>For projects with trading via API</li>
+</ol>
+<p>For such projects there&#39;s a leaderboard for trading volumes. The prize pool is distributed every week depending on position in the leaderboard</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_6F1sBXsAA_WLN.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol start="2">
+<li>For projects without trading</li>
+</ol>
+<p>Such projects can fill out a grant form, conditions are very individual</p>
+<p>Check more here:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1984636606330880192" target="_blank" rel="noopener">https://x.com/i/status/1984636606330880192</a></p>
+</blockquote>
+<p>Btw, I&#39;m also launching my project @Poly_Helper. It&#39;s an extension for Polymarket that adds news feed, charts, filters, indicators and much more directly into the Polymarket UX</p>
+<p>Today we already started giving users from the waitlist access to the tool. If you also want to try, fill out the form on the site</p>
+<hr>
+<p>Thanks for reading this article, hope you learned something new here and will use this knowledge in practice</p>
+<p>The main thing is not to stop at one thing and combine different methods. Then you&#39;ll be able to earn most effectively</p>
+<p>And don&#39;t forget about risk management, it&#39;s the foundation</p>
+<p>I&#39;ll be happy if you subscribe to my TG channel, it&#39;ll be in the comments</p>
+</article>
+</div><script>
+const T={vi:"Mọi cách kiếm tiền trên Polymarket",en:"All ways to earn on Polymarket"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

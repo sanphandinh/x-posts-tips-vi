@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 Claude Skills miễn phí này biến Claude thành một kiến trúc sư n8n thực thụ — X Posts Tips</title>
+<meta name="description" content="Tác giả giới thiệu bảy Claude Skills miễn phí cho n8n giúp Claude hiểu cú pháp biểu thức, cấu hình node, mẫu workflow và gỡ lỗi thay vì đoán mò. Bài viết kể trường hợp một học viên sửa được workflow t">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/275_tomcrawshaw01_2008538584085594458/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">7 Claude Skills miễn phí này biến Claude thành một kiến trúc sư n8n thực thụ</h1>
+<p class="meta">Tom (@tomcrawshaw01) · 2026-01-06 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/tomcrawshaw01/status/2008538584085594458" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-UVmWXwAAYNfw.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi đang xóa hàng loạt node n8n trong cơn bực bội thì nhận ra vấn đề không phải ở tôi.</p>
+<p>Nếu bạn đã cài đặt máy chủ MCP của n8n, bạn biết chuyện này diễn ra thế nào.</p>
+<p>Bạn bảo Claude xây một thứ gì đó và nó cho bạn một bản v1 khá ổn.</p>
+<p>Cấu trúc cơ bản, các node ở đúng vị trí, logic phần lớn hợp lý.</p>
+<p>Nhưng rồi bạn thử chạy nó, và có gì đó không hoạt động.</p>
+<p>Thế là bạn gỡ lỗi.</p>
+<p>Bạn đưa cho Claude lỗi, bạn giải thích chuyện gì đang xảy ra, và đôi khi nó sửa đúng ngay lần đầu.</p>
+<p>Những lần khác thì sao? Bạn đi vòng vòng.</p>
+<p>Claude gợi ý một thứ gì đó...</p>
+<p>Bạn thử. Vẫn hỏng.</p>
+<p>Claude gợi ý một thứ khác. Vẫn hỏng.</p>
+<p>Và trước khi bạn nhận ra, bạn đã đốt một giờ và không tiến gần hơn chút nào tới giải pháp.</p>
+<p>Đến lúc này tôi đã có một quy trình gỡ lỗi khá vững.</p>
+<p>Tôi biết cách cung cấp cho Claude ngữ cảnh đúng, nhưng ngay cả với tất cả những điều đó, đôi khi nó vẫn không thể đi tới đích.</p>
+<p>Đó là lý do kinh nghiệm quan trọng đến vậy khi xây dựng với n8n.</p>
+<p>Bạn phát triển trực giác về việc thực ra cái gì đang sai.</p>
+<p>Bạn nhận ra các mẫu và bạn biết mìn nằm ở đâu.</p>
+<p>Nhưng nếu bạn có thể trao cho Claude kinh nghiệm đó thì sao?</p>
+<h3>Claude có quyền truy cập n8n. Nó chỉ không biết cách sử dụng.</h3>
+<p>Với máy chủ MCP đang chạy, Claude có thể kéo tài liệu node, duyệt các template và tra cứu thông tin schema.</p>
+<p>Nó có một thư viện tham chiếu ngay trong tầm tay.</p>
+<p>Nhưng có quyền truy cập thông tin và biết phải làm gì với nó là hai chuyện khác nhau.</p>
+<p>n8n có những điểm kỳ quặc.</p>
+<p>Những điều nhỏ nhặt không hiển nhiên trừ khi bạn đã xây rất nhiều workflow.</p>
+<p>Một số thuộc tính node nhất định phụ thuộc vào các thuộc tính khác được đặt theo một cách nhất định.</p>
+<p>Bỏ sót điều đó và không gì hoạt động. Không có thông báo lỗi, chỉ có im lặng.</p>
+<p>Claude không có trực giác đó.</p>
+<p>Nên khi có gì đó hỏng, nó đoán.</p>
+<p>Và khi đoán sai, nó lại đoán tiếp.</p>
+<p>Đó là vòng lặp.</p>
+<h3>Có người đã xây một repo sửa được điều này.</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-RvYqWkAA5WN6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Một lập trình viên tên czlonkowski đã tập hợp một bộ Claude skills dành riêng cho n8n.</p>
+<p>Bảy skills.</p>
+<p>Mỗi skill dạy Claude một phần khác nhau của việc xây workflow cho đúng.</p>
+<p>Cú pháp biểu thức, cấu hình node, các mẫu gỡ lỗi.</p>
+<p>Những thứ phân biệt một bản v1 cơ bản với một thứ thực sự chạy được.</p>
+<p>Tôi đã cài chúng hôm qua, và dù vẫn còn sớm, tôi đã thấy kết quả thực sự vững chắc với một học viên của mình.</p>
+<h3>7 skills dạy Claude những gì</h3>
+<p>Đây là tóm tắt nhanh.</p>
+<p>Skill 1: Cú pháp biểu thức.</p>
+<p>Cách viết đúng các biểu thức n8n. Các mẫu truy cập biến. Những điều nhỏ nhặt dễ làm sai.</p>
+<p>Skill 2: Công cụ MCP.</p>
+<p>Cách thực sự sử dụng máy chủ MCP của n8n một cách hiệu quả, nên gọi công cụ nào và truyền tham số gì. Điều này ngăn Claude mò mẫm lung tung.</p>
+<p>Skill 3: Các mẫu workflow.</p>
+<p>Năm kiến trúc đã được chứng minh, gồm: xử lý webhook, tích hợp API, thao tác cơ sở dữ liệu, AI agent, tác vụ theo lịch. Những mẫu đã hoạt động được.</p>
+<p>Skill 4: Kiểm tra hợp lệ và gỡ lỗi.</p>
+<p>Cách đọc lỗi và sửa chúng một cách có hệ thống.</p>
+<p>Skill 5: Cấu hình node.</p>
+<p>Thiết lập nhận biết thao tác. Sự phụ thuộc giữa các thuộc tính. Làm đúng node ngay lần đầu.</p>
+<p>Skill 6: JavaScript cho Code node.</p>
+<p>Các mẫu xử lý hầu hết các vấn đề thường gặp của Code node.</p>
+<p>Skill 7: Python cho Code node.</p>
+<p>Thực ra Python có những gì khả dụng (không nhiều). Khi nào dùng nó là hợp lý (hiếm khi).</p>
+<h3>Tôi gửi cái này cho một học viên đang bị kẹt. Anh ấy có giải pháp chạy được trong vài phút.</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-QNgQXsAAbN-6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Một trong những người trong chương trình cố vấn của tôi có thứ gì đó hỏng trong workflow của anh ấy.</p>
+<p>Claude không cho anh ấy một giải pháp hoạt động được.</p>
+<p>Anh ấy đã thử vài cách tiếp cận khác nhau, bảo Claude gỡ lỗi từ các góc độ khác nhau.</p>
+<p>Không có gì.</p>
+<p>Thế là tôi gửi cho anh ấy link repo và bảo anh ấy cài các skills rồi thử lại.</p>
+<p>Cùng workflow, cùng vấn đề.</p>
+<p>Lần này Claude cho anh ấy một giải pháp vững chắc và nó thực sự hoạt động.</p>
+<p>Các skills đã cho Claude ngữ cảnh mà nó còn thiếu.</p>
+<h3>Cách cài đặt (5 phút)</h3>
+<p>Đây chính xác là những gì tôi đã làm.</p>
+<p>Vào repo GitHub: <a href="https://github.com/czlonkowski/n8n-skills" target="_blank" rel="noopener">https://github.com/czlonkowski/n8n-skills</a></p>
+<p>Bạn chỉ cần thư mục skills, không cần toàn bộ.</p>
+<p>Dùng một trang web tên DownGit: <a href="https://downgit.github.io/#/home" target="_blank" rel="noopener">https://downgit.github.io/#/home</a></p>
+<p>Dán link tới thư mục /skills và tải nó xuống.</p>
+<p>Hoặc chỉ cần bấm link này và việc tải xuống sẽ bắt đầu: <a href="https://downgit.github.io/#/home?url=https:%2F%2Fgithub.com%2Fczlonkowski%2Fn8n-skills%2Ftree%2Fmain%2Fskills" target="_blank" rel="noopener">https://downgit.github.io/#/home?url=https:%2F%2Fgithub.com%2Fczlonkowski%2Fn8n-skills%2Ftree%2Fmain%2Fskills</a></p>
+<p>Giải nén nó và bạn sẽ thấy 7 thư mục bên trong.</p>
+<p>Claude cần mỗi skill là một file zip riêng.</p>
+<p>Nên hãy nén zip từng thư mục riêng lẻ.</p>
+<p>Sau đó mở Claude, vào Settings. Tìm Capabilities. Tải lên từng file zip trong phần Skills.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-RKhCWYAA-X7Q.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Xong. Chúng tự kích hoạt khi bạn đang làm việc liên quan đến n8n.</p>
+<p>Hoặc bạn có thể bảo Claude cụ thể dùng chúng trong prompt của bạn.</p>
+<h3>Thiết lập thực sự hiệu quả</h3>
+<p>Có hai mảnh ghép.</p>
+<p>Máy chủ MCP của n8n cho Claude quyền truy cập tài liệu node, template và thông tin schema. Thư viện tham chiếu.</p>
+<p>7 skills này dạy Claude cách sử dụng thư viện đó.</p>
+<p>Cùng nhau, Claude ngừng đi vòng vòng.</p>
+<p>Mảnh ghép còn thiếu duy nhất sau đó là prompting.</p>
+<p>Cách bạn nói chuyện với Claude để có đầu ra tốt nhất. Nhưng đó là chuyện cho một bài viết khác.</p>
+<h3>Muốn thêm những bài viết như thế này?</h3>
+<p>Tôi viết về xây dựng với AI, n8n và Claude skills.</p>
+<p>Về cơ bản, cách trở thành một người vận hành AI, hãy theo dõi nếu đó là điều bạn quan tâm.</p>
+<p>Và nếu bạn muốn các workflow, prompt và phương pháp thực tế tôi đang dùng lúc này, bản tin của tôi là nơi chúng ở.</p>
+<p>Bạn nhận được 15 workflow n8n sẵn sàng cho production khi tham gia. Bộ lọc khách hàng tiềm năng, agent SMS, tích hợp CRM, v.v.</p>
+<p>Cộng thêm các prompt giúp chúng hoạt động.</p>
+<p>Tôi cũng gửi các phân tích hàng tuần về các workflow tôi đang đưa vào production, và những lối tắt gỡ lỗi giúp bạn tiết kiệm hàng giờ.</p>
+<p>Tham gia tại đây: <a href="https://learnn8nautomation.com/newsletter" target="_blank" rel="noopener">https://learnn8nautomation.com/newsletter</a></p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-UVmWXwAAYNfw.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I was mass-deleting n8n nodes out of frustration when I realized the problem wasn&#39;t me.</p>
+<p>If you&#39;ve got the n8n MCP server set up, you know how this goes. </p>
+<p>You ask Claude to build something and it gives you a decent v1. </p>
+<p>Basic structure, nodes in the right places, logic that mostly makes sense.</p>
+<p>But then you try to run it, and something doesn&#39;t work.</p>
+<p>So you troubleshoot. </p>
+<p>You give Claude the error, you explain what&#39;s happening, and sometimes it nails the fix on the first try.</p>
+<p>Other times? You go in circles.</p>
+<p>Claude suggests something...</p>
+<p>You try it. Still broken. </p>
+<p>Claude suggests something else. Still broken. </p>
+<p>And before you know it, you&#39;ve burned an hour and you&#39;re no closer to a solution.</p>
+<p>I&#39;ve got a pretty solid troubleshooting process at this point. </p>
+<p>I know how to give Claude the right context, but even with all that, sometimes it just can&#39;t get there.</p>
+<p>That&#39;s why experience matters so much when building with n8n. </p>
+<p>You develop instincts for what&#39;s actually wrong. </p>
+<p>You recognize patterns and you know where the landmines are.</p>
+<p>But what if you could give Claude that experience?</p>
+<h3>Claude has access to n8n. It just doesn&#39;t know how to use it.</h3>
+<p>With the MCP server running, Claude can pull node documentation, browse templates, and look up schema info. </p>
+<p>It&#39;s got a reference library at its fingertips.</p>
+<p>But having access to information and knowing what to do with it are two different things.</p>
+<p>n8n has quirks. </p>
+<p>Little things that aren&#39;t obvious unless you&#39;ve built a lot of workflows. </p>
+<p>Certain node properties depend on other properties being set a certain way. </p>
+<p>Miss that and nothing works. No error message, just silence.</p>
+<p>Claude doesn&#39;t have that instinct. </p>
+<p>So when something breaks, it guesses. </p>
+<p>And when the guess is wrong, it guesses again.</p>
+<p>That&#39;s the loop.</p>
+<h3>Someone built a repo that fixes this.</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-RvYqWkAA5WN6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>A developer named czlonkowski put together a set of Claude skills specifically for n8n.</p>
+<p>Seven of them. </p>
+<p>Each one teaches Claude a different part of building workflows properly. </p>
+<p>Expression syntax, node configuration, debugging patterns. </p>
+<p>The stuff that separates a basic v1 from something that actually runs.</p>
+<p>I installed them yesterday, and even though it&#39;s still early days, I&#39;ve already seen really solid results with one of my students.</p>
+<h3>What the 7 skills teach Claude</h3>
+<p>Here&#39;s a quick rundown.</p>
+<p>Skill 1: Expression syntax.</p>
+<p>The correct way to write n8n expressions. Variable access patterns. The small stuff that&#39;s easy to get wrong.</p>
+<p>Skill 2: MCP tools. </p>
+<p>How to actually use the n8n MCP server effectively, which tools to call and what parameters to pass. This stops Claude from fumbling around.</p>
+<p>Skill 3: Workflow patterns.</p>
+<p>Five proven architectures including: webhook processing, API integrations, database ops, AI agents, scheduled tasks. Patterns that already work.</p>
+<p>Skill 4: Validation and debugging. </p>
+<p>How to read errors and fix them systematically. </p>
+<p>Skill 5: Node configuration.</p>
+<p>Operation-aware setup. Property dependencies. Getting nodes right the first time.</p>
+<p>Skill 6: JavaScript for Code nodes.</p>
+<p>The patterns that handle most common Code node issues. </p>
+<p>Skill 7: Python for Code nodes.</p>
+<p>What&#39;s actually available in Python (not much). When it makes sense to use it (rarely).</p>
+<h3>I sent this to a student who was stuck. He got a working solution in minutes.</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-QNgQXsAAbN-6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>One of the guys in my mentorship had something broken in his workflow. </p>
+<p>Claude wasn&#39;t giving him a solution that worked. </p>
+<p>He tried a few different approaches, asked Claude to debug it from different angles.</p>
+<p>Nothing.</p>
+<p>So I sent him the repo link and t</p>
+<p>old him to install the skills and try again.</p>
+<p>Same workflow, same problem.</p>
+<p>This time Claude gave him a solid solution and it actually worked.</p>
+<p>The skills gave Claude the context it was missing. </p>
+<h3>How to install (5 minutes)</h3>
+<p>Here&#39;s exactly what I did.</p>
+<p>Go to the GitHub repo: <a href="https://github.com/czlonkowski/n8n-skills" target="_blank" rel="noopener">https://github.com/czlonkowski/n8n-skills</a></p>
+<p>You only need the skills folder, not the whole thing.</p>
+<p>Use a site called DownGit: <a href="https://downgit.github.io/#/home" target="_blank" rel="noopener">https://downgit.github.io/#/home</a></p>
+<p>Paste the link to the /skills folder and download it.</p>
+<p>Or just click this link and the download will start: <a href="https://downgit.github.io/#/home?url=https:%2F%2Fgithub.com%2Fczlonkowski%2Fn8n-skills%2Ftree%2Fmain%2Fskills" target="_blank" rel="noopener">https://downgit.github.io/#/home?url=https:%2F%2Fgithub.com%2Fczlonkowski%2Fn8n-skills%2Ftree%2Fmain%2Fskills</a></p>
+<p>Unzip it and you&#39;ll see 7 folders inside.</p>
+<p>Claude needs each skill as a separate zip file. </p>
+<p>So zip each folder individually.</p>
+<p>Then open Claude, go to Settings. Find Capabilities. Upload each zip in the Skills section.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9-RKhCWYAA-X7Q.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Done. They activate automatically when you&#39;re working on n8n stuff.</p>
+<p>Or you can specifically tell Claude to use them in your prompts.</p>
+<h3>The setup that actually works</h3>
+<p>There are two pieces.</p>
+<p>The n8n MCP server gives Claude access to node docs, templates, and schema info. The reference library.</p>
+<p>These 7 skills teach Claude how to use that library. </p>
+<p>Together, Claude stops going in circles.</p>
+<p>The only missing piece after this is prompting. </p>
+<p>How you talk to Claude to get the best output. But that&#39;s for another article.</p>
+<h3>Want more articles like this?</h3>
+<p>I write about building with AI, n8n, and Claude skills. </p>
+<p>Basically, how to become an AI operator, follow if that&#39;s your thing.</p>
+<p>And if you want the actual workflows, prompts, and methods I&#39;m using right now, my newsletter is where that lives.</p>
+<p>You get 15 production-ready n8n workflows when you join. Lead qualifiers, SMS agents, CRM integrations etc. </p>
+<p>Plus the prompts that make them work.</p>
+<p>I also send weekly breakdowns of workflows I&#39;m shipping in production, amd the debugging shortcuts that save you hours.</p>
+<p>Join here: <a href="https://learnn8nautomation.com/newsletter" target="_blank" rel="noopener">https://learnn8nautomation.com/newsletter</a></p>
+</article>
+</div><script>
+const T={vi:"7 Claude Skills miễn phí này biến Claude thành một kiến trúc sư n8n thực thụ",en:"These 7 free Claude Skills turn Claude into a legit n8n architect"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

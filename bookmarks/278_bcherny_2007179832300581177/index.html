@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi là Boris và tôi đã tạo ra Claude Code. Rất nhiều người đã hỏi tôi dùng Claude Code như thế nào, nên tôi — X Posts Tips</title>
+<meta name="description" content="Boris Cherny, người tạo ra Claude Code, chia sẻ setup khá đơn giản của mình: chạy nhiều Claude song song ở terminal, web và điện thoại, dùng Opus 4.5 với thinking, CLAUDE.md dùng chung cho team, Plan ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/278_bcherny_2007179832300581177/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi là Boris và tôi đã tạo ra Claude Code. Rất nhiều người đã hỏi tôi dùng Claude Code như thế nào, nên tôi</h1>
+<p class="meta">Boris Cherny (@bcherny) · 2026-01-03 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/bcherny/status/2007179832300581177" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/15</h2>
+<p>Tôi là Boris và tôi đã tạo ra Claude Code. Rất nhiều người đã hỏi tôi dùng Claude Code như thế nào, nên tôi muốn khoe setup của mình một chút.</p>
+<p>Setup của tôi có thể đơn giản đến bất ngờ! Claude Code dùng tốt ngay từ đầu, nên cá nhân tôi không tùy biến nó nhiều. Không có một cách dùng Claude Code nào là đúng duy nhất: chúng tôi cố ý xây dựng nó theo cách để bạn có thể dùng, tùy biến và hack nó theo bất cứ cách nào bạn thích. Mỗi người trong team Claude Code dùng nó rất khác nhau.</p>
+<p>Vậy, bắt đầu thôi.</p>
+<h2>Bài 2/15</h2>
+<p>1/ Tôi chạy 5 Claude song song trong terminal của mình. Tôi đánh số các tab từ 1-5, và dùng thông báo hệ thống để biết khi nào một Claude cần input <a href="https://code.claude.com/docs/en/terminal-config#iterm-2-system-notifications" target="_blank" rel="noopener">https://code.claude.com/docs/en/terminal-config#iterm-2-system-notifications</a> <a href="https://x.com/bcherny/status/2007179833990885678/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179833990885678/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rtc4EasAELEzh.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/15</h2>
+<p>2/ Tôi cũng chạy 5-10 Claude trên <a href="http://claude.ai/code" target="_blank" rel="noopener">http://claude.ai/code</a>, song song với các Claude local của mình. Khi tôi code trong terminal, tôi thường chuyển các session local lên web (dùng &amp;), hoặc tự khởi động các session trong Chrome, và đôi khi tôi sẽ --teleport qua lại. Tôi cũng bắt đầu vài session từ điện thoại (từ app Claude iOS) mỗi sáng và trong suốt cả ngày, rồi kiểm tra chúng sau.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9reZjqaYAA9btU.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/15</h2>
+<p>3/ Tôi dùng Opus 4.5 với thinking cho mọi việc. Đây là model coding tốt nhất tôi từng dùng, và dù nó lớn hơn &amp; chậm hơn Sonnet, vì bạn phải điều hướng nó ít hơn và nó dùng tool tốt hơn, nên cuối cùng nó gần như luôn nhanh hơn việc dùng một model nhỏ hơn.</p>
+<h2>Bài 5/15</h2>
+<p>4/ Team của chúng tôi dùng chung một file <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> duy nhất cho repo Claude Code. Chúng tôi check nó vào git, và cả team đóng góp nhiều lần mỗi tuần. Bất cứ khi nào chúng tôi thấy Claude làm sai điều gì, chúng tôi thêm nó vào <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a>, để Claude biết không làm lại lần sau.</p>
+<p>Các team khác duy trì <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> của riêng họ. Việc giữ cho file của mình luôn cập nhật là trách nhiệm của mỗi team.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rfKYRbkAA6Q3w.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 6/15</h2>
+<p>5/ Trong lúc review code, tôi thường tag @.claude vào PR của đồng nghiệp để thêm điều gì đó vào <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> như một phần của PR. Chúng tôi dùng GitHub action của Claude Code (/install-github-action) cho việc này. Đây là phiên bản Compounding Engineering của @danshipper theo cách của chúng tôi <a href="https://x.com/bcherny/status/2007179842928947333/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179842928947333/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rhsVFasAIUCYj.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/15</h2>
+<p>6/ Hầu hết các session bắt đầu ở Plan mode (shift+tab hai lần). Nếu mục tiêu của tôi là viết một Pull Request, tôi sẽ dùng Plan mode, và trao đổi qua lại với Claude cho đến khi tôi ưng kế hoạch của nó. Từ đó, tôi chuyển sang chế độ auto-accept edits và Claude thường có thể làm xong trong 1 lần. Một kế hoạch tốt thực sự rất quan trọng!</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rjZcwasAQpPN6.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/15</h2>
+<p>7/ Tôi dùng slash commands cho mọi workflow &quot;vòng lặp bên trong&quot; mà cuối cùng tôi phải làm nhiều lần mỗi ngày. Điều này giúp tôi khỏi phải prompt lặp lại, và cũng giúp Claude dùng được các workflow này. Các command được check vào git và nằm trong .claude/commands/.</p>
+<p>Ví dụ, Claude và tôi dùng một slash command /commit-push-pr hàng chục lần mỗi ngày. Command này dùng inline bash để tính trước git status và vài thông tin khác để command chạy nhanh và tránh trao đổi qua lại với model (<a href="https://code.claude.com/docs/en/slash-commands#bash-command-execution" target="_blank" rel="noopener">https://code.claude.com/docs/en/slash-commands#bash-command-execution</a>)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rj3eFasAEK_8J.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 9/15</h2>
+<p>8/ Tôi thường xuyên dùng vài subagent: code-simplifier đơn giản hóa code sau khi Claude làm xong, verify-app có hướng dẫn chi tiết để test Claude Code từ đầu đến cuối, và cứ thế. Tương tự slash commands, tôi xem subagents như cách tự động hóa các workflow phổ biến nhất mà tôi làm cho hầu hết các PR.</p>
+<p><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">https://code.claude.com/docs/en/sub-agents</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rnUzEasAElFcN.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/15</h2>
+<p>9/ Chúng tôi dùng một PostToolUse hook để format code của Claude. Claude thường tạo ra code đã được format tốt ngay từ đầu, và hook xử lý 10% cuối cùng để tránh lỗi format trong CI sau này. <a href="https://x.com/bcherny/status/2007179852047335529/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179852047335529/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rrnTxasAAMoZ_.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/15</h2>
+<p>10/ Tôi không dùng --dangerously-skip-permissions. Thay vào đó, tôi dùng /permissions để cho phép trước các lệnh bash phổ biến mà tôi biết là an toàn trong môi trường của mình, để tránh các prompt xin quyền không cần thiết. Hầu hết các lệnh này được check vào .claude/settings.json và chia sẻ với team. <a href="https://x.com/bcherny/status/2007179854077407667/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179854077407667/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rlDa-asAAXlHx.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 12/15</h2>
+<p>11/ Claude Code dùng tất cả các tool của tôi thay cho tôi. Nó thường tìm kiếm và đăng lên Slack (qua MCP server), chạy các truy vấn BigQuery để trả lời các câu hỏi về analytics (dùng bq CLI), lấy error logs từ Sentry, v.v. Cấu hình Slack MCP được check vào .mcp.json của chúng tôi và chia sẻ với team.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rl_pQb0AAILz8.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 13/15</h2>
+<p>12/ Với các tác vụ chạy rất lâu, tôi sẽ hoặc (a) prompt Claude để nó kiểm chứng công việc của mình bằng một background agent khi làm xong, (b) dùng agent Stop hook để làm điều đó một cách xác định hơn, hoặc (c) dùng plugin ralph-wiggum (ban đầu do @GeoffreyHuntley nghĩ ra). Tôi cũng sẽ dùng --permission-mode=dontAsk hoặc --dangerously-skip-permissions trong một sandbox để tránh các prompt xin quyền trong session, để Claude có thể làm việc mà không bị tôi chặn lại.</p>
+<p><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-wiggum" target="_blank" rel="noopener">https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-wiggum</a></p>
+<p><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">https://code.claude.com/docs/en/hooks-guide</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9ro4W5bEAAQ3ug.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 14/15</h2>
+<p>13/ Một mẹo cuối cùng: có lẽ điều quan trọng nhất để có kết quả tuyệt vời từ Claude Code -- hãy cho Claude một cách để kiểm chứng công việc của nó. Nếu Claude có vòng lặp phản hồi đó, nó sẽ tăng chất lượng kết quả cuối cùng lên gấp 2-3 lần.</p>
+<p>Claude test mọi thay đổi tôi đưa lên <a href="http://claude.ai/code" target="_blank" rel="noopener">http://claude.ai/code</a> bằng extension Claude Chrome. Nó mở trình duyệt, test UI, và lặp lại cho đến khi code chạy được và UX cảm thấy tốt.</p>
+<p>Việc kiểm chứng trông khác nhau với mỗi lĩnh vực. Nó có thể đơn giản như chạy một lệnh bash, hoặc chạy một bộ test, hoặc test app trong trình duyệt hay trình giả lập điện thoại. Hãy đảm bảo đầu tư để việc này thật vững chắc.</p>
+<p><a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener">https://code.claude.com/docs/en/chrome</a></p>
+<p>🔗 <a href="https://t.co/XJ8WxOxjo0" target="_blank" rel="noopener">Claude Code</a></p>
+<blockquote>
+<p>Một session Claude Code được chia sẻ trên claude.ai/code</p>
+</blockquote>
+<h2>Bài 15/15</h2>
+<p>Tôi hy vọng điều này hữu ích! Mẹo dùng Claude Code của bạn là gì? Bạn muốn nghe về điều gì tiếp theo?</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/15</h2>
+<p>I&#39;m Boris and I created Claude Code. Lots of people have asked how I use Claude Code, so I wanted to show off my setup a bit.</p>
+<p>My setup might be surprisingly vanilla! Claude Code works great out of the box, so I personally don&#39;t customize it much. There is no one correct way to use Claude Code: we intentionally build it in a way that you can use it, customize it, and hack it however you like. Each person on the Claude Code team uses it very differently.</p>
+<p>So, here goes.</p>
+<h2>Bài 2/15</h2>
+<p>1/ I run 5 Claudes in parallel in my terminal. I number my tabs 1-5, and use system notifications to know when a Claude needs input <a href="https://code.claude.com/docs/en/terminal-config#iterm-2-system-notifications" target="_blank" rel="noopener">https://code.claude.com/docs/en/terminal-config#iterm-2-system-notifications</a> <a href="https://x.com/bcherny/status/2007179833990885678/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179833990885678/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rtc4EasAELEzh.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/15</h2>
+<p>2/ I also run 5-10 Claudes on <a href="http://claude.ai/code" target="_blank" rel="noopener">http://claude.ai/code</a>, in parallel with my local Claudes. As I code in my terminal, I will often hand off local sessions to web (using &amp;), or manually kick off sessions in Chrome, and sometimes I will --teleport back and forth. I also start a few sessions from my phone (from the Claude iOS app) every morning and throughout the day, and check in on them later.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9reZjqaYAA9btU.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/15</h2>
+<p>3/ I use Opus 4.5 with thinking for everything. It&#39;s the best coding model I&#39;ve ever used, and even though it&#39;s bigger &amp; slower than Sonnet, since you have to steer it less and it&#39;s better at tool use, it is almost always faster than using a smaller model in the end.</p>
+<h2>Bài 5/15</h2>
+<p>4/ Our team shares a single <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> for the Claude Code repo. We check it into git, and the whole team contributes multiple times a week. Anytime we see Claude do something incorrectly we add it to the <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a>, so Claude knows not to do it next time.</p>
+<p>Other teams maintain their own <a href="http://CLAUDE.md&#39;s" target="_blank" rel="noopener">http://CLAUDE.md&#39;s</a>. It is each team&#39;s job to keep theirs up to date.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rfKYRbkAA6Q3w.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 6/15</h2>
+<p>5/ During code review, I will often tag @.claude on my coworkers&#39; PRs to add something to the <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> as part of the PR. We use the Claude Code Github action (/install-github-action) for this. It&#39;s our version of @danshipper&#39;s Compounding Engineering <a href="https://x.com/bcherny/status/2007179842928947333/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179842928947333/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rhsVFasAIUCYj.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/15</h2>
+<p>6/ Most sessions start in Plan mode (shift+tab twice). If my goal is to write a Pull Request, I will use Plan mode, and go back and forth with Claude until I like its plan. From there, I switch into auto-accept edits mode and Claude can usually 1-shot it. A good plan is really important!</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rjZcwasAQpPN6.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/15</h2>
+<p>7/ I use slash commands for every &quot;inner loop&quot; workflow that I end up doing many times a day. This saves me from repeated prompting, and makes it so Claude can use these workflows, too. Commands are checked into git and live in .claude/commands/.</p>
+<p>For example, Claude and I use a /commit-push-pr slash command dozens of times every day. The command uses inline bash to pre-compute git status and a few other pieces of info to make the command run quickly and avoid back-and-forth with the model (<a href="https://code.claude.com/docs/en/slash-commands#bash-command-execution" target="_blank" rel="noopener">https://code.claude.com/docs/en/slash-commands#bash-command-execution</a>)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rj3eFasAEK_8J.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 9/15</h2>
+<p>8/ I use a few subagents regularly: code-simplifier simplifies the code after Claude is done working, verify-app has detailed instructions for testing Claude Code end to end, and so on. Similar to slash commands, I think of subagents as automating the most common workflows that I do for most PRs.</p>
+<p><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">https://code.claude.com/docs/en/sub-agents</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rnUzEasAElFcN.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/15</h2>
+<p>9/ We use a PostToolUse hook to format Claude&#39;s code. Claude usually generates well-formatted code out of the box, and the hook handles the last 10% to avoid formatting errors in CI later. <a href="https://x.com/bcherny/status/2007179852047335529/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179852047335529/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rrnTxasAAMoZ_.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/15</h2>
+<p>10/ I don&#39;t use --dangerously-skip-permissions. Instead, I use /permissions to pre-allow common bash commands that I know are safe in my environment, to avoid unnecessary permission prompts. Most of these are checked into .claude/settings.json and shared with the team. <a href="https://x.com/bcherny/status/2007179854077407667/photo/1" target="_blank" rel="noopener">https://x.com/bcherny/status/2007179854077407667/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rlDa-asAAXlHx.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 12/15</h2>
+<p>11/ Claude Code uses all my tools for me. It often searches and posts to Slack (via the MCP server), runs BigQuery queries to answer analytics questions (using bq CLI), grabs error logs from Sentry, etc. The Slack MCP configuration is checked into our .mcp.json and shared with the team.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9rl_pQb0AAILz8.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 13/15</h2>
+<p>12/ For very long-running tasks, I will either (a) prompt Claude to verify its work with a background agent when it&#39;s done, (b) use an agent Stop hook to do that more deterministically, or (c) use the ralph-wiggum plugin (originally dreamt up by @GeoffreyHuntley). I will also use either --permission-mode=dontAsk or --dangerously-skip-permissions in a sandbox to avoid permission prompts for the session, so Claude can cook without being blocked on me.</p>
+<p><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-wiggum" target="_blank" rel="noopener">https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-wiggum</a></p>
+<p><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">https://code.claude.com/docs/en/hooks-guide</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G9ro4W5bEAAQ3ug.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 14/15</h2>
+<p>13/ A final tip: probably the most important thing to get great results out of Claude Code -- give Claude a way to verify its work. If Claude has that feedback loop, it will 2-3x the quality of the final result.</p>
+<p>Claude tests every single change I land to <a href="http://claude.ai/code" target="_blank" rel="noopener">http://claude.ai/code</a> using the Claude Chrome extension. It opens a browser, tests the UI, and iterates until the code works and the UX feels good.</p>
+<p>Verification looks different for each domain. It might be as simple as running a bash command, or running a test suite, or testing the app in a browser or phone simulator. Make sure to invest in making this rock-solid.</p>
+<p><a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener">https://code.claude.com/docs/en/chrome</a></p>
+<p>🔗 <a href="https://t.co/XJ8WxOxjo0" target="_blank" rel="noopener">Claude Code</a></p>
+<blockquote>
+<p>A shared Claude Code session on claude.ai/code</p>
+</blockquote>
+<h2>Bài 15/15</h2>
+<p>I hope this was helpful! What are your tips for using Claude Code? What do you want to hear about next?</p>
+</article>
+</div><script>
+const T={vi:"Tôi là Boris và tôi đã tạo ra Claude Code. Rất nhiều người đã hỏi tôi dùng Claude Code như thế nào, nên tôi",en:"I'm Boris and I created Claude Code. Lots of people have asked how I use Claude Code, so I"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

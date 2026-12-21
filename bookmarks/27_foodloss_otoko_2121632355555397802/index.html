@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi đã tạo một EA cho lợi nhuận 12% một năm mà hoàn toàn không cần trông coi. — X Posts Tips</title>
+<meta name="description" content="Tác giả kể hành trình tạo EA giao dịch tự động duy trì dương suốt 5 năm với lợi nhuận khoảng 12%/năm, sau khi từ bỏ tham vọng lãi 30% mỗi tháng. Bài học chính là EA quan trọng ở khả năng không thua lớ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/27_foodloss_otoko_2121632355555397802/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi đã tạo một EA cho lợi nhuận 12% một năm mà hoàn toàn không cần trông coi.</h1>
+<p class="meta">べーた (@foodloss_otoko) · 2026-11-14 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/foodloss_otoko/status/2121632355555397802" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @foodloss_otoko chia sẻ (quote) ngày 2026-11-14 22:52:26 (Asia/Saigon): <a href="https://x.com/foodloss_otoko/status/2121632355555397802" target="_blank" rel="noopener">https://x.com/foodloss_otoko/status/2121632355555397802</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7hQhKboAAfa-7.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hành trình đến khi tạo ra một EA duy trì dương suốt 5 năm.</p>
+<p>Hồi mới bắt đầu làm EA,</p>
+<p>&quot;Muốn lợi nhuận 30% một tháng&quot; &quot;Muốn vào lệnh nhiều hơn&quot; &quot;Muốn tăng tỷ lệ thắng&quot;</p>
+<p>Tôi chỉ toàn nghĩ những chuyện như vậy.</p>
+<p>Nhưng dù backtest bao nhiêu lần đi nữa, càng cố tăng lợi nhuận thì DD càng lớn.</p>
+<p>Rồi tôi nhận ra.</p>
+<p>Điều quan trọng nhất với EA là, 
+không phải kiếm được bao nhiêu mà là không thua lớn đến mức nào.</p>
+<p>Lợi nhuận 30%, 50%, 100% một tháng.</p>
+<p>Những EA như vậy trông cực kỳ hấp dẫn.</p>
+<p>Nhưng để tạo ra mức lợi nhuận đó mà</p>
+<p>・Tăng lot 
+・Nhồi lệnh bình quân giá (martingale)
+・Nới rộng cắt lỗ 
+・Tăng số lần vào lệnh</p>
+<p>làm cho rủi ro cũng lớn theo như vậy, 
+thì khả năng sụp đổ trong một nhịp ở một thị trường nào đó sẽ cao hơn.</p>
+<p>Nếu không hiểu cả quản lý vốn mà sử dụng, 
+có khi toàn bộ lợi nhuận tích lũy đến lúc đó cũng bay hết.</p>
+<p>Vì vậy từ giữa chừng, tôi
+đã ngừng đuổi theo lợi nhuận hằng tháng.</p>
+<p>Thay vào đó, điều tôi làm là,</p>
+<p>・Không dùng nhồi lệnh bình quân giá 
+・Khi biến động yếu thì không vào 
+・Khi spread rộng thì không vào 
+・Thu hẹp khung giờ 
+・Dừng lại ở thị trường dễ thua 
+・Đặt giới hạn trên cho số tiền thua trong một ngày 
+・Nếu biên độ cắt lỗ bất thường thì không vào lệnh</p>
+<p>Thay vì tính năng tăng lợi nhuận,</p>
+<p>tôi chỉ miệt mài tăng thêm &quot;điều kiện để không thua&quot;.</p>
+<p>Backtest rồi,</p>
+<p>&quot;Chỉ thua ở khung giờ này&quot; → dừng ở khung giờ đó.</p>
+<p>&quot;Thua liên tiếp ở thị trường này&quot; → không vào với điều kiện đó.</p>
+<p>&quot;DD lớn&quot; → xem lại lot và cắt lỗ.</p>
+<p>Tôi lặp lại điều này hết lần này đến lần khác.</p>
+<p>Ban đầu tôi muốn tạo một EA tăng trưởng hoành tráng.</p>
+<p>Nhưng cuối cùng điều tôi muốn tạo ra là,</p>
+<p>không phải EA nhân đôi vốn trong 1 tháng, mà là EA vẫn còn sống sót sau 5 năm.</p>
+<p>Và kết quả backtest 5 năm của EA đã hoàn thành là đây.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7g-PXbkAAEeMn.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7hBawbwAAuJCS.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7hCvjagAAE76T.png?format=jpg&amp;name=large" alt=""></p>
+<p>Điều tôi muốn bạn xem không chỉ là số tiền lợi nhuận.</p>
+<p>Mà là diễn biến tài sản trong 5 năm và DD tối đa.</p>
+<p>Không nhồi lệnh bình quân giá, tôi đã tạo nó với ưu tiên cho sự ổn định.</p>
+<p>Tất nhiên backtest không đảm bảo lợi nhuận trong tương lai.</p>
+<p>Dù vậy,</p>
+<p>nếu có người nghĩ &quot;Thay vì EA bùng nổ lợi nhuận hoành tráng, tôi muốn thử dùng EA chạy được lâu dài&quot;</p>
+<p>thì lần này tôi sẽ cho dùng miễn phí.</p>
+<p>Hãy gửi &quot;使用希望&quot; [ghi chú dịch: nghĩa là &quot;mong muốn sử dụng&quot;].
+Ai muốn dùng thử thì 👇<a href="https://t.co/JUDQKM4Puc" target="_blank" rel="noopener">lin.ee/yx9eCqY</a></p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @foodloss_otoko chia sẻ (quote) ngày 2026-11-14 22:52:26 (Asia/Saigon): <a href="https://x.com/foodloss_otoko/status/2121632355555397802" target="_blank" rel="noopener">https://x.com/foodloss_otoko/status/2121632355555397802</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7hQhKboAAfa-7.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>5年間ずっとプラスのEAができるまで。</p>
+<p>EAを作り始めた頃は、</p>
+<p>「月利30％欲しい」 「もっとエントリーさせたい」 「勝率を上げたい」</p>
+<p>こんなことばかり考えてた。</p>
+<p>でも何度バックテストしても、 利益を増やそうとするほどDDも大きくなる。</p>
+<p>そこで気づいた。</p>
+<p>EAで一番大事なのは、 
+どれだけ稼ぐかじゃなくて どれだけ大きく負けないか。</p>
+<p>月利30％、50％、100％。</p>
+<p>こういうEAはめちゃくちゃ魅力的に見える。</p>
+<p>でも、その利益を出すために</p>
+<p>・ロットを上げる 
+・ナンピンする
+・損切りを広げる 
+・エントリー回数を増やす</p>
+<p>みたいにリスクまで大きくすると、 
+どこかの相場で一気に崩れる可能性が高くなる。</p>
+<p>資金管理まで理解して使わないと、 
+それまでの利益を全部飛ばすこともある。</p>
+<p>だから途中から、
+月利を追うのをやめた。</p>
+<p>代わりにやったのが、</p>
+<p>・ナンピンを使わない 
+・ボラが弱い時は入らない 
+・スプレッドが広い時は入らない 
+・時間帯を絞る 
+・負けやすい相場では止める 
+・1日の損失額に上限を作る 
+・損切り幅が異常ならエントリーしない</p>
+<p>利益を増やす機能より、</p>
+<p>「負けないための条件」</p>
+<p>をひたすら増やした。</p>
+<p>バックテストして、</p>
+<p>「この時間だけ負けてる」 →その時間は停止。</p>
+<p>「この相場で連敗してる」 →その条件では入らない。</p>
+<p>「DDが大きい」 →ロットや損切りを見直す。</p>
+<p>これを何度も繰り返した。</p>
+<p>最初は派手に増えるEAを作りたかった。</p>
+<p>でも最終的に作りたかったのは、</p>
+<p>1ヶ月で資金を倍にするEAじゃなく、 5年後も生き残ってるEA。</p>
+<p>そして完成したEAを 5年間バックテストした結果がこれ。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7g-PXbkAAEeMn.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7hBawbwAAuJCS.png?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HV7hCvjagAAE76T.png?format=jpg&amp;name=large" alt=""></p>
+<p>見てほしいのは利益額だけじゃない。</p>
+<p>5年間の資産推移と最大DD。</p>
+<p>ナンピン無しで、 安定性を優先して作った。</p>
+<p>もちろんバックテストが 将来の利益を保証するわけではない。</p>
+<p>それでも、</p>
+<p>「派手な爆益EAより、 長く回せるEAを使ってみたい」</p>
+<p>って人がいたら今回無料で使えるようにします。</p>
+<p>「使用希望」って送ってください。
+使ってみたい人は👇<a href="https://t.co/JUDQKM4Puc" target="_blank" rel="noopener">lin.ee/yx9eCqY</a></p>
+</article>
+</div><script>
+const T={vi:"Tôi đã tạo một EA cho lợi nhuận 12% một năm mà hoàn toàn không cần trông coi.",en:"完全放置で年利12％のEAを作りました。"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi là Boris và tôi đã tạo Claude Code. Tôi muốn chia sẻ nhanh một vài mẹo dùng Claude — X Posts Tips</title>
+<meta name="description" content="Boris Cherny, người tạo Claude Code, chia sẻ 10 mẹo từ đội Claude Code: chạy song song nhiều worktree, bắt đầu việc phức tạp ở plan mode, đầu tư vào CLAUDE.md và tạo skill tái sử dụng. Các mẹo còn lại">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/249_bcherny_2017742741636321619/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi là Boris và tôi đã tạo Claude Code. Tôi muốn chia sẻ nhanh một vài mẹo dùng Claude</h1>
+<p class="meta">Boris Cherny (@bcherny) · 2026-02-01 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/bcherny/status/2017742741636321619" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/12</h2>
+<p>Tôi là Boris và tôi đã tạo Claude Code. Tôi muốn chia sẻ nhanh một vài mẹo dùng Claude Code, lấy trực tiếp từ đội Claude Code. Cách đội dùng Claude khác với cách tôi dùng nó. Hãy nhớ: không có một cách dùng Claude Code duy nhất đúng -- setup của mỗi người đều khác nhau. Bạn nên thử nghiệm để xem cách nào hợp với mình!</p>
+<h2>Bài 2/12</h2>
+<ol>
+<li>Làm nhiều việc song song hơn</li>
+</ol>
+<p>Khởi động 3–5 git worktree cùng lúc, mỗi worktree chạy một phiên Claude riêng song song. Đây là cách mở khóa năng suất lớn nhất, và là mẹo hàng đầu từ đội. Cá nhân tôi dùng nhiều bản checkout git, nhưng phần lớn đội Claude Code thích worktree hơn -- đó là lý do @amorriscode đã tích hợp hỗ trợ gốc cho chúng vào ứng dụng Claude Desktop!</p>
+<p>Một số người cũng đặt tên cho worktree của họ và tạo shell alias (za, zb, zc) để có thể nhảy qua lại giữa chúng chỉ bằng một phím. Những người khác có một worktree &quot;analysis&quot; chuyên dụng chỉ để đọc log và chạy BigQuery</p>
+<p>Xem <a href="https://code.claude.com/docs/en/common-workflows#run-parallel-claude-code-sessions-with-git-worktrees" target="_blank" rel="noopener">https://code.claude.com/docs/en/common-workflows#run-parallel-claude-code-sessions-with-git-worktrees</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABmmP6bwAAWgUM.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/12</h2>
+<ol start="2">
+<li>Bắt đầu mọi nhiệm vụ phức tạp ở plan mode. Dồn năng lượng vào kế hoạch để Claude có thể triển khai thành công ngay trong một lần.</li>
+</ol>
+<p>Một người cho một Claude viết kế hoạch, rồi họ khởi động một Claude thứ hai để review nó với vai trò staff engineer.</p>
+<p>Một người khác nói rằng ngay khi có điều gì đi chệch hướng, họ chuyển lại về plan mode và lập kế hoạch lại. Đừng cứ cố đẩy tiếp. Họ cũng nói rõ với Claude là hãy vào plan mode cho các bước kiểm chứng, không chỉ cho việc xây dựng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABm-MtbEAAMlsS.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/12</h2>
+<ol start="3">
+<li>Đầu tư vào <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> của bạn. Sau mỗi lần sửa, hãy kết thúc bằng: &quot;Update your <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> so you don&#39;t make that mistake again.&quot;
+(Bản dịch: &quot;Cập nhật <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> của bạn để bạn không mắc lại lỗi đó nữa.&quot;)
+Claude giỏi đến mức đáng sợ trong việc tự viết quy tắc cho chính mình.</li>
+</ol>
+<p>Hãy chỉnh sửa <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> của bạn một cách tàn nhẫn theo thời gian. Cứ tiếp tục lặp lại cho đến khi tỷ lệ lỗi của Claude giảm xuống một cách đo lường được.</p>
+<p>Một kỹ sư bảo Claude duy trì một thư mục ghi chú cho mọi nhiệm vụ/dự án, cập nhật sau mỗi PR. Sau đó họ trỏ <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> vào thư mục đó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABoHn9bQAAE-S1.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/12</h2>
+<ol start="4">
+<li>Tạo skill của riêng bạn và commit chúng vào git. Tái sử dụng ở mọi dự án.</li>
+</ol>
+<p>Mẹo từ đội:</p>
+<ul>
+<li>Nếu bạn làm điều gì đó hơn một lần một ngày, hãy biến nó thành một skill hoặc command</li>
+<li>Xây dựng một slash command /techdebt và chạy nó vào cuối mỗi phiên để tìm và loại bỏ code trùng lặp</li>
+<li>Thiết lập một slash command đồng bộ 7 ngày Slack, GDrive, Asana và GitHub thành một bản dump ngữ cảnh duy nhất</li>
+<li>Xây dựng các agent kiểu analytics-engineer, viết dbt model, review code và test các thay đổi ở môi trường dev</li>
+</ul>
+<p>Tìm hiểu thêm: <a href="https://code.claude.com/docs/en/skills#extend-claude-with-skills" target="_blank" rel="noopener">https://code.claude.com/docs/en/skills#extend-claude-with-skills</a></p>
+<p>🔗 <a href="https://t.co/uJ1LGmzclv" target="_blank" rel="noopener">Mở rộng Claude bằng skill - Tài liệu Claude Code</a></p>
+<blockquote>
+<p>Tạo, quản lý và chia sẻ skill để mở rộng khả năng của Claude trong Claude Code. Bao gồm custom command và skill tích hợp sẵn.</p>
+</blockquote>
+<h2>Bài 6/12</h2>
+<ol start="5">
+<li>Claude tự sửa hầu hết bug. Đây là cách chúng tôi làm:</li>
+</ol>
+<p>Bật Slack MCP, rồi dán một thread bug trên Slack vào Claude và chỉ nói &quot;fix.&quot;
+(Bản dịch: &quot;sửa đi.&quot;)
+Không cần chuyển đổi ngữ cảnh chút nào.</p>
+<p>Hoặc, chỉ cần nói &quot;Go fix the failing CI tests.&quot;
+(Bản dịch: &quot;Đi sửa các test CI đang fail đi.&quot;)
+Đừng quản lý vi mô cách làm.</p>
+<p>Trỏ Claude vào docker log để xử lý sự cố hệ thống phân tán -- nó có khả năng đáng ngạc nhiên trong việc này.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABy6cObEAQ4Rep.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/12</h2>
+<ol start="6">
+<li>Nâng tầm cách viết prompt của bạn</li>
+</ol>
+<p>a. Thách thức Claude. Nói &quot;Grill me on these changes and don&#39;t make a PR until I pass your test.&quot;
+(Bản dịch: &quot;Chất vấn tôi về những thay đổi này và đừng tạo PR cho đến khi tôi vượt qua bài kiểm tra của bạn.&quot;)
+Hãy để Claude làm người review của bạn. Hoặc, nói &quot;Prove to me this works&quot;
+(Bản dịch: &quot;Chứng minh cho tôi thấy cái này hoạt động&quot;)
+và để Claude so sánh hành vi giữa main và nhánh tính năng của bạn</p>
+<p>b. Sau một bản sửa tầm thường, hãy nói: &quot;Knowing everything you know now, scrap this and implement the elegant solution&quot;
+(Bản dịch: &quot;Với mọi thứ bạn biết bây giờ, hãy bỏ cái này đi và triển khai giải pháp thanh lịch&quot;)</p>
+<p>c. Viết spec chi tiết và giảm sự mơ hồ trước khi giao việc. Bạn càng cụ thể, kết quả càng tốt</p>
+<h2>Bài 8/12</h2>
+<ol start="7">
+<li>Thiết lập Terminal &amp; Môi trường</li>
+</ol>
+<p>Đội rất thích Ghostty! Nhiều người thích khả năng render đồng bộ, màu 24-bit và hỗ trợ unicode đúng chuẩn của nó.</p>
+<p>Để xoay xở với nhiều Claude dễ hơn, hãy dùng /statusline để tùy chỉnh thanh trạng thái của bạn, luôn hiển thị mức sử dụng ngữ cảnh và nhánh git hiện tại. Nhiều người trong chúng tôi cũng tô màu và đặt tên cho các tab terminal, đôi khi dùng tmux — một tab cho mỗi nhiệm vụ/worktree.</p>
+<p>Dùng nhập liệu bằng giọng nói. Bạn nói nhanh hơn gõ 3 lần, và nhờ đó prompt của bạn chi tiết hơn nhiều. (nhấn fn x2 trên macOS)</p>
+<p>Thêm mẹo: <a href="https://code.claude.com/docs/en/terminal-config" target="_blank" rel="noopener">https://code.claude.com/docs/en/terminal-config</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABpv-MbEAAIskz.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 9/12</h2>
+<ol start="8">
+<li>Dùng subagent</li>
+</ol>
+<p>a. Thêm &quot;use subagents&quot;
+(Bản dịch: &quot;dùng subagent&quot;)
+vào bất kỳ yêu cầu nào mà bạn muốn Claude dồn thêm sức mạnh tính toán vào vấn đề</p>
+<p>b. Chuyển các nhiệm vụ riêng lẻ cho subagent để giữ cửa sổ ngữ cảnh của agent chính sạch và tập trung</p>
+<p>c. Chuyển các yêu cầu cấp quyền tới Opus 4.5 qua một hook — để nó quét tìm tấn công và tự động phê duyệt những yêu cầu an toàn (xem <a href="https://code.claude.com/docs/en/hooks#permissionrequest" target="_blank" rel="noopener">https://code.claude.com/docs/en/hooks#permissionrequest</a>)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HAB0KLmbEAEfDJ6.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/12</h2>
+<ol start="9">
+<li>Dùng Claude cho dữ liệu &amp; phân tích</li>
+</ol>
+<p>Yêu cầu Claude Code dùng CLI &quot;bq&quot; để kéo và phân tích số liệu ngay lập tức. Chúng tôi có một skill BigQuery được check-in vào codebase, và mọi người trong đội đều dùng nó cho các truy vấn phân tích trực tiếp trong Claude Code. Cá nhân tôi đã không viết một dòng SQL nào trong hơn 6 tháng.</p>
+<p>Điều này áp dụng cho bất kỳ cơ sở dữ liệu nào có CLI, MCP hoặc API.</p>
+<h2>Bài 11/12</h2>
+<ol start="10">
+<li>Học cùng Claude</li>
+</ol>
+<p>Một vài mẹo từ đội để dùng Claude Code cho việc học:</p>
+<p>a. Bật phong cách đầu ra &quot;Explanatory&quot; hoặc &quot;Learning&quot; trong /config để Claude giải thích <em>lý do</em> đằng sau các thay đổi của nó</p>
+<p>b. Để Claude tạo một bài trình bày HTML trực quan giải thích code lạ. Nó làm slide tốt đến bất ngờ!</p>
+<p>c. Yêu cầu Claude vẽ sơ đồ ASCII của các giao thức và codebase mới để giúp bạn hiểu chúng</p>
+<p>d. Xây dựng một skill học lặp lại ngắt quãng: bạn giải thích hiểu biết của mình, Claude hỏi tiếp để lấp khoảng trống, lưu kết quả lại</p>
+<h2>Bài 12/12</h2>
+<p>Hy vọng những mẹo này hữu ích! Tiếp theo bạn muốn nghe về điều gì?</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/12</h2>
+<p>I&#39;m Boris and I created Claude Code. I wanted to quickly share a few tips for using Claude Code, sourced directly from the Claude Code team. The way the team uses Claude is different than how I use it. Remember: there is no one right way to use Claude Code -- everyones&#39; setup is different. You should experiment to see what works for you!</p>
+<h2>Bài 2/12</h2>
+<ol>
+<li>Do more in parallel</li>
+</ol>
+<p>Spin up 3–5 git worktrees at once, each running its own Claude session in parallel. It&#39;s the single biggest productivity unlock, and the top tip from the team. Personally, I use multiple git checkouts, but most of the Claude Code team prefers worktrees -- it&#39;s the reason @amorriscode built native support for them into the Claude Desktop app!</p>
+<p>Some people also name their worktrees and set up shell aliases (za, zb, zc) so they can hop between them in one keystroke. Others have a dedicated &quot;analysis&quot; worktree that&#39;s only for reading logs and running BigQuery</p>
+<p>See <a href="https://code.claude.com/docs/en/common-workflows#run-parallel-claude-code-sessions-with-git-worktrees" target="_blank" rel="noopener">https://code.claude.com/docs/en/common-workflows#run-parallel-claude-code-sessions-with-git-worktrees</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABmmP6bwAAWgUM.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/12</h2>
+<ol start="2">
+<li>Start every complex task in plan mode. Pour your energy into the plan so Claude can 1-shot the implementation.</li>
+</ol>
+<p>One person has one Claude write the plan, then they spin up a second Claude to review it as a staff engineer. </p>
+<p>Another says the moment something goes sideways, they switch back to plan mode and re-plan. Don&#39;t keep pushing. They also explicitly tell Claude to enter plan mode for verification steps, not just for the build</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABm-MtbEAAMlsS.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/12</h2>
+<ol start="3">
+<li>Invest in your <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a>. After every correction, end with: &quot;Update your <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> so you don&#39;t make that mistake again.&quot; Claude is eerily good at writing rules for itself.</li>
+</ol>
+<p>Ruthlessly edit your <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> over time. Keep iterating until Claude&#39;s mistake rate measurably drops.</p>
+<p>One engineer tells Claude to maintain a notes directory for every task/project, updated after every PR. They then point <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> at it.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABoHn9bQAAE-S1.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/12</h2>
+<ol start="4">
+<li>Create your own skills and commit them to git. Reuse across every project.</li>
+</ol>
+<p>Tips from the team:</p>
+<ul>
+<li>If you do something more than once a day, turn it into a skill or command</li>
+<li>Build a /techdebt slash command and run it at the end of every session to find and kill duplicated code</li>
+<li>Set up a slash command that syncs 7 days of Slack, GDrive, Asana, and GitHub into one context dump</li>
+<li>Build analytics-engineer-style agents that write dbt models, review code, and test changes in dev</li>
+</ul>
+<p>Learn more: <a href="https://code.claude.com/docs/en/skills#extend-claude-with-skills" target="_blank" rel="noopener">https://code.claude.com/docs/en/skills#extend-claude-with-skills</a></p>
+<p>🔗 <a href="https://t.co/uJ1LGmzclv" target="_blank" rel="noopener">Extend Claude with skills - Claude Code Docs</a></p>
+<blockquote>
+<p>Create, manage, and share skills to extend Claude&#39;s capabilities in Claude Code. Includes custom commands and bundled skills.</p>
+</blockquote>
+<h2>Bài 6/12</h2>
+<ol start="5">
+<li>Claude fixes most bugs by itself. Here&#39;s how we do it:</li>
+</ol>
+<p>Enable the Slack MCP, then paste a Slack bug thread into Claude and just say &quot;fix.&quot; Zero context switching required.</p>
+<p>Or, just say &quot;Go fix the failing CI tests.&quot; Don&#39;t micromanage how.</p>
+<p>Point Claude at docker logs to troubleshoot distributed systems -- it&#39;s surprisingly capable at this.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABy6cObEAQ4Rep.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/12</h2>
+<ol start="6">
+<li>Level up your prompting</li>
+</ol>
+<p>a. Challenge Claude. Say &quot;Grill me on these changes and don&#39;t make a PR until I pass your test.&quot; Make Claude be your reviewer.  Or, say &quot;Prove to me this works&quot; and have Claude diff behavior between main and your feature branch</p>
+<p>b. After a mediocre fix, say: &quot;Knowing everything you know now, scrap this and implement the elegant solution&quot;</p>
+<p>c. Write detailed specs and reduce ambiguity before handing work off. The more specific you are, the better the output</p>
+<h2>Bài 8/12</h2>
+<ol start="7">
+<li>Terminal &amp; Environment Setup</li>
+</ol>
+<p>The team loves Ghostty! Multiple people like its synchronized rendering, 24-bit color, and proper unicode support.</p>
+<p>For easier Claude-juggling, use /statusline to customize your status bar to always show context usage and current git branch. Many of us also color-code and name our terminal tabs, sometimes using tmux — one tab per task/worktree. </p>
+<p>Use voice dictation. You speak 3x faster than you type, and your prompts get way more detailed as a result. (hit fn x2 on macOS)</p>
+<p>More tips: <a href="https://code.claude.com/docs/en/terminal-config" target="_blank" rel="noopener">https://code.claude.com/docs/en/terminal-config</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HABpv-MbEAAIskz.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 9/12</h2>
+<ol start="8">
+<li>Use subagents</li>
+</ol>
+<p>a. Append &quot;use subagents&quot; to any request where you want Claude to throw more compute at the problem</p>
+<p>b. Offload individual tasks to subagents to keep your main agent&#39;s context window clean and focused</p>
+<p>c. Route permission requests to Opus 4.5 via a hook — let it scan for attacks and auto-approve the safe ones (see <a href="https://code.claude.com/docs/en/hooks#permissionrequest" target="_blank" rel="noopener">https://code.claude.com/docs/en/hooks#permissionrequest</a>)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HAB0KLmbEAEfDJ6.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 10/12</h2>
+<ol start="9">
+<li>Use Claude for data &amp; analytics</li>
+</ol>
+<p>Ask Claude Code to use the &quot;bq&quot; CLI to pull and analyze metrics on the fly. We have a BigQuery skill checked into the codebase, and everyone on the team uses it for anlytics queries directly in Claude Code. Personally, I haven&#39;t written a line of SQL in 6+ months.</p>
+<p>This works for any database that has a CLI, MCP, or API.</p>
+<h2>Bài 11/12</h2>
+<ol start="10">
+<li>Learning with Claude</li>
+</ol>
+<p>A few tips from the team to use Claude Code for learning:</p>
+<p>a. Enable the &quot;Explanatory&quot; or &quot;Learning&quot; output style in /config to have Claude explain the <em>why</em> behind its changes</p>
+<p>b. Have Claude generate a visual HTML presentation explaining unfamiliar code. It makes surprisingly good slides!</p>
+<p>c. Ask Claude to draw ASCII diagrams of new protocols and codebases to help you understand them</p>
+<p>d. Build a spaced-repetition learning skill: you explain your understanding, Claude asks follow-ups to fill gaps, stores the result</p>
+<h2>Bài 12/12</h2>
+<p>Hope these tips are helpful! What do you want to hear about next?</p>
+</article>
+</div><script>
+const T={vi:"Tôi là Boris và tôi đã tạo Claude Code. Tôi muốn chia sẻ nhanh một vài mẹo dùng Claude",en:"I'm Boris and I created Claude Code. I wanted to quickly share a few tips for using Claude"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

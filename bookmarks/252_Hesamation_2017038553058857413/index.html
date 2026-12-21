@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ai cũng nói về Clawdbot, nhưng đây là cách nó hoạt động — X Posts Tips</title>
+<meta name="description" content="Tác giả phân tích kiến trúc Clawdbot (Moltbot), một ứng dụng CLI TypeScript với gateway, channel adapter, hàng đợi lane, agent runner và vòng lặp agentic. Bài viết giải thích hệ thống bộ nhớ JSONL/mar">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/252_Hesamation_2017038553058857413/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">ai cũng nói về Clawdbot, nhưng đây là cách nó hoạt động</h1>
+<p class="meta">ℏεsam (@Hesamation) · 2026-01-30 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/Hesamation/status/2017038553058857413" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_30mkNWYAELz6n.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi đã xem bên trong kiến trúc của Clawdbot (hay còn gọi là Moltbot) và cách nó xử lý việc thực thi agent, sử dụng công cụ, trình duyệt, v.v. Có nhiều bài học để các kỹ sư AI học hỏi.</p>
+<p>Học cách Clawd hoạt động bên dưới giúp hiểu rõ hơn về hệ thống và khả năng của nó, và quan trọng nhất là nó GIỎI ở điểm nào và DỞ ở điểm nào.</p>
+<p>Điều này bắt đầu từ sự tò mò cá nhân về cách Clawd xử lý bộ nhớ của nó và mức độ đáng tin cậy của nó.</p>
+<p>Trong bài viết này, tôi sẽ đi qua bề mặt cách Clawd hoạt động.</p>
+<h2>Clawd là gì về mặt KỸ THUẬT</h2>
+<p>Vậy là mọi người đều biết Clawd là một trợ lý cá nhân bạn có thể chạy cục bộ hoặc thông qua các API model và truy cập dễ dàng như trên điện thoại của bạn. Nhưng nó thực sự là gì?</p>
+<p>Về cốt lõi, Clawdbot là một ứng dụng CLI bằng Typescript.</p>
+<p>Nó không phải Python, Next.js, hay một ứng dụng web.</p>
+<p>Nó là một tiến trình mà</p>
+<blockquote>
+<p>chạy trên máy của bạn và phơi bày một máy chủ gateway để xử lý mọi kết nối kênh (telegram, whatsapp, slack, v.v.)
+thực hiện các lời gọi tới các API LLM (Anthropic, OpenAI, cục bộ, v.v.)
+thực thi các công cụ cục bộ,
+và làm bất cứ điều gì bạn muốn trên máy tính của bạn.</p>
+</blockquote>
+<h2>Kiến trúc</h2>
+<p>Để giải thích kiến trúc đơn giản hơn, đây là một ví dụ về điều gì xảy ra khi bạn nhắn tin cho Clawd cho đến khi bạn nhận được đầu ra.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2oRYXXgAENMWP.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Đây là điều xảy ra khi bạn prompt Clawd trên một ứng dụng nhắn tin:</p>
+<h3>1. Channel Adapter</h3>
+<p>Một Channel Adapter nhận tin nhắn của bạn và xử lý nó (chuẩn hóa, trích xuất tệp đính kèm). Các ứng dụng nhắn tin và luồng đầu vào khác nhau có adapter riêng của chúng.</p>
+<h3>2. Gateway Server</h3>
+<p>Gateway Server, vốn là bộ điều phối tác vụ/phiên, nhận tin nhắn của bạn và chuyển nó đến đúng phiên. Đây là trái tim của Clawd. Nó xử lý nhiều yêu cầu chồng chéo.</p>
+<p>Để tuần tự hóa các thao tác, Clawd sử dụng một hàng đợi lệnh dựa trên lane. Một phiên có lane riêng của nó, và các tác vụ rủi ro thấp có thể song song hóa có thể chạy trong các lane song song (cron job).</p>
+<p>Điều này trái ngược với việc dùng mớ spaghetti async/await. Song song hóa quá mức gây hại cho độ tin cậy và tạo ra một bầy ác mộng gỡ lỗi khổng lồ.</p>
+<blockquote>
+<p>Mặc định là Tuần tự, hãy Song song một cách tường minh</p>
+</blockquote>
+<p>Nếu bạn đã làm việc với agent, bạn đã nhận ra điều này ở một mức độ nào đó. Đây cũng là insight từ bài blog <a href="https://cognition.ai/blog/dont-build-multi-agents" target="_blank" rel="noopener">Don’t Build Multi-Agents</a> của Cognition.</p>
+<p>Một thiết lập async đơn giản cho mỗi agent sẽ để lại cho bạn một đống rác đan xen lẫn nhau. Log sẽ không đọc được, và nếu chúng chia sẻ trạng thái, race condition sẽ là một nỗi sợ thường trực bạn phải tính đến khi phát triển.</p>
+<p>Lane là một lớp trừu tượng trên hàng đợi, với tuần tự hóa là kiến trúc mặc định thay vì một ý nghĩ đến sau. Là một nhà phát triển, bạn viết code thủ công, và hàng đợi xử lý các race condition cho bạn.</p>
+<p>Mô hình tư duy chuyển từ &quot;tôi cần khóa cái gì?&quot; sang &quot;cái gì an toàn để song song hóa?&quot;</p>
+<h3>3. Agent Runner</h3>
+<p>Đây là nơi AI thực sự xuất hiện. Nó tìm ra model nào sẽ dùng, chọn API key (nếu không cái nào hoạt động, nó đánh dấu profile đang trong thời gian cooldown và thử cái tiếp theo), và chuyển sang một model khác nếu model chính thất bại.</p>
+<p>Agent runner lắp ráp system prompt một cách động với các công cụ, skill, bộ nhớ sẵn có, rồi thêm lịch sử phiên (từ một tệp <code>.jsonl</code>).</p>
+<p>Cái này tiếp theo được chuyển đến bộ bảo vệ cửa sổ ngữ cảnh và đảm bảo xem có đủ không gian ngữ cảnh hay không. Nếu ngữ cảnh gần đầy, nó hoặc nén phiên (tóm tắt ngữ cảnh) hoặc thất bại một cách nhẹ nhàng.</p>
+<h3>4. LỜI GỌI API LLM</h3>
+<p>Bản thân lời gọi LLM truyền phát các phản hồi và giữ một lớp trừu tượng trên các nhà cung cấp khác nhau. Nó cũng có thể yêu cầu suy nghĩ mở rộng nếu model hỗ trợ.</p>
+<h3>5. Vòng lặp Agentic</h3>
+<p>Nếu LLM trả về một phản hồi gọi công cụ, Clawd thực thi nó cục bộ và thêm kết quả vào cuộc trò chuyện. Điều này được lặp lại cho đến khi LLM phản hồi bằng văn bản cuối cùng hoặc đạt số lượt tối đa (mặc định ~20).</p>
+<p>Đây cũng là nơi điều kỳ diệu xảy ra:</p>
+<blockquote>
+<p>Computer Use</p>
+</blockquote>
+<p>Mà tôi sẽ nói đến.</p>
+<h3>6. Đường phản hồi</h3>
+<p>Khá tiêu chuẩn. Các phản hồi quay lại với bạn thông qua kênh. Phiên cũng được lưu trữ thông qua một jsonl cơ bản với mỗi dòng là một đối tượng json của tin nhắn người dùng, các lời gọi công cụ, kết quả, phản hồi, v.v. Đây là cách Clawd ghi nhớ (bộ nhớ dựa trên phiên).</p>
+<hr>
+<p>Điều này bao quát kiến trúc cơ bản.</p>
+<p>Giờ hãy nhảy vào một số thành phần quan trọng hơn.</p>
+<h2>Cách Clawd ghi nhớ</h2>
+<p>Không có một hệ thống bộ nhớ đúng đắn, một trợ lý AI chỉ tốt như một con cá vàng. Clawd xử lý điều này thông qua hai hệ thống:</p>
+<ol>
+<li><p>Bản ghi phiên trong JSONL như đã đề cập.</p>
+</li>
+<li><p>Các tệp bộ nhớ dạng markdown trong <code>MEMORY[.]md</code> hoặc thư mục <code>memory/</code>.</p>
+</li>
+</ol>
+<p>Để tìm kiếm, nó sử dụng kết hợp tìm kiếm vector và khớp từ khóa. Điều này nắm bắt điều tốt nhất của cả hai thế giới.</p>
+<p>Vậy tìm kiếm &quot;authentication bug&quot; tìm thấy cả các tài liệu đề cập đến &quot;auth issues&quot; (ngữ nghĩa) và cụm từ chính xác (khớp từ khóa).</p>
+<p>Đối với tìm kiếm vector, SQLite được sử dụng và đối với tìm kiếm từ khóa là FTS5, vốn cũng là một tiện ích mở rộng của SQLite. Nhà cung cấp embedding có thể cấu hình được.</p>
+<p>Nó cũng hưởng lợi từ Smart Synching, vốn kích hoạt khi trình theo dõi tệp kích hoạt trên các thay đổi tệp.</p>
+<p>Markdown này được chính agent tạo ra bằng một công cụ tệp &#39;write&#39; tiêu chuẩn. Không có API ghi bộ nhớ đặc biệt nào. Agent chỉ đơn giản ghi vào <code>memory/*.md</code>.</p>
+<p>Khi một cuộc trò chuyện mới bắt đầu, một hook lấy cuộc trò chuyện trước đó, và ghi một bản tóm tắt bằng markdown.</p>
+<p>Hệ thống bộ nhớ của Clawd đơn giản đến ngạc nhiên và rất giống với những gì chúng tôi đã triển khai trong @CamelAIOrg dưới dạng bộ nhớ workflow. Không hợp nhất bộ nhớ, không nén bộ nhớ hàng tháng/hàng tuần.</p>
+<p>Sự đơn giản này có thể là một lợi thế hoặc một cạm bẫy tùy thuộc vào góc nhìn của bạn, nhưng tôi luôn ủng hộ sự đơn giản có thể giải thích được hơn là mớ spaghetti phức tạp.</p>
+<p>Bộ nhớ tồn tại mãi mãi và các ký ức cũ về cơ bản có trọng số bằng nhau, vì vậy chúng ta có thể nói không có đường cong lãng quên.</p>
+<h2>Móng vuốt của Clawd: Cách nó sử dụng máy tính của bạn</h2>
+<p>Đây là một trong những MOAT của Clawd: bạn đưa cho nó một máy tính và để nó sử dụng. Vậy nó sử dụng máy tính như thế nào? Về cơ bản giống như những gì bạn nghĩ.</p>
+<p>Clawd cấp cho agent quyền truy cập máy tính đáng kể với rủi ro của chính bạn. Nó sử dụng một công cụ exec để chạy các lệnh shell trên:</p>
+<ul>
+<li><p>sandbox: mặc định, nơi các lệnh chạy trong một container Docker</p>
+</li>
+<li><p>trực tiếp trên máy chủ</p>
+</li>
+<li><p>trên các thiết bị từ xa</p>
+</li>
+</ul>
+<p>Bên cạnh đó, Clawd cũng có các công cụ Filesystem (read, write, edit),</p>
+<p>Công cụ Browser, vốn dựa trên Playwrite với các snapshot ngữ nghĩa,</p>
+<p>và quản lý Process (công cụ process) cho các lệnh dài hạn chạy nền, giết các tiến trình, v.v.</p>
+<h3>Sự an toàn (hay thiếu nó?)</h3>
+<p>Tương tự Claude Code, có một danh sách cho phép đối với các lệnh người dùng muốn phê duyệt (cho phép một lần, luôn luôn, từ chối các prompt gửi tới người dùng).</p>
+<pre><code class="language-json">// ~/.clawdbot/exec-approvals.json
+{
+  &quot;agents&quot;: {
+    &quot;main&quot;: {
+      &quot;allowlist&quot;: [
+        { &quot;pattern&quot;: &quot;/usr/bin/npm&quot;, &quot;lastUsedAt&quot;: 1706644800 },
+        { &quot;pattern&quot;: &quot;/opt/homebrew/bin/git&quot;, &quot;lastUsedAt&quot;: 1706644900 }
+      ]
+    }
+  }
+}
+</code></pre>
+<p><em>Bản dịch tiếng Việt: Tệp cấu hình phê duyệt thực thi tại <code>~/.clawdbot/exec-approvals.json</code>, trong đó agent &quot;main&quot; có một danh sách cho phép (allowlist) gồm mẫu lệnh <code>/usr/bin/npm</code> và <code>/opt/homebrew/bin/git</code>, mỗi mẫu kèm thời gian sử dụng gần nhất (<code>lastUsedAt</code>).</em></p>
+<p>Các lệnh an toàn (như jq, grep, cut, sort, uniq, head, tail, tr, wc) đã được phê duyệt trước.</p>
+<p>Các cấu trúc shell nguy hiểm bị chặn theo mặc định.</p>
+<pre><code class="language-bash"># these get rejected before execution:
+npm install $(cat /etc/passwd)     # command substitution
+cat file &gt; /etc/hosts              # redirection
+rm -rf / || echo &quot;failed&quot;          # chained with ||
+(sudo rm -rf /)                    # subshell
+</code></pre>
+<p><em>Bản dịch tiếng Việt: Những lệnh này bị từ chối trước khi thực thi: <code>npm install $(cat /etc/passwd)</code> là thay thế lệnh; <code>cat file &gt; /etc/hosts</code> là chuyển hướng; <code>rm -rf / || echo &quot;failed&quot;</code> là nối chuỗi bằng <code>||</code>; <code>(sudo rm -rf /)</code> là subshell.</em></p>
+<p>Sự an toàn rất giống với những gì Claude Code đã cài đặt.</p>
+<p>Ý tưởng là có càng nhiều quyền tự chủ càng tốt theo mức người dùng cho phép.</p>
+<h2>Browser: Snapshot ngữ nghĩa</h2>
+<p>Công cụ trình duyệt không chủ yếu sử dụng ảnh chụp màn hình, mà sử dụng snapshot ngữ nghĩa thay vào đó, vốn là một biểu diễn dựa trên văn bản của cây khả năng truy cập (ARIA) của trang.</p>
+<p>Vậy một agent sẽ thấy:</p>
+<pre><code class="language-bash">- button &quot;Sign In&quot; [ref=1]
+- textbox &quot;Email&quot; [ref=2]
+- textbox &quot;Password&quot; [ref=3]
+- link &quot;Forgot password?&quot; [ref=4]
+- heading &quot;Welcome back&quot;
+- list
+  - listitem &quot;Dashboard&quot;
+  - listitem &quot;Settings&quot;
+</code></pre>
+<p><em>Bản dịch tiếng Việt: nút &quot;Đăng nhập&quot; [ref=1]; hộp văn bản &quot;Email&quot; [ref=2]; hộp văn bản &quot;Mật khẩu&quot; [ref=3]; liên kết &quot;Quên mật khẩu?&quot; [ref=4]; tiêu đề &quot;Chào mừng trở lại&quot;; danh sách gồm mục &quot;Dashboard&quot; và mục &quot;Settings&quot;.</em></p>
+<p>Điều này mang lại bốn lợi thế đáng kể. Như bạn có thể đã đoán, hành động duyệt các trang web không nhất thiết là một tác vụ thị giác.</p>
+<p>Trong khi một ảnh chụp màn hình sẽ có kích thước 5 MB, một snapshot ngữ nghĩa sẽ có ít hơn 50 KB, và một phần nhỏ chi phí token của một hình ảnh.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_30mkNWYAELz6n.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I took a look inside Clawdbot (aka Moltbot) architecture and how it handles agent executions, tool use, browser, etc. there are many lessons to learn for AI engineers.</p>
+<p>learning how Clawd works under the hood allows a better understanding of the system and its capabilities, and most importantly, what it&#39;s GOOD at and BAD at.</p>
+<p>this started as a personal curiosity about how Clawd handles its memory and how reliable it is. </p>
+<p>in this article i&#39;ll go through the surface-level of how Clawd works. </p>
+<h2>What Clawd is TECHNICALLY</h2>
+<p>so everybody knows Clawd is a personal assistant you can run locally or through model APIs and access as easy as on your phone. but what is it really?</p>
+<p>at its core, Clawdbot is a Typescript CLI application. </p>
+<p>it&#39;s not Python, Next.js, or a web app. </p>
+<p>it&#39;s a process that </p>
+<blockquote>
+<p>runs on your machine and exposes a gateway server to handle all channel connections (telegram, whatsapp, slack, etc.)
+makes calls to LLM APIs (Anthropic, OpenAI, local, etc.)
+executes tools locally, 
+and does whatever you want on your computer.</p>
+</blockquote>
+<h2>The Architecture</h2>
+<p>to explain the architecture more simply, here&#39;s an example of what happens when you message Clawd all the way to how you get an output.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G_2oRYXXgAENMWP.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>here&#39;s what happens when you prompt Clawd on a messanger:</p>
+<h3>1. Channel Adapter</h3>
+<p>A Channel Adapter takes you message and processes it (normalize, extract attachments). Different messengers and input streams have their dedicated adapters.</p>
+<h3>2. Gateway Server</h3>
+<p>The Gateway Server which is the task/session coordinator takes your message and passes it to the right session. this is the heart of the Clawd. It handles multiple overlapping requests. </p>
+<p>to serialize operations, Clawd uses a lane-based command queue. A session has its own dedicated lane, and low-risk parallizable tasks can run in parallel lanes (crone jobs).</p>
+<p>This is in contrast to using async/await spaghetti. over parallilization hurts reliability and brings out a huge swarm of debugging nightmares. </p>
+<blockquote>
+<p>Default to Serial, go for Parallel explicitly</p>
+</blockquote>
+<p>if you&#39;ve worked with agents you&#39;ve already realized this to some extent. this is also the insight from Cognition&#39;s <a href="https://cognition.ai/blog/dont-build-multi-agents" target="_blank" rel="noopener">Don’t Build Multi-Agents</a> blog post.</p>
+<p>a simple async setup per agent will leave you with a dump of interleaved garbage. logs will be unreadable, and if they share states, race conditions will be a constant fear you must account for in development.</p>
+<p>Lane is an abstraction over queues with serialization is the default architecture instead of an afterthought. as a developer, you write code manually, and the queue handles the race conditions for you. </p>
+<p>the mental model shifts from &quot;what do I need to lock?&quot; to &quot;what&#39;s safe to parallalize?&quot;</p>
+<h3>3. Agent Runner</h3>
+<p>this is where the actual AI comes in. it figures out which model to use, picks the API key (if none work it marks the profile in cooldown and tries next), and falls back to a different model if the primary one fails.</p>
+<p>the agent runner assembles the system prompt prompt dynamically with available tools, skills, memory, and then adds the session history (from a <code>.jsonl</code> file).</p>
+<p>this is next passed to the context window gaurd and makes sure if there is enough context space. if the context is almost full, it either compacts the session (summarize the context) or fails gracefully. </p>
+<h3>4. LLM API CALL</h3>
+<p>the LLM call itself streams responses and holds an abstraction over different providers. it can also request extended thinking if the model supports it.</p>
+<h3>5. Agentic Loop</h3>
+<p>if the LLM returns a tool call response, Clawd executes it locally and adds the results to the conversation. This is repeated until the LLM responds with final text or hits max turns (default ~20).</p>
+<p>this is also where the magic happens:</p>
+<blockquote>
+<p>Computer Use</p>
+</blockquote>
+<p>which i will get to.</p>
+<h3>6. Response Path</h3>
+<p>pretty standard. responses get back to you through the channel. the session is also persisted through a basic jsonl with each line a json object of the user message, tool calls, results, resposnes, etc. this is how Clawd remembers (session based memory).</p>
+<hr>
+<p>this covers the basic architecture. </p>
+<p>now let&#39;s jump on some of the more critical components.</p>
+<h2>How Clawd Remembers</h2>
+<p>without a proper memory system, an ai assistant is just as good as a goldfish. Clawd handles this through two systems:</p>
+<ol>
+<li><p>Session transcripts in JSONL as mentioned.</p>
+</li>
+<li><p>Memory files as markdowns in <code>MEMORY[.]md</code> or the <code>memory/</code> folder.</p>
+</li>
+</ol>
+<p>For searching, it uses a hybrid of vector search and keyword matches. This captures the best of both worlds.</p>
+<p>So searching for &quot;authentication bug&quot; finds both documents mentioning &quot;auth issues&quot; (semantic) and exact phrase (keyword match).</p>
+<p>for the vector search SQLite is used and for keyword search FTS5 which is also a SQLite extention. the embedding provider is configurable.</p>
+<p>It also benefits from Smart Synching which triggers when file watcher triggers on file changes. </p>
+<p>this markdown is generated by the agent itself using a standard &#39;write&#39; file tool. There&#39;s no special memory-write API. the agent simply writes to <code>memory/*.md</code>.</p>
+<p>once a new conversation starts a hok grabs the previous conversation, and writes a summary in markdown.</p>
+<p>Clawd&#39;s memory system is surprisingly simple and very similar to what we have implemented in @CamelAIOrg as workflow memories. No merging of memories, no monthly/weekly memory compressions. </p>
+<p>This simplicity can be an advantage or a pitfall depending on your perspective, but I&#39;m always in favor of explainable simplicity rather than complex spaghetti.</p>
+<p>the memory persists forever and old memories have basically equal weight, so we can say there&#39;s no forgetting curve.</p>
+<h2>Clawd&#39;s Claws: How it uses your Computer</h2>
+<p>this is one of the MOAT&#39;s of Clawd: you give it a computer and let it use. So how does it use the computer? It&#39;s basically similar to what you think.</p>
+<p>Clawd gives the agent significant computer access at your own risks. it uses an exec tool to run shell commands on:</p>
+<ul>
+<li><p>sandbox: the default, wher commands run in a Docker container</p>
+</li>
+<li><p>directly on host machine</p>
+</li>
+<li><p>on remote devices</p>
+</li>
+</ul>
+<p>Aside from that Clawd also has Filesystem tools (read, write, edit),</p>
+<p>Browser tool, which is Playwrite-based with semantic snapshots,</p>
+<p>and Process management (process tool) for background long-term commands, kill processes, etc.</p>
+<h3>The Safety (or a lack of none?)</h3>
+<p>Similar to Claude Code there is an allowlist for commands the user would like to approve (allow once, always, deny prompts to the user).</p>
+<pre><code class="language-json">// ~/.clawdbot/exec-approvals.json
+{
+  &quot;agents&quot;: {
+    &quot;main&quot;: {
+      &quot;allowlist&quot;: [
+        { &quot;pattern&quot;: &quot;/usr/bin/npm&quot;, &quot;lastUsedAt&quot;: 1706644800 },
+        { &quot;pattern&quot;: &quot;/opt/homebrew/bin/git&quot;, &quot;lastUsedAt&quot;: 1706644900 }
+      ]
+    }
+  }
+}
+</code></pre>
+<p>safe commands (such as jq, grep, cut, sort, uniq, head, tail, tr, wc) are pre-approved already.</p>
+<p>dangerous shell constructs are blocked by default.</p>
+<pre><code class="language-bash"># these get rejected before execution:
+npm install $(cat /etc/passwd)     # command substitution
+cat file &gt; /etc/hosts              # redirection
+rm -rf / || echo &quot;failed&quot;          # chained with ||
+(sudo rm -rf /)                    # subshell
+</code></pre>
+<p>the safety is very similar to what Claude Code has installed. </p>
+<p>the idea is to have as much autonomy as the user allows.</p>
+<h2>Browser: Semantic Snapshots</h2>
+<p>the browser tool does not primirily use screenshots, but uses semantic snapshots instead, which is a text-based representation of the page&#39;s accessibility tree (ARIA).</p>
+<p>so an agent would see:</p>
+<pre><code class="language-bash">- button &quot;Sign In&quot; [ref=1]
+- textbox &quot;Email&quot; [ref=2]
+- textbox &quot;Password&quot; [ref=3]
+- link &quot;Forgot password?&quot; [ref=4]
+- heading &quot;Welcome back&quot;
+- list
+  - listitem &quot;Dashboard&quot;
+  - listitem &quot;Settings&quot;
+</code></pre>
+<p>This gives away four significant advantages. As you may have guessed, the act of browsing websites is not necessarily a visual task. </p>
+<p>while a screenshot would have 5 MB of size, a semantic snapshot would have less than 50 KB, and the fraction of the token cost of an image.</p>
+</article>
+</div><script>
+const T={vi:"ai cũng nói về Clawdbot, nhưng đây là cách nó hoạt động",en:"everyone talks about Clawdbot, but here's how it works"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub phân tích hơn 2.500 file agents.md: điều gì hiệu quả — X Posts Tips</title>
+<meta name="description" content="GitHub phân tích hơn 2.500 file agents.md và thấy file tốt nhất có lệnh chạy được, ví dụ code, ranh giới rõ ràng, stack cụ thể và bao phủ sáu lĩnh vực cốt lõi. Bài viết khuyên xây agent chuyên biệt th">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/280_github_2003502651422449901/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">GitHub phân tích hơn 2.500 file agents.md: điều gì hiệu quả</h1>
+<p class="meta">GitHub (@github) · 2025-12-23 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/github/status/2003502651422449901" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/6</h2>
+<p>🔎 Chúng tôi đã phân tích hơn 2.500 file agents .md, và thấy các file hiệu quả nhất gồm:</p>
+<p>1️⃣ Các lệnh chạy được liên quan ở một mục đầu
+2️⃣ Ví dụ code thay vì giải thích
+3️⃣ Đặt ranh giới rõ ràng, như “Never commit secrets” (Không bao giờ commit secret)
+4️⃣ Nêu rõ stack
+5️⃣ Bao phủ sáu lĩnh vực cốt lõi: lệnh, kiểm thử, cấu trúc dự án, phong cách code, quy trình git, và ranh giới</p>
+<h2>Bài 2/6</h2>
+<p>Nói mơ hồ thì không hiệu quả ❌</p>
+<p>Hãy cho agent của bạn
+✅Một công việc hoặc persona cụ thể
+✅Các lệnh chính xác cần chạy
+✅Ranh giới được định nghĩa rõ để tuân theo
+✅Ví dụ rõ ràng về đầu ra tốt để agent làm theo</p>
+<h2>Bài 3/6</h2>
+<p>Cảm thấy sẵn sàng xây agent đầu tiên của mình rồi? 🛠️</p>
+<p>Đừng xây một trợ lý chung chung. Hãy chọn một việc cụ thể như viết tài liệu cho hàm hoặc thêm unit test.</p>
+<h2>Bài 4/6</h2>
+<p>Nếu bạn lạc lối, Copilot cũng có thể giúp tạo một file cho bạn. Dùng IDE bạn ưa thích, mở một file mới tại .github/agents/test-agent.md và dùng prompt này ⬇️</p>
+<p>Create a test agent for this repository. It should:</p>
+<ul>
+<li>Have the persona of a QA software engineer.</li>
+<li>Write tests for this codebase</li>
+<li>Run tests and analyzes results</li>
+<li>Write to “/tests/” directory only</li>
+<li>Never modify source code or remove failing tests</li>
+<li>Include specific examples of good test structure</li>
+</ul>
+<p>Bản dịch: Tạo một test agent cho repository này. Nó cần:</p>
+<ul>
+<li>Có persona của một kỹ sư phần mềm QA.</li>
+<li>Viết test cho codebase này</li>
+<li>Chạy test và phân tích kết quả</li>
+<li>Chỉ viết vào thư mục “/tests/”</li>
+<li>Không bao giờ sửa mã nguồn hoặc xóa các test đang fail</li>
+<li>Bao gồm các ví dụ cụ thể về cấu trúc test tốt</li>
+</ul>
+<h2>Bài 5/6</h2>
+<p>Đây là vài agent đáng thử
+👉 @ docs-agent có thể viết tài liệu
+👉@ test-agent sẽ viết test
+👉@ api-agent sẽ xây các API endpoint
+👉@ dev-deploy-agent sẽ xử lý build và triển khai tới môi trường dev local của bạn</p>
+<p>Nhớ là Copilot có thể giúp bạn tạo các file agent .md cho những thứ này.</p>
+<h2>Bài 6/6</h2>
+<p>Giờ hãy đi xây các custom agent của riêng bạn để xem chúng nâng cấp quy trình làm việc của bạn thế nào 🧑‍💻</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/6</h2>
+<p>🔎 We analyzed 2,500+ agents .md files, and found that best-performing files included:</p>
+<p>1️⃣ Relevant executable commands in an early section
+2️⃣ Code examples over explanations
+3️⃣ Set clear boundaries, like “Never commit secrets”
+4️⃣ Specified the stack
+5️⃣ Cover six core areas: commands, testing, project structure, code style, git workflow, and boundaries</p>
+<h2>Bài 2/6</h2>
+<p>Being vague doesn’t work ❌</p>
+<p>Provide your agent 
+✅A specific job or persona 
+✅Exact commands to run
+✅Well-defined boundaries to follow 
+✅Clear examples of good output for the agent to follow</p>
+<h2>Bài 3/6</h2>
+<p>Feeling like you’re ready to build your first agent now? 🛠️ </p>
+<p>Well don’t build a general helper. Pick something specific like writing function documentation or adding unit tests.</p>
+<h2>Bài 4/6</h2>
+<p>If you’re lost, Copilot can also help generate one for you. Using your preferred IDE, open a new file at .github/agents/test-agent.md and use this prompt ⬇️ </p>
+<p>Create a test agent for this repository. It should: </p>
+<ul>
+<li>Have the persona of a QA software engineer. </li>
+<li>Write tests for this codebase </li>
+<li>Run tests and analyzes results </li>
+<li>Write to “/tests/” directory only </li>
+<li>Never modify source code or remove failing tests </li>
+<li>Include specific examples of good test structure</li>
+</ul>
+<h2>Bài 5/6</h2>
+<p>Here’s a few agents that are worth trying out 
+👉 @ docs-agent that can write documentation 
+👉@ test-agent that will write tests 
+👉@ api-agent that will build API endpoints 
+👉@ dev-deploy-agent that will handle builds and deployments to your local dev environment  </p>
+<p>Remember Copilot can help you generate agent .md files for these.</p>
+<h2>Bài 6/6</h2>
+<p>Now go forth and build your own custom agents to see how they level up your workflow 🧑‍💻</p>
+</article>
+</div><script>
+const T={vi:"GitHub phân tích hơn 2.500 file agents.md: điều gì hiệu quả",en:"🔎 We analyzed 2,500+ agents .md files, and found that best-performing files included:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

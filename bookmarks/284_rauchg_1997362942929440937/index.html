@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>React2Shell — X Posts Tips</title>
+<meta name="description" content="Guillermo Rauch giải thích cách payload React2Shell khai thác giao thức React Flight: nó giả mạo trạng thái nội bộ resolved_model, lạm dụng then và constructor để thực thi code tùy ý trên máy chủ. Bài">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/284_rauchg_1997362942929440937/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">React2Shell</h1>
+<p class="meta">Guillermo Rauch (@rauchg) · 2025-12-07 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/rauchg/status/1997362942929440937" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G7gGDkWWMAA0YzP.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p><a href="https://github.com/lachlan2k/React2Shell-CVE-2025-55182-original-poc/blob/main/01-submitted-poc%5B.js#L1" target="_blank" rel="noopener">Cấu trúc dữ liệu kỳ lạ này</a> là nguyên nhân gây](<a href="https://react2shell.com/" target="_blank" rel="noopener">https://react2shell.com/</a>) ra nhiều đêm mất ngủ trong tuần này trên khắp ngành. Đây là payload React2Shell giờ đã nổi tiếng theo cách không hay ho gì, do Lachlan Davidson phát hiện và hiện đang được lan truyền rộng rãi.</p>
+<p>Tôi muốn chia sẻ góc nhìn của mình về vụ tấn công này, nó đã xảy ra như thế nào, chúng tôi đang làm gì, và những bài học rút ra.</p>
+<p>Lỗ hổng này thật sự rất đáng gờm. Nó là sự kết hợp giữa một thiếu sót rõ ràng trong việc kiểm tra an toàn và một cơ chế khai thác khéo léo đến kinh ngạc. Cách giải giống như một câu đố hại não… một câu đố để thử kỹ năng hack của bạn, hay như người trong cộng đồng này gọi là bài tập “CTF” (capture the flag — cướp cờ).</p>
+<h3>Bối cảnh: JS, React, Flight</h3>
+<p>Trước hết, một phần giới thiệu nhanh về JavaScript. JS nổi tiếng vì tính động rất cao. Kiểu dữ liệu là động, và ngay cả việc thực thi code cũng động. Vụ hack này khai thác hai đặc tính độc đáo đó của ngôn ngữ, bằng cách lạm dụng cơ chế duck typing và tính nguyên mẫu (prototypical) vốn có của nó để đánh lừa trình phân tích của React, cùng khả năng thực thi code động tùy ý lúc chạy (runtime) của JavaScript (hay 𝚎𝚟𝚊𝚕 nó), biến đây thành loại lỗ hổng nghiêm trọng nhất có thể. CVE-2025-55182 vì thế có điểm 10.0/10.0.</p>
+<p>Hãy tìm hiểu thêm phía React. Lỗ hổng nằm trong giao thức React Flight, giao thức dùng để mã hóa đầu vào và đầu ra cho React Server Functions và Server Components (RSC). Vì sao React cần thứ này? Cách tốt nhất để hình dung RSC là như một framework “BFF” (Backend for the Frontend — backend cho frontend), không khác GraphQL là mấy. Để các giao diện phức tạp chạy thật nhanh, React truyền phát (stream) dữ liệu phức tạp có hình dạng khớp với cây render, chỉ trong một chặng.</p>
+<p>Flight là giao thức cho phép truyền dữ liệu này qua lại. Nó rất mạnh và đầy đủ. Hãy tưởng tượng JSON có thể biểu diễn dữ liệu chưa sẵn sàng, như một 𝙿𝚛𝚘𝚖𝚒𝚜𝚎, để giao diện của bạn có thể render nhanh nhất có thể trong lúc một backend hay cơ sở dữ liệu nào đó chưa phản hồi. Sức mạnh đi kèm trách nhiệm, nên Lachlan đã ngửi thấy rắc rối.</p>
+<h3>Cách khai thác</h3>
+<p>Để giải thích cách khai thác, tôi dùng POC của @maple3142 làm cơ sở, vì nó ngắn hơn của Lachlan. Maple là người đầu tiên khai thác được lỗ hổng này, 30 giờ sau khi bản vá ra mắt. Việc bản sửa công khai đã có trên GitHub cho mọi người xem, mà phải mất chừng đó thời gian mới bẻ được, là minh chứng cho phát hiện của Lachlan, thứ anh ấy đã bỏ ra 100 giờ làm việc. Phần thân request trông có vẻ vô hại đó đã tốn nhiều ngày nghiên cứu không ngừng nghỉ và thử-sai.</p>
+<blockquote>
+<p>Đáng chú ý: khó biết Maple có được “giúp đỡ” hay không. Trong lúc chúng tôi hợp tác với các đối tác trong ngành để bảo vệ internet, một <a href="https://aws.amazon.com/security/security-bulletins/rss/aws-2025-030/#:~:text=%C2%A0%20%C2%A0%20%C2%A0%20%C2%A0%20%C2%A0%20%C2%A0%20%22RegexString%22%3A%20%22(%3Fi)%5C%22status%5C%22%5C%5Cs*%3A%5C%5Cs*%5C%22resolved_model%5C%22%22%2C" target="_blank" rel="noopener">gợi ý then chốt đã bị lộ</a>, điều này lát nữa sẽ rõ nghĩa </p>
+</blockquote>
+<p>Tôi đã rút gọn POC của Maple thêm nữa, và theo tôi biết thì đây là bản khai thác tối thiểu còn dùng được:</p>
+<pre><code class="language-javascript">{
+  0: {
+    status: &quot;resolved_model&quot;,
+    reason: 0,
+    _response: {
+      _prefix: &quot;console.log(&#39;☠️&#39;)//&quot;,
+      _formData: {
+        get: &quot;$1:then:constructor&quot;,
+      },
+    },
+    then: &quot;$1:then&quot;,
+    value: &#39;{&quot;then&quot;:&quot;$B&quot;}&#39;,
+  },
+  1: &quot;$@0&quot;,
+}
+</code></pre>
+<p><em>Bản dịch: đoạn code trên giữ nguyên; nó tạo một đối tượng có trạng thái “resolved_model”, chứa tiền tố <code>console.log(&#39;☠️&#39;)//</code>, một <code>_formData</code> với <code>get</code> trỏ tới <code>$1:then:constructor</code>, cùng các tham chiếu <code>then</code> và <code>value</code> như trong bản gốc.</em></p>
+<p>Nếu phần thân này được gửi tới bất kỳ máy chủ nào đang chạy code Flight dễ bị tấn công, như các ứng dụng Next.js hiện đại, chuỗi 𝚌𝚘𝚗𝚜𝚘𝚕𝚎.𝚕𝚘𝚐(&#39;☠️&#39;) sẽ được thực thi ở phía máy chủ. Chuỗi đó có thể làm gần như bất cứ điều gì. Chạy chương trình, lấy cắp bí mật, gọi mạng. Tệ đến mức không thể tệ hơn.</p>
+<p>Hai thành phần then chốt của vụ khai thác, 𝟶 và 𝟷, được gọi là “Chunk” trong thuật ngữ của Flight. Điểm khởi đầu của vụ khai thác, như tôi đã gợi ý trước đó, là khả năng then chốt (và tuyệt vời!) của Flight trong việc truyền phát dữ liệu dạng 𝙿𝚛𝚘𝚖𝚒𝚜𝚎. Cú pháp cho việc đó là dấu @ trong <a href="https://github.com/facebook/react/blob/6875c3eab48179f3c74a8a9f825c09554f683d7d/packages/react-server/src/ReactFlightReplyServer.js#L929-L933" target="_blank" rel="noopener">chunk 𝟷: &quot;$@𝟶&quot;</a>. Nó đang nói rằng: 𝟶 là một 𝙿𝚛𝚘𝚖𝚒𝚜𝚎.</p>
+<p>Giờ thì: chuyện 𝚛𝚎𝚜𝚘𝚕𝚟𝚎𝚍_𝚖𝚘𝚍𝚎𝚕 này là gì? Đây là phần thiên tài của vụ khai thác. Trong khi Flight được thiết kế để vận chuyển “đối tượng của người dùng”, Lachlan đã tìm ra cách làm React rối trí. Về bản chất, anh ấy đang biểu diễn “trạng thái nội bộ”, một đối tượng đáng lẽ phải là riêng tư và chứa phần sổ sách nội bộ của React. Bất cứ khi nào React phải biểu diễn một đối tượng “đang bay” (in-flight), nó dùng một cấu trúc dữ liệu nội bộ để theo dõi trạng thái của đối tượng đó. 𝚛𝚎𝚜𝚘𝚕𝚟𝚎𝚍_𝚖𝚘𝚍𝚎𝚕 có nghĩa là 𝚟𝚊𝚕𝚞𝚎 của nó đã sẵn sàng để dùng.</p>
+<p>Chìa khóa của vụ hack là phần 𝚝𝚑𝚎𝚗. Trong JS, nếu một đối tượng “kêu như một 𝙿𝚛𝚘𝚖𝚒𝚜𝚎”, nghĩa là nó có một 𝚝𝚑𝚎𝚗, thì nó là một 𝙿𝚛𝚘𝚖𝚒𝚜𝚎. Vì chúng ta đã dùng $@𝟶, cuối cùng React sẽ “𝚊𝚠𝚊𝚒𝚝” (.𝚝𝚑𝚎𝚗()) dữ liệu này. Để lạm dụng cơ chế đó, chúng ta đặt 𝚝𝚑𝚎𝚗: &quot;$𝟷:𝚝𝚑𝚎𝚗&quot;, thứ sẽ được gọi đệ quy. Đây là chỗ thiếu sót rõ ràng của Flight xảy ra. Cú pháp dấu hai chấm này được thiết kế để tạo tham chiếu giữa các đối tượng do người dùng định nghĩa, chứ không phải để truy cập vào bộ máy nội bộ của runtime JS. (Bạn sẽ thấy nhiều bản khai thác đang lan truyền truy cập vào <strong>𝚙𝚛𝚘𝚝𝚘</strong> hoặc 𝚙𝚛𝚘𝚝𝚘𝚝𝚢𝚙𝚎, không cần thiết nhưng vẫn thành công.) Việc có thể tự do truy cập những thứ này là dấu hiệu điển hình của loại lỗ hổng này.</p>
+<p><a href="https://github.com/facebook/react/commit/bbed0b0ee64b89353a40d6313037bbc80221bc3d#diff-80176ba145466a6b4b583b8c2a66d815d792b3b50adb8acb39e75afa856daea1R921" target="_blank" rel="noopener">Bản vá CVE đưa vào các kiểm tra 𝚑𝚊𝚜𝙾𝚠𝚗𝙿𝚛𝚘𝚙𝚎𝚛𝚝𝚢</a> để ngăn việc truy cập này. Đây là thiếu sót an toàn chính trong React và nó mang tính căn bản, tương tự như truy cập bộ nhớ ngoài giới hạn trong C hay use-after-free (dùng sau khi đã giải phóng).</p>
+<p>Một khi chúng ta lừa được React giải quyết (resolve) chunk này, nó được khởi tạo với một _𝚛𝚎𝚜𝚙𝚘𝚗𝚜𝚎 giả, đã bị chiếm quyền. Chìa khóa tiếp theo của vụ tấn công là quyền truy cập vào một cơ chế thực thi code. Bạn sẽ để ý vụ tấn công dùng một giá trị tham chiếu tới $𝙱, viết tắt của 𝙱𝚕𝚘𝚋 (𝚟𝚊𝚕𝚞𝚎: &#39;{&quot;𝚝𝚑𝚎𝚗&quot;:&quot;$𝙱&quot;}&#39;).</p>
+<p>Vì sao kẻ tấn công chọn biểu diễn một 𝙱𝚕𝚘𝚋? Trong codebase của React, <a href="https://github.com/facebook/react/blob/6875c3eab48179f3c74a8a9f825c09554f683d7d/packages/react-server/src/ReactFlightReplyServer.js#L1066" target="_blank" rel="noopener">có vài dòng</a> trông như thế này:</p>
+<pre><code class="language-javascript">const backingEntry: Blob = (response._formData.get(blobKey): any);
+return backingEntry;
+</code></pre>
+<p><em>Bản dịch: đoạn code trên giữ nguyên; nó lấy mục dữ liệu nền (backing entry) kiểu <code>Blob</code> bằng cách gọi <code>response._formData.get(blobKey)</code> rồi trả về mục đó.</em></p>
+<p>Giờ khi kẻ tấn công đã kiểm soát _𝚏𝚘𝚛𝚖𝙳𝚊𝚝𝚊 và 𝚙𝚛𝚎𝚏𝚒𝚡, việc còn lại chỉ là khiến .𝚐𝚎𝚝 thực thi code tùy ý và 𝚋𝚕𝚘𝚋𝙺𝚎𝚢 cung cấp code đó.</p>
+<p>Và đó là mảnh ghép cuối cùng của câu đố. Trong JavaScript, có hai cơ chế cơ bản để thực thi code tùy ý: <code>𝚎𝚟𝚊𝚕</code> và <code>𝚗𝚎𝚠 𝙵𝚞𝚗𝚌𝚝𝚒𝚘𝚗</code>. Nhưng cả hai đều không có mặt ở đây, đúng không? Ngoại trừ phần bí ẩn 𝚐𝚎𝚝: &quot;$𝟷:𝚝𝚑𝚎𝚗:𝚌𝚘𝚗𝚜𝚝𝚛𝚞𝚌𝚝𝚘𝚛&quot; này. Bằng cách truy cập thuộc tính <code>𝚝𝚑𝚎𝚗</code>, chúng ta có quyền truy cập vào một instance của 𝙵𝚞𝚗𝚌𝚝𝚒𝚘𝚗, rồi JavaScript vui vẻ cho chúng ta truy cập 𝚌𝚘𝚗𝚜𝚝𝚛𝚞𝚌𝚝𝚘𝚛 của nó. Một lần nữa, đây là điều có thể ngăn được bằng một kiểm tra 𝚑𝚊𝚜𝙾𝚠𝚗𝙿𝚛𝚘𝚙𝚎𝚛𝚝𝚢. Về mặt ngữ nghĩa, bản khai thác cuối cùng trông như:</p>
+<pre><code class="language-javascript">// RCE
+Function(&quot;console.log(&#39;☠️&#39;)//&quot;)(/* args */)
+</code></pre>
+<p><em>Bản dịch: <code>// RCE</code> là “thực thi code từ xa”; dòng dưới gọi <code>Function</code> với chuỗi <code>console.log(&#39;☠️&#39;)//</code> và các đối số (<code>args</code>).</em></p>
+<blockquote>
+<p>Bạn sẽ để ý các bản khai thác đang lan truyền thêm <code>//</code> vào cuối code (như bản gốc của Lachlan) hoặc <code>;</code>. Đó là vì 𝚐𝚎𝚝 luôn được gọi với 𝚙𝚛𝚎𝚏𝚒𝚡 + 𝚒𝚍, nên bản khai thác mới có _𝚙𝚛𝚎𝚏𝚒𝚡: &quot;𝚌𝚘𝚗𝚜𝚘𝚕𝚎.𝚕𝚘𝚐(&#39;☠️&#39;)//&quot;. Nếu không, việc thực thi 𝚗𝚎𝚠 𝙵𝚞𝚗𝚌𝚝𝚒𝚘𝚗 sẽ thất bại với 𝚂𝚢𝚗𝚝𝚊𝚡𝙴𝚛𝚛𝚘𝚛 và RCE sẽ không thành công.</p>
+</blockquote>
+<h3>Kết luận &amp; cách khắc phục</h3>
+<p>Nhìn chung, chuyện này nhắc lại bài học muôn thuở “đừng tin đầu vào của người dùng”. Cụ thể hơn, đừng tin rằng đầu vào của người dùng sẽ không gây nhầm lẫn với các phần nội bộ của JavaScript (𝚝𝚑𝚎𝚗 và 𝚌𝚘𝚗𝚜𝚝𝚛𝚞𝚌𝚝𝚘𝚛), thứ sau đó dẫn tới việc chiếm quyền các phần nội bộ của React (_𝚛𝚎𝚜𝚙𝚘𝚗𝚜𝚎, 𝚜𝚝𝚊𝚝𝚞𝚜, v.v.).</p>
+<p>Bên cạnh việc nhanh chóng tung ra các bản vá trong React và Next.js, chúng tôi đã hợp tác với các đối tác trong ngành để triển khai việc vá lỗi và các biện pháp giảm thiểu.</p>
+<p>Vì vụ khai thác này dựa vào những từ khóa và mánh khóe rất cụ thể, tường lửa (firewall) có thể giúp ích rất nhiều (dù chưa đủ) trong việc ngăn chặn kiểu chèn mã này. Vercel Firewall, được bật cho mọi người trên nền tảng của chúng tôi, chứa các biện pháp giảm thiểu phổ biến đối với hình dạng của vụ khai thác này và các biến thể của nó, và một <a href="https://x.com/cramforce/status/1997152588253614425" target="_blank" rel="noopener">chương trình tiền thưởng (bounty) đang mở</a> để giúp làm nó cứng cáp hơn nữa.</p>
+<blockquote>
+<p>⚠️ Trong bất kỳ hoàn cảnh nào, đừng bỏ qua việc nâng cấp React và Next.js. <a href="https://vercel.com/blog/resources-for-protecting-against-react2shell" target="_blank" rel="noopener">Đây là tài nguyên chính thức của chúng tôi</a> về việc vá lỗi. Làm ngay đi! </p>
+</blockquote>
+<p>Bảo mật là ưu tiên hàng đầu của công ty chúng tôi và các dự án mã nguồn mở của chúng tôi. Tôi muốn cảm ơn Lachlan Davidson vì nghiên cứu sâu sắc và việc công bố có trách nhiệm của anh ấy. Tài năng của anh ấy vươn tới nơi mà cho đến nay các LLM chưa thể tới. Tôi cũng biết ơn từng đối tác trong ngành của chúng tôi ở lĩnh vực bảo mật, các nhóm nghiên cứu mà chúng tôi hiện đang hợp tác như @S1r1u5_ &amp; @hacktronai , @infosec_au &amp; @assetnote, và đội ngũ Vercel của chính chúng tôi vì những nỗ lực không ngừng nghỉ của họ trong việc bảo vệ khách hàng của chúng tôi và internet nói chung.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/G7gGDkWWMAA0YzP.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p><a href="https://github.com/lachlan2k/React2Shell-CVE-2025-55182-original-poc/blob/main/01-submitted-poc%5B.js#L1" target="_blank" rel="noopener">This strange data structure</a> is responsi](<a href="https://react2shell.com/)ble" target="_blank" rel="noopener">https://react2shell.com/)ble</a> for many sleepless nights this week across the industry. This is the now infamous React2Shell payload as discovered by Lachlan Davidson, now widely circulating.</p>
+<p>I wanted to provide my point of view on this attack, how it came about, what we’re doing, and the lessons learned.</p>
+<p>This vulnerability is a doozy. A juxtaposition of a glaring omission of a safety check, combined with a stunningly brilliant mechanism to exploit it. The solution is like a brain teaser… a riddle to test your hacking skills, or as people in this community call it, “CTF” (capture the flag) exercise.</p>
+<h3>Background: JS, React, Flight</h3>
+<p>First, a JavaScript primer. JS is famous for its highly dynamic nature. Types are dynamic and even code execution is dynamic. This hack exploits these two unique properties of the language, by abusing its inherent duck typing and prototypical nature to fool React’s parser, and JavaScript&#39;s ability to execute arbitrary dynamic code at runtime (or 𝚎𝚟𝚊𝚕 it) to make this the most severe possible class of vulnerability. The CVE-2025-55182 is a resulting 10.0/10.0.</p>
+<p>Let’s also understand the React side. The vulnerability lies in the React Flight protocol, which is used to encode inputs and outputs for React Server Functions and Server Components (RSC). Why does React need this? The best way to think about RSC is as a “BFF” (Backend for the Frontend) framework, not unlike GraphQL. To make complex UIs really fast, React streams complex data that matches the shape of the rendering tree, in one hop.</p>
+<p>Flight is the protocol that allows to transmit this data back and forth. It’s very powerful and complete. Imagine if JSON were able to represent data that’s not yet ready, like a 𝙿𝚛𝚘𝚖𝚒𝚜𝚎, so that your UI can render as fast as possible while some backend or database hasn’t responded yet. With power comes responsibility, so Lachlan smelled trouble.</p>
+<h3>The exploit</h3>
+<p>To explain the exploit, I used @maple3142’s POC as a basis, which is shorter than Lachlan’s. Maple was the first person to exploit the vulnerability 30 hours after the patch came out. That the public fix was available in GitHub for everyone to see, and that it took this long to crack it is a testament to Lachlan’s discovery, which he put 100 hours of work into. That seemingly innocent request body took days of relentless research and trial-and-error.</p>
+<blockquote>
+<p>Noteworthy: it’s hard to know if Maple had “help” or not. As we partnered with industry peers to protect the internet, a leak of a <a href="https://aws.amazon.com/security/security-bulletins/rss/aws-2025-030/#:~:text=%C2%A0%20%C2%A0%20%C2%A0%20%C2%A0%20%C2%A0%20%C2%A0%20%22RegexString%22%3A%20%22(%3Fi)%5C%22status%5C%22%5C%5Cs*%3A%5C%5Cs*%5C%22resolved_model%5C%22%22%2C" target="_blank" rel="noopener">crucial clue happened</a>, which will make sense later </p>
+</blockquote>
+<p>I was able to simplify Maple’s POC further, to my knowledge this being the minimum-viable-exploit:</p>
+<pre><code class="language-javascript">{
+  0: {
+    status: &quot;resolved_model&quot;,
+    reason: 0,
+    _response: {
+      _prefix: &quot;console.log(&#39;☠️&#39;)//&quot;,
+      _formData: {
+        get: &quot;$1:then:constructor&quot;,
+      },
+    },
+    then: &quot;$1:then&quot;,
+    value: &#39;{&quot;then&quot;:&quot;$B&quot;}&#39;,
+  },
+  1: &quot;$@0&quot;,
+}
+</code></pre>
+<p>If this body is sent to any server running the vulnerable Flight code, like modern Next.js apps, the 𝚌𝚘𝚗𝚜𝚘𝚕𝚎.𝚕𝚘𝚐(&#39;☠️&#39;) string will be evaluated server side. That string can do virtually anything. Run programs, extract secrets, make network calls. It’s as bad as it gets.</p>
+<p>The two key ingredients of the exploit 𝟶 and 𝟷 are called “Chunks” in Flight lingo. The entry point to the exploit is, as I foreshadow earlier, Flight’s key (and awesome!) capability to stream 𝙿𝚛𝚘𝚖𝚒𝚜𝚎’d data. The syntax for that is the @ in the 𝟷: <a href="https://github.com/facebook/react/blob/6875c3eab48179f3c74a8a9f825c09554f683d7d/packages/react-server/src/ReactFlightReplyServer.js#L929-L933" target="_blank" rel="noopener">&quot;$@𝟶&quot; chunk</a>. It’s saying: 𝟶 is a 𝙿𝚛𝚘𝚖𝚒𝚜𝚎.</p>
+<p>Now: what is this 𝚛𝚎𝚜𝚘𝚕𝚟𝚎𝚍_𝚖𝚘𝚍𝚎𝚕 business? This is the genius piece of the exploit. While Flight is intended to transport “user objects”, Lachlan found a way to confuse React. He’s essentially expressing “internal state”, an object that’s supposed to be private and contain React’s internal book keeping. Anytime React has to represent an “in-flight” object, it uses an internal data structure that keeps track of its status. 𝚛𝚎𝚜𝚘𝚕𝚟𝚎𝚍_𝚖𝚘𝚍𝚎𝚕 means its 𝚟𝚊𝚕𝚞𝚎 is ready to be used.</p>
+<p>The key to the hack is the 𝚝𝚑𝚎𝚗 piece. In JS, if an object “quacks like a 𝙿𝚛𝚘𝚖𝚒𝚜𝚎”, meaning it has a 𝚝𝚑𝚎𝚗, then it’s a 𝙿𝚛𝚘𝚖𝚒𝚜𝚎. Since we used $@𝟶, React will eventually &quot;𝚊𝚠𝚊𝚒𝚝&quot; (.𝚝𝚑𝚎𝚗()) this data. To abuse this machinery, we set 𝚝𝚑𝚎𝚗: &quot;$𝟷:𝚝𝚑𝚎𝚗&quot;, which will be called recursively. This is where Flight&#39;s glaring omission happens. This : syntax is designed to introduce references between user-defined objects, not to access the internal machinery of the JS runtime. (You’ll see that many exploits floating around (unnecessarily but successfully) access <strong>𝚙𝚛𝚘𝚝𝚘</strong> or 𝚙𝚛𝚘𝚝𝚘𝚝𝚢𝚙𝚎.) Being able to freely access these is the usual smoking gun of this class of vulnerability.</p>
+<p>The <a href="https://github.com/facebook/react/commit/bbed0b0ee64b89353a40d6313037bbc80221bc3d#diff-80176ba145466a6b4b583b8c2a66d815d792b3b50adb8acb39e75afa856daea1R921" target="_blank" rel="noopener">CVE patch introduces 𝚑𝚊𝚜𝙾𝚠𝚗𝙿𝚛𝚘𝚙𝚎𝚛𝚝𝚢 checks</a> to prevent this access. This is the primary safety omission in React and it’s a fundamental one, analogical to our-of-bounds memory access in C or use-after-free.</p>
+<p>Once we fool React into resolving this chunk, it’s initialized with a hijacked, fake _𝚛𝚎𝚜𝚙𝚘𝚗𝚜𝚎. The next key of the attack is the access to a code evaluation mechanism. You’ll notice the attack uses a value that references a $𝙱, which stands for 𝙱𝚕𝚘𝚋 (𝚟𝚊𝚕𝚞𝚎: &#39;{&quot;𝚝𝚑𝚎𝚗&quot;:&quot;$𝙱&quot;}&#39;).</p>
+<p>Why did the attacker choose to represent a 𝙱𝚕𝚘𝚋? In the React codebase, <a href="https://github.com/facebook/react/blob/6875c3eab48179f3c74a8a9f825c09554f683d7d/packages/react-server/src/ReactFlightReplyServer.js#L1066" target="_blank" rel="noopener">there’re a couple lines</a> that look like this:</p>
+<pre><code class="language-javascript">const backingEntry: Blob = (response._formData.get(blobKey): any);
+return backingEntry;
+</code></pre>
+<p>Now that the attacker is controlling _𝚏𝚘𝚛𝚖𝙳𝚊𝚝𝚊 and 𝚙𝚛𝚎𝚏𝚒𝚡 all that’s left is to get .𝚐𝚎𝚝 to evaluate arbitrary code and 𝚋𝚕𝚘𝚋𝙺𝚎𝚢 to supply it.</p>
+<p>And therein lies the last key to the puzzle. In JavaScript, there are two basic mechanisms to evaluate arbitrary code: <code>𝚎𝚟𝚊𝚕</code> 𝚊𝚗𝚍 <code>𝚗𝚎𝚠 𝙵𝚞𝚗𝚌𝚝𝚒𝚘𝚗</code>. But neither are present here, right? Except for this mysterious 𝚐𝚎𝚝: &quot;$𝟷:𝚝𝚑𝚎𝚗:𝚌𝚘𝚗𝚜𝚝𝚛𝚞𝚌𝚝𝚘𝚛&quot; piece. By accessing the <code>𝚝𝚑𝚎𝚗</code> property we&#39;re getting access to an instance of 𝙵𝚞𝚗𝚌𝚝𝚒𝚘𝚗, and then JavaScript happily lets us access its 𝚌𝚘𝚗𝚜𝚝𝚛𝚞𝚌𝚝𝚘𝚛. Once again, something that could be prevented by a 𝚑𝚊𝚜𝙾𝚠𝚗𝙿𝚛𝚘𝚙𝚎𝚛𝚝𝚢 check. The final exploit ends up semantically like:</p>
+<pre><code class="language-javascript">// RCE
+Function(&quot;console.log(&#39;☠️&#39;)//&quot;)(/* args */)
+</code></pre>
+<blockquote>
+<p>You&#39;ll notice the exploits circulating suffix the code with <code>//</code> (like Lachlan&#39;s original) or <code>;</code>. This is because 𝚐𝚎𝚝 is always called with 𝚙𝚛𝚎𝚏𝚒𝚡 + 𝚒𝚍, hence the exploit being _𝚙𝚛𝚎𝚏𝚒𝚡: &quot;𝚌𝚘𝚗𝚜𝚘𝚕𝚎.𝚕𝚘𝚐(&#39;☠️&#39;)//&quot;. Otherwise thew 𝚗𝚎𝚠 𝙵𝚞𝚗𝚌𝚝𝚒𝚘𝚗 execution would fail with 𝚂𝚢𝚗𝚝𝚊𝚡𝙴𝚛𝚛𝚘𝚛 and the RCE would not succeed.</p>
+</blockquote>
+<h3>Conclusions &amp; Remediations</h3>
+<p>All in all, this calls on the timeless &quot;don&#39;t trust user input&quot; wisdom. Specifically, don&#39;t trust that the user input will not introduce confusion with JavaScript (𝚝𝚑𝚎𝚗 and 𝚌𝚘𝚗𝚜𝚝𝚛𝚞𝚌𝚝𝚘𝚛) internals, which then lead to the hijacking of React&#39;s internals (_𝚛𝚎𝚜𝚙𝚘𝚗𝚜𝚎, 𝚜𝚝𝚊𝚝𝚞𝚜, etc).</p>
+<p>In addition to promptly rolling out the patches in React and Next.js, we collaborated with industry peers to roll out patching and mitigations.</p>
+<p>Because this exploit relies on very specific keywords and tricks, Firewalls can go a long way (yet are not sufficient) in helping prevent this injection. The Vercel Firewall, enabled for everyone on our platform, contains pervasive mitigations for the shape of this exploit and its derivatives, and a <a href="https://x.com/cramforce/status/1997152588253614425" target="_blank" rel="noopener">bounty program is open</a> to help harden it further.</p>
+<blockquote>
+<p>⚠️ Do not, under any circumstances, skip upgrading React and Next.js. <a href="https://vercel.com/blog/resources-for-protecting-against-react2shell" target="_blank" rel="noopener">Here are our official resources</a> on patching. Do it now! </p>
+</blockquote>
+<p>Security is the top priority for our company and our open source projects. I want to thank Lachlan Davidson for his insightful research and responsible disclosure. His talent goes where so far LLMs cannot. My gratitude also extends to every single one of our industry peers in the security space, research groups that we&#39;re now collaborating with like @S1r1u5_ &amp; @hacktronai , @infosec_au &amp; @assetnote, and our own Vercel team for their relentless ongoing efforts in protecting our customers and the broader internet.</p>
+</article>
+</div><script>
+const T={vi:"React2Shell",en:"React2Shell"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>
