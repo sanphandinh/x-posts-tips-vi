@@ -1,17 +1,9 @@
-# Bài đăng của @alextalksai
+# En Reddit un tío contó que había vendido unas 200 webs en 12 meses.
 
 - **Tác giả:** alex (@alextalksai)
 - **Thời gian:** 2026-10-20 21:47:24 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/alextalksai/status/2112556295370809688
-- **ID:** 2112556295370809688
-- **Ngôn ngữ:** es
-- **Tương tác (lúc tải):** likes: 1,936, reposts: 153, replies: 35, quotes: 8, bookmarks: 3,378, impressions: 174,939
-
-## Tóm tắt (tiếng Việt)
-
-Bài đăng kể lại câu chuyện trên Reddit về một cặp đôi bán khoảng 200 website trong 12 tháng: scrape doanh nghiệp có web xấu/chậm, tiếp cận dựa trên lỗi đo được, dựng site bằng Claude Code và host trên Cloudflare — cạnh tranh bằng hệ thống chứ không phải thiết kế thủ công.
-
-## Nội dung đầy đủ
+- **Bài gốc:** https://x.com/alextalksai/status/2112556295370809688
+- **Loại:** post
 
 En Reddit un tío contó que había vendido unas 200 webs en 12 meses.
 
@@ -53,7 +45,4 @@ Sí clonaría la idea: primero el fallo medible del cliente, después la página
 
 Guárdalo 🔖
 
-## Media
-
-- `image_01.jpg` (photo): https://pbs.twimg.com/media/HVFOwNfXYAAk8xX.jpg?name=orig
-
+![](image_01.jpg)
