@@ -1,16 +1,9 @@
-# Bài đăng của @HeLi8866
+# 现在想靠 AI搞钱，真没必要去卷什么大模型开发。
 
 - **Tác giả:** 何笠同学 (@HeLi8866)
 - **Thời gian:** 2026-11-16 19:26:57 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/HeLi8866/status/2122305419817500756
-- **ID:** 2122305419817500756
-- **Tương tác (lúc tải):** likes: 90, reposts: 10, replies: 3, quotes: 1, bookmarks: 103, impressions: 17,702
-- **Loại:** Bài viết thường
-- **Bookmark #:** 23/99
-- **Ngôn ngữ gốc:** zh
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-
-## Nội dung bài
+- **Bài gốc:** https://x.com/HeLi8866/status/2122305419817500756
+- **Loại:** post
 
 现在想靠 AI搞钱，真没必要去卷什么大模型开发。
 
