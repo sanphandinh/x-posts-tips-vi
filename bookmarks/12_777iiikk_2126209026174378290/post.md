@@ -1,16 +1,11 @@
-# Bài đăng của @777iiikk
+# 卧槽！Muse 接上这个开源神器，实测全网抓数据的体验直接拉满 🤯🚀
 
 - **Tác giả:** 7ik. (@777iiikk)
 - **Thời gian:** 2026-11-27 13:58:29 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/777iiikk/status/2126209026174378290
-- **ID:** 2126209026174378290
-- **Tương tác (lúc tải):** likes: 1,656, reposts: 156, replies: 100, quotes: 11, bookmarks: 2,546, impressions: 178,648
-- **Loại:** Bài viết thường
-- **Bookmark #:** 12/99
-- **Ngôn ngữ gốc:** zh
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
+- **Bài gốc:** https://x.com/777iiikk/status/2126209026174378290
+- **Loại:** thread (2 bài)
 
-## Nội dung bài
+## Bài 1/2
 
 卧槽！Muse 接上这个开源神器，实测全网抓数据的体验直接拉满 🤯🚀
 
@@ -29,9 +24,12 @@
 4️⃣ 彻底实现抓数自由：直接运行在 Muse 云端沙盒里，摆脱收费 API 每月几百次的扣费限制，想抓多少全看你心情。
 
 配置完全零门槛，直接把这条推文和下面链接扔给 Muse，让它自己搞定安装就行 👇
-https://t.co/Kv1eVJyKMZ
+https://github.com/D4Vinci/Scrapling
 
-## Ảnh
+![](image_01.jpg)
 
-- `image_01.jpg` — 945x2048, nguồn: https://pbs.twimg.com/media/HYHP1bgaoAAVNba?format=jpg&name=orig
-- `image_02.jpg` — 945x2048, nguồn: https://pbs.twimg.com/media/HYHP1bhaUAA8cXK?format=jpg&name=orig
+![](image_02.jpg)
+
+## Bài 2/2
+
+学习了
