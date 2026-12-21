@@ -1,98 +1,128 @@
-# Bài đăng của @LangChain
-
-- **Tác giả:** LangChain (@LangChain)
-- **Thời gian:** 2026-07-19 02:14:54 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/LangChain/status/2078559153422024988
-- **ID:** 2078559153422024988
-- **Tương tác (lúc tải):** likes: 515, reposts: 50, replies: 17, quotes: 1, bookmarks: 762, impressions: 111,346
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 91/99
-- **Ngôn ngữ gốc:** en
-
-## Nội dung bài
-
-We've built a full software engineering agent factory in house, and open-sourced every piece of it. @BraceSproul's blog dives into each of those components, what they're used for, and why them being OSS matters https://t.co/rBDiKPPLF9
-
-## Bài được quote
+# LangChain’s Open-Source Software Factory
 
 - **Tác giả:** Brace (@BraceSproul)
 - **Thời gian:** 2026-07-19 02:13:42 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/BraceSproul/status/2078558852921094253
-- **ID:** 2078558852921094253
-- **Tương tác (lúc tải):** likes: 302, reposts: 48, replies: 11, quotes: 8, bookmarks: 752, impressions: 188,336
-- **Loại:** X Article
-- **Tiêu đề:** LangChain’s Open-Source Software Factory
+- **Bài gốc:** https://x.com/BraceSproul/status/2078558852921094253
+- **Loại:** quote-article
 
-### Text bài được quote
+> Bài viết được @LangChain chia sẻ (quote) ngày 2026-07-19 02:14:54 (Asia/Saigon): https://x.com/LangChain/status/2078559153422024988
 
-https://t.co/GUcQHOYf6H
-
-### Nội dung X Article được quote (plain_text đầy đủ)
+![Ảnh bìa](image_01.jpg)
 
 At LangChain, we interact with software engineering agents from the terminal, Slack, Linear, GitHub, and CI.
+
 Different workflows need different agents. Local coding should feel interactive. Cloud coding should run in the background and open PRs. Code review should be careful and tied into GitHub. Repo documentation should stay close to the code and give agents useful context.
+
 We’ve built that system as a set of open-source tools:
-dcode for local coding
-OpenSWE for cloud coding agents
-OpenSWE Review for automated code review
-OpenWiki for repo documentation and agent memory
+
+- [dcode](https://docs.langchain.com/oss/python/deepagents/code/overview) for local coding
+
+- [OpenSWE](https://github.com/langchain-ai/open-swe) for cloud coding agents
+
+- [OpenSWE Review](https://github.com/langchain-ai/open-swe/blob/main/agent/reviewer.py) for automated code review
+
+- [OpenWiki](https://github.com/langchain-ai/openwiki) for repo documentation and agent memory
+
 Together, they form our software engineering agent factory. This is the shape we use internally: local agents, cloud agents, review agents, repo memory, open models, and LangSmith traces across the system.
-Why open source matters
+
+### Why open source matters
+
 Software engineering agents read code, edit code, review PRs, and participate in engineering workflows. Teams need to understand and control how those agents behave.
+
 That is hard if the agent is a closed system. You are limited to the provider’s supported models, review behavior, integrations, and observability.
+
 We want agents that teams can inspect, modify, and adapt to their own workflows, including their own review standards, repo conventions, model choices, and internal tools. That is why these projects are open source.
-The pieces
+
+### The pieces
+
 dcode
-dcode is the local coding agent we use from the terminal.
- 
+
+[dcode](https://docs.langchain.com/oss/python/deepagents/code/overview) is the local coding agent we use from the terminal.
+
+![](image_02.jpg)
+
 The CLI and agent runtime run locally on your machine, while the model can still be hosted. That lets developers work directly against a local repo while using large coding models that may not run on a laptop.
+
 We use dcode for interactive coding work: exploring a repo, making edits, and running implementation tasks from the terminal.
+
 OpenSWE
-OpenSWE is the cloud coding agent we use when work should happen in the background.
+
+[OpenSWE](https://github.com/langchain-ai/open-swe) is the cloud coding agent we use when work should happen in the background.
+
 A lot of engineering work starts outside the terminal. A bug comes up in Slack. A feature request lives in Linear. A repo maintenance task needs to run on a schedule.
+
 OpenSWE can be triggered from Slack, Linear, GitHub, or the web UI. It runs in the cloud, works on the code, and can open a pull request when it is done.
+
 Internally, this has become one of our most-used agent workflows. In just the last week, we triggered OpenSWE almost 1,000 times from Slack alone, not including Linear or UI usage.
+
 Because OpenSWE runs in a sandbox in the cloud, we can run many coding agents in parallel without tying up anyone’s local environment.
+
 OpenSWE also includes a UI for inspecting agent work, chatting with the cloud coding agent, configuring models and prompts, viewing analytics, and setting up scheduled automations.
- 
+
+![](image_03.jpg)
+
 OpenSWE Review
+
 OpenSWE Review connects to GitHub and automatically reviews pull requests. It identifies bugs and regressions before code merges.
- 
-It also performs extremely well on external benchmarks. On the Offline Code Review Benchmark, OpenSWE Review scores 47% when running GPT-5.5 with medium reasoning. That places it #6 overall and #1 among open-source code review agents.
+
+![](image_04.jpg)
+
+It also performs extremely well on external benchmarks. On the [Offline Code Review Benchmark](https://codereview.withmartian.com/?mode=offline), OpenSWE Review scores 47% when running GPT-5.5 with medium reasoning. That places it #6 overall and #1 among open-source code review agents.
+
 Code review is highly organization-specific. Teams differ in what issues they care about, how they phrase comments, and when they want an agent to block, suggest, or stay quiet.
+
 OpenSWE Review gives us a strong default that we can adapt by changing prompts, workflows, model choices, and repo-specific behavior.
+
 OpenWiki
-OpenWiki generates and maintains codebase documentation using Google’s Open Knowledge Format.
+
+[OpenWiki](https://github.com/langchain-ai/openwiki) generates and main[tains codebase docume](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)ntation using Google’s Open Knowledge Format.
+
 The docs live with the code and are kept up to date automatically via a GitHub action. That gives both humans and agents a maintained knowledge layer for the repo, without needing to worry about maintaining the docs (OpenWiki does that for you!).
- 
+
+![](image_05.jpg)
+
 If an agent has to rediscover the architecture of a repo every time it runs, it wastes tokens and misses important conventions. OpenWiki gives coding and review agents a better starting point, while supporting an auto-update flow so you never need to think about maintaining your agent docs again.
-The stack
+
+### The stack
+
 Deep Agents
+
 dcode, OpenSWE, OpenSWE Review, and OpenWiki are all built on Deep Agents.
+
 The workflows are different, but they share the same underlying agent foundation. That gives us a consistent way to build, customize, and improve agents across local coding, cloud coding, review, and documentation. Sharing code, resources and engineering know-how is made even easier when they’re all built in the same framework.
+
 Open models
+
 We’ve optimized the stack for open models.
+
 SWE agents get expensive quickly when they run across an organization. Local coding, cloud coding, code review, documentation, scheduled maintenance, and repeated repo analysis all use tokens.
+
 Open models give us more control over cost (the key reason), latency, and deployment choices. They also let teams route different tasks to different models, experiment with open coding models, or even fine-tune models for their own repos and workflows.
+
 LangSmith
-We trace these agents with LangSmith.
+
+We trace these agents with [LangSmith](https://langsmith.com/).
+
 When an agent opens a PR, leaves a review comment, or fails on a task, traces show the files it inspected, the context it loaded, the tool calls it made, and where it got stuck.
-Those traces help us debug individual runs and improve the system over time. We use them to identify failure modes, improve prompts, compare models, and feed higher-quality examples into continual improvement workflows with LangSmith Engine.
+
+Those traces help us debug individual runs and improve the system over time. We use them to identify failure modes, improve prompts, compare models, and feed higher-quality examples into continual improvement workflows with [LangSmith Engine](https://www.langchain.com/langsmith/engine).
+
 Engine for coding agents is a new workflow we’ve been experimenting with, where we have Engine run over coding agent traces, identify shortfalls, and propose optimizations. Since every coding agent run from every employee at LangChain is traced, Engine is able to do identify and preform these optimizations from birds eye view, instead of individually on specific engineers traces.
-Build your own software engineering agent factory
+
+### Build your own software engineering agent factory
+
 This stack reflects how we use software engineering agents at LangChain, but the pieces are open source so other teams can adapt them, and retain full control over your own software factory.
+
 You can start small:
-Use dcode for local coding.
-Add OpenSWE to run coding agents from Slack, Linear, GitHub, or the web UI.
-Turn on OpenSWE Review for automated PR review.
-Use OpenWiki to maintain repo knowledge for humans and agents.
-Connect traces to LangSmith if you want observability and improvement loops across the system.
+
+1. Use [dcode](https://docs.langchain.com/oss/python/deepagents/code/overview) for local coding.
+
+1. Add [OpenSWE](https://github.com/langchain-ai/open-swe) to run coding agents from Slack, Linear, GitHub, or the web UI.
+
+1. Turn on OpenSWE Review for automated PR review.
+
+1. Use [OpenWiki](https://github.com/langchain-ai/openwiki) to maintain repo knowledge for humans and agents.
+
+1. Connect traces to LangSmith if you want observability and improvement loops across the system.
+
 The goal is not to move every engineering workflow into one agent interface. It is to put the right agents in the places where engineering work already happens, with enough control to make them fit your repos, models, and team conventions.
-
-### Ảnh của bài được quote
-
-- `quoted_image_01.jpg` — 2472x989, nguồn: https://pbs.twimg.com/media/HNiF6CFbAAAB3Ua?format=jpg&name=orig
-- `quoted_image_02.jpg` — 2346x1096, nguồn: https://pbs.twimg.com/media/HNiF_OLawAEXGzE?format=jpg&name=orig
-- `quoted_image_03.jpg` — 3018x2038, nguồn: https://pbs.twimg.com/media/HNiGBbAakAAv1rp?format=jpg&name=orig
-- `quoted_image_04.jpg` — 3332x2080, nguồn: https://pbs.twimg.com/media/HNiGC9hb0AAXW9M?format=jpg&name=orig
-- `quoted_image_05.jpg` — 1302x930, nguồn: https://pbs.twimg.com/media/HNiGFO0bsAAi7hW?format=jpg&name=orig

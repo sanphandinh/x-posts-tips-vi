@@ -1,16 +1,9 @@
-# Bài đăng của @unclebobmartin
+# Feature: Hello World Print
 
 - **Tác giả:** Uncle Bob Martin (@unclebobmartin)
 - **Thời gian:** 2026-08-07 04:52:17 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/unclebobmartin/status/2085484128024306031
-- **ID:** 2085484128024306031
-- **Tương tác (lúc tải):** likes: 384, reposts: 20, replies: 50, quotes: 6, bookmarks: 276, impressions: 37,159
-- **Loại:** Bài viết thường
-- **Bookmark #:** 68/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-
-## Nội dung bài
+- **Bài gốc:** https://x.com/unclebobmartin/status/2085484128024306031
+- **Loại:** post
 
 Feature: Hello World Print
 

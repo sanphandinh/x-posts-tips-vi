@@ -1,288 +1,246 @@
-# Greg Isenberg mô tả rõ nhất hướng việc AI đang đi — hệ điều hành nối các agent
-
-- **Tác giả:** J.B. (@VibeMarketer_)
-- **Thời gian:** 2026-08-07 20:34:14 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/VibeMarketer_/status/2085721177251782967
-- **ID:** 2085721177251782967
-- **Tương tác (lúc tải):** likes: 394, reposts: 17, replies: 23, quotes: 1, bookmarks: 1,021, impressions: 77,071
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 67/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Anh, gồm cả X Article được quote. Mọi prompt copy/dán giữ nguyên văn, kèm bản dịch tiếng Việt ngay dưới.
-
-
-## Nội dung bài (bản dịch đầy đủ)
-
-Greg Isenberg đưa ra mô tả rõ nhất tôi từng thấy về hướng việc AI đang đi.
-
-một agent lập kế hoạch, một cái khác sửa, một cái khác review, một cái khác chạy test, một cái khác kiểm trình duyệt, một cái khác săn các trường hợp biên, và một người duyệt thứ được ship.
-
-các agent riêng lẻ thì quan trọng. nhưng đòn bẩy thật tới từ hệ điều hành nối chúng:
-
-> ngữ cảnh được lưu ở đâu
-> việc được kiểm thế nào
-> những sửa nào trở thành skill tái sử dụng được
-> những việc đã được chứng nào trở thành tự động hóa
-
-đổi model có thể cải thiện tác vụ kế. xây hệ thống làm mọi tác vụ tương lai tốt hơn.
-
-trước khi đuổi thêm một lần nâng model, hãy sửa bốn tầng này.
-
-bài dưới đây chỉ cách xây toàn bộ workflow Codex đó, từ ngữ cảnh dự án tới tự động hóa đáng tin:
-
-## Bài được quote
+# Cách trở thành Codex Power User: Toàn bộ thiết lập của tôi
 
 - **Tác giả:** J.B. (@VibeMarketer_)
 - **Thời gian:** 2026-08-06 20:30:06 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/VibeMarketer_/status/2085357752352993683
-- **ID:** 2085357752352993683
-- **Loại:** X Article
-- **Tiêu đề gốc:** How to Become a Codex Power User: My Complete Setup
-- **Tiêu đề dịch:** Cách trở thành Codex power user: toàn bộ setup của tôi
+- **Bài gốc:** https://x.com/VibeMarketer_/status/2085357752352993683
+- **Loại:** quote-article
 
-### Nội dung X Article được quote (bản dịch đầy đủ)
+> Bài viết được @VibeMarketer_ chia sẻ (quote) ngày 2026-08-07 20:34:14 (Asia/Saigon): https://x.com/VibeMarketer_/status/2085721177251782967
 
-Tôi sẽ chỉ bạn toàn bộ setup Codex để biến bạn thành một hoạt động một người với một đội AI luôn bật.
-Hầu hết người vẫn dùng Codex từng prompt một. Họ xin một đầu ra, đợi nó xong, rồi tự bắt đầu tác vụ kế.
-Một Codex power user chỉ đạo các kết quả. Bạn định nghĩa đích và các biên; Codex lập lộ trình, ủy thác việc, và giữ nó chạy mà không đợi bạn định tuyến mọi bước.
-Đây là những gì chúng ta sẽ dựng:
-một dự án để Codex làm việc bên trong;
-giọng và mục tiêu để chỉ đạo những việc lớn hơn;
-nhiều agent làm việc cùng lúc;
-các luồng mây, điện thoại, trình duyệt, và máy tính;
-các skill và tự động hóa tái sử dụng những gì có tác dụng.
-Bạn không cần cả 12 tip vào ngày một. Hãy chọn cái gỡ nút thắt lớn nhất khỏi cách bạn đang làm.
-1. Xây một trung tâm chỉ huy cho việc quan trọng
-Tip 1: Cho mọi lĩnh vực việc nghiêm túc một ngôi nhà vĩnh viễn.
-Tạo một dự án cho mọi lĩnh vực việc bạn kỳ vọng sẽ quay lại: công ty, tìm việc, khóa học, tài chính, sản phẩm, hoặc hệ thống nội dung.
-Cho dự án đó các file, app đã nối, và chỉ dẫn nó cần. Rồi giữ các thread riêng cho các kết quả riêng bên trong nó.
-Content Machine của tôi là hệ thống tôi dùng để nghiên cứu, viết, review, và xuất bản nội dung. Cả hoạt động sống trong một dự án Codex, trong khi mỗi bài, việc nghiên cứu, và lần nâng hệ thống chạy như một tác vụ riêng.
-Mọi thứ chia cùng workspace mà không sụp thành một cuộc hội thoại khổng lồ.
-Quy tắc thực dụng thì giản: dự án giữ môi trường; tác vụ giữ các kết quả.
-Tip 2: Nói ý nghĩ ra trước khi gõ nó xuống.
-Gõ buộc bạn nén ý nghĩ trước khi Codex kịp thấy. Giọng cho nó toàn bộ bản tải: ý, các lưu ý, các ví dụ, và bản năng bạn chưa diễn được.
-Dùng nó để kể phản hồi trong khi nhìn một bản nháp, giải thích vì sao một thiết kế thấy sai, hoặc bắt một tác vụ khi đang đi bộ.
-Đừng biến bản chép lời đầu thành chỉ dẫn. Ý nghĩ nói ra chứa những đường vòng và quyết định còn thiếu. Hãy nhờ Codex biến bản ghi thành một brief trước.
-Prompt copy/dán:
+![Ảnh bìa](image_01.jpg)
 
-```
-Turn what I just said into a structured brief.
+Tôi sẽ cho bạn thấy toàn bộ thiết lập Codex để biến bạn thành một bộ máy vận hành một người với đội AI luôn sẵn sàng hoạt động.
 
-Separate the desired outcome, requirements, examples, constraints, open questions, and definition of done.
+Hầu hết mọi người vẫn dùng Codex từng prompt một. Họ yêu cầu một kết quả, chờ nó hoàn thành, rồi tự bắt đầu tác vụ tiếp theo.
 
-Flag anything ambiguous. Show me the brief and wait for confirmation before starting the work.
-```
+Một Codex power user điều khiển kết quả. Bạn xác định đích đến và các giới hạn; Codex lập kế hoạch cho lộ trình, giao việc, và giữ cho công việc tiến triển mà không cần chờ bạn điều phối từng bước.
 
-Bản dịch tiếng Việt:
+Đây là những gì chúng ta sẽ thiết lập:
 
-```
-Hãy biến những gì tôi vừa nói thành một brief có cấu trúc.
+- một project mà Codex có thể làm việc bên trong;
 
-Tách kết quả mong muốn, các yêu cầu, ví dụ, ràng buộc, câu hỏi còn mở, và định nghĩa của việc xong.
+- giọng nói và mục tiêu để điều khiển những công việc lớn hơn;
 
-Đánh dấu bất cứ điều gì mơ hồ. Hiện brief cho tôi và đợi xác nhận trước khi bắt đầu việc.
-```
+- nhiều agent làm việc cùng lúc;
 
-Điều này cho bạn tốc độ của giọng mà không khiến Codex phải đoán phần nào là chỉ dẫn.
+- workflow trên cloud, điện thoại, trình duyệt và máy tính;
 
-2. Cho Codex một đích, không phải thêm một prompt
-Tip 3: Dùng `/goal` khi Codex cần tiếp tục đi.
-Một prompt thường nhờ Codex làm một việc ngay. Một mục tiêu bảo nó điều gì phải trở thành đúng xuyên một lần chạy dài hơn.
-Dùng `/goal` cho việc có thể cần nghiên cứu, thử, xác minh, hoặc vài vòng thực thi. Cho mục tiêu bằng chứng nó có thể dùng để chứng minh đã xong.
-Mục tiêu yếu:
+- các skill và automation tái sử dụng những gì hiệu quả.
 
-```
-Make my onboarding better.
-```
+Bạn không cần cả 12 mẹo ngay từ ngày đầu tiên. Hãy chọn mẹo loại bỏ nút thắt lớn nhất trong cách bạn đang làm việc hiện nay.
 
-Bản dịch tiếng Việt:
+### 1. Xây dựng một trung tâm chỉ huy cho công việc quan trọng
 
-```
-Làm onboarding của tôi tốt hơn.
-```
+Mẹo 1: Hãy cho mỗi lĩnh vực công việc nghiêm túc một ngôi nhà cố định.
 
-Mục tiêu mạnh:
+Tạo một project cho mỗi lĩnh vực công việc mà bạn dự kiến sẽ quay lại: công ty, tìm việc, khóa học, tài chính, sản phẩm, hoặc hệ thống nội dung của bạn.
 
-```
-Improve the new-user onboarding until a first-time user can create an account, connect a data source, and reach the first useful result without assistance.
+Cung cấp cho project đó các file, ứng dụng đã kết nối, và hướng dẫn mà nó cần. Sau đó, giữ các thread riêng biệt cho các kết quả riêng biệt bên trong nó.
 
-Verify the complete flow, record every blocker, and show me the evidence before marking the goal complete.
+Content Machine của tôi là hệ thống tôi dùng để nghiên cứu, viết, rà soát, và xuất bản nội dung. Toàn bộ hoạt động nằm trong một project Codex, trong khi mỗi bài viết, công việc nghiên cứu, và nâng cấp hệ thống chạy như một tác vụ riêng.
 
-Ask before changing production data or permissions.
-```
+Mọi thứ chia sẻ cùng một workspace mà không sụp đổ thành một cuộc trò chuyện khổng lồ duy nhất.
 
-Bản dịch tiếng Việt:
+Quy tắc thực tế rất đơn giản: project chứa môi trường; tác vụ chứa kết quả.
 
-```
-Cải thiện onboarding user mới cho tới khi một người dùng lần đầu có thể tạo tài khoản, nối một nguồn dữ liệu, và tới được kết quả hữu ích đầu tiên mà không cần trợ giúp.
+Mẹo 2: Hãy nói ra suy nghĩ trước khi gõ nó xuống.
 
-Xác minh toàn bộ luồng, ghi mọi blocker, và hiện bằng chứng cho tôi trước khi đánh dấu mục tiêu hoàn thành.
+Gõ phím buộc bạn nén suy nghĩ lại trước khi Codex kịp nhìn thấy nó. Giọng nói cho nó toàn bộ thông tin: ý tưởng, những lưu ý, các ví dụ, và trực giác mà bạn chưa thể diễn đạt thành lời.
 
-Hỏi trước khi đổi dữ liệu production hoặc quyền.
-```
+Hãy dùng nó để thuật lại phản hồi khi đang xem một bản nháp, giải thích vì sao một thiết kế có cảm giác sai, hoặc ghi lại một tác vụ khi đang đi bộ.
 
-Phiên bản thứ hai cho Codex một đích, bằng chứng, và các biên. Nó có thể tiếp tục làm việc mà không phải định nghĩa lại thành công mỗi lượt.
+Đừng biến bản ghi đầu tiên thành chỉ dẫn. Suy nghĩ nói ra chứa những đoạn vòng vo và những quyết định còn thiếu. Hãy yêu cầu Codex biến bản ghi thành một bản brief trước.
 
-Tip 4: Bắt Codex kiểm địa hình trước khi nó động.
-Lập kế hoạch quan trọng khi một diễn giải sai sẽ phí hàng giờ hoặc đụng thứ hệ quả. Hãy nhờ Codex kiểm môi trường và phơi các giả định trước khi thực thi.
-Prompt copy/dán:
+Prompt sao chép/dán:
 
-```
-Inspect the relevant files, tools, and current state before changing anything.
+> Hãy biến những gì tôi vừa nói thành một bản brief có cấu trúc.
 
-Restate the outcome, list your assumptions, identify dependencies and risks, then propose the shortest viable plan with verification steps.
+> Tách riêng kết quả mong muốn, các yêu cầu, ví dụ, ràng buộc, câu hỏi còn mở, và định nghĩa hoàn thành.
 
-Wait for my approval before irreversible or external actions. Execute after approval.
-```
+> Đánh dấu bất cứ điều gì mơ hồ. Cho tôi xem bản brief và chờ xác nhận trước khi bắt đầu công việc.
 
-Bản dịch tiếng Việt:
+Điều này cho bạn tốc độ của giọng nói mà không khiến Codex phải đoán phần nào là chỉ dẫn.
 
-```
-Hãy kiểm các file, công cụ, và trạng thái hiện tại liên quan trước khi đổi bất cứ thứ gì.
+![](image_02.jpg)
 
-Nêu lại kết quả, liệt kê các giả định, chỉ ra phụ thuộc và rủi ro, rồi đề xuất kế hoạch khả thi ngắn nhất kèm các bước xác minh.
+### 2. Cho Codex một đích đến, không phải một prompt nữa
 
-Đợi duyệt của tôi trước các hành động không đảo ngược được hoặc hướng ra ngoài. Thực thi sau khi được duyệt.
-```
+Mẹo 3: Dùng `/goal` khi Codex cần tiếp tục làm.
 
-Lập kế hoạch đáng công khi một bước sai thì đắt. Hãy để Codex xử các việc nhỏ, đảo ngược được, ngay lập tức.
-Hãy để vòng kiểm-và-lập-kế-hoạch cho việc có phụ thuộc thật, hành động ra ngoài, hoặc hàng giờ làm lại ẩn sau một giả định xấu.
-3. Thôi chạy việc độc lập trong một hàng đợi
-Tip 5: Thôi bắt việc độc lập phải đợi.
-Giả sử bạn đang chuẩn bị ra mắt sản phẩm. Nghiên cứu đối thủ, ý tưởng trang đích, phân tích email khách, và review rủi ro ra mắt không cần xảy ra lần lượt.
-Mở một tác vụ điều phối và gửi mỗi kết quả độc lập cho một agent riêng. Trong khi chúng làm, tác vụ chính có thể chuẩn bị phần tổng hợp và đợi kết quả.
-Có ba dạng việc song song hữu ích: các agent khác nhau chịu các tác vụ khác nhau, vài agent thử cùng một tác vụ, và các agent chuyên review một kết quả từ các góc khác nhau.
-Dùng cái thứ nhất cho thông lượng, cái thứ hai khi bạn muốn các lựa chọn, và cái thứ ba khi một câu trả lời cần một phép kiểm tính đúng, sự giản, và rủi ro trước khi bạn tin nó.
+Một prompt thông thường yêu cầu Codex làm điều gì đó ngay bây giờ. Một goal cho nó biết điều gì phải trở thành sự thật trong một quá trình chạy dài hơn.
+
+Dùng `/goal` cho công việc có thể cần nghiên cứu, thử nghiệm, xác minh, hoặc nhiều vòng thực thi. Hãy cho goal bằng chứng mà nó có thể dùng để chứng minh việc hoàn thành.
+
+Goal yếu:
+
+> Làm cho quá trình onboarding của tôi tốt hơn.
+
+Goal mạnh:
+
+> Cải thiện quá trình onboarding người dùng mới cho đến khi một người dùng lần đầu có thể tạo tài khoản, kết nối một nguồn dữ liệu, và đạt được kết quả hữu ích đầu tiên mà không cần hỗ trợ.
+
+> Xác minh toàn bộ luồng, ghi lại mọi điểm tắc nghẽn, và cho tôi xem bằng chứng trước khi đánh dấu goal hoàn thành.
+
+> Hãy hỏi trước khi thay đổi dữ liệu production hoặc quyền truy cập.
+
+Phiên bản thứ hai cho Codex một đích đến, bằng chứng, và các giới hạn. Nó có thể tiếp tục làm việc mà không cần định nghĩa lại thành công ở mỗi lượt.
+
+![](image_03.jpg)
+
+Mẹo 4: Buộc Codex khảo sát địa hình trước khi di chuyển.
+
+Lập kế hoạch quan trọng khi một cách hiểu sai sẽ lãng phí nhiều giờ hoặc chạm vào điều gì đó hệ trọng. Hãy yêu cầu Codex kiểm tra môi trường và phơi bày các giả định của nó trước khi thực thi.
+
+Prompt sao chép/dán:
+
+> Kiểm tra các file, công cụ, và trạng thái hiện tại liên quan trước khi thay đổi bất cứ điều gì.
+
+> Trình bày lại kết quả, liệt kê các giả định của bạn, xác định các phụ thuộc và rủi ro, rồi đề xuất kế hoạch khả thi ngắn nhất với các bước xác minh.
+
+> Chờ tôi phê duyệt trước các hành động không thể đảo ngược hoặc bên ngoài. Thực thi sau khi được phê duyệt.
+
+Lập kế hoạch xứng đáng với công sức khi một bước đi sai rất tốn kém. Hãy để Codex xử lý ngay những công việc nhỏ, có thể đảo ngược.
+
+Hãy dành vòng lặp kiểm tra-và-lập-kế-hoạch cho công việc có phụ thuộc thực sự, hành động bên ngoài, hoặc nhiều giờ làm lại ẩn sau một giả định tồi.
+
+### 3. Ngừng chạy công việc độc lập theo hàng đợi
+
+Mẹo 5: Ngừng bắt công việc độc lập phải chờ đợi.
+
+Giả sử bạn đang chuẩn bị ra mắt một sản phẩm. Nghiên cứu đối thủ, ý tưởng trang đích, phân tích email khách hàng, và rà soát rủi ro ra mắt không cần phải diễn ra lần lượt.
+
+Mở một tác vụ điều phối và gửi mỗi kết quả độc lập cho một agent riêng. Trong khi chúng làm việc, tác vụ chính có thể chuẩn bị phần tổng hợp và chờ kết quả.
+
+Có ba hình thức làm việc song song hữu ích: các agent khác nhau xử lý các tác vụ khác nhau, nhiều agent cùng thử một tác vụ, và các agent chuyên gia rà soát một kết quả từ các góc độ khác nhau.
+
+Dùng hình thức đầu tiên để tăng năng suất, hình thức thứ hai khi bạn muốn có lựa chọn, và hình thức thứ ba khi một câu trả lời cần kiểm tra tính đúng đắn, đơn giản, và rủi ro trước khi bạn tin nó.
+
 Câu hỏi hữu ích là: tác vụ B có cần đầu ra của tác vụ A không?
-Nếu không, chạy chúng cùng. Nếu có, giữ chúng tuần tự. Việc song song tiết kiệm ít khi ba agent đang sửa cùng một file hoặc đợi cùng một quyết định.
 
-Tip 6: Cho mỗi agent một làn để sở hữu.
-“Giúp với dự án này” tạo chồng lấn. Một ủy thác hữu ích nêu kết quả, quyền sở hữu, ràng buộc, đầu ra, và điều kiện quay lại.
-Ủy thác copy/dán:
+Nếu không, hãy chạy chúng cùng nhau. Nếu có, giữ chúng tuần tự. Làm việc song song tiết kiệm rất ít khi ba agent đang sửa cùng một file hoặc chờ cùng một quyết định.
 
-```
-Outcome: Identify the five strongest objections in the interview notes.
+![](image_04.jpg)
 
-Ownership: Read `research/interviews/` only; do not edit other files.
+Mẹo 6: Cho mỗi agent một làn đường để sở hữu.
 
-Constraints: Cite the supporting interview for every objection.
+“Giúp với project này” tạo ra sự chồng chéo. Một việc giao việc hữu ích nêu rõ kết quả, quyền sở hữu, ràng buộc, đầu ra, và điều kiện trả về.
 
-Output: Save a ranked table to `research/objections.md`.
+Mẫu giao việc sao chép/dán:
 
-Return when: The file is complete, uncertainties are listed, and another agent could use it without reading this task.
-```
+> Kết quả: Xác định năm phản đối mạnh nhất trong ghi chú phỏng vấn.
 
-Bản dịch tiếng Việt:
+> Quyền sở hữu: Chỉ đọc `research/interviews/`; không sửa các file khác.
 
-```
-Kết quả: Xác định năm phản đối mạnh nhất trong các ghi chú phỏng vấn.
+> Ràng buộc: Trích dẫn cuộc phỏng vấn hỗ trợ cho mỗi phản đối.
 
-Phạm vi sở hữu: Chỉ đọc `research/interviews/`; không sửa file khác.
+> Đầu ra: Lưu một bảng xếp hạng vào `research/objections.md`.
 
-Ràng buộc: Trích cuộc phỏng vấn chống lưng cho mọi phản đối.
+> Trả về khi: File hoàn thành, các điểm chưa chắc chắn được liệt kê, và một agent khác có thể dùng nó mà không cần đọc tác vụ này.
 
-Đầu ra: Lưu một bảng đã xếp vào `research/objections.md`.
+Giữ một tác vụ điều phối chịu trách nhiệm cho kết quả cuối cùng. Các agent phụ tạo ra các đầu vào có giới hạn; người điều phối giải quyết xung đột và lắp ráp câu trả lời.
 
-Quay lại khi: File đã xong, các bất định được liệt kê, và một agent khác có thể dùng nó mà không cần đọc tác vụ này.
-```
+Mẫu này cũng khiến thất bại trở nên rẻ. Bạn có thể khởi động lại một tác vụ nghiên cứu yếu mà không làm xáo trộn bản nháp, phân tích, hoặc rà soát đang chạy bên cạnh nó.
 
-Giữ một tác vụ điều phối chịu trách nhiệm cho kết quả cuối. Các agent bên cho ra các đầu vào có biên; người điều phối giải xung đột và lắp câu trả lời.
-Mô thức này cũng làm thất bại trở nên rẻ. Bạn có thể khởi động lại một tác vụ nghiên cứu yếu mà không phá bản nháp, phân tích, hoặc review đang chạy bên cạnh.
+![](image_05.jpg)
 
-4. Giữ việc chạy sau khi bạn đóng laptop
-Tip 7: Gửi các việc dài tới chỗ chúng có thể tiếp tục chạy.
-Các agent mây chạy trong môi trường tách, nên một tác vụ dài có thể tiếp tục mà không chiếm máy local của bạn. Chúng hữu ích cho việc nền và để thử vài cách tiếp cận cùng lúc.
-Thay vì nhờ một agent câu trả lời hoàn hảo, hãy gửi cùng một kết quả tới ba agent mây với các ràng buộc khác nhau. Nhờ một cái lối giản nhất, một cái chiều sâu tối đa, và một cái thách thức tiền đề.
-Quay lại sau và so các artifact. Việc này thường tốt hơn việc bỏ cả lần chạy để lái một lần thử về một câu trả lời nó chẳng bao giờ tìm ra.
-Sự tách trên mây cũng là một biên. Một tác vụ mây không tự thấy các file chưa commit hay điều khiển app trên máy bạn. Hãy cho nó repository, môi trường, tích hợp, và bí mật nó thực sự cần.
-Tip 8: Biến điện thoại thành điều khiển từ xa cho việc trên mây.
-Dùng kết nối điện thoại trong Codex để việc mây không phụ thuộc vào việc bạn đang ở bàn. Bạn có thể bắt một ý, bắt đầu một tác vụ, trả lời một blocker, hoặc review một kết quả khi rời máy.
-Ghép điện thoại trước khi bạn cần nó, rồi thử bàn giao với một tác vụ vô hại. Xác nhận bạn có thể mở tác vụ, gửi follow-up, và thấy kết quả mây từ cả hai thiết bị.
-Một chuỗi thực dụng trông như thế này:
-nói một ý thô vào Codex trên điện thoại;
-nhờ nó biến bản ghi thành một mục tiêu rõ;
-gửi nghiên cứu và bản nháp đầu tới các agent mây;
-trả lời mọi câu hỏi chặn từ điện thoại;
-review các artifact đã xong trên desktop.
-Lợi thế không phải việc làm không cần internet. Mà là xóa khoảng giữa việc có một ý hữu ích và việc đưa một agent vào làm việc trên nó.
-Tip 9: Khớp việc với bề mặt có thể hoàn thành nó.
-Codex có thể làm việc qua các app đã nối, phiên trình duyệt, và computer use. Hãy chọn dựa trên nơi tác vụ sống.
-App đã nối: các hành động có cấu trúc trong thư, lịch, tài liệu, hoặc công cụ làm việc.
-Trình duyệt hoặc Chrome: website, tab đã xác thực, form, và nghiên cứu web.
-Computer use: app desktop, tải lên, menu, và các luồng giao diện thị giác.
-Dùng điều khiển trình duyệt để so sản phẩm xuyên các tab, lấy dữ liệu sau đăng nhập, thử một website, hoặc chuẩn bị một form. Dùng điều khiển máy khi việc cần một app desktop hoặc một giao diện không có lối vào có cấu trúc.
-Một trong những vòng computer-use hữu ích nhất là QA thị giác: nhờ Codex mở việc, kiểm những gì thực sự được render, so với đích, sửa chỗ lệch, và lặp.
-Khi giao diện quan trọng, hãy đính một screenshot của đích và bảo Codex điều gì phải giữ nguyên. Một tham chiếu thị giác thường hữu ích hơn ba đoạn mô tả khoảng cách, căn chỉnh, hoặc một trạng thái lỗi.
-Cho quyền rộng cho việc đọc, điều hướng, nháp, và thử. Giữ việc duyệt trước khi gửi, xuất bản, mua, xóa, hoặc đổi quyền truy cập. Quyền tự chủ nên mở rộng từng hành động đáng tin một lúc.
-5. Biến việc tốt thành hạ tầng
-Tip 10: Đóng gói kết quả tốt nhất của bạn thành một skill.
-Đừng viết một skill trước khi bạn hiểu luồng việc. Chạy tác vụ, sửa đầu ra yếu, và tới một kết quả bạn sẽ chấp nhận lại.
-Rồi dùng thread đã hoàn thành làm đặc tả:
-Prompt copy/dán:
+### 4. Giữ công việc tiếp diễn sau khi bạn đóng laptop
 
-```
-Review this task from the original request to the accepted result.
+Mẹo 7: Gửi những công việc dài đến nơi chúng có thể tiếp tục chạy.
 
-Extract the repeatable inputs, steps, tool choices, judgment calls, approval points, and quality checks.
+Các cloud agent chạy trong môi trường cô lập, vì vậy một tác vụ dài có thể tiếp tục mà không chiếm máy local của bạn. Chúng hữu ích cho các công việc nền và để thử nhiều cách tiếp cận cùng lúc.
 
-Turn them into a narrowly triggered skill. Include a test prompt and show me the proposed skill before installing it.
-```
+Thay vì yêu cầu một agent cho câu trả lời hoàn hảo, hãy gửi cùng một kết quả cho ba cloud agent với các ràng buộc khác nhau. Yêu cầu một agent tìm lộ trình đơn giản nhất, một agent đạt độ sâu tối đa, và một agent thách thức tiền đề.
 
-Bản dịch tiếng Việt:
+Quay lại sau và so sánh các sản phẩm. Điều này thường tốt hơn việc dành toàn bộ quá trình lái một lần thử hướng tới một câu trả lời mà nó sẽ không bao giờ tìm thấy.
 
-```
-Hãy review tác vụ này từ yêu cầu gốc tới kết quả được chấp nhận.
+Sự cô lập của cloud cũng là một giới hạn. Một tác vụ cloud không tự động nhìn thấy các file chưa commit hoặc điều khiển các ứng dụng trên máy tính của bạn. Hãy cho nó repository, môi trường, các tích hợp, và secret mà nó thực sự cần.
 
-Trích các đầu vào lặp lại được, các bước, lựa chọn công cụ, các lần phán, các điểm duyệt, và các phép kiểm chất lượng.
+Mẹo 8: Biến điện thoại của bạn thành điều khiển từ xa cho công việc cloud.
 
-Biến chúng thành một skill được kích hẹp. Gồm một prompt kiểm và hiện skill đề xuất cho tôi trước khi cài.
-```
+Dùng kết nối điện thoại trong Codex để công việc cloud không phụ thuộc vào việc bạn ở bàn làm việc. Bạn có thể ghi lại một ý tưởng, bắt đầu một tác vụ, trả lời một điểm tắc nghẽn, hoặc rà soát một kết quả khi ở xa máy tính.
 
-Điều này bắt các quyết định đã cho ra việc tốt, thay vì đóng băng phỏng đoán đầu tiên của bạn về quy trình.
-Tip 11: Làm mọi sửa cải thiện lần chạy sau.
-Những chỉ dẫn tốt nhất của bạn vẫn sẽ trôi khỏi cách bạn làm. Vài tuần một lần, hãy nhờ Codex kiểm các phiên gần đây đã dùng một skill và tìm phản hồi bạn đã đưa hơn một lần.
-Những yêu cầu lặp về phần mở ngắn hơn, trích dẫn tốt hơn, một bảng cụ thể, hoặc duyệt trước khi xuất bản thì thuộc về luồng việc. Các khẩu vị một lần thường thì không.
-Hãy để Codex đề xuất một diff, giải thích vì sao mỗi thay đổi thuộc về đó, và chạy skill cũ và mới trên cùng một prompt kiểm. Chỉ cập nhật khi hành vi mới rõ ràng tốt hơn.
-Tip 12: Chỉ lên lịch vòng lặp sau khi nó kiếm được niềm tin của bạn.
-Bắt đầu với một việc lặp thủ công: một brief buổi sáng, review hàng tuần, giám sát đối thủ, tóm tắt hộp thư, làm mới báo cáo, hoặc dọn dự án.
-Khi đầu ra nhất quán hữu ích, biến thread đó thành một nhịp tim hoặc tự động hóa theo lịch. Giữ cùng ngữ cảnh, công cụ, và các sửa đã làm bản thủ công chạy được.
-Prompt copy/dán:
+Ghép nối điện thoại trước khi bạn cần nó, rồi kiểm tra việc bàn giao bằng một tác vụ vô hại. Xác nhận rằng bạn có thể mở tác vụ, gửi một tin nhắn tiếp theo, và xem kết quả cloud từ cả hai thiết bị.
 
-```
-Return to this task every weekday at 09:00.
+Một chuỗi thực tế trông như thế này:
 
-Check the approved inputs and report only material changes since the previous run. For each change, explain why it matters and propose one next action.
+1. nói một ý tưởng thô vào Codex trên điện thoại của bạn;
 
-Draft actions but do not send or publish anything. Stop and ask me when access, judgment, or approval is required.
-```
+1. yêu cầu nó biến bản ghi thành một goal rõ ràng;
 
-Bản dịch tiếng Việt:
+1. gửi nghiên cứu và bản nháp đầu tiên cho các cloud agent;
 
-```
-Hãy quay lại tác vụ này mỗi ngày làm việc lúc 09:00.
+1. trả lời bất kỳ câu hỏi gây tắc nghẽn nào từ điện thoại của bạn;
 
-Kiểm các đầu vào đã được duyệt và chỉ báo những thay đổi trọng yếu kể từ lần chạy trước. Với mỗi thay đổi, giải thích vì sao nó quan trọng và đề xuất một hành động kế.
+1. rà soát các sản phẩm đã hoàn thành trên desktop.
 
-Nháp các hành động nhưng đừng gửi hay xuất bản gì. Dừng và hỏi tôi khi cần quyền truy cập, phán đoán, hoặc duyệt.
-```
+Lợi thế không phải là làm việc không cần internet. Đó là loại bỏ khoảng cách giữa việc có một suy nghĩ hữu ích và việc đưa một agent vào làm việc với nó.
 
-Review sát vài lần chạy đầu. Một tự động hóa lặp lại mọi sự mơ hồ trong luồng gốc, nên việc lên lịch phải là bước cuối, không phải bước đầu.
+Mẹo 9: Ghép công việc với bề mặt có thể hoàn thành nó.
 
-Tiến trình đầy đủ là:
-Dự án → giọng → mục tiêu → kế hoạch → việc song song → dùng mây và máy tính → skill → tự động hóa
-Hãy bắt đầu với một món việc thật hôm nay. Nói brief thô, biến nó thành một mục tiêu kèm bằng chứng, và gửi hai phần độc lập tới các agent riêng.
-Bài tập đơn đó đổi Codex từ thứ bạn prompt thành thứ bạn chỉ đạo.
+Codex có thể làm việc thông qua các ứng dụng đã kết nối, phiên trình duyệt, và điều khiển máy tính. Hãy chọn dựa trên nơi tác vụ tồn tại.
 
-## Ảnh của bài được quote
+- Ứng dụng đã kết nối: các hành động có cấu trúc trong mail, lịch, tài liệu, hoặc công cụ làm việc.
 
-- `quoted_image_01.jpg` — 2000x800, nguồn: https://pbs.twimg.com/media/HPCtzkpboAAOHpM?format=jpg&name=orig
-- `quoted_image_02.png` — 1800x1050, nguồn: https://pbs.twimg.com/media/HPCt0QLbcAAMEDJ?format=png&name=orig
-- `quoted_image_03.png` — 1800x1050, nguồn: https://pbs.twimg.com/media/HPCtzwybkAAohfO?format=png&name=orig
-- `quoted_image_04.png` — 1800x1050, nguồn: https://pbs.twimg.com/media/HPCt0FcaUAApJRz?format=png&name=orig
-- `quoted_image_05.png` — 1800x1050, nguồn: https://pbs.twimg.com/media/HPCtz65bIAA4Lx4?format=png&name=orig
-- `quoted_image_06.png` — 1800x1050, nguồn: https://pbs.twimg.com/media/HPCt0Z8agAAXYS3?format=png&name=orig
+- Trình duyệt hoặc Chrome: trang web, tab đã xác thực, biểu mẫu, và nghiên cứu web.
 
-## Video
+- Điều khiển máy tính: ứng dụng desktop, tải lên, menu, và workflow giao diện trực quan.
 
-- `video_01.mp4` — video, 640x360, 69.6s, bitrate 832000. Nguồn: https://video.twimg.com/amplify_video/2085721121907953665/vid/avc1/640x360/9lPWtdxRyC0ls09t.mp4?tag=14
+Dùng điều khiển trình duyệt để so sánh sản phẩm qua các tab, thu thập dữ liệu sau đăng nhập, kiểm tra một trang web, hoặc chuẩn bị một biểu mẫu. Dùng điều khiển máy tính khi công việc cần một ứng dụng desktop hoặc một giao diện không có truy cập có cấu trúc.
+
+Một trong những vòng lặp điều khiển máy tính hữu ích nhất là QA trực quan: yêu cầu Codex mở công việc, kiểm tra những gì thực sự được hiển thị, so sánh nó với mục tiêu, sửa sự khác biệt, và lặp lại.
+
+Khi giao diện quan trọng, hãy đính kèm ảnh chụp màn hình của mục tiêu và cho Codex biết điều gì phải giữ nguyên. Một tham chiếu trực quan thường hữu ích hơn ba đoạn văn mô tả khoảng cách, căn chỉnh, hoặc trạng thái lỗi.
+
+Cấp quyền rộng rãi cho việc đọc, điều hướng, soạn thảo, và kiểm tra. Giữ phê duyệt trước khi gửi, xuất bản, mua, xóa, hoặc thay đổi quyền truy cập. Quyền tự chủ nên mở rộng từng hành động đáng tin cậy một.
+
+### 5. Biến công việc tốt thành hạ tầng
+
+Mẹo 10: Đóng gói kết quả tốt nhất của bạn thành một skill.
+
+Đừng viết một skill trước khi bạn hiểu workflow. Hãy chạy tác vụ, sửa đầu ra yếu, và đạt được một kết quả bạn sẽ chấp nhận lại.
+
+Sau đó dùng thread đã hoàn thành làm đặc tả:
+
+Prompt sao chép/dán:
+
+> Rà soát tác vụ này từ yêu cầu ban đầu đến kết quả đã được chấp nhận.
+
+> Trích xuất các đầu vào, bước, lựa chọn công cụ, quyết định phán đoán, điểm phê duyệt, và kiểm tra chất lượng có thể lặp lại.
+
+> Biến chúng thành một skill được kích hoạt hẹp. Bao gồm một prompt kiểm tra và cho tôi xem skill đề xuất trước khi cài đặt nó.
+
+Điều này ghi lại các quyết định đã tạo ra công việc tốt thay vì đóng băng phỏng đoán đầu tiên của bạn về quy trình.
+
+Mẹo 11: Khiến mỗi sửa chữa cải thiện lần chạy tiếp theo.
+
+Các hướng dẫn tốt nhất của bạn vẫn sẽ trôi xa khỏi cách bạn làm việc. Mỗi vài tuần, hãy yêu cầu Codex kiểm tra các phiên gần đây đã dùng một skill và tìm phản hồi bạn đã đưa ra hơn một lần.
+
+Các yêu cầu lặp lại về mở đầu ngắn hơn, trích dẫn tốt hơn, một bảng cụ thể, hoặc phê duyệt trước khi xuất bản thuộc về workflow. Sở thích một lần thường không.
+
+Hãy để Codex đề xuất một diff, giải thích vì sao mỗi thay đổi thuộc về đó, và chạy skill cũ và mới với cùng một prompt kiểm tra. Chỉ cập nhật nó khi hành vi mới rõ ràng tốt hơn.
+
+Mẹo 12: Lên lịch vòng lặp chỉ sau khi nó giành được lòng tin của bạn.
+
+Bắt đầu với một công việc lặp lại thủ công: bản tin buổi sáng, rà soát hàng tuần, theo dõi đối thủ, tóm tắt hộp thư đến, làm mới báo cáo, hoặc dọn dẹp project.
+
+Một khi đầu ra nhất quán hữu ích, hãy biến thread đó thành một heartbeat hoặc automation theo lịch. Giữ cùng ngữ cảnh, công cụ, và sửa chữa đã khiến phiên bản thủ công hoạt động.
+
+Prompt sao chép/dán:
+
+> Quay lại tác vụ này mỗi ngày trong tuần lúc 09:00.
+
+> Kiểm tra các đầu vào đã phê duyệt và chỉ báo cáo những thay đổi quan trọng kể từ lần chạy trước. Với mỗi thay đổi, giải thích vì sao nó quan trọng và đề xuất một hành động tiếp theo.
+
+> Soạn thảo các hành động nhưng không gửi hoặc xuất bản bất cứ điều gì. Dừng lại và hỏi tôi khi cần quyền truy cập, phán đoán, hoặc phê duyệt.
+
+Rà soát kỹ vài lần chạy đầu tiên. Một automation lặp lại mọi sự mơ hồ trong workflow gốc, vì vậy lên lịch nên là bước cuối cùng, không phải đầu tiên.
+
+![](image_06.jpg)
+
+Tiến trình hoàn chỉnh là:
+
+Project → giọng nói → goal → kế hoạch → làm việc song song → cloud và điều khiển máy tính → skill → automation
+
+Bắt đầu với một công việc thực tế hôm nay. Nói bản brief thô, biến nó thành một goal có bằng chứng, và gửi hai phần độc lập cho các agent riêng.
+
+Bài tập duy nhất đó thay đổi Codex từ thứ bạn prompt thành thứ bạn điều khiển.

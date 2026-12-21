@@ -1,16 +1,11 @@
-# Bài đăng của @NielsRogge
+# For anyone curious how Jev works, I made a visual explanation using @claudeai :)
 
 - **Tác giả:** Niels Rogge (@NielsRogge)
 - **Thời gian:** 2026-09-16 22:03:51 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/NielsRogge/status/2100239244501430438
-- **ID:** 2100239244501430438
-- **Tương tác (lúc tải):** likes: 3,793, reposts: 410, replies: 93, quotes: 34, bookmarks: 5,198, impressions: 420,252
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 41/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
+- **Bài gốc:** https://x.com/NielsRogge/status/2100239244501430438
+- **Loại:** thread (2 bài)
 
-## Nội dung bài
+## Bài 1/2
 
 For anyone curious how Jev works, I made a visual explanation using @claudeai :)
 
@@ -29,20 +24,18 @@ The benefits of this are that:
 1. it's fast (we don't need to generate the JSON schema token by token)
 2. it's 100% valid JSON (we don't need to rely on the model to generate a valid schema)
 
-## Bài được quote
+![](image_01.jpg)
 
-- **Tác giả:** Niels Rogge (@NielsRogge)
-- **Thời gian:** 2026-09-16 13:50:01 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/NielsRogge/status/2100114968460820986
-- **ID:** 2100114968460820986
-- **Tương tác (lúc tải):** likes: 1,725, reposts: 47, replies: 107, quotes: 15, bookmarks: 375, impressions: 672,730
+## Bài 2/2
 
-### Text bài được quote
+@claudeai @harshagundal @huggingface Find more context here: https://x.com/harshagundal/status/2100044305536889015?s=46
 
-12 million views for a JSON classifier?
+---
 
-Yeah, we're in a bubble https://t.co/CxZXRqFOHC
+## Bài được quote — Niels Rogge (@NielsRogge)
 
-## Ảnh
+https://x.com/NielsRogge/status/2100114968460820986
 
-- `image_01.jpg` — 3127x4096, nguồn: https://pbs.twimg.com/media/HSWLYi3WcAAOPBs?format=jpg&name=orig
+> 12 million views for a JSON classifier?
+> 
+> Yeah, we're in a bubble

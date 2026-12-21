@@ -1,16 +1,11 @@
-# Bài đăng của @cleeeeeeeeement
+# Le meilleur choix technique que j'ai fais pour Rerun niveau design c'est de créer un systè
 
 - **Tác giả:** Clément (@cleeeeeeeeement)
 - **Thời gian:** 2026-09-03 18:26:35 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/cleeeeeeeeement/status/2095473527436525911
-- **ID:** 2095473527436525911
-- **Tương tác (lúc tải):** likes: 396, reposts: 12, replies: 4, quotes: 2, bookmarks: 1,225, impressions: 175,992
-- **Loại:** Bài viết thường
-- **Bookmark #:** 49/99
-- **Ngôn ngữ gốc:** fr
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
+- **Bài gốc:** https://x.com/cleeeeeeeeement/status/2095473527436525911
+- **Loại:** thread (2 bài)
 
-## Nội dung bài
+## Bài 1/2
 
 Le meilleur choix technique que j'ai fais pour Rerun niveau design c'est de créer un système comme OneScreenshot
 
@@ -24,6 +19,12 @@ Le produit est devenu sa propre source de vérité graphique, j'adore
 
 Exemple d'un email 👇
 
-## Ảnh
+![](image_01.jpg)
 
-- `image_01.jpg` — 1166x1808, nguồn: https://pbs.twimg.com/media/HRScrUwXsAITZEy?format=jpg&name=orig
+## Bài 2/2
+
+Btw je build https://rerun.build pour créer des agents IA qui pilote ton business
+
+🔗 [Rerun: AI Employees That Run on Your ChatGPT or Claude Plan](https://t.co/GgwBuTizpa)
+
+> Hire AI employees for sales, support, marketing and admin. They run on your ChatGPT or Claude plan, included credits or your API key. Free 5-day trial.

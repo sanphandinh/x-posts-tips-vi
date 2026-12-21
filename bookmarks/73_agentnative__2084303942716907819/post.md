@@ -1,16 +1,11 @@
-# Bài đăng của @agentnative_
+# The 9 skills you should be using daily to get agents to run your marketing team. 
 
 - **Tác giả:** Agent Native (@agentnative_)
 - **Thời gian:** 2026-08-03 22:42:39 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/agentnative_/status/2084303942716907819
-- **ID:** 2084303942716907819
-- **Tương tác (lúc tải):** likes: 306, reposts: 24, replies: 14, quotes: 7, bookmarks: 849, impressions: 127,029
-- **Loại:** Bài viết thường
-- **Bookmark #:** 73/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
+- **Bài gốc:** https://x.com/agentnative_/status/2084303942716907819
+- **Loại:** thread (2 bài)
 
-## Nội dung bài
+## Bài 1/2
 
 The 9 skills you should be using daily to get agents to run your marketing team. 
 
@@ -28,6 +23,10 @@ Codex and GPT Work for marketing (Masterclass)
 28:23 #9: Email Drafts at Scale
 33:22 Summary of Workflows Covered
 
-## Video
+[![Video](image_01.jpg)](https://x.com/agentnative_/status/2084303942716907819)
 
-- Không đưa file vào repo (dung lượng 848.1 MB ≥ 50 MB). video, 2560x1440, 2118.4s, bitrate 10368000. Link: https://video.twimg.com/amplify_video/2084301910094356480/vid/avc1/2560x1440/qk2gdyuRz9cPdl3u.mp4
+*Video (2118s) — bấm vào ảnh để xem trên X.*
+
+## Bài 2/2
+
+With @vishal_dubey and @rileybrown

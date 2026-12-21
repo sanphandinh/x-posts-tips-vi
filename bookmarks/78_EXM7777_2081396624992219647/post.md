@@ -1,16 +1,9 @@
-# Bài đăng của @EXM7777
+# i've been exploiting a hole in the system that literally no one is using...
 
 - **Tác giả:** Machina (@EXM7777)
 - **Thời gian:** 2026-07-26 22:10:00 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/EXM7777/status/2081396624992219647
-- **ID:** 2081396624992219647
-- **Tương tác (lúc tải):** likes: 346, reposts: 15, replies: 22, quotes: 0, bookmarks: 501, impressions: 32,108
-- **Loại:** Bài viết thường
-- **Bookmark #:** 78/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-
-## Nội dung bài
+- **Bài gốc:** https://x.com/EXM7777/status/2081396624992219647
+- **Loại:** post
 
 i've been exploiting a hole in the system that literally no one is using...
 

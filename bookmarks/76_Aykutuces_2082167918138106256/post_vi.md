@@ -1,43 +1,40 @@
-# MCP vừa nhận bản cập nhật lớn nhất: stateless, MCP Apps, Tasks, Enterprise Managed Auth
+# Giao thức MCP hôm nay đã nhận bản cập nhật lớn nhất của nó. Chẳng ai hiểu rõ nó là gì nhưng điều này
 
 - **Tác giả:** Aykut ÜÇEŞ (@Aykutuces)
 - **Thời gian:** 2026-07-29 01:14:51 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/Aykutuces/status/2082167918138106256
-- **ID:** 2082167918138106256
-- **Tương tác (lúc tải):** likes: 3,279, reposts: 273, replies: 42, quotes: 26, bookmarks: 3,932, impressions: 871,138
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 76/99
-- **Ngôn ngữ gốc:** tr
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Bài gốc tiếng Thổ Nhĩ Kỳ; bài được quote tiếng Anh. Giữ nguyên tên giao thức, sản phẩm và thuật ngữ (MCP, sticky session, SSO, YAML).
+- **Bài gốc:** https://x.com/Aykutuces/status/2082167918138106256
+- **Loại:** post
 
+Giao thức MCP hôm nay đã nhận bản cập nhật lớn nhất của nó. Chẳng ai hiểu rõ nó là gì nhưng điều này thuộc về phía làm thay đổi lịch sử.
 
-## Nội dung bài (bản dịch đầy đủ)
+MCP cũ: phải giữ state của mỗi session trên server. Nghĩa là không chạy được serverless, không đẩy lên edge được, phải buộc vào sau load balancer bằng sticky session. Phiền phức đối với doanh nghiệp, tốn kém đối với developer indie.
 
-Giao thức MCP hôm nay nhận bản cập nhật lớn nhất. Chẳng ai hiểu hết chuyện gì đang xảy ra nhưng đây là phía đổi lịch sử.
+MCP mới: stateless. Giờ bạn đẩy server lên Cloudflare Workers, Vercel Edge, hay lên Kubernetes cluster chỉ bằng một dòng YAML. Load balancer round-robin, scale ngang vô hạn.
 
-MCP cũ: phải giữ state của mỗi session trên server. Tức là không chạy serverless được, không đẩy lên edge được, và phải gắn sau load balancer bằng sticky session. Với enterprise thì khó chịu, với indie dev thì đắt.
+Bên trên còn có thêm ba lớp mới:
 
-MCP mới: stateless. Giờ bạn đẩy server lên Cloudflare Workers, Vercel Edge, hay một cụm Kubernetes chỉ với một dòng YAML. Load balancer round-robin, scale ngang vô hạn.
-
-Trên đó còn thêm ba tầng mới:
-
-> MCP Apps: agent render UI của chính nó trong một iframe sandbox
+> MCP Apps: render UI riêng của agent bên trong iframe sandbox
 > Tasks: các thao tác async kéo dài
 > Enterprise Managed Auth: kiểm soát truy cập tập trung từ identity provider
 
-MCP giờ không chỉ còn là "USB-C của AI". Server thì stateless, UI thì nó render, task dài thì chạy nền, SSO thì mở khóa enterprise.
+MCP giờ không còn chỉ là "USB-C của AI" nữa. Server của nó stateless, nó render được UI, chạy các task dài ở nền, và mở khóa doanh nghiệp bằng SSO.
 
-Tức là mỗi AI agent giờ thực ra là một nền tảng mini SaaS.
+Nghĩa là giờ đây mỗi AI agent thực chất là một nền tảng SaaS mini.
 
-Giấc mơ của vibe coder đã thành hiện thực: viết một prompt, agent tự dựng cả tài khoản, cả UI, cả auth.
+Giấc mơ của vibe coder đã thành hiện thực: viết một prompt, agent tự mình dựng cả tài khoản, UI lẫn auth.
 
-Hãy lưu, đây là một trong những nước đi kỹ thuật quan trọng nhất của 2026.
+Hãy lưu lại, đây là một trong những bước đi kỹ thuật quan trọng nhất của năm 2026.
 
-## Bài được quote
+---
 
-MCP 2026-07-28 đã ra mắt và đây là bản cập nhật lớn nhất của giao thức kể từ lúc ra mắt.
+## Bài được quote — ClaudeDevs (@ClaudeDevs)
 
-MCP giờ là stateless, giúp triển khai và scale các remote server dễ hơn.
+https://x.com/ClaudeDevs/status/2082164248697069935
 
-https://t.co/K8KqxbUh4e
+> MCP 2026-07-28 đã chính thức ra mắt và đây là bản cập nhật lớn nhất của giao thức kể từ khi phát hành.
+> 
+> MCP giờ đã stateless, giúp việc triển khai và scale các server từ xa dễ dàng hơn. 
+> 
+> https://claude.com/blog/bringing-mcp-2026-07-28-to-claude
+
+🔗 [Đặc tả MCP 2026-07-28: lõi stateless, sắp đến với Claude](https://t.co/K8KqxbUh4e)

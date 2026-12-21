@@ -1,390 +1,370 @@
-# Một khóa Graph Engineering và blueprint 9 bước — trích dẫn bài dùng graph để dựng mô hình alpha đa nhân tố
-
-- **Tác giả:** Avid (@Av1dlive)
-- **Thời gian:** 2026-07-23 21:22:11 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/Av1dlive/status/2080297425940390002
-- **ID:** 2080297425940390002
-- **Tương tác (lúc tải):** likes: 772, reposts: 108, replies: 78, quotes: 4, bookmarks: 1,925, impressions: 126,924
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 82/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Bài bọc nói về một khóa Graph Engineering 9 bước và repo `graph-engineering`; bài được quote là bài X Article của Roan về mô hình alpha đa nhân tố trên Slate — dịch cả hai như nguồn, không trộn. Các lệnh/prompt trống trong `plain_text` được giữ chỗ; 13 khối `article.entities.code` được phụ lục theo đúng thứ tự API, nguyên bản + bản dịch dưới mỗi khối, không suy chỗ gắn vào thân bài. Chương trình JavaScript đầy đủ tác giả nói 'Đây là toàn bộ Program' không có trong `plain_text` hay `entities.code` — ghi chú, không bịa. Phương trình Fama-French nằm trong hình. Câu 'prompt từ Bước 6' được giữ như lời tác giả (trong bài bước phác là Bước 7). Các số liệu và tuyên bố (1,5 triệu đô/năm, 4.400 sao, cùng quy trình AQR/Two Sigma/Bridgewater, từ chối khoảng 80%, tín hiệu giao dịch được, v.v.) là lời tác giả, dịch nguyên, không xác minh. Video `video_01.mp4` khoảng 28MB, dưới 50MB, giữ lại.
-
-
-## Nội dung bài (bản dịch đầy đủ)
-
-trời ơi cái này là vàng thật
-
-một AI Engineer kiếm 1.500.000 đô một năm
-
-vừa gửi cho mình một "Graph Engineering Course" mình chưa từng thấy trên X.
-
-dịch sang tiếng Anh và lập tức hiểu vì sao nó có 4.400 sao trên Github
-
-[rồi anh ấy đưa mình đúng blueprint để làm chủ graph engineering:]
-
- 9 bước: representation → ontology → entity extraction → relations → events → quality gate → fusion → embeddings → memory mà agent của bạn có thể đi xuyên
-
-(Bản dịch các bước: biểu diễn → bản thể luận → trích xuất thực thể → quan hệ → sự kiện → cổng chất lượng → hợp nhất → embedding → bộ nhớ mà agent của bạn có thể đi xuyên)
-
-mình đã nén toàn bộ lộ trình của anh ấy thành một skill. giờ thì:
-
-1. clone repo "graph-engineering"
-2. đưa skill cho Claude
-3. xong và nó dạy bạn cả pipeline trên chính dự án của bạn
-
-không cần PhD. không setup phức tạp. lưu và bookmark cái này dù thế nào
-
-## Bài được quote
+# Cách dùng Graph Engineering để xây dựng mô hình alpha đa yếu tố
 
 - **Tác giả:** Roan (@RohOnChain)
 - **Thời gian:** 2026-07-23 21:17:33 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/RohOnChain/status/2080296261576687751
-- **ID:** 2080296261576687751
-- **Loại:** X Article
-- **Tiêu đề gốc:** How to Use Graph Engineering to Build a Multi-Factor Alpha Model
-- **Tiêu đề dịch:** Cách dùng Graph Engineering để xây một mô hình alpha đa nhân tố
+- **Bài gốc:** https://x.com/RohOnChain/status/2080296261576687751
+- **Loại:** quote-article
 
-### Nội dung X Article được quote (bản dịch đầy đủ)
+> Bài viết được @Av1dlive chia sẻ (quote) ngày 2026-07-23 21:22:11 (Asia/Saigon): https://x.com/Av1dlive/status/2080297425940390002
 
-Tôi sẽ tách đúng cách xây một mô hình alpha đa nhân tố hạng quỹ đầu cơ bằng graph engineering.
+![Ảnh bìa](image_01.jpg)
 
-Vào thẳng vấn đề.
-Bookmark cái này -
-Tôi là Roan, một backend developer làm về thiết kế hệ thống, thực thi kiểu HFT, và các hệ thống giao dịch định lượng. Công việc của tôi tập trung vào cách các thị trường dự đoán thực sự hành xử dưới tải. Với mọi góp ý, hợp tác có suy nghĩ, quan hệ đối tác, DM đang mở.
-Trong bài trước tôi đã nói tôi sẽ đích thân đi qua 20 setup đầu tiên của bất kỳ ai đang xây một hệ thống AI quant, và tôi nói thật.
+Tôi sẽ phân tích chính xác cách xây dựng một mô hình alpha đa yếu tố (multi-factor alpha model) cấp độ hedge fund bằng graph engineering.
 
-Một vài builder đã đi sâu trong quá trình cùng tôi. Lời mời vẫn còn mở.
-Nếu bạn đang xây một hệ thống graph engineering hoặc sắp bắt đầu, hoặc thậm chí mới nghĩ tới, hãy reply dưới bài này hoặc DM cho tôi setup hiện tại của bạn. Tôi sẽ đích thân đi qua kiến trúc của bạn và chỉ cho bạn khoảng cách giữa những gì bạn có và một swarm tự đi săn alpha. 
+Đi thẳng vào việc luôn.
 
-Nếu tôi không reply, bạn không nằm trong 20 người đầu. Hãy nhanh.
+> Hãy bookmark bài này -  
+> Tôi là Roan, một backend developer làm về thiết kế hệ thống, execution kiểu HFT, và các hệ thống giao dịch định lượng. Công việc của tôi tập trung vào cách các thị trường dự đoán thực sự vận hành dưới tải. Nếu có gợi ý, hợp tác có chiều sâu, hay đối tác, cứ DM cho tôi, hộp thư luôn mở.
 
-Đầu tư đa nhân tố là cách mọi quỹ đầu cơ nghiêm túc trên Wall Street tạo lợi nhuận. Họ không giao dịch các ý tưởng đơn lẻ. Họ chồng nhân tố.
+Trong bài trước, tôi đã nói tôi sẽ đích thân xem qua 20 setup đầu tiên của bất kỳ ai đang xây dựng một hệ thống quant bằng AI, và tôi nói thật.
 
-Đây là cùng quy trình AQR chạy. Cùng quy trình Two Sigma chạy. Cùng quy trình Bridgewater chạy. Và đây là lần đầu nó thực thi được bởi một builder solo.
-Vấn đề vốn luôn là việc xây cái này đòi một team nghiên cứu. Kỹ sư nhân tố. Nhà thống kê. Chuyên gia dựng danh mục. Nhà phân tích rủi ro. Kỹ sư thực thi. Bạn cần ít nhất mười người mỗi họ nhân tố, và không solo quant nào xây được team đó.
-Đó là lý do quant bán lẻ bám các chiến lược đơn và các quỹ đầu cơ in alpha.
+Một vài builder đã đang đi sâu vào quá trình này cùng tôi. Lời đề nghị vẫn còn mở.
 
-Cho tới nay.
+Nếu bạn đang xây dựng một hệ thống graph engineering, hoặc sắp bắt đầu, hoặc thậm chí chỉ đang nghĩ về nó, hãy trả lời dưới bài viết này hoặc DM cho tôi setup hiện tại của bạn. Tôi sẽ đích thân xem qua kiến trúc của bạn và chỉ cho bạn khoảng cách giữa những gì bạn đang có và một swarm tự săn alpha. 
 
-Trong hai bài trước tôi đã đi qua loop engineering và cách xây một swarm các AI agent đi săn alpha 24/7. 
+Nếu tôi không trả lời, bạn không nằm trong 20 người đầu tiên. Nhanh tay lên.
 
-Một khi bạn có loop và swarm, tầng giữ chúng lại thành một hệ thống đang chạy là một graph.
-Graph engineering là thực hành thiết kế tầng đó. Bạn định nghĩa các nút. Bạn định nghĩa các cạnh. Graph tự chạy.
-Tới cuối bài này bạn sẽ không chỉ hiểu graph engineering. 
+Đầu tư đa yếu tố là cách mọi hedge fund nghiêm túc trên phố Wall tạo ra lợi nhuận. Họ không giao dịch những ý tưởng đơn lẻ. Họ xếp chồng các yếu tố.
 
-Bạn sẽ có một mô hình alpha đa nhân tố tự chạy, bắn mỗi 24 giờ trên laptop của bạn.
+Đây là cùng một quy trình mà AQR vận hành. Cùng quy trình Two Sigma vận hành. Cùng quy trình Bridgewater vận hành. Và đây là lần đầu tiên một builder đơn độc có thể thực thi được nó.
 
-Phần 1: Graph Engineering thực sự là gì
-Mọi quant đang làm với AI đều nằm đâu đó trên cùng một tiến trình. Đặt tên nơi bạn đang đứng khiến chỗ đi tiếp trở nên rõ.
- 
-Giai đoạn 1: Prompt. Bạn gõ một prompt. Bạn chờ. Bạn đọc đầu ra. Bạn gõ cái tiếp. Bạn chính là vòng lặp. Không gì sống sót khi bạn đóng laptop.
-Giai đoạn 2: Loop. Bạn viết một script bọc prompt và bắn theo lịch. Vòng lặp giữ trạng thái. Nó sống sót sau khi bạn đóng laptop. Đây là điều bài loop engineering của tôi đã dạy. Một agent, một việc, chạy mãi.
-Giai đoạn 3: Swarm. Bạn xòe vòng lặp ra thành nhiều agent với vai chuyên biệt. Một cái sinh tín hiệu. Một cái xác minh chúng. Một cái thực thi. Đây là điều bài swarm AI agent đã dạy. Nhiều agent song song, được phối hợp bằng tay qua Python glue.
-Giai đoạn 4: Graph. Bạn mô tả cấu trúc phối hợp một lần. Các nút là agent. Các cạnh là chỗ trao dữ liệu. Graph biết khi nào song song, khi nào chờ, khi nào thử lại, khi nào leo. Bạn không đụng tới glue code nữa.
+Vấn đề từ trước đến nay là xây dựng thứ này cần cả một đội nghiên cứu. Kỹ sư yếu tố. Nhà thống kê. Chuyên gia xây dựng danh mục. Chuyên viên phân tích rủi ro. Kỹ sư execution. Bạn cần ít nhất mười người cho mỗi họ yếu tố, và không quant đơn độc nào xây nổi đội đó.
+
+Đó là lý do các quant nhỏ lẻ bám vào chiến lược đơn lẻ, còn hedge fund thì in alpha.
+
+Cho đến bây giờ.
+
+> Bài đăng được nhúng: https://x.com/i/status/2074134246784921977
+
+Trong hai bài trước, tôi đã trình bày loop engineering và cách xây dựng một swarm các AI agent săn alpha 24/7. 
+
+Khi bạn đã có loop và swarm, lớp giữ chúng lại với nhau thành một hệ thống hoạt động thống nhất chính là một graph.
+
+> Graph engineering là thực hành thiết kế lớp đó. Bạn định nghĩa các node. Bạn định nghĩa các edge. Graph tự vận hành.
+
+Đến cuối bài này, bạn sẽ không chỉ hiểu graph engineering. 
+
+Bạn sẽ có một mô hình alpha đa yếu tố tự vận hành, kích hoạt mỗi 24 giờ trên laptop của bạn.
+
+---
+
+### Phần 1: Graph Engineering thực sự là gì
+
+Mọi quant làm việc với AI đều đang ở đâu đó trên cùng một lộ trình tiến triển. Gọi tên vị trí của bạn sẽ làm rõ bước tiếp theo cần đi.
+
+![](image_02.jpg)
+
+> Giai đoạn 1: Prompt. Bạn gõ một prompt. Bạn chờ. Bạn đọc kết quả. Bạn gõ prompt tiếp theo. Bạn chính là loop. Không gì tồn tại khi bạn đóng laptop.
+
+> Giai đoạn 2: Loop. Bạn viết một script bao quanh prompt và kích hoạt theo lịch. Loop giữ trạng thái. Nó vẫn sống sau khi bạn đóng laptop. Đây là điều bài loop engineering của tôi đã dạy. Một agent, một công việc, chạy mãi mãi.
+
+> Giai đoạn 3: Swarm. Bạn mở rộng loop thành nhiều agent với vai trò chuyên biệt. Một agent tạo tín hiệu. Một agent kiểm chứng chúng. Một agent thực thi. Đây là điều bài swarm of AI agents đã dạy. Nhiều agent chạy song song, phối hợp thủ công bằng code Python dán nối.
+
+> Giai đoạn 4: Graph. Bạn mô tả cấu trúc phối hợp một lần duy nhất. Node là agent. Edge là việc bàn giao dữ liệu. Graph biết khi nào chạy song song, khi nào chờ, khi nào thử lại, khi nào báo lên cấp trên. Bạn không phải động vào code dán nối nữa.
+
 Graph engineering là thực hành thiết kế cấu trúc phối hợp đó.
-Một graph không phải một script. Sự phân biệt đó quan trọng hơn những gì ai cũng nói với bạn.
-Một script gãy ngay lúc một agent cần chờ agent khác. Một script gãy ngay lúc trạng thái phải bền xuyên các chu kỳ. Một script gãy ngay lúc bạn muốn sáu vòng lặp song song trên các model khác nhau. Mọi quant bán lẻ từng cố xây một hệ thống đa agent đều đã đụng ba bức tường này.
-Bức tường thất bại đã làm gãy tôi. Khi agent lợi nhuận của tôi bị chặn vì phải parse 500 bảng cân đối và đụng giới hạn tốc độ, cả pipeline chết. 
 
-Tôi trở lại sáng hôm sau với một tiến trình đã dừng, không tín hiệu, và không biết thất bại bắt nguồn từ đâu. Debug nghĩa là đọc stack trace và đoán agent nào đứng thượng nguồn của vụ crash.
-Tới tháng thứ hai tôi đã bỏ nhiều thời gian debug phối hợp hơn là làm nghiên cứu. Tôi suýt xếp xó cả dự án.
-Đó là trạng thái thất bại mà mọi quant đa agent đều đụng. Đó cũng là lý do graph tồn tại.
-Một graph không có những mô thức thất bại đó. Song song là bản năng. Trạng thái bền. Thất bại được khoanh vào nút, không phải cả pipeline. Khi một nút gãy, phần còn lại của graph vẫn chạy, và bạn vá nút gãy bằng cách mô tả thất bại bằng tiếng thường.
-Đó là lời hứa của graph engineering. Giờ câu hỏi là thứ gì chạy graph.
+Một graph không phải là một script. Sự phân biệt đó quan trọng hơn bất cứ ai nói với bạn.
 
-Phần 2: Công cụ chạy graph
-Graph là các sơ đồ kiến trúc. Chúng không tự chạy. Chúng cần một runtime.
-Runtime là chỗ hầu hết người xây hệ thống đa agent làm sai.
+Một script sẽ vỡ ngay khi một agent phải chờ agent khác. Một script sẽ vỡ ngay khi trạng thái phải tồn tại qua nhiều chu kỳ. Một script sẽ vỡ ngay khi bạn muốn sáu loop chạy song song trên các model khác nhau. Mọi quant nhỏ lẻ từng thử xây hệ thống đa agent đều đã đâm vào ba bức tường này.
+
+Bức tường thất bại đã đánh gục tôi. Khi agent lợi nhuận của tôi bị chặn vì phải phân tích 500 bảng cân đối kế toán và chạm giới hạn rate limit, toàn bộ pipeline chết.
+
+Sáng hôm sau tôi quay lại thấy một process đã dừng, không tín hiệu, và không biết lỗi bắt nguồn từ đâu. Debug nghĩa là đọc stack trace và đoán agent nào nằm phía trên điểm sập.
+
+Đến tháng thứ hai, tôi đã dành nhiều thời gian debug việc phối hợp hơn là làm nghiên cứu. Tôi đã ở bờ vực gác lại toàn bộ dự án.
+
+Đó là trạng thái thất bại mà mọi quant đa agent đều gặp. Nó cũng là lý do graph tồn tại.
+
+> Một graph không có những kiểu thất bại đó. Song song là bản chất sẵn có. Trạng thái bền vững. Lỗi được khoanh vùng ở node, không phải ở pipeline. Khi một node hỏng, phần còn lại của graph vẫn chạy, và bạn vá node hỏng bằng cách mô tả lỗi bằng tiếng Anh đơn giản.
+
+Đó là lời hứa của graph engineering. Giờ câu hỏi là cái gì vận hành graph.
+
+---
+
+### Phần 2: Công cụ vận hành Graph
+
+Graph là sơ đồ kiến trúc. Chúng không tự chạy. Chúng cần một runtime.
+
+Runtime là thứ mà hầu hết người xây hệ thống đa agent làm sai.
+
 Họ cho rằng phần khó là thiết kế graph. Không phải. Phần khó là tìm hạ tầng thực sự thực thi được nó.
-Tôi đã bỏ nhiều tuần thử các runtime khác nhau trước khi tìm được một cái chạy được một graph đa nhân tố từ đầu tới cuối.
 
-Cái tôi dùng gọi là Slate. Được xây bởi @wearerandomlabs. Chạy trong terminal của bạn. Nhặt các gói đăng ký model bạn đã có và xòe việc xuyên chúng.
-Điều quan trọng với bài này là một khả năng họ mới ship, gọi là Programs. Một Program là một graph viết bằng JavaScript mà Slate chạy giúp bạn một cách liên tục.
-Một prompt chạy một lần rồi dừng. Một Program cứ đi tới khi tác vụ xong.
-Bạn không viết Program một mình. Bạn nói với Slate bạn muốn gì bằng tiếng thường. Slate phác graph.
-Slate rồi hiện cho bạn một sơ đồ. Bạn hỏi về sơ đồ. Bạn đổi nút. Bạn chỉnh model. Chỉ khi bạn hài lòng bạn mới bảo Slate lưu và chạy.
-Nếu nó gãy, bạn chat với Slate về thất bại. Slate vá graph.
+Tôi đã dành nhiều tuần thử các runtime khác nhau trước khi tìm được một cái chạy được graph đa yếu tố từ đầu đến cuối.
 
-Bạn tìm Slate tại http://randomlabs.ai/rr. Nó có sẵn hôm nay.
-Cách tốt nhất để cảm graph engineering trước khi bạn tự xây một cái là chạy hai Program ví dụ đi kèm Slate.
-Chúng gọi là /goal và /deepresearch.
-/goal - Các graph chạy tới khi xong một cách kiểm chứng được
+![](image_03.jpg)
 
-Gõ cái này trong Slate:
-(Prompt không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
+Cái tôi dùng tên là Slate. Được xây bởi [@wearerandomlabs](https://x.com/wearerandomlabs). Chạy trong terminal của bạn. Tận dụng các gói đăng ký model hiện có của bạn và phân bổ công việc ra khắp chúng.
 
-Slate không bắn một prompt vào một model. Nó quay một graph lên.
+Điều quan trọng với bài này là một khả năng họ mới ra mắt tên là Programs. Một Program là một graph viết bằng JavaScript mà Slate chạy liên tục cho bạn.
 
-Một nút viết hàm.
-Một nút khác viết bài kiểm xác minh.
-Một nút thứ ba chạy cả hai.
-Một nút thứ tư chấm xem các đầu ra có khớp không.
-Nếu không khớp, graph vòng lại với chỗ lệch cụ thể làm phản hồi. Nó cứ đi tới khi một model chấm nhỏ, riêng, xác nhận mục tiêu đã xong.
-Đây là mô thức maker checker trong một runtime. Maker không bao giờ tự chấm việc của chính maker.
+Một prompt chạy một lần rồi dừng. Một Program cứ tiếp tục cho đến khi nhiệm vụ hoàn thành.
 
-/deepresearch - Các graph song song hóa nghiên cứu
-Thử cái này trong Slate:
-(Prompt không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
+Bạn không viết Program một mình. Bạn nói với Slate điều bạn muốn bằng tiếng Anh đơn giản. Slate phác thảo graph.
 
-Graph quay lên ở đây khác với /goal.
+Sau đó Slate trình bày cho bạn một sơ đồ. Bạn đặt câu hỏi về sơ đồ. Bạn thay đổi node. Bạn điều chỉnh model. Chỉ khi hài lòng bạn mới bảo Slate lưu và chạy nó.
 
-Nó là một fanout nghiên cứu song song.
-Slate điều nhiều agent worker cùng lúc. Mỗi cái sở hữu một góc khác của câu hỏi.
-Một cái đọc các bài gần đây. Một cái khác kiểm arXiv q fin. Một cái khác kéo dữ liệu từ thư viện Kenneth French. Một cái khác đối chiếu trích dẫn.
-Tất cả báo về một orchestrator trung tâm tổng hợp các phát hiện.
+Nếu nó hỏng, bạn trò chuyện với Slate về lỗi. Slate vá graph.
 
-Lý do /deepresearch quan trọng với bản build này là nó thể hiện đúng mô thức bạn cần cho việc dựng nhân tố.
-Bảy agent nhân tố. Mỗi cái sở hữu một nhân tố khác. Tất cả chạy song song. Tất cả báo về một orchestrator trung tâm.
-Đó là graph đa nhân tố, trừ các tác vụ đặc thù quant.
-Hãy bỏ 30 phút chạy /goal và /deepresearch trên những câu hỏi bạn thực sự quan tâm. Đó là cách trực giác graph engineering hình thành.
+Bạn có thể tìm Slate tại http://randomlabs.ai/rr. Nó đã có sẵn hôm nay.
 
+Cách tốt nhất để cảm nhận graph engineering trước khi tự xây một cái là chạy hai Program mẫu đi kèm Slate.
 
-Phần 3: Graph alpha đa nhân tố
-Đầu tư đa nhân tố tách lợi nhuận cổ phiếu thành các động lực hệ thống cộng một phần dư. Phiên bản nền tảng là mô hình ba nhân tố Fama French, xuất bản năm 1993:
-(Phương trình nằm trong hình của bài gốc, không có trong `plain_text`.)
+> Chúng tên là /goal và /deepresearch.
 
-R_i là lợi nhuận của cổ phiếu i. R_f là lãi suất phi rủi ro. R_m là lợi nhuận thị trường. SMB là phần thưởng quy mô. HML là phần thưởng giá trị.
-Alpha α là cái mô hình không giải thích được. Phần dư đó là thứ bạn đang săn.
-Carhart thêm động lượng năm 1997. Fama và French thêm khả năng sinh lời (RMW) và đầu tư (CMA) năm 2015.
-Các quỹ đầu cơ hiện đại chạy một chồng bảy nhân tố. AQR, Two Sigma, Millennium, Bridgewater đều chạy các biến thể. Đây là bảy nhân tố quan trọng năm 2026.
+/goal - Graph chạy cho đến khi hoàn thành có thể kiểm chứng
 
-Nhân tố 1: Market Beta.
-Hồi quy lăn 60 tháng của lợi nhuận vượt trội cổ phiếu đối với lợi nhuận vượt trội thị trường.
-Nhân tố 2: Size (SMB).
-Small cap vượt trội large cap trên cơ sở đã điều chỉnh rủi ro.
-Nhân tố 3: Value (HML).
-Book-to-market cao vượt trội book-to-market thấp trên các chân trời dài.
-Nhân tố 4: Momentum (MOM).
-Những người thắng 12 tháng gần đây tiếp tục thắng trong 3 đến 12 tháng.
-Nhân tố 5: Profitability (RMW).
-Các nhà vận hành vững vượt trội các nhà vận hành yếu.
-Nhân tố 6: Investment (CMA).
-Tăng trưởng tài sản bảo thủ vượt trội sự mở rộng mạnh.
-Nhân tố 7: Low Volatility.
-Cổ phiếu biến động thấp kiếm lợi nhuận đã điều chỉnh rủi ro cao hơn lý thuyết dự đoán.
-Mọi quỹ đều chạy một phiên bản của cái này. Builder solo không làm được vì nó cần một team nghiên cứu.
-Graph engineering giải quyết điều đó. Mỗi nhân tố trở thành một nút.
-Đây là toàn bộ graph. Tổng cộng mười một nút.
-Các nút dựng nhân tố (chạy song song)
-Nút 1: Market Beta Agent.
-Chạy hồi quy lăn 60 tháng. Xuất một beta cho mọi cổ phiếu.
-Nút 2: Size Agent.
-Sắp theo vốn hóa. Tính spread nhỏ–lớn.
-Nút 3: Value Agent.
-Sắp theo book-to-market. Tính spread cao–thấp.
-Nút 4: Momentum Agent.
-Tính động lượng 12 trừ 1 tháng. Dựng MOM từ spread thập phân vị.
-Nút 5: Profitability Agent.
-Tính khả năng sinh lời gộp. Dựng RMW.
-Nút 6: Investment Agent.
-Tính tăng trưởng tài sản hàng năm. Dựng CMA.
-Nút 7: Low Vol Agent.
-Tính biến động thực hiện 60 ngày trượt. Dựng low vol từ spread thập phân vị.
-Các nút phối hợp (chạy tuần tự)
-Nút 8: The Validator.
-Chạy thống kê t đã điều Newey West trên mỗi nhân tố. Bootstrap lấy mẫu lại 10.000 vòng. Giết mọi nhân tố có suy giảm in sample so với out of sample trên 30 phần trăm.
-Chạy trên một model suy luận mạnh hơn. Maker không bao giờ xác minh việc của chính maker.
-Nút 9: The Regime Auditor.
-Cắt lịch sử 20 năm thành ba chế độ bằng một Hidden Markov Model trên biến động và lợi nhuận. Giết bất cứ thứ gì chỉ chạy được trong một chế độ.
-Nút 10: The Portfolio Constructor.
-Kết các nhân tố sống sót thành một danh mục long short dùng trọng số risk parity. Ép tính trung lập ngành, beta, và đô la.
-Nút 11: The Risk Decomposer.
-Hồi quy danh mục đối với bảy nhân tố cộng các nhân tố style và vĩ mô. Báo cáo alpha dư và thống kê t.
-Chỉ các tín hiệu mà alpha dư sống sót qua tách nhân tố mới là alpha mới thật. Mọi thứ khác là style được đóng gói lại với thêm bước.
-Mười một nút. Mỗi cái sở hữu một việc. Chúng chuyển đầu ra xuống graph.
-Toàn bộ mô hình chạy trên một Slate Program đơn, bắn mỗi 24 giờ.
+Gõ lệnh này trong Slate:
 
-Phần 4: Cách xây từng bước
-Đây là bản build đúng. Làm theo trong terminal của bạn.
-Bước 1: Cài Slate
-Mở terminal và chạy:
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
+```plaintext
+/goal implement a Newey-West adjusted t-statistic function in Python and verify it matches the statsmodels implementation on ten random return series
+```
 
-Slate là một gói npm toàn cục. Cài mất khoảng 30 giây.
-Xác minh bằng:
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
+Bản dịch: /goal triển khai một hàm thống kê t điều chỉnh Newey-West bằng Python và kiểm chứng nó khớp với cách triển khai của statsmodels trên mười chuỗi lợi nhuận ngẫu nhiên.
 
+Slate không bắn một prompt tới một model. Nó khởi tạo một graph.
 
-Bước 2: Tạo thư mục dự án
-Nghiên cứu đa nhân tố cần workspace riêng. File trạng thái, các bài kiểm nhân tố lịch sử, ảnh chụp danh mục đều sống ở đây.
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
+![](image_04.jpg)
 
-Đừng chạy các dự án Slate khác từ cùng thư mục. Việc tách tên trạng thái là theo từng workspace.
-Bước 3: Khởi chạy Slate
-Gõ:
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
+> Một node viết hàm. 
+> Một node khác viết bài kiểm tra kiểm chứng. 
+> Node thứ ba chạy cả hai. 
+> Node thứ tư chấm xem kết quả có khớp nhau không.
 
+Nếu chúng không khớp, graph quay vòng lại với điểm không khớp cụ thể làm phản hồi. Nó cứ tiếp tục cho đến khi một model chấm điểm nhỏ riêng biệt xác nhận mục tiêu đã hoàn thành.
 
-Bước 4: Kết nối các nhà cung cấp
-Trong Slate, gõ:
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
+Đây là mẫu maker-checker (người làm - người kiểm tra) trong một runtime. Người làm không bao giờ tự chấm công việc của mình.
 
-Việc này mở màn hình cấu hình nhà cung cấp. Random Labs xác thực theo mặc định. Bạn cũng có thể kết nối OpenAI Codex và GitHub Copilot trực tiếp.
+/deepresearch - Graph song song hóa nghiên cứu
 
-Điều hướng tới Codex bằng phím mũi tên và nhấn enter để xác thực. Gói đăng ký bạn đã có vẫn dùng được.
-Bước 5: Kết nối các model
-Trong Slate, gõ:
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
-
-Bạn thấy mọi model có sẵn xuyên mọi nhà cung cấp đã kết nối. Random Labs host khoảng 90 model.
-
-Bạn muốn hai bậc model.
-Một bậc nhanh cho bảy agent dựng nhân tố. Claude Sonnet chạy được.
-Một bậc suy luận mạnh hơn cho validator, regime auditor, và risk decomposer. Claude Opus chạy được.
-Bước 6: Làm nóng với /goal và /deepresearch
-Trước khi bạn phác Program của chính mình, hãy bỏ 30 phút với hai Program ví dụ đi kèm.
-Đây là cách graph engineering thôi là khái niệm và bắt đầu trở thành trực giác.
-Thử lệnh /goal này trong Slate:
-(Prompt không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
-
-Hãy xem graph xòe ra thế nào. Hãy xem model chấm kiểm việc của model viết. Hãy xem chuyện gì xảy ra khi lần thử đầu thất bại.
-
-Rồi thử lệnh /deepresearch này:
-(Prompt không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
-
-Hãy xem fanout worker song song. Hãy xem orchestrator tổng hợp.
-
-Hai lần chạy này cho bạn mô hình tinh thần cần có trước khi bạn viết Program của mình.
-Bước 7: Phác Program đa nhân tố
-Đây là bước quan trọng nhất. Bạn mô tả graph bằng tiếng thường và Slate phác nó cùng bạn.
-Gõ đúng prompt này vào Slate:
-(Prompt không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
-
-Slate không chỉ bắt đầu viết code. Nó đọc kỹ và hỏi các câu làm rõ.
-
-Nguồn dữ liệu nào. Cửa sổ backtest nào. Universe nào. Bộ phân loại chế độ nào. Có dùng các mặc định ghi đè được không.
-
-Bạn trả lời bằng tiếng thường. Slate viết JavaScript.
-Bước 8: Xem lại sơ đồ graph
-Khi Slate đã phác Program, nó vẽ một sơ đồ của graph.
-Bạn không đọc code để hiểu cái gì sẽ chạy. Bạn đang nhìn cấu trúc phối hợp.
-Bảy nút nhân tố chạy song song từ orchestrator. Một điểm đồng bộ. Bốn nút phối hợp tuần tự. Một bước bền. Một nút ngủ. Một vòng trở lại đỉnh.
-Hãy hỏi Slate về sơ đồ trước khi bạn chạy bất cứ thứ gì:
-Vì sao validator chạy trên Opus?
-Chuyện gì xảy ra nếu momentum agent hết thời gian?
-Trạng thái nào được giữ bền giữa các chu kỳ?
-Điều gì khiến regime auditor từ chối một nhân tố?
-Nếu bất kỳ câu trả lời nào làm bạn ngạc nhiên, hãy bảo Slate đổi graph.
-Bước 9: Lưu và chạy
-Khi sơ đồ khớp với điều bạn muốn, bảo Slate commit Program vào một file. Rồi chạy:
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
-
-Ngay lúc bạn nhấn enter, Slate quay graph lên. Bảy agent nhân tố bắn song song.
-Feature engineering chạy song song. Validation chạy trên model mạnh hơn.
-
-Lần chạy đầu mất 15 đến 25 phút. Các lần chạy hàng ngày sau nhanh hơn vì file trạng thái đã giữ lịch sử.
-Bước 10: Đặt ngân sách
-Trong Slate, gõ:
-(Lệnh không nằm trong `plain_text`; xem các khối `article.entities.code` ở cuối, theo thứ tự API.)
-
-
-Việc này trần tổng chi mỗi lần chạy. Nếu một lần chạy tiến gần trần, Slate leo trước khi tiếp tục.
-Bước 11: Debug khi nó gãy
-Các Program thật gãy. Của tôi gãy ba lần trong hai tuần đầu.
-Value agent bị chặn vì không diễn giải được các bảng cân đối không phải Mỹ. Tôi nói với Slate. Slate vá value agent để gồm một bước chuẩn hóa tiền tệ.
-Momentum agent thỉnh thoảng trả về không tín hiệu nào sống sót trong các chế độ thù địch với động lượng. Tôi nói với Slate. Slate thêm một đường dự phòng nới cửa sổ lookback động lượng trong những chế độ đó.
-Portfolio constructor đôi khi vi phạm tính trung lập ngành. Tôi nói với Slate. Slate thêm một bước chiếu để ép tính trung lập trước khi ghi danh mục.
-Bạn không đuổi một stack trace. Bạn mô tả vấn đề với Slate. Slate vá nút.
-
-Phần 5: Chuyện thực sự xảy ra khi tôi chạy nó
-Đây là phần tôi không ngờ.
-Tôi mô tả graph với Slate trong một đoạn. Slate kiểm các định danh model có sẵn trước, kích skill models, và chọn claude-sonnet-4.6 cho các agent nhanh và claude-opus-4.5 cho các giai đoạn phối hợp.
-Rồi Slate phác toàn bộ Program trong một lượt. Không phải bản nháp thô. Toàn bộ JavaScript. Mười một nút được nối với nhau. Dựng nhân tố song song. Xác minh tuần tự. Bộ nhớ dùng chung trên filesystem với các thư mục lần chạy có dấu thời gian. Phân bổ ngân sách. Cả cái đó.
-
-Slate không chỉ viết code rồi biến. Nó quay lại với ba quyết định cụ thể muốn tôi xác nhận trước khi chúng tôi chạy.
-
-Quyết định 1: Model của portfolio constructor. Prompt phác của tôi nêu Opus cho validator, regime auditor, và risk decomposer, nhưng tôi không đặt tên model cho portfolio constructor. Slate mặc định nó sang Opus vì giai đoạn này là việc phân tích nặng, nhưng gắn cờ đó là một chỗ lật nếu tôi muốn Sonnet.
-Quyết định 2: Phiên bản model. Slate dùng Sonnet và Opus ổn định hiện tại (4.6 và 4.5) và đề nghị nâng lên các phiên bản mới hơn nếu tôi thích.
-Quyết định 3: Việc thi hành ngân sách. Cái này làm tôi ngạc nhiên. Slate nói rõ trần 30 đô mỗi lần chạy chỉ là khuyến nghị, không phải một công tắc giết cứng. Không có primitive đo chi phí thời gian thực, nên ngân sách được thi hành như một trần đã nêu cộng chi phí tự báo cáo được cộng và gắn cờ. Nếu tôi muốn một lần abort cứng giữa chừng, Slate đề nghị thiết kế điều đó một cách tường minh.
-Lần gọi ra thứ ba đó là lý do tôi tin công cụ này. Hầu hết khung agent sẽ lặng lẽ giả vờ ngân sách đã được thi hành. Slate nói đúng với tôi lớp thi hành nào nó thực sự cung cấp được.
-Tôi xác nhận cả ba mặc định, đổi tên Program thành multifactor-research-pipeline và bảo Slate commit nó.
-Rồi tôi nhấn chạy.
-
-Bảy agent nhân tố bắn ngay. Mỗi cái hiện trong terminal với ID subagent riêng và đồng hồ trạng thái.
-Slate xác nhận lần chạy bằng tiếng thường:
-"It's running in the background as multifactor-pipeline, starting with the seven factor agents in parallel on Sonnet, then the validator → regime → portfolio → risk sequence on Opus, with defaults (./research-memory, $30 budget, the three gates, perpetual 24-hour loop)."
-
-Bản dịch: "Nó đang chạy nền dưới tên multifactor-pipeline, bắt đầu với bảy agent nhân tố song song trên Sonnet, rồi chuỗi validator → regime → portfolio → risk trên Opus, với các mặc định (./research-memory, ngân sách 30 đô, ba cổng, vòng 24 giờ vĩnh viễn)."
-Dòng đơn đó nắm vì sao graph thắng script.
-Tôi không viết code phối hợp. Tôi không đuổi stack trace. Tôi không dán API vào nhau. Tôi mô tả graph bằng tiếng thường, trả lời ba câu thiết kế, và Slate xây nó.
-Mọi thứ đều ghi đè được lúc khởi chạy. Khoảng cách, ngân sách, ngưỡng cổng, model, vị trí bộ nhớ, và một trần maxRuns nếu bạn không muốn graph chạy mãi.
-Đây là toàn bộ Program mà Slate đã viết cho tôi. Hãy nghiên cứu nó, nhưng đừng chép nguyên văn. Của bạn sẽ trông hơi khác tùy câu trả lời bạn đưa cho các câu làm rõ của Slate.
-(Chương trình đầy đủ không nằm trong `plain_text` hay `article.entities.code`; có thể nằm trong hình của bài gốc. Không bịa code.)
-
-Phần 6: Chuyện xảy ra mỗi 24 giờ
-Lúc 3 giờ sáng theo giờ của bạn, graph thức.
-Bảy agent nhân tố bắn song song. Mỗi cái kéo 24 giờ dữ liệu giá và cơ bản mới nhất. Cập nhật chuỗi thời gian nhân tố của nó. Chuyển cho validator.
-Validator chạy các kiểm t Newey West. Bootstrap 10.000 mẫu. Giết bất cứ thứ gì thất bại out of sample.
-Chỉ bước này thôi đã từ chối khoảng 80 phần trăm những gì trông hứa hẹn trên backtest đầu tiên.
-Regime auditor lấy những gì sống sót. Cắt lịch sử bằng HMM. Tính lại Sharpe mỗi chế độ.
-Một nhân tố chỉ chạy được trong một chế độ không phải alpha. Nó là beta đối với chế độ đó, được mặc thành alpha.
-Portfolio constructor lấy các nhân tố sống sót. Dựng danh mục long short với các ràng buộc trung lập được ép.
-Risk decomposer lấy danh mục. Hồi quy nó đối với bộ nhân tố style và vĩ mô rộng.
-Nếu thống kê t của alpha dư trên 2,5, tín hiệu sống sót. Nếu không, ngày được ghi là không tín hiệu và graph ngủ tới ngày mai.
-Mỗi sáng bạn thức dậy với một tin Slack. Hoặc bạn có một tín hiệu có thể giao dịch. Hoặc bạn có bằng chứng đã ghi rằng hôm nay là nhiễu.
-Cả hai kết quả đều hữu ích. Không cái nào đòi bạn phải ở bàn phím.
-Đây là hình dạng một mô hình alpha đa nhân tố tự chạy năm 2026.
-
-
-Blueprint
-Nếu bạn không nhớ gì khác, hãy nhớ bảy nước này theo thứ tự.
-1. Hiểu tiến trình. Prompt trở thành loop. Loop trở thành swarm. Swarm trở thành graph.
-2. Biết các nhân tố của bạn. Thị trường, quy mô, giá trị, động lượng, khả năng sinh lời, đầu tư, biến động thấp. Bảy nhân tố. Mỗi cái trở thành một nút.
-3. Thiết kế mười một nút. Bảy agent nhân tố song song. Bốn agent phối hợp tuần tự. Vẽ graph trước khi viết một dòng code.
-4. Dùng các model khác cho các nút khác. Sonnet cho dựng nhân tố. Opus cho xác minh và tách. Maker không bao giờ xác minh maker.
-5. Ép các quy tắc cứng. Thống kê t Newey West trên 2,5. Bootstrap 10.000 vòng. Độ vững chế độ xuyên ba trạng thái HMM. Thống kê t alpha dư trên 2,5.
-6. Làm nóng với /goal và /deepresearch. Trực giác graph engineering tới từ việc xem các graph, không phải từ việc đọc về chúng.
-7. Để nó cộng dồn. Tháng một là tìm bug. Tháng hai là tinh nhân tố. Tới tháng ba, graph của bạn sinh các tín hiệu bạn thực sự có thể giao dịch.
-
-Giờ thì đi xây nó
-Cài Slate tối nay. Khởi chạy. Chạy /goal trên một câu hỏi quant thật. Chạy /deepresearch trên một nhân tố bạn tò mò.
-Rồi phác Program của chính bạn với đúng prompt từ Bước 6. Xem lại sơ đồ. Chạy nó. Đặt ngân sách 30 đô.
-Tới giờ này tuần sau bạn sẽ có graph đa nhân tố tự chạy đầu tiên.
-Tới giờ này tháng sau bạn sẽ có tín hiệu giao dịch được đầu tiên sống sót qua cả mười một nút.
-Đó là giao dịch. Một cuối tuần setup cho một hệ thống nghiên cứu cộng dồn không bao giờ ngủ.
-Giờ thì đi xây nó.
-Nếu bạn kẹt ở bất kỳ phần nào của bản build, DM tôi ở đây.
-
-Bạn tìm Slate tại http://randomlabs.ai/rr.
-Follow @wearerandomlabs nếu bạn muốn thấy mọi khả năng họ ship. /goal và /deepresearch là hai Program đầu. Chúng sẽ không phải những cái cuối.
-
-### Khối code / prompt của article được quote (`article.entities.code`, không nằm trong plain_text; giữ nguyên thứ tự API)
-
-#### Khối 1 (language: plaintext)
+Thử lệnh này trong Slate:
 
 ```plaintext
 /deepresearch what does the latest academic research say about the Fama-French five factor model out of sample performance in emerging markets from 2015 to 2026
 ```
 
-Bản dịch: `/deepresearch nghiên cứu học thuật mới nhất nói gì về hiệu suất out of sample của mô hình năm nhân tố Fama-French trên các thị trường mới nổi từ 2015 tới 2026`
+Bản dịch: /deepresearch nghiên cứu học thuật mới nhất nói gì về hiệu quả ngoài mẫu (out of sample) của mô hình năm yếu tố Fama-French tại các thị trường mới nổi từ 2015 đến 2026.
 
-#### Khối 2 (language: bash)
+Graph khởi tạo ở đây khác với /goal.
 
-```bash
-slate
-```
+![](image_05.jpg)
 
-Bản dịch: lệnh khởi chạy `slate`.
+Nó là một đợt phân bổ nghiên cứu song song.
 
-#### Khối 3 (language: bash)
+Slate điều phối nhiều worker agent cùng lúc. Mỗi agent phụ trách một góc độ khác nhau của câu hỏi.
 
-```bash
-/models
-```
+Một agent đọc các bài báo gần đây. Một agent khác kiểm tra arXiv q-fin. Một agent khác lấy dữ liệu từ thư viện Kenneth French. Một agent khác đối chiếu chéo các trích dẫn.
 
-Bản dịch: lệnh `/models` trong Slate.
+Tất cả báo cáo về một orchestrator trung tâm tổng hợp các phát hiện.
 
-#### Khối 4 (language: bash)
+Lý do /deepresearch quan trọng với bản dựng này là nó minh họa chính xác mẫu bạn cần cho việc xây dựng yếu tố.
+
+Bảy agent yếu tố. Mỗi agent phụ trách một yếu tố khác nhau. Tất cả chạy song song. Tất cả báo cáo về một orchestrator trung tâm.
+
+Đó chính là graph đa yếu tố, trừ đi các nhiệm vụ chuyên biệt của quant.
+
+Hãy dành 30 phút chạy /goal và /deepresearch trên những câu hỏi bạn thực sự quan tâm. Đó là cách trực giác graph engineering hình thành.
+
+![](image_06.jpg)
+
+---
+
+### Phần 3: Graph Alpha Đa Yếu Tố
+
+Đầu tư đa yếu tố phân rã lợi nhuận cổ phiếu thành các động lực hệ thống cộng với một phần dư. Phiên bản nền tảng là mô hình ba yếu tố Fama-French, công bố năm 1993:
+
+![](image_07.jpg)
+
+R_i là lợi nhuận của cổ phiếu i. R_f là lãi suất phi rủi ro. R_m là lợi nhuận thị trường. SMB là phần bù quy mô. HML là phần bù giá trị.
+
+Alpha α là phần mô hình không giải thích được. Phần dư đó là thứ bạn đang săn.
+
+Carhart bổ sung momentum năm 1997. Fama và French bổ sung lợi nhuận (RMW) và đầu tư (CMA) năm 2015.
+
+Các hedge fund hiện đại vận hành một chồng bảy yếu tố. AQR, Two Sigma, Millennium, Bridgewater đều vận hành các biến thể. Đây là bảy yếu tố quan trọng trong năm 2026.
+
+![](image_08.jpg)
+
+Yếu tố 1: Beta thị trường. 
+Hồi quy luân phiên 60 tháng của lợi nhuận vượt trội của cổ phiếu so với lợi nhuận vượt trội của thị trường.
+
+Yếu tố 2: Quy mô (SMB). 
+Cổ phiếu vốn hóa nhỏ vượt trội vốn hóa lớn trên cơ sở điều chỉnh rủi ro.
+
+Yếu tố 3: Giá trị (HML). 
+Tỷ lệ giá trị sổ sách trên giá trị thị trường cao vượt trội tỷ lệ thấp trong dài hạn.
+
+Yếu tố 4: Momentum (MOM). 
+Các cổ phiếu thắng trong 12 tháng gần đây tiếp tục thắng trong 3 đến 12 tháng.
+
+Yếu tố 5: Lợi nhuận (RMW). 
+Các doanh nghiệp vận hành mạnh vượt trội các doanh nghiệp yếu.
+
+Yếu tố 6: Đầu tư (CMA). 
+Tăng trưởng tài sản thận trọng vượt trội mở rộng hung hăng.
+
+Yếu tố 7: Biến động thấp. 
+Cổ phiếu biến động thấp kiếm lợi nhuận điều chỉnh rủi ro cao hơn lý thuyết dự đoán.
+
+Mọi quỹ đều vận hành một phiên bản của điều này. Builder đơn độc không thể vì nó cần một đội nghiên cứu.
+
+### Graph engineering giải quyết điều đó. Mỗi yếu tố trở thành một node.
+
+Đây là graph đầy đủ. Tổng cộng mười một node.
+
+Các node xây dựng yếu tố (chạy song song)
+
+> Node 1: Agent Beta thị trường. 
+> Chạy hồi quy luân phiên 60 tháng. Xuất ra một beta cho mỗi cổ phiếu.
+
+> Node 2: Agent Quy mô. 
+> Sắp xếp theo vốn hóa thị trường. Tính chênh lệch nhỏ-lớn.
+
+> Node 3: Agent Giá trị. 
+> Sắp xếp theo giá trị sổ sách trên giá trị thị trường. Tính chênh lệch cao-thấp.
+
+> Node 4: Agent Momentum. 
+> Tính momentum 12 trừ 1 tháng. Xây dựng MOM từ chênh lệch thập phân vị.
+
+> Node 5: Agent Lợi nhuận. 
+> Tính lợi nhuận gộp. Xây dựng RMW.
+
+> Node 6: Agent Đầu tư. 
+> Tính tăng trưởng tài sản hàng năm. Xây dựng CMA.
+
+> Node 7: Agent Biến động thấp. 
+> Tính biến động thực tế 60 ngày gần nhất. Xây dựng yếu tố biến động thấp từ chênh lệch thập phân vị.
+
+Các node phối hợp (chạy tuần tự)
+
+> Node 8: Validator (người kiểm chứng). 
+> Chạy thống kê t điều chỉnh Newey-West trên mỗi yếu tố. Bootstrap lấy mẫu lại 10,000 vòng lặp. Loại bỏ bất kỳ yếu tố nào có suy giảm trong mẫu so với ngoài mẫu trên 30 phần trăm.
+
+Chạy trên một model suy luận mạnh hơn. Người làm không bao giờ kiểm chứng công việc của chính mình.
+
+> Node 9: Regime Auditor (người kiểm tra chế độ thị trường). 
+> Phân đoạn lịch sử 20 năm thành ba chế độ bằng Mô hình Markov Ẩn (Hidden Markov Model) trên biến động và lợi nhuận. Loại bỏ bất cứ thứ gì chỉ hoạt động trong một chế độ.
+
+> Node 10: Portfolio Constructor (người xây dựng danh mục). 
+> Kết hợp các yếu tố còn sống thành danh mục long-short bằng trọng số cân bằng rủi ro (risk parity). Buộc tính trung lập về ngành, beta và đô la.
+
+> Node 11: Risk Decomposer (người phân rã rủi ro). 
+> Hồi quy danh mục theo bảy yếu tố cộng các yếu tố phong cách và vĩ mô. Báo cáo alpha dư và thống kê t.
+
+Chỉ những tín hiệu mà alpha dư sống sót qua phân rã yếu tố mới là alpha mới đích thực. Mọi thứ còn lại là phong cách đóng gói lại với thêm bước.
+
+Mười một node. Mỗi node phụ trách một công việc. Chúng chuyển kết quả xuống graph.
+
+Toàn bộ mô hình chạy trên một Slate Program duy nhất kích hoạt mỗi 24 giờ.
+
+---
+
+### Phần 4: Cách xây dựng từng bước
+
+Đây là bản dựng chính xác. Hãy làm theo trong terminal của bạn.
+
+> Bước 1: Cài đặt Slate
+
+Mở terminal và chạy:
 
 ```bash
 npm i -g @randomlabs/slate
 ```
 
-Bản dịch: cài gói npm toàn cục `@randomlabs/slate`.
+Slate là một package npm toàn cục. Cài đặt mất khoảng 30 giây.
 
-#### Khối 5 (language: plaintext)
+Kiểm chứng bằng:
+
+```bash
+slate --version
+```
+
+![](image_09.jpg)
+
+> Bước 2: Tạo thư mục dự án
+
+Nghiên cứu đa yếu tố cần workspace riêng. File trạng thái, các bài kiểm tra yếu tố lịch sử, ảnh chụp danh mục đều nằm ở đây.
+
+```bash
+mkdir ~/projects/multifactor-alpha
+cd ~/projects/multifactor-alpha
+```
+
+Đừng chạy các dự án Slate khác từ cùng thư mục. Việc phân vùng tên trạng thái là theo từng workspace.
+
+> Bước 3: Khởi động Slate
+
+Gõ:
+
+```bash
+slate
+```
+
+![](image_10.jpg)
+
+> Bước 4: Kết nối các nhà cung cấp
+
+Trong Slate, gõ:
+
+```bash
+/providers
+```
+
+Lệnh này mở màn hình cấu hình nhà cung cấp. Random Labs xác thực theo mặc định. Bạn cũng có thể kết nối trực tiếp OpenAI Codex và GitHub Copilot.
+
+![](image_11.jpg)
+
+Điều hướng tới Codex bằng phím mũi tên và nhấn enter để xác thực. Gói đăng ký hiện có của bạn dùng được.
+
+> Bước 5: Kết nối các model
+
+Trong Slate, gõ:
+
+```bash
+/models
+```
+
+Bạn thấy mọi model khả dụng trên mọi nhà cung cấp đã kết nối. Random Labs lưu trữ khoảng 90 model.
+
+Bạn cần hai tầng model.
+
+Một tầng nhanh cho bảy agent xây dựng yếu tố. Claude Sonnet dùng được.
+
+Một tầng suy luận mạnh hơn cho validator, regime auditor và risk decomposer. Claude Opus dùng được.
+
+> Bước 6: Khởi động với /goal và /deepresearch
+
+Trước khi phác thảo Program của riêng bạn, hãy dành 30 phút với hai Program mẫu đi kèm.
+
+Đây là cách graph engineering ngừng là một khái niệm và bắt đầu thành trực giác.
+
+Thử lệnh /goal này trong Slate:
+
+```plaintext
+/goal write a Python function that computes Fama-MacBeth cross sectional regression coefficients and verify it matches the empiricalfin package on 20 years of monthly return data
+```
+
+Bản dịch: /goal viết một hàm Python tính các hệ số hồi quy cắt ngang Fama-MacBeth và kiểm chứng nó khớp với package empiricalfin trên 20 năm dữ liệu lợi nhuận hàng tháng.
+
+Quan sát graph phân bổ ra sao. Quan sát model chấm điểm kiểm tra công việc của model viết. Quan sát điều gì xảy ra khi lần thử đầu tiên thất bại.
+
+Sau đó thử lệnh /deepresearch này:
+
+```plaintext
+/deepresearch what does the academic literature say about the profitability factor RMW versus the quality factor as defined by MSCI and how do they differ empirically from 2015 to 2026
+```
+
+Bản dịch: /deepresearch tài liệu học thuật nói gì về yếu tố lợi nhuận RMW so với yếu tố chất lượng theo định nghĩa của MSCI và chúng khác nhau về mặt thực nghiệm ra sao từ 2015 đến 2026.
+
+Quan sát đợt phân bổ worker song song. Quan sát orchestrator tổng hợp.
+
+Hai lần chạy này cho bạn mô hình tư duy cần thiết trước khi viết Program của riêng bạn.
+
+> Bước 7: Phác thảo Program Đa Yếu Tố
+
+Đây là bước quan trọng nhất. Bạn mô tả graph bằng tiếng Anh đơn giản và Slate phác thảo nó cùng bạn.
+
+Gõ prompt chính xác này vào Slate:
 
 ```plaintext
 draft me a program that runs seven multi-factor research agents in parallel:
@@ -398,93 +378,188 @@ and reject any factor with in-sample versus out-of-sample Sharpe degradation
 above 30 percent.
 ```
 
-Bản dịch: `hãy phác cho tôi một program chạy bảy agent nghiên cứu đa nhân tố song song: market beta, size, value, momentum, profitability, investment, và low-volatility. Sau khi cả bảy xong, chạy một validator, một regime auditor, một portfolio constructor, và một risk decomposer tuần tự. Dùng Claude Sonnet cho bảy agent nhân tố và Claude Opus cho validator, regime auditor, và risk decomposer. Chạy cả pipeline mỗi 24 giờ. Dùng hệ thống file làm bộ nhớ. Đặt ngân sách 30 đô mỗi lần chạy. Ép thống kê t Newey-West trên 2,5, bootstrap 10.000 vòng, và từ chối mọi nhân tố có suy giảm Sharpe in-sample so với out-of-sample trên 30 phần trăm.`
+Bản dịch: phác thảo cho tôi một program chạy bảy agent nghiên cứu đa yếu tố song song: beta thị trường, quy mô, giá trị, momentum, lợi nhuận, đầu tư và biến động thấp. Sau khi cả bảy hoàn thành, chạy tuần tự một validator, một regime auditor, một portfolio constructor và một risk decomposer. Dùng Claude Sonnet cho bảy agent yếu tố và Claude Opus cho validator, regime auditor và risk decomposer. Chạy toàn bộ pipeline mỗi 24 giờ. Dùng hệ thống file làm bộ nhớ. Đặt ngân sách $30 mỗi lần chạy. Buộc thống kê t Newey-West trên 2.5, bootstrap 10,000 vòng lặp, và loại bỏ bất kỳ yếu tố nào có suy giảm Sharpe trong mẫu so với ngoài mẫu trên 30 phần trăm.
 
-#### Khối 6 (language: plaintext)
+Slate không chỉ bắt đầu viết code. Nó đọc kỹ và đặt câu hỏi làm rõ.
 
-```plaintext
-/goal write a Python function that computes Fama-MacBeth cross sectional regression coefficients and verify it matches the empiricalfin package on 20 years of monthly return data
-```
+![](image_12.jpg)
 
-Bản dịch: `/goal viết một hàm Python tính các hệ số hồi quy chéo Fama-MacBeth và xác minh nó khớp gói empiricalfin trên 20 năm dữ liệu lợi nhuận tháng`
+Nguồn dữ liệu nào. Cửa sổ backtest nào. Vũ trụ cổ phiếu nào. Bộ phân loại chế độ nào. Có dùng mặc định có thể ghi đè hay không.
 
-#### Khối 7 (language: bash)
+Bạn trả lời bằng tiếng Anh đơn giản. Slate viết JavaScript.
 
-```bash
-slate --version
-```
+> Bước 8: Xem lại sơ đồ Graph
 
-Bản dịch: kiểm tra phiên bản `slate`.
+Khi Slate đã phác thảo Program, nó hiển thị một sơ đồ của graph.
 
-#### Khối 8 (language: bash)
+Bạn không đọc code để hiểu cái gì sẽ chạy. Bạn đang nhìn cấu trúc phối hợp.
 
-```bash
-/providers
-```
+Bảy node yếu tố chạy song song từ orchestrator. Một điểm đồng bộ. Bốn node phối hợp tuần tự. Một bước lưu trữ bền vững. Một node ngủ. Một vòng quay lại đầu.
 
-Bản dịch: lệnh `/providers` trong Slate.
+Hãy đặt câu hỏi cho Slate về sơ đồ trước khi chạy bất cứ thứ gì:
 
-#### Khối 9 (language: plaintext)
+- Tại sao validator chạy trên Opus?
 
-```plaintext
-/goal implement a Newey-West adjusted t-statistic function in Python and verify it matches the statsmodels implementation on ten random return series
-```
+- Điều gì xảy ra nếu agent momentum hết thời gian chờ?
 
-Bản dịch: `/goal triển khai một hàm thống kê t đã điều Newey-West bằng Python và xác minh nó khớp bản triển khai của statsmodels trên mười chuỗi lợi nhuận ngẫu nhiên`
+- Trạng thái nào được lưu giữa các chu kỳ?
 
-#### Khối 10 (language: plaintext)
+- Điều gì kích hoạt regime auditor loại bỏ một yếu tố?
 
-```plaintext
-/deepresearch what does the academic literature say about the profitability factor RMW versus the quality factor as defined by MSCI and how do they differ empirically from 2015 to 2026
-```
+Nếu bất kỳ câu trả lời nào làm bạn bất ngờ, hãy bảo Slate thay đổi graph.
 
-Bản dịch: `/deepresearch văn liệu học thuật nói gì về nhân tố khả năng sinh lời RMW so với nhân tố quality như MSCI định nghĩa, và chúng khác nhau thực nghiệm thế nào từ 2015 tới 2026`
+> Bước 9: Lưu và chạy
 
-#### Khối 11 (language: bash)
-
-```bash
-mkdir ~/projects/multifactor-alpha
-cd ~/projects/multifactor-alpha
-```
-
-Bản dịch: tạo rồi vào thư mục dự án `~/projects/multifactor-alpha`.
-
-#### Khối 12 (language: plaintext)
-
-```plaintext
-/budget $30/run
-```
-
-Bản dịch: `/budget 30 đô mỗi lần chạy`.
-
-#### Khối 13 (language: bash)
+Khi sơ đồ khớp với điều bạn muốn, bảo Slate commit Program vào một file. Sau đó chạy:
 
 ```bash
 slate run multifactor-alpha.js
 ```
 
-Bản dịch: chạy Program `multifactor-alpha.js` bằng Slate.
+Ngay khoảnh khắc bạn nhấn enter, Slate khởi tạo graph. Bảy agent yếu tố kích hoạt song song.
 
-## Ảnh của bài được quote
+Kỹ thuật đặc trưng chạy song song. Kiểm chứng chạy trên model mạnh hơn.
 
-- `quoted_image_01.jpg` — 4096x1638, nguồn: https://pbs.twimg.com/media/HN0qI8TaEAAVyg_?format=jpg&name=orig
-- `quoted_image_02.jpg` — 3014x1884, nguồn: https://pbs.twimg.com/media/HN0bfUUbYAAu7vX?format=jpg&name=orig
-- `quoted_image_03.jpg` — 2778x710, nguồn: https://pbs.twimg.com/media/HN0bBf3aAAA1-yb?format=jpg&name=orig
-- `quoted_image_04.jpg` — 3002x1052, nguồn: https://pbs.twimg.com/media/HN2xJJXacAA0AZ-?format=jpg&name=orig
-- `quoted_image_05.jpg` — 1620x704, nguồn: https://pbs.twimg.com/media/HN2yd0YboAAy4qb?format=jpg&name=orig
-- `quoted_image_06.jpg` — 1972x722, nguồn: https://pbs.twimg.com/media/HN0YHsxbgAAylAX?format=jpg&name=orig
-- `quoted_image_07.jpg` — 3024x1964, nguồn: https://pbs.twimg.com/media/HN0d0gUagAEW_RS?format=jpg&name=orig
-- `quoted_image_08.jpg` — 3014x1694, nguồn: https://pbs.twimg.com/media/HN0cRkrbwAAxY3Y?format=jpg&name=orig
-- `quoted_image_09.jpg` — 2556x700, nguồn: https://pbs.twimg.com/media/HN0URfnb0AAbPKg?format=jpg&name=orig
-- `quoted_image_10.jpg` — 1672x941, nguồn: https://pbs.twimg.com/media/HN0YtpgbAAApwCP?format=jpg&name=orig
-- `quoted_image_11.jpg` — 3024x1964, nguồn: https://pbs.twimg.com/media/HN0dZ2rbgAA4IFb?format=jpg&name=orig
-- `quoted_image_12.jpg` — 3002x892, nguồn: https://pbs.twimg.com/media/HN2xRcVaIAAje1f?format=jpg&name=orig
-- `quoted_image_13.jpg` — 1494x604, nguồn: https://pbs.twimg.com/media/HN0ePjEbsAEXSSU?format=jpg&name=orig
-- `quoted_image_14.jpg` — 1672x941, nguồn: https://pbs.twimg.com/media/HN0Y8khaEAAPrmt?format=jpg&name=orig
-- `quoted_image_15.jpg` — 1672x941, nguồn: https://pbs.twimg.com/media/HN0aIs1bMAAhjHC?format=jpg&name=orig
-- `quoted_image_16.jpg` — 1200x694, nguồn: https://pbs.twimg.com/media/HN0RigEa4AA1798?format=jpg&name=orig
-- `quoted_image_17.jpg` — 3002x1144, nguồn: https://pbs.twimg.com/media/HN2u3Pla8AAx4az?format=jpg&name=orig
+Lần chạy đầu tiên mất 15 đến 25 phút. Các lần chạy hàng ngày sau đó nhanh hơn vì file trạng thái đã giữ lịch sử.
 
-## Video
+> Bước 10: Đặt ngân sách
 
-- `video_01.mp4` — video, 1680x1080, 63.4s, bitrate 10368000. Nguồn: https://video.twimg.com/amplify_video/2080296376559349762/vid/avc1/1680x1080/KhnSwvqYhzA6wc7r.mp4
+Trong Slate, gõ:
+
+```plaintext
+/budget $30/run
+```
+
+Bản dịch: /budget $30 mỗi lần chạy.
+
+![](image_13.jpg)
+
+Lệnh này giới hạn tổng chi tiêu mỗi lần chạy. Nếu một lần chạy tiến gần giới hạn, Slate báo lên trước khi tiếp tục.
+
+> Bước 11: Debug khi nó hỏng
+
+Program thật sẽ hỏng. Của tôi hỏng ba lần trong hai tuần đầu.
+
+Agent giá trị bị chặn vì không diễn giải được bảng cân đối kế toán ngoài Mỹ. Tôi nói với Slate. Slate vá agent giá trị để thêm bước chuẩn hóa tiền tệ.
+
+Agent momentum thỉnh thoảng trả về không tín hiệu nào sống sót trong các chế độ thù địch với momentum. Tôi nói với Slate. Slate thêm một phương án dự phòng mở rộng cửa sổ nhìn lại của momentum trong những chế độ đó.
+
+Portfolio constructor đôi khi vi phạm tính trung lập ngành. Tôi nói với Slate. Slate thêm một bước chiếu (projection) để buộc tính trung lập trước khi ghi danh mục.
+
+Bạn không đuổi theo stack trace. Bạn mô tả vấn đề cho Slate. Slate vá node.
+
+---
+
+### Phần 5: Điều thực sự xảy ra khi tôi chạy nó
+
+Đây là phần tôi không ngờ tới.
+
+Tôi mô tả graph cho Slate trong một đoạn. Slate kiểm tra các định danh model khả dụng trước, kích hoạt skill models, và chọn claude-sonnet-4.6 cho các agent nhanh và claude-opus-4.5 cho các giai đoạn phối hợp.
+
+Sau đó Slate phác thảo toàn bộ Program trong một lượt. Không phải bản nháp thô. Toàn bộ JavaScript. Mười một node nối với nhau. Xây dựng yếu tố song song. Kiểm chứng tuần tự. Bộ nhớ chia sẻ trên hệ thống file với các thư mục chạy có dấu thời gian. Phân bổ ngân sách. Toàn bộ mọi thứ.
+
+![](image_14.jpg)
+
+Slate không chỉ viết code rồi biến mất. Nó quay lại với ba quyết định cụ thể muốn tôi xác nhận trước khi chúng tôi chạy nó.
+
+![](image_15.jpg)
+
+Quyết định 1: Model của portfolio constructor. Prompt phác thảo của tôi chỉ định Opus cho validator, regime auditor và risk decomposer, nhưng tôi không nêu model cho portfolio constructor. Slate mặc định chọn Opus vì giai đoạn này là công việc phân tích nặng, nhưng gắn cờ là có thể đổi nếu tôi muốn Sonnet.
+
+Quyết định 2: Phiên bản model. Slate dùng Sonnet và Opus ổn định hiện tại (4.6 và 4.5) và đề nghị nâng lên phiên bản mới hơn nếu tôi thích.
+
+Quyết định 3: Thực thi ngân sách. Cái này làm tôi bất ngờ. Slate nói rõ với tôi rằng giới hạn $30 mỗi lần chạy chỉ mang tính tư vấn, không phải công tắc ngắt cứng. Không có primitive đo chi phí thời gian thực, nên ngân sách được thực thi dưới dạng giới hạn đã nêu cộng chi tiêu tự báo cáo được cộng dồn và gắn cờ. Nếu tôi muốn hủy cứng giữa chừng, Slate đề nghị thiết kế nó một cách rõ ràng.
+
+Lời lưu ý thứ ba đó là lý do tôi tin công cụ này. Hầu hết framework agent sẽ lặng lẽ giả vờ ngân sách được thực thi. Slate nói chính xác lớp thực thi nào nó thực sự có thể cung cấp.
+
+Tôi xác nhận cả ba mặc định, đổi tên Program thành multifactor-research-pipeline và bảo Slate commit nó.
+
+Sau đó tôi nhấn chạy.
+
+![](image_16.jpg)
+
+Bảy agent yếu tố kích hoạt ngay lập tức. Mỗi agent xuất hiện trong terminal với ID subagent và đồng hồ trạng thái riêng.
+
+Slate xác nhận lần chạy bằng tiếng Anh đơn giản:
+
+> "Nó đang chạy ở chế độ nền với tên multifactor-pipeline, bắt đầu với bảy agent yếu tố song song trên Sonnet, sau đó là chuỗi validator → regime → portfolio → risk trên Opus, với các mặc định (./research-memory, ngân sách $30, ba cổng kiểm tra, vòng lặp 24 giờ vĩnh viễn)."
+
+Dòng duy nhất đó nắm bắt lý do graph thắng script.
+
+Tôi không viết code phối hợp. Tôi không đuổi theo stack trace. Tôi không dán các API lại với nhau. Tôi mô tả graph bằng tiếng Anh đơn giản, trả lời ba câu hỏi thiết kế, và Slate xây dựng nó.
+
+Mọi thứ đều có thể ghi đè khi khởi chạy. Khoảng thời gian, ngân sách, ngưỡng cổng, model, vị trí bộ nhớ, và giới hạn maxRuns nếu bạn không muốn graph chạy mãi mãi.
+
+Đây là Program đầy đủ mà Slate viết cho tôi. Hãy nghiên cứu nó, nhưng đừng sao chép nguyên văn. Của bạn sẽ hơi khác tùy thuộc vào câu trả lời bạn đưa cho các câu hỏi làm rõ của Slate.
+
+---
+
+### Phần 6: Điều gì xảy ra mỗi 24 giờ
+
+Lúc 3 giờ sáng giờ của bạn, graph thức dậy.
+
+Bảy agent yếu tố kích hoạt song song. Mỗi agent kéo dữ liệu giá và cơ bản 24 giờ mới nhất. Cập nhật chuỗi thời gian yếu tố của nó. Bàn giao cho validator.
+
+Validator chạy các kiểm định t Newey-West. Bootstrap 10,000 mẫu. Loại bỏ bất cứ thứ gì thất bại ngoài mẫu.
+
+Bước này một mình loại bỏ khoảng 80 phần trăm những gì trông hứa hẹn trong lần backtest đầu tiên.
+
+Regime auditor lấy những gì còn sống. Phân đoạn lịch sử bằng HMM. Tính lại Sharpe theo từng chế độ.
+
+Một yếu tố chỉ hoạt động trong một chế độ không phải alpha. Nó là beta đối với chế độ đó, khoác áo alpha.
+
+Portfolio constructor lấy các yếu tố còn sống. Xây dựng danh mục long-short với các ràng buộc trung lập được buộc chặt.
+
+Risk decomposer lấy danh mục. Hồi quy nó theo tập yếu tố phong cách và vĩ mô rộng.
+
+Nếu thống kê t của alpha dư trên 2.5, tín hiệu sống sót. Nếu không, ngày hôm đó được ghi là không có tín hiệu và graph ngủ đến ngày mai.
+
+Mỗi sáng bạn thức dậy với một tin nhắn Slack. Hoặc bạn có một tín hiệu có thể giao dịch. Hoặc bạn có bằng chứng được ghi lại rằng hôm nay là nhiễu.
+
+Cả hai kết quả đều hữu ích. Không kết quả nào yêu cầu bạn ngồi trước bàn phím.
+
+Đây là hình dạng của một mô hình alpha đa yếu tố tự vận hành trong năm 2026.
+
+![](image_17.jpg)
+
+---
+
+### Bản thiết kế
+
+Nếu bạn không nhớ gì khác, hãy nhớ bảy bước này theo thứ tự.
+
+1. Hiểu lộ trình tiến triển. Prompt trở thành loop. Loop trở thành swarm. Swarm trở thành graph.
+
+2. Biết các yếu tố của bạn. Thị trường, quy mô, giá trị, momentum, lợi nhuận, đầu tư, biến động thấp. Bảy yếu tố. Mỗi yếu tố trở thành một node.
+
+3. Thiết kế mười một node. Bảy agent yếu tố song song. Bốn agent phối hợp tuần tự. Vẽ graph trước khi viết một dòng code.
+
+4. Dùng model khác nhau cho node khác nhau. Sonnet cho xây dựng yếu tố. Opus cho kiểm chứng và phân rã. Người làm không bao giờ kiểm chứng người làm.
+
+5. Buộc các quy tắc cứng. Thống kê t Newey-West trên 2.5. Bootstrap 10,000 vòng lặp. Tính bền vững theo chế độ qua ba trạng thái HMM. Thống kê t alpha dư trên 2.5.
+
+6. Khởi động với /goal và /deepresearch. Trực giác graph engineering đến từ việc quan sát graph, không phải đọc về chúng.
+
+7. Để nó tích lũy. Tháng một là tìm bug. Tháng hai là tinh chỉnh yếu tố. Đến tháng ba, graph của bạn tạo ra tín hiệu bạn thực sự có thể giao dịch.
+
+---
+
+### Giờ hãy xây dựng nó
+
+Cài Slate tối nay. Khởi động nó. Chạy /goal trên một câu hỏi quant thật. Chạy /deepresearch trên một yếu tố bạn tò mò.
+
+Sau đó phác thảo Program của riêng bạn bằng prompt chính xác từ Bước 6. Xem lại sơ đồ. Chạy nó. Đặt ngân sách $30.
+
+Đến giờ này tuần sau bạn sẽ có graph đa yếu tố tự vận hành đầu tiên.
+
+Đến giờ này tháng sau bạn sẽ có tín hiệu giao dịch được đầu tiên sống sót qua cả mười một node.
+
+Đó là thỏa thuận. Một cuối tuần thiết lập đổi lấy một hệ thống nghiên cứu tích lũy không bao giờ ngủ.
+
+Giờ hãy xây dựng nó.
+
+Nếu bạn bị kẹt ở bất kỳ phần nào của bản dựng, DM cho tôi tại đây.
+
+Bạn có thể tìm Slate tại http://randomlabs.ai/rr.
+
+Theo dõi [@wearerandomlabs](https://x.com/wearerandomlabs) nếu bạn muốn xem mọi khả năng họ ra mắt. /goal và /deepresearch là hai Program đầu tiên. Chúng sẽ không phải là cuối cùng.

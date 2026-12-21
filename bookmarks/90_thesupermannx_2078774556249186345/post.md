@@ -1,16 +1,11 @@
-# Bài đăng của @thesupermannx
+# China open-sourced a peanut-sized OCR that parses entire 100-page PDFs in one shot..
 
 - **Tác giả:** Superman (@thesupermannx)
 - **Thời gian:** 2026-07-19 16:30:50 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/thesupermannx/status/2078774556249186345
-- **ID:** 2078774556249186345
-- **Tương tác (lúc tải):** likes: 14,286, reposts: 1,554, replies: 137, quotes: 92, bookmarks: 19,856, impressions: 1,115,795
-- **Loại:** Bài viết thường
-- **Bookmark #:** 90/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
+- **Bài gốc:** https://x.com/thesupermannx/status/2078774556249186345
+- **Loại:** thread (2 bài)
 
-## Nội dung bài
+## Bài 1/2
 
 China open-sourced a peanut-sized OCR that parses entire 100-page PDFs in one shot..
 
@@ -33,6 +28,14 @@ Baidu built it explicitly to push DeepSeek-OCR one step further. Already at 1.9M
 
 100% open source.
 
-## Video
+[![Video](image_01.jpg)](https://x.com/thesupermannx/status/2078774556249186345)
 
-- `video_01.mp4` — video, 1916x954, 14.0s, bitrate 10368000. Nguồn: https://video.twimg.com/amplify_video/2078774157043695616/vid/avc1/1916x954/_7P3xXRLz33HGiio.mp4
+*Video (14s) — bấm vào ảnh để xem trên X.*
+
+## Bài 2/2
+
+http://huggingface.co/baidu/Unlimited-OCR
+
+🔗 [baidu/Unlimited-OCR · Hugging Face](https://t.co/VYdPKKfWB6)
+
+> Image-Text-to-Text model with 3B parameters. Download, explore files and run it on Hugging Face.

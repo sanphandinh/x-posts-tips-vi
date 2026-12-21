@@ -1,28 +1,30 @@
-# Thư viện hiệu ứng âm thanh open-source cho app, website và game — 936 mẫu, miễn phí dùng thương mại
+# Thư viện hiệu ứng âm thanh mã nguồn mở cho app, website, game, v.v.
 
 - **Tác giả:** LOOPY (@VibeEverything)
 - **Thời gian:** 2026-08-13 18:17:56 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/VibeEverything/status/2087861203372822665
-- **ID:** 2087861203372822665
-- **Tương tác (lúc tải):** likes: 1,981, reposts: 347, replies: 42, quotes: 20, bookmarks: 2,659, impressions: 100,483
-- **Loại:** Bài viết thường
-- **Bookmark #:** 58/99
-- **Ngôn ngữ gốc:** ko
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Hàn. Số 936 hiệu ứng và tuyên bố miễn phí dùng thương mại là lời của tác giả, dịch nguyên. Video dưới 50MB đã có trong thư mục.
+- **Bài gốc:** https://x.com/VibeEverything/status/2087861203372822665
+- **Loại:** thread (2 bài)
 
+## Bài 1/2
 
-## Nội dung bài (bản dịch đầy đủ)
-
-Thư viện hiệu ứng âm thanh open-source cho app, website, game, v.v.
+Thư viện hiệu ứng âm thanh mã nguồn mở cho app, website, game, v.v.
 
 Tới 936 hiệu ứng âm thanh
-được sắp theo 12 chủ đề như minimal, arcade, SF
+được sắp xếp thành 12 chủ đề như tối giản, arcade, khoa học viễn tưởng, v.v.
 
-Còn có demo giao diện
-nên biết được cảm giác khi áp vào UI thật
+Còn có demo giao diện nữa,
+nên biết được cảm giác khi áp dụng thật vào UI sẽ thế nào.
 
-Điểm đã là tất cả đều miễn phí và được phép dùng thương mại! https://t.co/rkSS3rj1WD
+Đỉnh nhất là tất cả đều miễn phí và được dùng cho mục đích thương mại! https://x.com/VibeEverything/status/2087861203372822665/video/1
 
-## Video
+[![Video](image_01.jpg)](https://x.com/VibeEverything/status/2087861203372822665)
 
-- `video_01.mp4` — video, 1250x1080, 77.2s, bitrate 10368000. Nguồn: https://video.twimg.com/amplify_video/2087860715214512129/vid/avc1/1250x1080/0tsmc0l3y_AjFmF-.mp4
+*Video (77s) — bấm vào ảnh để xem trên X.*
+
+## Bài 2/2
+
+https://uisfx.com
+
+🔗 [UI SFX: 936 hiệu ứng âm thanh giao diện mã nguồn mở](https://t.co/6l4k2kiMuN)
+
+> 78 tín hiệu âm thanh UI theo ngữ nghĩa trong 12 phong cách cảm giác có thể chuyển đổi. Nghe thử, cài đặt và đưa vào sản phẩm những âm thanh phát một lần gọn gàng cùng các vòng lặp liền mạch cho web, mobile, SaaS và game.

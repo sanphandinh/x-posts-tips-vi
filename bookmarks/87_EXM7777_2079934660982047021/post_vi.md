@@ -1,176 +1,250 @@
-# Cách làm chủ graph engineering (Khóa đầy đủ)
+# Cách làm chủ graph engineering (Khóa học đầy đủ)
 
 - **Tác giả:** Machina (@EXM7777)
 - **Thời gian:** 2026-07-22 21:20:41 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/EXM7777/status/2079934660982047021
-- **ID:** 2079934660982047021
-- **Tương tác (lúc tải):** likes: 1,769, reposts: 221, replies: 47, quotes: 39, bookmarks: 4,244, impressions: 551,341
-- **Loại:** X Article
-- **Tiêu đề gốc:** How to master graph engineering (Full Course)
-- **Tiêu đề dịch:** Cách làm chủ graph engineering (Khóa đầy đủ)
-- **Bookmark #:** 87/99
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Anh, giọng chữ thường. Giữ nguyên tên riêng (Claude Code, Klarna, weeklyaiops.com) và các prompt gốc, kèm bản dịch tiếng Việt ngay dưới mỗi prompt. Các tấm thẻ minh họa trong bài gốc không có trong `plain_text` (API không trả `entities.code`).
+- **Bài gốc:** https://x.com/EXM7777/status/2079934660982047021
+- **Loại:** article
 
+![Ảnh bìa](image_01.jpg)
 
-## Text đi kèm bài post
+Tôi sẽ chỉ cho bạn cách xây agent graph đầu tiên của mình và đưa nó vào làm việc trong doanh nghiệp của bạn ngay hôm nay: một đội AI agent nghiên cứu song song, cố gắng giết chết chính các phát hiện của mình, và trao cho bạn một kết quả đã hợp nhất, với sự phê duyệt của bạn là tiếng "yes" cuối cùng trước khi bất cứ thứ gì được đưa ra ngoài
 
-https://t.co/Kp41msNeIg
+khóa học này bao quát toàn bộ phương pháp: graph là gì, mẫu duy nhất tự hoàn vốn, quy tắc dừng bảo vệ hóa đơn của bạn, và 3 bản build hoàn chỉnh cho doanh nghiệp của bạn: một bàn nghiên cứu, một cỗ máy nội dung SEO, và một bộ kit go-to-market
 
-## Nội dung bài (bản dịch đầy đủ)
+một chút bối cảnh nhanh trước khi bắt đầu, vì xu hướng này có một câu chuyện
 
-Tôi sẽ chỉ bạn cách xây graph agent đầu tiên và đưa nó vào vận hành trong việc kinh doanh ngay hôm nay: một đội AI agent nghiên cứu song song, cố gắng giết chết chính những phát hiện của mình, rồi trao cho bạn một kết quả đã gộp, với sự chấp thuận của bạn là cái “đồng ý” cuối cùng trước khi bất cứ thứ gì được đưa ra ngoài
-khóa này phủ toàn bộ phương pháp: graph là gì, mô hình duy nhất tự trả được chi phí của nó, quy tắc dừng để bảo vệ hóa đơn, và 3 bản dựng hoàn chỉnh cho việc kinh doanh của bạn: một bàn nghiên cứu, một máy nội dung SEO, và một bộ công cụ go-to-market
-vài ngữ cảnh nhanh trước khi bắt đầu, vì xu hướng này có một câu chuyện
-kỹ sư xây Claude Code nói anh ấy không prompt nó nữa, anh ấy viết các vòng lặp để prompt nó, và vài tuần sau cùng một góc internet tuyên bố vòng lặp đã cũ rồi rồi chuyển sang graph
-dưới tất cả tiếng ồn ấy có một nghề thủ công thật, đơn giản hơn những gì các bài post khiến nó trông như vậy, và bạn không cần phải là kỹ sư cho bất kỳ phần nào trong đó
+kỹ sư đã xây Claude Code nói rằng anh ta không còn prompt nó nữa, anh ta viết các loop để prompt nó, và vài tuần sau cùng một góc của internet tuyên bố loop đã là tin cũ và chuyển sang graph
+
+dưới tất cả tiếng ồn đó có một nghề thủ công thật sự, nó đơn giản hơn những gì các bài viết làm cho nó trông có vẻ, và bạn không cần phải là kỹ sư cho bất cứ phần nào trong đó
+
 bản đồ khóa học:
-bài 1: graph thực sự là gì
-bài 2: mô hình kim cương (diamond)
-bài 3: quy tắc dừng
-bài 4: cổng con người (human gate)
-graph 1 — bàn nghiên cứu sâu (dựng + prompt)
-graph 2 — máy nội dung SEO (dựng + prompt)
-graph 3 — bộ công cụ go-to-market (dựng + prompt)
-cẩm nang (playbook)
 
-nếu bạn muốn đi sâu hơn bài này và học cách biến những hệ thống như thế thành tiền, đó đúng là lý do tôi xây cộng đồng real time AI ops: weeklyaiops.com
+- bài 1: graph thực sự là gì
 
-bài 1: graph thực sự là gì
-một graph là kế hoạch cho công việc AI của bạn, được vẽ ra để bạn nhìn thấy được
-nó trả lời hai câu hỏi: những việc nào cần xảy ra, và việc nào phải chờ việc nào
-mỗi việc là thứ bạn sẽ giao cho một trợ lý, như nghiên cứu một đối thủ, viết một bản nháp, hoặc kiểm tra một khẳng định
-khi một việc cần kết quả của việc khác trước khi bắt đầu được, bạn nối hai việc bằng một mũi tên
-và một tập ghi chú đang chạy đi cùng công việc, giữ những gì đã tìm được, những gì đã quyết, và những gì còn lại phải làm
-tôi đã biến toàn bộ từ vựng này thành tấm thẻ bên dưới, hãy lưu một lần và bạn sẽ không cần định nghĩa nữa nữa:
+- bài 2: mẫu diamond
 
-giờ tôi khuyên bạn làm một việc tối nay, trước khi đụng bất kỳ công cụ mới nào
-nhìn hệ thống AI bạn đang chạy hôm nay và, với mỗi “và rồi” bên trong nó, hỏi xem việc kế có cần kết quả của việc vừa rồi không
-một mũi tên chỉ thật khi công việc chảy qua nó
-“tóm tắt file này rồi kiểm tra lịch của tôi” nghe như một chuỗi, nhưng bước lịch không bao giờ cần bản tóm tắt, nên hai việc đó chưa từng phải chờ nhau
-khi câu trả lời là không, mũi tên là giả và việc chờ là lãng phí, và bạn sẽ tìm thấy hai hoặc ba cạnh giả như vậy trong bất kỳ hệ thống nào bạn vẽ
-ngay lúc này hệ thống của bạn chạy như một đường thẳng, mọi việc chờ việc trước nó, và cách đó chạy được, nhưng đó là cách chậm nhất có thể, vì một việc bị kẹt chặn hết mọi thứ phía sau
-một điều nữa trước khi ta dựng: các kỹ sư phản đối xu hướng này trong vòng vài giờ, chỉ ra rằng đây là một mô hình đã có hàng thập kỷ chỉ khoác tên mới, và họ đúng
-tôi thấy đó là tin tốt, vì một mô hình đã chạy các hệ thống trọng yếu suốt nhiều thập kỷ đúng là thứ bạn muốn tin tưởng để giao việc kinh doanh
-bài 2: kim cương — mô hình duy nhất tự trả được chi phí
-quan sát bất kỳ hệ thống agent nghiêm túc nào làm việc, bạn sẽ thấy cùng một bức tranh xuất hiện
-công việc tách ra, vài người thợ đào cạnh nhau, có thứ kiểm tra những gì họ tìm được, rồi mọi thứ gộp lại thành một câu trả lời
-bức tranh đó gọi là kim cương (diamond), và tôi khá tự tin nói đó là mô hình duy nhất bạn cần năm nay
-tính năng nghiên cứu bên trong Claude chạy đúng mô hình này trên production: một lead lập kế hoạch, các worker thu thập song song, và các phát hiện được kiểm tra trước khi tới bạn
-giờ tới phần ai cũng bỏ qua, bước kiểm tra, và bạn nên xem nó là không thương lượng
-mọi bài kiểm nghiêm túc về việc AI tự rà soát đều đi tới cùng kết luận: model bỏ sót phần lớn lỗi của chính nó
+- bài 3: quy tắc dừng
+
+- bài 4: cổng con người
+
+- graph 1 - bàn nghiên cứu sâu (build + prompt)
+
+- graph 2 - cỗ máy nội dung SEO (build + prompt)
+
+- graph 3 - bộ kit go-to-market (build + prompt)
+
+- playbook
+
+---
+
+nếu bạn muốn đi sâu hơn bài viết này và học cách biến những hệ thống như thế này thành tiền, đó chính xác là lý do tôi xây cộng đồng real time AI ops: weeklyaiops.com
+
+---
+
+### bài 1: graph thực sự là gì
+
+graph là một kế hoạch cho công việc AI của bạn, được vẽ ra để bạn có thể nhìn thấy nó
+
+nó trả lời hai câu hỏi: những công việc nào cần xảy ra, và công việc nào phải chờ công việc nào
+
+mỗi công việc là thứ bạn sẽ giao cho một trợ lý, như nghiên cứu một đối thủ cạnh tranh, viết một bản nháp, hoặc kiểm tra một tuyên bố
+
+khi một công việc cần kết quả của một công việc khác trước khi nó có thể bắt đầu, bạn nối hai công việc bằng một mũi tên
+
+và một tập hợp nhỏ các ghi chú đang chạy đi kèm với công việc, giữ những gì đã được tìm thấy, những gì đã được quyết định, và những gì vẫn còn phải làm
+
+tôi đã biến toàn bộ từ vựng này thành thẻ bên dưới, vì vậy hãy lưu nó một lần và bạn sẽ không bao giờ cần một định nghĩa nữa:
+
+![](image_02.jpg)
+
+bây giờ tôi khuyên bạn làm một việc tối nay, trước khi bạn chạm vào bất kỳ công cụ mới nào
+
+hãy nhìn vào hệ thống AI bạn đang chạy hôm nay và, với mỗi chỗ "và rồi" bên trong nó, hãy hỏi liệu công việc tiếp theo có cần kết quả của công việc trước hay không
+
+một mũi tên chỉ là thật khi công việc chảy qua nó
+
+"tóm tắt file này và rồi kiểm tra lịch của tôi" nghe như một trình tự, nhưng bước lịch không bao giờ cần bản tóm tắt, vì vậy hai công việc đó không bao giờ phải chờ nhau
+
+khi câu trả lời là không, mũi tên đó là giả và việc chờ đợi là lãng phí, và bạn sẽ tìm thấy hai hoặc ba cạnh giả như thế này trong bất kỳ hệ thống nào bạn vẽ
+
+ngay bây giờ hệ thống của bạn chạy như một đường thẳng trong đó mỗi công việc chờ công việc trước nó, và điều đó hiệu quả, nhưng đó là cách chậm nhất có thể để chạy mọi thứ, vì một công việc bị kẹt sẽ chặn mọi thứ phía sau nó
+
+một điều nữa trước khi chúng ta build: các kỹ sư đã phản bác xu hướng này trong vòng vài giờ, chỉ ra rằng đó là một mẫu đã có từ hàng thập kỷ khoác một cái tên mới, và họ đúng
+
+tôi xem đó là tin tốt, vì một mẫu đã chạy các hệ thống quan trọng trong hàng thập kỷ chính xác là thứ bạn muốn tin tưởng giao cho doanh nghiệp của mình
+
+### bài 2: diamond - mẫu duy nhất sinh lời
+
+hãy xem bất kỳ hệ thống agent nghiêm túc nào làm việc và cùng một bức tranh cứ xuất hiện
+
+công việc tách ra, nhiều worker đào bới song song cạnh nhau, một thứ gì đó kiểm tra những gì chúng tìm thấy, và mọi thứ hợp nhất trở lại thành một câu trả lời
+
+bức tranh đó được gọi là diamond, và tôi tự tin nói rằng đó là mẫu duy nhất bạn cần trong năm nay
+
+tính năng nghiên cứu bên trong Claude chạy chính xác điều này trong production, một lead lên kế hoạch, các worker thu thập song song, và các phát hiện được kiểm tra trước khi chúng đến với bạn
+
+bây giờ là phần mọi người bỏ qua, bước kiểm tra, và bạn nên coi nó là không thể thương lượng
+
+mọi thử nghiệm nghiêm túc về việc AI tự đánh giá đều đi đến cùng một kết luận: các model bỏ sót hầu hết lỗi của chính chúng
+
 vì vậy bạn không bao giờ nên để cùng một agent chấm bài tập về nhà của chính nó
-giao việc kiểm cho một job riêng, nhiệm vụ duy nhất là giết những phát hiện yếu trước khi chúng tới bạn, và cho mỗi người kiểm một câu hỏi khác... một hỏi đúng không, một hỏi còn mới không, một hỏi nguồn có thật không
 
-bài 3: quy tắc dừng
-nhiều agent hơn không tự động tốt hơn, và đây là phần của khóa học tiết kiệm cho bạn tiền thật
-khi các nhà nghiên cứu giao cho một đội agent và một agent đơn cùng một ngân sách, đội thắng rõ trên công việc tách thành các mảnh độc lập, và thua cũng rõ trên công việc mà mỗi bước cần bước trước
-vậy đây là quy tắc dừng
-một graph mua bề rộng, nó không mua sự phán đoán tốt hơn
-lời khuyên của tôi giản: khi mọi bước cần bức tranh đầy đủ, bạn nên ở lại với một agent, và khoảnh khắc công việc tách thành những việc không bao giờ đọc kết quả của nhau, đó là lúc graph bắt đầu trả tiền
-vậy trước khi thêm một agent nào, hỏi câu duy nhất quyết định hóa đơn... công việc của tôi tách ở đâu
-bài 4: cổng con người
-bạn là nút quan trọng nhất trong graph của chính mình, và bài này nói về chỗ chính xác bạn nên đứng
-mọi hệ thống nghiêm túc đều dẫn tới một con người trước bất cứ điều gì không đảo ngược được, vì gửi đi, xuất bản, hoàn tiền và hóa đơn là những mũi tên nên kết thúc ở bạn, và sự chấp thuận đó là cái “đồng ý” cuối cùng giữa một pipeline đã soạn và thế giới bên ngoài
-ngay cả Klarna cũng học điều này công khai, dồn hết vào hỗ trợ AI, thừa nhận việc cắt chi phí đi quá xa, rồi đưa dịch vụ con người trở lại như tầng cao cấp
-quy tắc thiết kế gói trong một dòng
-đặt sự chấp thuận của bạn ở chỗ một sai lầm sẽ đắt để sửa, không phải trên mọi bước
-một cổng trên mọi thứ khiến bạn thành nút thắt, và một cổng trên không gì nghĩa là không ai đang trông
-tôi cũng khuyên bạn đánh giá cả hệ thống bằng những con số không cãi lại được, tiền đã về, khách đã ở lại, bài test đã chạy, vì một hệ thống chỉ tự chấm các báo cáo của chính nó thì sai một cách tự tin
-bốn quy tắc nhỏ giữ mọi thứ khỏi trở thành một tai nạn đắt đỏ, và tấm thẻ bên dưới là phiên bản bạn lưu: mọi vòng lặp có một số vòng tối đa, chỉ một job được ghi vào bất kỳ một file nào, việc định tuyến sống trong các bước đã viết trong khi AI lấp các việc, và luôn có một trần về số agent có thể được đẻ ra
+hãy giao việc kiểm tra cho một công việc riêng biệt mà nhiệm vụ duy nhất của nó là giết các phát hiện yếu trước khi chúng đến với bạn, và giao cho mỗi checker một câu hỏi khác nhau... một hỏi liệu nó có đúng không, một hỏi liệu nó có cập nhật không, một hỏi liệu nguồn có thật không
 
+![](image_03.jpg)
 
-các bản dựng — ba graph tự trả được chi phí
-mọi bản dựng ở đây chạy trong Claude Code, kết thúc bằng đúng prompt bạn dán, và giữ bạn làm cổng
-một từ trong mỗi prompt làm phần nặng: “workflow” bảo Claude dựng một đội phối hợp thay vì đi hết một đường thẳng các bước
-graph 1 — bàn nghiên cứu sâu
-hãy nghĩ tới quyết định gần nhất bạn đưa ra với tiền thật đứng phía sau, một thay đổi giá, một đề xuất mới, một thị trường bạn suýt bước vào
-bạn có lẽ đã quyết dựa trên một tuần googling, hoặc một hóa đơn chuyên gia đắt, và bản dựng này thay cả hai
-câu hỏi của bạn tách thành năm góc, năm nhà nghiên cứu đào cùng lúc, một người hoài nghi tấn công mọi phát hiện, và chỉ những gì sống sót mới tới báo cáo cuối kèm nguồn
-mở Claude Code trong một thư mục trống
-viết câu hỏi thật của bạn trong một câu, loại có tiền đứng phía sau... “tôi có nên tăng giá không” hoặc “trong hai đề xuất này tôi nên ra mắt cái nào”
-dán prompt bên dưới với câu hỏi của bạn trong đó
-xem phần tỏa ra, năm nhà nghiên cứu làm việc song song, rồi lượt người hoài nghi
-đọc báo cáo, và chỉ những gì sống sót sau khi bạn đọc mới được vào quyết định
+### bài 3: quy tắc dừng
+
+nhiều agent hơn không tự động tốt hơn, và đây là phần của khóa học giúp bạn tiết kiệm tiền thật
+
+khi các nhà nghiên cứu giao cho một đội agent và một agent duy nhất cùng một ngân sách, đội thắng rõ ràng ở công việc tách thành các mảnh độc lập, và thua rõ ràng không kém ở công việc mà mỗi bước cần bước trước đó
+
+vì vậy đây là quy tắc dừng
+
+graph mua bề rộng, nó không mua khả năng phán đoán tốt hơn
+
+lời khuyên của tôi đơn giản: khi mỗi bước cần bức tranh toàn cảnh, bạn nên ở lại với một agent, và khoảnh khắc công việc tách thành các công việc không bao giờ đọc kết quả của nhau, đó là lúc graph bắt đầu sinh lời
+
+vì vậy trước khi bạn thêm một agent duy nhất, hãy hỏi câu hỏi duy nhất quyết định hóa đơn... công việc của tôi tách ra ở đâu
+
+### bài 4: cổng con người
+
+bạn là node quan trọng nhất trong graph của chính mình, và bài học này nói về chính xác bạn nên đứng ở đâu
+
+mọi hệ thống nghiêm túc đều định tuyến đến một con người trước bất cứ điều gì không thể đảo ngược, vì việc gửi, việc xuất bản, việc hoàn tiền và hóa đơn là những mũi tên nên kết thúc ở bạn, và sự phê duyệt đó là tiếng "yes" cuối cùng giữa một pipeline đã soạn thảo và thế giới bên ngoài
+
+ngay cả Klarna cũng học được điều này một cách công khai, dồn toàn lực vào hỗ trợ AI, thừa nhận việc cắt giảm chi phí đã đi quá xa, và đưa dịch vụ con người trở lại làm tầng cao cấp
+
+quy tắc thiết kế vừa trong một dòng
+
+hãy đặt sự phê duyệt của bạn ở nơi một sai lầm sẽ đắt đỏ để hoàn tác, không phải ở mọi bước
+
+một cổng ở mọi thứ biến bạn thành nút thắt cổ chai, và một cổng ở không gì cả có nghĩa là không ai đang theo dõi
+
+tôi cũng khuyên bạn đánh giá toàn bộ hệ thống bằng những con số không thể cãi lại, tiền đã về, khách hàng đã ở lại, các test đã chạy, vì một hệ thống chỉ chấm các báo cáo của chính nó thì sai một cách tự tin
+
+bốn quy tắc nhỏ giữ cho mọi thứ không trở thành một tai nạn đắt đỏ, và thẻ bên dưới là phiên bản bạn lưu lại: mọi loop đều có số vòng tối đa, chỉ một công việc ghi vào bất kỳ một file nào, việc định tuyến nằm trong các bước đã viết trong khi AI lấp đầy các công việc, và luôn có giới hạn về số agent có thể spawn
+
+![](image_04.jpg)
+
+---
+
+### các bản build - ba graph tự hoàn vốn
+
+mọi bản build ở đây đều chạy trong Claude Code, kết thúc bằng prompt chính xác bạn dán vào, và giữ bạn làm cổng
+
+một từ trong mỗi prompt làm phần việc nặng: "workflow" bảo Claude xây một đội phối hợp thay vì làm việc qua một dòng bước duy nhất
+
+### graph 1 - bàn nghiên cứu sâu
+
+hãy nghĩ về quyết định gần nhất bạn đưa ra với tiền thật phía sau nó, một thay đổi giá, một offer mới, một thị trường bạn suýt bước vào
+
+bạn có lẽ đã quyết định nó dựa trên một tuần googling, hoặc một hóa đơn analyst đắt đỏ, và bản build này thay thế cả hai
+
+câu hỏi của bạn tách thành năm góc độ, năm nhà nghiên cứu đào bới cùng lúc, một kẻ hoài nghi tấn công mọi phát hiện, và chỉ những kẻ sống sót mới đến được báo cáo cuối cùng với nguồn của chúng đính kèm
+
+![](image_05.jpg)
+
+1. mở Claude Code trong một thư mục trống
+
+1. viết câu hỏi thật của bạn trong một câu, loại có tiền phía sau... "tôi có nên tăng giá không" hoặc "tôi nên ra mắt offer nào trong hai offer này"
+
+1. dán prompt bên dưới với câu hỏi của bạn trong đó
+
+1. xem fan-out, năm nhà nghiên cứu làm việc song song, rồi lượt kẻ hoài nghi
+
+1. đọc báo cáo, và chỉ những gì sống sót qua lần đọc của bạn mới đi vào quyết định
+
 prompt:
 
-```
-i need decision-grade research on: [your question]. use a workflow: split the question into 5 distinct angles, run one researcher per angle in parallel, every finding needs a source link and a date, then run a skeptic against each finding that tries to disprove it, drop what fails, merge the survivors into one report ranked by confidence, save it as research-report.md and show me the top findings
-```
+"i need decision-grade research on: [your question]. use a workflow: split the question into 5 distinct angles, run one researcher per angle in parallel, every finding needs a source link and a date, then run a skeptic against each finding that tries to disprove it, drop what fails, merge the survivors into one report ranked by confidence, save it as research-report.md and show me the top findings"
 
-Bản dịch tiếng Việt:
+> Bản dịch: "tôi cần nghiên cứu ở cấp độ ra quyết định về: [câu hỏi của bạn]. hãy dùng một workflow: chia câu hỏi thành 5 góc độ riêng biệt, chạy một nhà nghiên cứu cho mỗi góc độ song song, mọi phát hiện đều cần một link nguồn và một ngày tháng, rồi chạy một kẻ hoài nghi đối với mỗi phát hiện để cố bác bỏ nó, loại bỏ những gì thất bại, hợp nhất những kẻ sống sót thành một báo cáo xếp hạng theo độ tin cậy, lưu nó dưới dạng research-report.md và cho tôi xem các phát hiện hàng đầu"
 
-```
-tôi cần nghiên cứu đạt chuẩn để ra quyết định về: [câu hỏi của bạn]. dùng một workflow: tách câu hỏi thành 5 góc riêng biệt, chạy một nhà nghiên cứu cho mỗi góc song song, mọi phát hiện cần một liên kết nguồn và một ngày, rồi chạy một người hoài nghi chống lại từng phát hiện, cố chứng minh nó sai, bỏ những gì thất bại, gộp những gì sống sót thành một báo cáo xếp theo độ tin cậy, lưu thành research-report.md và cho tôi xem các phát hiện hàng đầu
-```
+lần chạy đầu tiên của bạn mất vài phút thay vì vài ngày, và tôi cảm thấy lượt kẻ hoài nghi là sản phẩm thật ở đây, vì đó là sự khác biệt giữa nghiên cứu và thu thập tin đồn
 
-lần chạy đầu của bạn mất vài phút thay vì vài ngày, và tôi cảm giác lượt người hoài nghi mới là sản phẩm thật ở đây, vì đó là khác biệt giữa nghiên cứu và thu thập tin đồn
-graph 2 — máy nội dung SEO
-hãy thành thật một giây về lịch xuất bản của bạn, vì với nhiều việc kinh doanh nó hoặc tốn một retainer hàng tháng hoặc đơn giản là đã ngừng xảy ra
-bản dựng này viết một bản nháp sẵn sàng để xếp hạng mỗi lần chạy, và không bao giờ xuất bản nếu không có bạn
-ba nhà nghiên cứu làm cạnh nhau, một về những gì các trang top hiện tại phủ, một về các câu hỏi thật người ta hỏi, một về những gì ai cũng bỏ sót, rồi công việc của họ gộp thành một dàn ý, một bản nháp được viết và kiểm tra sự thật, rồi chờ trong thư mục của bạn cho cái “đồng ý” của bạn
+### graph 2 - cỗ máy nội dung SEO
 
-chọn một chủ đề mà khách hàng của bạn gõ vào google
-dán prompt bên dưới
-ba việc nghiên cứu chạy cùng lúc, các trang top, câu hỏi thật, khoảng trống
-bản nháp hạ cánh trong thư mục drafts với mọi khẳng định đã được kiểm và những cái yếu được gắn cờ ở đầu
-bạn đọc, sửa những gì chỉ bạn biết, và tự xuất bản
-rồi nhờ Claude lưu workflow, và mỗi thứ hai việc này trở thành một lệnh thay vì cả một buổi chiều
+hãy thành thật về lịch xuất bản của bạn trong một giây, vì đối với nhiều doanh nghiệp nó hoặc tốn một khoản retainer hàng tháng hoặc nó đơn giản là đã ngừng xảy ra
+
+bản build này viết một bản nháp sẵn sàng xếp hạng cho mỗi lần chạy, và nó không bao giờ xuất bản mà không có bạn
+
+ba nhà nghiên cứu làm việc cạnh nhau, một về những gì các trang hàng đầu hiện tại bao quát, một về những câu hỏi thật mọi người hỏi, một về những gì mọi người bỏ sót, rồi công việc của chúng hợp nhất thành một dàn ý, một bản nháp được viết và kiểm chứng sự thật, và nó chờ trong thư mục của bạn để chờ tiếng "yes" của bạn
+
+![](image_06.jpg)
+
+1. chọn chủ đề duy nhất khách hàng của bạn gõ vào google
+
+1. dán prompt bên dưới
+
+1. ba công việc nghiên cứu chạy cùng lúc, các trang hàng đầu, các câu hỏi thật, các khoảng trống
+
+1. bản nháp đáp xuống thư mục drafts của bạn với mọi tuyên bố đã được kiểm tra và những tuyên bố yếu được gắn cờ ở trên cùng
+
+1. bạn đọc nó, sửa những gì chỉ bạn mới biết, và tự xuất bản nó
+
+1. rồi bảo Claude lưu workflow, và mỗi thứ Hai điều này trở thành một lệnh thay vì một buổi chiều
+
 prompt:
 
-```
-i want an article that can rank for: [topic]. use a workflow: run three research jobs in parallel, one lists what the current top-ranking pages cover, one collects the real questions people ask about this topic, one finds what the top pages skip, merge all three into an outline, write a full draft from the outline, then run a fact-checker that flags every claim without a source, save the draft to drafts/ with the flagged claims listed at the top, never publish anything
-```
+"i want an article that can rank for: [topic]. use a workflow: run three research jobs in parallel, one lists what the current top-ranking pages cover, one collects the real questions people ask about this topic, one finds what the top pages skip, merge all three into an outline, write a full draft from the outline, then run a fact-checker that flags every claim without a source, save the draft to drafts/ with the flagged claims listed at the top, never publish anything"
 
-Bản dịch tiếng Việt:
+> Bản dịch: "tôi muốn một bài viết có thể xếp hạng cho: [chủ đề]. hãy dùng một workflow: chạy ba công việc nghiên cứu song song, một liệt kê những gì các trang xếp hạng hàng đầu hiện tại bao quát, một thu thập những câu hỏi thật mọi người hỏi về chủ đề này, một tìm những gì các trang hàng đầu bỏ qua, hợp nhất cả ba thành một dàn ý, viết một bản nháp đầy đủ từ dàn ý, rồi chạy một fact-checker gắn cờ mọi tuyên bố không có nguồn, lưu bản nháp vào drafts/ với các tuyên bố bị gắn cờ được liệt kê ở trên cùng, không bao giờ xuất bản bất cứ thứ gì"
 
-```
-tôi muốn một bài viết có thể xếp hạng cho: [chủ đề]. dùng một workflow: chạy ba việc nghiên cứu song song, một liệt kê những gì các trang đang xếp hạng cao nhất phủ, một thu thập các câu hỏi thật người ta hỏi về chủ đề này, một tìm những gì các trang top bỏ sót, gộp cả ba thành một dàn ý, viết một bản nháp đầy đủ từ dàn ý, rồi chạy một người kiểm sự thật gắn cờ mọi khẳng định không có nguồn, lưu bản nháp vào drafts/ với các khẳng định bị gắn cờ liệt kê ở đầu, không bao giờ xuất bản bất cứ thứ gì
-```
+### graph 3 - bộ kit go-to-market
 
-graph 3 — bộ công cụ go-to-market
-bạn đang ra mắt thứ gì đó, một sản phẩm, một đề xuất, một dịch vụ, và các lựa chọn thành thật luôn là vài tuần chuẩn bị hoặc ra mắt trong mù
-bản dựng này sản xuất bộ công cụ đầy đủ trong một lần chạy, với bạn duyệt từng món
-ba nhà nghiên cứu dựng hồ sơ người mua, các kênh và đối thủ song song, công việc của họ gộp thành một trang định vị, và hệ thống tạm dừng ở đó để bạn đọc, vì trang đó trở thành nền tảng mà mọi tài sản sau này được đối chiếu
-rồi ba người viết soạn copy trang đích, các bài post ra mắt và tin nhắn tiếp cận cạnh nhau, một người kiểm gắn cờ bất cứ gì lệch khỏi định vị, và bộ công cụ hạ cánh trong một thư mục nơi không gì tự lên sóng
+bạn đang ra mắt một thứ gì đó, một sản phẩm, một offer, một dịch vụ, và các lựa chọn thành thật luôn là nhiều tuần chuẩn bị hoặc ra mắt mù quáng
 
-đặt tên sản phẩm và người nó dành cho, mỗi thứ một dòng
-dán prompt bên dưới
-đọc trang định vị khi hệ thống tạm dừng, đây là bước tôi không bao giờ bỏ
-để ba người viết sản xuất các tài sản song song
-rà những gì người kiểm gắn cờ
-duyệt từng món, không gì ra ngoài nếu không có bạn
+bản build này tạo ra bộ kit đầy đủ trong một lần chạy, với bạn phê duyệt mọi mảnh
+
+ba nhà nghiên cứu hồ sơ hóa người mua, các kênh và đối thủ cạnh tranh song song, công việc của chúng hợp nhất thành một tài liệu định vị một trang, và hệ thống tạm dừng ở đó để bạn có thể đọc nó, vì trang đó trở thành nền tảng mà mọi tài sản được kiểm tra đối chiếu
+
+rồi ba người viết soạn thảo nội dung landing, các bài đăng ra mắt và các tin nhắn tiếp cận cạnh nhau, một checker gắn cờ bất cứ thứ gì lệch khỏi định vị, và bộ kit đáp xuống một thư mục nơi không có gì tự lên sóng
+
+![](image_07.jpg)
+
+1. nêu tên sản phẩm và người mà nó dành cho, mỗi thứ một dòng
+
+1. dán prompt bên dưới
+
+1. đọc trang định vị khi hệ thống tạm dừng, đây là bước duy nhất tôi không bao giờ bỏ qua
+
+1. để ba người viết tạo ra các tài sản song song
+
+1. xem xét những gì checker đã gắn cờ
+
+1. phê duyệt từng mảnh, không có gì được đưa ra ngoài mà không có bạn
+
 prompt:
 
-```
-i'm launching [product] for [audience]. use a workflow: run three research jobs in parallel, one profiles the buyer and collects the exact words they use, one maps where these buyers spend time online, one collects how competitors pitch them, merge into a one-page positioning doc and pause to show it to me, then run three writers in parallel from that doc: landing page copy, a week of launch posts, a set of outreach messages, then run a checker that compares every asset against the positioning doc and flags anything off, save everything to launch-kit/ and change nothing after that without asking me
-```
+"i'm launching [product] for [audience]. use a workflow: run three research jobs in parallel, one profiles the buyer and collects the exact words they use, one maps where these buyers spend time online, one collects how competitors pitch them, merge into a one-page positioning doc and pause to show it to me, then run three writers in parallel from that doc: landing page copy, a week of launch posts, a set of outreach messages, then run a checker that compares every asset against the positioning doc and flags anything off, save everything to launch-kit/ and change nothing after that without asking me"
 
-Bản dịch tiếng Việt:
+> Bản dịch: "tôi đang ra mắt [sản phẩm] cho [đối tượng]. hãy dùng một workflow: chạy ba công việc nghiên cứu song song, một hồ sơ hóa người mua và thu thập chính xác những từ họ dùng, một lập bản đồ nơi những người mua này dành thời gian trực tuyến, một thu thập cách các đối thủ cạnh tranh chào mời họ, hợp nhất thành một tài liệu định vị một trang và tạm dừng để cho tôi xem, rồi chạy ba người viết song song từ tài liệu đó: nội dung trang landing, một tuần bài đăng ra mắt, một bộ tin nhắn tiếp cận, rồi chạy một checker so sánh mọi tài sản với tài liệu định vị và gắn cờ bất cứ thứ gì lệch, lưu mọi thứ vào launch-kit/ và không thay đổi gì sau đó mà không hỏi tôi"
 
-```
-tôi đang ra mắt [sản phẩm] cho [đối tượng]. dùng một workflow: chạy ba việc nghiên cứu song song, một dựng hồ sơ người mua và thu thập đúng những từ họ dùng, một vẽ bản đồ nơi những người mua này dành thời gian trực tuyến, một thu thập cách đối thủ chào họ, gộp thành một tài liệu định vị một trang rồi tạm dừng để đưa cho tôi xem, rồi chạy ba người viết song song từ tài liệu đó: copy trang đích, một tuần bài post ra mắt, một bộ tin nhắn tiếp cận, rồi chạy một người kiểm so từng tài sản với tài liệu định vị và gắn cờ bất cứ gì lệch, lưu tất cả vào launch-kit/ và sau đó không đổi gì nếu không hỏi tôi
-```
+---
 
-cẩm nang
-cạnh giả trước: không gì mới chạy cho tới khi các mũi tên không có công việc chảy qua bị gỡ
-chỉ tách những gì không bao giờ đọc ngược lại, một agent giữ mọi thứ từng bước
-không phát hiện nào đi tiếp mà chưa được kiểm, và không hai người kiểm nào hỏi cùng một câu
-mọi vòng lặp có một số vòng tối đa
-một người viết cho mỗi file, kế hoạch sống trong các bước đã viết, AI lấp các việc
-cái “đồng ý” cuối cùng ngồi đúng chỗ một sai lầm sẽ đắt để sửa
-một công cụ là đủ cho tới khi bạn nói được lý do nó không còn đủ
-bỏ cái “đồng ý” cuối cùng đó, graph sẽ chuyển sai lầm tự tin đầu tiên thẳng tới một khách hàng
+### playbook
 
-vẽ hệ thống AI hiện tại của bạn tối nay, chỉ các việc và mũi tên giữa chúng
+- các cạnh giả trước: không có gì mới chạy cho đến khi các mũi tên không-có-công-việc biến mất
+
+- chỉ tách những gì không bao giờ đọc ngược lại, một agent giữ mọi thứ từng bước một
+
+- không phát hiện nào di chuyển mà chưa được kiểm tra, và không có hai checker nào hỏi cùng một câu hỏi
+
+- mọi loop đều có số vòng tối đa
+
+- một người viết cho mỗi file, kế hoạch nằm trong các bước đã viết, AI lấp đầy các công việc
+
+- tiếng "yes" cuối cùng nằm chính xác ở nơi một sai lầm sẽ đắt đỏ để hoàn tác
+
+- một công cụ là đủ cho đến khi bạn có thể nêu lý do nó không đủ
+
+bỏ qua tiếng "yes" cuối cùng đó và graph sẽ gửi sai lầm tự tin đầu tiên của nó thẳng đến một khách hàng
+
+---
+
+hãy vẽ hệ thống AI hiện tại của bạn tối nay, chỉ các công việc và các mũi tên giữa chúng
+
 đếm các cạnh giả, rồi xóa chúng
-đó là nước đi đầu tiên của cả nghề này, không tốn gì, và thường gỡ được nhiều thời gian chờ hơn bất kỳ công cụ nào bạn có thể mua
 
-## Ảnh
-
-- `image_01.jpg` — cover, 2400x960, nguồn: https://pbs.twimg.com/media/HN1pfpdaEAAZMeZ?format=jpg&name=orig
-- `image_02.jpg` — article media, 3840x2160, nguồn: https://pbs.twimg.com/media/HN1piWMbAAAlOCq?format=jpg&name=orig
-- `image_03.jpg` — article media, 3840x2160, nguồn: https://pbs.twimg.com/media/HN1pgwiaIAA_sNU?format=jpg&name=orig
-- `image_04.jpg` — article media, 3840x2160, nguồn: https://pbs.twimg.com/media/HN1phTFbwAEGA_U?format=jpg&name=orig
-- `image_05.jpg` — article media, 3840x2160, nguồn: https://pbs.twimg.com/media/HN1pi38a4AAJ7Rb?format=jpg&name=orig
-- `image_06.jpg` — article media, 3840x2160, nguồn: https://pbs.twimg.com/media/HN1ph0YaAAEuE55?format=jpg&name=orig
-- `image_07.jpg` — article media, 3840x2160, nguồn: https://pbs.twimg.com/media/HN1pgO8aQAAth8F?format=jpg&name=orig
+đó là bước đi đầu tiên của toàn bộ nghề thủ công này, nó không tốn gì, và nó thường loại bỏ nhiều thời gian chờ hơn bất kỳ công cụ nào bạn có thể mua

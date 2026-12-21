@@ -1,38 +1,29 @@
-# Lỗ hổng trong hệ thống: cộng đồng bán phần mềm agentic thay vì khóa học bị cũ
+# tôi đã khai thác một lỗ hổng trong hệ thống mà đúng nghĩa là không ai đang dùng...
 
 - **Tác giả:** Machina (@EXM7777)
 - **Thời gian:** 2026-07-26 22:10:00 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/EXM7777/status/2081396624992219647
-- **ID:** 2081396624992219647
-- **Tương tác (lúc tải):** likes: 346, reposts: 15, replies: 22, quotes: 0, bookmarks: 501, impressions: 32,108
-- **Loại:** Bài viết thường
-- **Bookmark #:** 78/99
-- **Ngôn ngữ gốc:** en
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Anh, giọng chữ thường. Số hơn 250.000 đô là lời của tác giả, dịch nguyên, không xác minh. Giữ nguyên tên sản phẩm (Claude Code, whop).
+- **Bài gốc:** https://x.com/EXM7777/status/2081396624992219647
+- **Loại:** post
 
+tôi đã khai thác một lỗ hổng trong hệ thống mà đúng nghĩa là không ai đang dùng...
 
-## Nội dung bài (bản dịch đầy đủ)
+nó đã giúp tôi tạo ra hơn $250,000 ngay từ Claude Code
 
-tôi đã khai thác một lỗ trong hệ thống mà gần như chẳng ai đang dùng...
+tôi biết 6 tháng nữa mọi người bán sản phẩm thông tin (infoproducts) sẽ sao chép tôi, nhưng kệ mẹ nó, đây là cách tôi đã làm:
 
-nó giúp tôi tạo ra hơn 250.000 đô ngay từ Claude Code
+khoảng trống đó tương đối đơn giản: khóa học, PDF và webinar bắt đầu lỗi thời ngay từ ngày bạn ghi hình chúng, nên một cộng đồng mà sản phẩm là phần mềm sẽ mặc định đánh bại mọi người bán nội dung
 
-tôi biết 6 tháng nữa mọi người bán infoproduct sẽ sao tôi, nhưng kệ, đây là cách tôi làm:
+thành viên của tôi nhận được hạ tầng agentic thay vào đó: web app và AI agent mà tôi xây từ Claude Code, được cập nhật nhanh như tốc độ tôi học được điều mới
 
-khoảng trống đó tương đối giản: khóa học, PDF và webinar bắt đầu cũ ngay ngày bạn ghi chúng, nên một cộng đồng có sản phẩm là phần mềm mặc định đánh bại mọi người bán nội dung
+bản thiết kế gồm ba bước:
+> xây phần mềm cho thành viên trên Claude Code (hoặc bất kỳ harness nào)
+> đẩy các bản cập nhật nội dung từ terminal
+> vận hành tài chính qua một CLI
 
-member của tôi nhận hạ tầng agentic thay thế: web app và AI agent tôi dựng từ Claude Code, được cập nhật nhanh như tôi học được điều mới
+của tôi chạy trên whop, thứ gộp cả ba vào một chỗ...
 
-blueprint gồm ba nước:
-> dựng phần mềm cho member trên Claude Code (hoặc bất kỳ harness nào)
-> đẩy cập nhật nội dung từ terminal
-> chạy tài chính qua một CLI
+tôi xây các web app và AI agent của cộng đồng, và mọi hướng dẫn hay workflow mới đều được phát hành bằng whop apps deploy, lên sóng cho mọi thành viên trước khi tôi đóng terminal
 
-của tôi chạy trên whop, vốn gom cả ba vào một chỗ...
+giá cả, link thanh toán và chuyển tiền đều là lệnh từ cùng một session
 
-tôi dựng các web app và AI agent của cộng đồng, và mỗi guide hay workflow mới được ship bằng whop apps deploy, lên cho mọi member trước khi tôi đóng terminal
-
-giá, link checkout và các lệnh chuyển tiền là các lệnh từ cùng một session
-
-nghe sướng
+cảm giác thật tốt

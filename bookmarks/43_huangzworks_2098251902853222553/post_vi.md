@@ -1,23 +1,24 @@
-# Bản tiếng Trung DDIA tái bản 2 đã về — đáng đọc nếu làm ứng dụng hiện đại
+# Bản tiếng Trung của 《Thiết kế hệ thống ứng dụng thiên về dữ liệu》 (DDIA) ấn bản thứ 2 đã về tay được hai ngày, đọc sơ qua cảm thấy đây là cuốn sách không thể thiếu khi làm ứng dụng hiện đại, đặc biệt là hướng cơ sở dữ liệu, giới thiệu với mọi người! https://x.com/huang
 
 - **Tác giả:** 黄健宏 (@huangzworks)
 - **Thời gian:** 2026-09-11 10:26:51 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/huangzworks/status/2098251902853222553
-- **ID:** 2098251902853222553
-- **Tương tác (lúc tải):** likes: 121, reposts: 11, replies: 8, quotes: 2, bookmarks: 91, impressions: 12,392
-- **Loại:** Bài viết thường
-- **Bookmark #:** 43/99
-- **Ngôn ngữ gốc:** zh
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Trung. Giữ nguyên tên sách viết tắt DDIA (Designing Data-Intensive Applications).
+- **Bài gốc:** https://x.com/huangzworks/status/2098251902853222553
+- **Loại:** thread (2 bài)
 
+## Bài 1/2
 
-## Nội dung bài (bản dịch đầy đủ)
+Bản tiếng Trung của 《Thiết kế hệ thống ứng dụng thiên về dữ liệu》 (DDIA) ấn bản thứ 2 đã về tay được hai ngày, đọc sơ qua cảm thấy đây là cuốn sách không thể thiếu khi làm ứng dụng hiện đại, đặc biệt là hướng cơ sở dữ liệu, giới thiệu với mọi người! https://x.com/huangzworks/status/2098251902853222553/photo/1
 
-《Thiết kế ứng dụng hướng dữ liệu chuyên sâu》(DDIA) bản tiếng Trung tái bản 2 đã về tay được hai ngày, sau khi đọc sơ tôi thấy đây là một cuốn sách gần như không thể thiếu nếu làm ứng dụng hiện đại, đặc biệt hướng cơ sở dữ liệu, xin giới thiệu với mọi người! https://t.co/vf5aZAin8j
+![](image_01.jpg)
 
-## Ảnh
+![](image_02.jpg)
 
-- `image_01.jpg` — 3000x3537, nguồn: https://pbs.twimg.com/media/HR58KZpbMAAUOme?format=jpg&name=orig
-- `image_02.jpg` — 3000x4000, nguồn: https://pbs.twimg.com/media/HR58MWgawAAeJs6?format=jpg&name=orig
-- `image_03.jpg` — 3000x4000, nguồn: https://pbs.twimg.com/media/HR58NV2bsAA-FbQ?format=jpg&name=orig
-- `image_04.jpg` — 720x924, nguồn: https://pbs.twimg.com/media/HR58TlqaQAA8ErQ?format=jpg&name=orig
+![](image_03.jpg)
+
+![](image_04.jpg)
+
+## Bài 2/2
+
+Trả lời thắc mắc của mọi người về chất lượng bản dịch:
+1. Phần tôi đã đọc đến nay chưa thấy vấn đề rõ ràng nào
+2. Nội dung chụp ở hình 2 và hình 3 trong bài đăng có thể dùng để tham khảo

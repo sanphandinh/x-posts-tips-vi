@@ -1,15 +1,11 @@
-# Bài đăng của @juliancamposes
+# Si eres programador en 2026, NO leas únicamente libros sobre:
 
 - **Tác giả:** Julián Campos (@juliancamposes)
 - **Thời gian:** 2026-09-25 17:09:16 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/juliancamposes/status/2103426604403740956
-- **ID:** 2103426604403740956
-- **Tương tác (lúc tải):** likes: 2,286, reposts: 306, replies: 34, quotes: 14, bookmarks: 4,848, impressions: 317,902
-- **Loại:** Bài viết thường
-- **Bookmark #:** 38/99
-- **Ngôn ngữ gốc:** es
+- **Bài gốc:** https://x.com/juliancamposes/status/2103426604403740956
+- **Loại:** thread (12 bài)
 
-## Nội dung bài
+## Bài 1/12
 
 Si eres programador en 2026, NO leas únicamente libros sobre:
 
@@ -23,13 +19,7 @@ La IA está cambiando qué habilidades hacen valioso a un programador.
 
 Estos son los 10 libros que leería AHORA:
 
-## Thread cùng tác giả (`from:juliancamposes conversation_id:2103426604403740956`)
-
-Tìm bằng `from:juliancamposes conversation_id:2103426604403740956` (có `start_time`/`end_time`). 10 cuốn sách và câu kết nằm trong các reply cùng tác giả ngay sau bài gốc. Dùng `note_tweet.text` khi có. Hai reply sau đó là trả lời bình luận của người khác, vẫn cùng conversation, chép ở cuối.
-
-### Reply 1 — 2026-09-25 17:09:17 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426607142621441
-- ID: 2103426607142621441
+## Bài 2/12
 
 1. A Philosophy of Software Design
 
@@ -41,11 +31,11 @@ La IA puede escribir cientos de líneas en segundos... el problema es saber si e
 
 Este libro te enseña precisamente eso: criterio técnico.
 
-🔗 https://t.co/RL3CR12GoF
+🔗 https://link.amazon/B07IpvbZc
 
-### Reply 2 — 2026-09-25 17:09:18 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426610355470384
-- ID: 2103426610355470384
+![](image_01.jpg)
+
+## Bài 3/12
 
 2. Designing Data-Intensive Applications
 
@@ -58,11 +48,11 @@ Uno de los mejores libros para entender qué ocurre detrás de los sistemas que 
 
 Perfecto para olvidarte de herramientas y aprender a tomar decisiones técnicas.
 
-🔗 https://t.co/9BtSj0NBe1
+🔗 https://link.amazon/B04Ur3hYO
 
-### Reply 3 — 2026-09-25 17:09:19 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426613375389841
-- ID: 2103426613375389841
+![](image_02.jpg)
+
+## Bài 4/12
 
 3. Domain-Driven Design Distilled
 
@@ -75,11 +65,11 @@ Con IA podemos programar muchísimo más rápido.
 
 Pero si modelas mal el problema... simplemente construirás la solución equivocada más rápido.
 
-🔗 https://t.co/EGtVsrhqnM
+🔗 https://link.amazon/B0acQiYQo
 
-### Reply 4 — 2026-09-25 17:09:19 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426616516899109
-- ID: 2103426616516899109
+![](image_03.jpg)
+
+## Bài 5/12
 
 4. El programador pragmático
 
@@ -92,11 +82,11 @@ De mis libros favoritos ya que te enseña a pensar como programador...
 
 Y eso envejece mucho mejor que cualquier framework.
 
-🔗 https://t.co/xMWqeY95qB https://t.co/6TgP71iS7U
+🔗 https://link.amazon/B050WMrjv https://x.com/juliancamposes/status/2103426616516899109/photo/1
 
-### Reply 5 — 2026-09-25 17:09:20 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426620643999870
-- ID: 2103426620643999870
+![](image_04.jpg)
+
+## Bài 6/12
 
 5. Fundamentals of Software Architecture
 
@@ -107,11 +97,11 @@ Y eso envejece mucho mejor que cualquier framework.
 
 Clean Architecture está muy bien... pero la arquitectura no consiste en memorizarlo, sino en entender que cada decisión tiene consecuencias.
 
-🔗 https://t.co/1SLyyVwhiH
+🔗 https://link.amazon/B07CQVhwi
 
-### Reply 6 — 2026-09-25 17:09:21 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426624339247260
-- ID: 2103426624339247260
+![](image_05.jpg)
+
+## Bài 7/12
 
 6. Inspirado
 
@@ -123,11 +113,11 @@ Clean Architecture está muy bien... pero la arquitectura no consiste en memoriz
 La IA puede ayudarte a construir una feature en horas, pero queda una pregunta mucho más importante:
 ¿Deberías construirla?
 
-🔗 https://t.co/v7PkzxlmXc https://t.co/WnQnAAijxH
+🔗 https://link.amazon/B02g0jWO2 https://x.com/juliancamposes/status/2103426624339247260/photo/1
 
-### Reply 7 — 2026-09-25 17:09:22 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426628387057987
-- ID: 2103426628387057987
+![](image_06.jpg)
+
+## Bài 8/12
 
 7. The Mom Test
 
@@ -139,11 +129,11 @@ Una habilidad infravalorada entre programadores: hablar con usuarios.
 
 Porque ninguna IA puede salvar un producto que resuelve un problema que nadie tiene.
 
-🔗 https://t.co/O6ljQWVNxJ https://t.co/HDQQxOS9Hc
+🔗 https://link.amazon/B0fWZ8x2L https://x.com/juliancamposes/status/2103426628387057987/photo/1
 
-### Reply 8 — 2026-09-25 17:09:23 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426632228708611
-- ID: 2103426632228708611
+![](image_07.jpg)
+
+## Bài 9/12
 
 8. Escapa de la trampa del desarrollo
 
@@ -156,11 +146,11 @@ Construir muchas funcionalidades no significa crear un buen producto.
 
 Y ahora que podemos producir software muchísimo más rápido gracias a la IA, entender esta diferencia es todavía más importante.
 
-🔗 https://t.co/dUlPgi6KeK
+🔗 https://link.amazon/B08v6yHXk
 
-### Reply 9 — 2026-09-25 17:09:24 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426635575800015
-- ID: 2103426635575800015
+![](image_08.jpg)
+
+## Bài 10/12
 
 9. Buena estrategia / Mala estrategia
 
@@ -173,11 +163,11 @@ Probablemente no sea el típico libro que recomendarías a un programador.
 
 Precisamente por eso está aquí, cuánto más fácil sea ejecutar, más importante será decidir dónde ejecutar.
 
-🔗 https://t.co/76iDEHgaDH
+🔗 https://link.amazon/B0fgC8ZO4
 
-### Reply 10 — 2026-09-25 17:09:25 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426638956359848
-- ID: 2103426638956359848
+![](image_09.jpg)
+
+## Bài 11/12
 
 10. El diseño de las cosas cotidianas
 
@@ -190,26 +180,12 @@ No necesitas convertirte en diseñador pero sí entender cómo las personas util
 
 Porque desarrollar software no termina cuando el código funciona termina cuando alguien puede utilizarlo para resolver un problema.
 
-🔗 https://t.co/yHEbOOJTGa
+🔗 https://link.amazon/B0fPtfFlg
 
-### Reply 11 — 2026-09-25 17:09:26 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103426642555380052
-- ID: 2103426642555380052
+![](image_10.jpg)
+
+## Bài 12/12
 
 La IA no está haciendo que aprender sea menos importante, está cambiando qué merece la pena aprender.
 
 👉 Código + arquitectura + producto + negocio.
-
-### Reply 12 — 2026-09-25 19:14:51 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103458207192797649
-- ID: 2103458207192797649
-- Ghi chú: trả lời @SilvestreVivo trong cùng conversation
-
-@SilvestreVivo Yo el mundo de Sofía, muy buena explicación de la historia de la filosofía 😂
-
-### Reply 13 — 2026-09-25 23:05:29 (Asia/Saigon, UTC+7)
-- URL: https://x.com/juliancamposes/status/2103516247975416214
-- ID: 2103516247975416214
-- Ghi chú: trả lời @JARP80 trong cùng conversation
-
-@JARP80 Pedazo lectura!

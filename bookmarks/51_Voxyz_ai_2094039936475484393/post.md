@@ -1,33 +1,21 @@
-# Bài đăng của @Voxyz_ai
+# Codex Sol has one bad habit: it turns small tasks into big systems.
 
 - **Tác giả:** Vox (@Voxyz_ai)
 - **Thời gian:** 2026-08-30 19:30:00 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/Voxyz_ai/status/2094039936475484393
-- **ID:** 2094039936475484393
-- **Tương tác (lúc tải):** likes: 1,151, reposts: 81, replies: 81, quotes: 13, bookmarks: 2,024, impressions: 247,721
-- **Loại:** Bài viết thường
-- **Bookmark #:** 51/99
-- **Ngôn ngữ gốc:** en
+- **Bài gốc:** https://x.com/Voxyz_ai/status/2094039936475484393
+- **Loại:** thread (2 bài)
 
-## Nội dung bài
+## Bài 1/2
 
 Codex Sol has one bad habit: it turns small tasks into big systems.
 
 Ask it to make a config change, and it builds a framework. Ask it to fix a bug, and it adds a new adapter layer.
 
-Full text in the first reply. Add these rules to your AGENTS.md. 👇 https://t.co/YNdmP1ziQi
+Full text in the first reply. Add these rules to your AGENTS.md. 👇 https://x.com/Voxyz_ai/status/2094039936475484393/photo/1
 
-## Ảnh
+![](image_01.jpg)
 
-- `image_01.jpg` — 946x1200, nguồn: https://pbs.twimg.com/media/HQ9WImFWYAAQRTy?format=jpg&name=orig
-
-## Thread cùng tác giả (`from:Voxyz_ai conversation_id:2094039936475484393`)
-
-Tìm bằng `from:Voxyz_ai conversation_id:2094039936475484393` (có `start_time`/`end_time`). Ngoài bài gốc, API trả 1 reply cùng tác giả chứa prompt đầy đủ (note_tweet).
-
-### Reply 1 — 2026-08-31 01:33:51 (Asia/Saigon, UTC+7)
-- URL: https://x.com/Voxyz_ai/status/2094131501864562849
-- ID: 2094131501864562849
+## Bài 2/2
 
 Forgot to add the full prompt in the replies haha 
 Here it is:
