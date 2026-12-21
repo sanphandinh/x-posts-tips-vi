@@ -1,16 +1,9 @@
-# Bài đăng của @kelstar_
+# Прочитал "The end of programming" Пола Дикса. Это CTO InfluxData, человек который сам базы
 
 - **Tác giả:** Vlad Gaevsky (@kelstar_)
 - **Thời gian:** 2026-10-12 22:32:03 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/kelstar_/status/2109668425609994585
-- **ID:** 2109668425609994585
-- **Tương tác (lúc tải):** likes: 1,024, reposts: 120, replies: 46, quotes: 6, bookmarks: 1,087, impressions: 153,321
-- **Loại:** Bài viết thường
-- **Bookmark #:** 33/99
-- **Ngôn ngữ gốc:** ru
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-
-## Nội dung bài
+- **Bài gốc:** https://x.com/kelstar_/status/2109668425609994585
+- **Loại:** post
 
 Прочитал "The end of programming" Пола Дикса. Это CTO InfluxData, человек который сам базы данных пишет, не инфлюенсер. Тезис жесткий: писать код руками и ревьюить его глазами - вымирающее занятие. Софта будет больше чем когда-либо, но большую часть кода никто из людей не напишет и даже не прочитает.
 
@@ -22,4 +15,8 @@
 
 Так что не конец программирования. Конец программирования как набора текста)
 
-https://t.co/rKaAu8ncWE
+https://pauldix.com/the-end-of-programming
+
+🔗 [The end of programming — Paul Dix](https://t.co/rKaAu8ncWE)
+
+> Creating software by writing code by hand and having humans review it is coming to an end. Why the Bun 1.4 release marks the end of programming as we've known it.
