@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng tới tự động hóa kỹ thuật eval — X Posts Tips</title>
+<meta name="description" content="LangChain ra mắt Eval Engineering Skill giúp coding agent xây eval từ repository và trace của agent, phỏng vấn người dùng để phê duyệt từng eval theo vòng lặp. Sản phẩm là bộ eval Harbor gồm instructi">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/85_LangChain_2079976932536414656/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Hướng tới tự động hóa kỹ thuật eval</h1>
+<p class="meta">LangChain (@LangChain) · 2026-07-23 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/LangChain/status/2079976932536414656" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @LangChain chia sẻ (quote) ngày 2026-07-23 00:08:39 (Asia/Saigon): <a href="https://x.com/LangChain/status/2079976932536414656" target="_blank" rel="noopener">https://x.com/LangChain/status/2079976932536414656</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN2FFdaWUAANmDF.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hôm nay chúng tôi ra mắt Eval Engineering Skill của mình, một skill giúp các coding agent xây dựng eval bằng ngữ cảnh từ một repository và các trace của agent.</p>
+<p>Skill này kiểm tra cách một agent được cấu trúc, khai thác các pattern từ trace nếu có, và đề xuất những khả năng cần kiểm thử.</p>
+<p>Skill được thiết kế để phỏng vấn người dùng — người có thể phản hồi các đề xuất và phê duyệt từng eval theo từng vòng lặp. Sản phẩm cuối cùng là một bộ eval có thể thực thi được ở định dạng <a href="https://github.com/harbor-framework/harbor" target="_blank" rel="noopener">Harbor</a>.</p>
+<h3>Xây dựng môi trường &amp; tác vụ</h3>
+<p>Đầu tiên, skill đọc repository và lập bản đồ bề mặt của agent, bao gồm prompt, model, tool, skill, hook, v.v. Nó cũng xác định dữ liệu và các dịch vụ đứng sau những hành vi đó, chẳng hạn như các lần gọi API.</p>
+<p>Người dùng cũng có thể chỉ agent tới các trace, vốn có thể được lấy bằng những công cụ như langsmith-cli. Trace cho thấy tool hành xử ra sao trong thực tế, chẳng hạn như đối số, kết quả và lỗi của chúng. Những hợp đồng quan sát được này giúp skill tái tạo hành vi production liên quan trong một môi trường có kiểm soát.</p>
+<p>Việc rà quét repo và trace cho agent biết khả năng nào là quan trọng đối với agent khi nó đề xuất các tác vụ eval. Chúng tôi thấy rằng phỏng vấn người dùng dẫn tới tỉ lệ chấp nhận eval tốt hơn nhiều so với tạo một lần là xong (one-shot). Người dùng chọn từ các hướng eval được đề xuất, và đưa ra hướng dẫn cho những câu hỏi như tool &amp; dependency nào nên chạy thật (live) hoặc cần được mô phỏng. Ví dụ, các lần gọi tool phát sinh chi phí hoặc yêu cầu ghi vào production có thể được mô phỏng thay vì chạy ở mỗi lần gọi eval.</p>
+<p>Chúng tôi đã thử luồng này trên agent hỏi đáp tài liệu của mình, chat-langchain. Với agent này, môi trường yêu cầu một kho dữ liệu được phơi ra qua các tool tìm kiếm của agent, được mô hình hóa theo agent production. Các tác vụ bao gồm câu hỏi tài liệu thực tế lấy từ trace thật và một verifier kiểm tra câu trả lời bằng một chuỗi đáp án chuẩn (golden answer) và các tài liệu được trích dẫn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNztw2oWUAAsqbP.png?format=jpg&amp;name=large" alt=""></p>
+<h3>Thiết kế eval là việc lặp đi lặp lại</h3>
+<p>Chúng tôi thấy rằng tuy đôi khi agent có thể tạo eval một lần là xong, những eval tốt nhất đến từ việc người dùng đưa phản hồi và chỉ rõ khả năng nào đáng đo lường ở agent. Coding agent &amp; skill tạo ra một giao diện tự nhiên, nơi kiến thức chuyên môn về cách xây dựng một eval tốt được mã hóa, và người dùng có thể lặp lại trên chúng theo thời gian.</p>
+<p>Ví dụ, chúng tôi thấy rằng khi xây dựng verifier, verifier đầu tiên hiếm khi là verifier cuối cùng. Một cách hữu ích để cải thiện nó là chạy eval và kiểm tra cả hai phía của kết quả:</p>
+<ul>
+<li><p>quỹ đạo của agent, bao gồm tin nhắn, các lần gọi tool và hành động của nó.</p>
+</li>
+<li><p>quỹ đạo của verifier, bằng chứng, lập luận và điểm cuối cùng.</p>
+</li>
+</ul>
+<p>Điều này giúp hé lộ liệu thiết kế tác vụ hay verifier có đang đo đúng thứ chúng ta quan tâm hay không, hoặc liệu nó có thể bị hack phần thưởng (reward hack) — nơi agent có thể đi đường tắt. Những đường tắt này có thể bao gồm trích dẫn quá mức các nguồn không liên quan để nhận trọn điểm eval, tuyên bố đã làm một hành động mà nó chưa từng làm, khai thác tài liệu đáp án bị lộ, hoặc thỏa mãn một chỉ số thay thế (proxy) mà không hoàn thành tác vụ. Quan sát trace về cách agent giải quyết vấn đề thường hé lộ nguồn gốc của những thất bại này. Sau đó tác vụ, môi trường và verifier có thể được sửa lại và chạy lại.</p>
+<h3>Eval ở định dạng Harbor</h3>
+<p>Skill xây dựng eval dưới dạng <a href="https://www.harborframework.com/docs/tasks" target="_blank" rel="noopener">tác vụ Harbor</a>:</p>
+<ol>
+<li><p>Một instruction: tin nhắn được đưa cho agent lúc bắt đầu, mô tả tác vụ</p>
+</li>
+<li><p>Một môi trường: được cho dưới dạng một Dockerfile chứa phần thiết lập cho tác vụ, chẳng hạn như tool nào cần cài hoặc dữ liệu nào cần đưa vào hệ thống file</p>
+</li>
+<li><p>Một verifier chấm điểm xem agent có hoàn thành tác vụ đúng hay không.</p>
+</li>
+</ol>
+<p>Skill xây dựng các thành phần này cùng nhau thành một tác vụ Harbor:</p>
+<pre><code class="language-markdown">evals/&lt;task-id&gt;/
+├── task.toml
+├── instruction.md
+├── environment/
+└── tests/
+</code></pre>
+<p>Harbor chạy agent trong môi trường và ghi lại quỹ đạo, artifact, phần thưởng và lỗi của nó. Cùng một eval sau đó có thể chạy trên các model, prompt, tool và phiên bản agent khác nhau.</p>
+<h3>Vì sao điều này quan trọng</h3>
+<p><a href="https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem" target="_blank" rel="noopener">Học liên tục có thể được xem như một bài toán khai thác dữ liệu liên tục</a>, nơi dữ liệu production được dùng để xây dựng eval giúp cải thiện agent theo thời gian. Các đội khai thác trace để tìm các yêu cầu lặp lại của người dùng, lỗi, các lần gọi tool thất bại và những thay đổi trạng thái không đúng, vốn trở thành eval để cùng một hành vi đó có thể được đo lường và ngăn chặn trong tương lai.</p>
+<p>Eval là dữ liệu huấn luyện cho agent. Các đội có thể khớp hành vi của agent với chúng thông qua kỹ thuật harness, chẳng hạn như thay đổi prompt &amp; tool, hoặc fine-tuning. Eval tạo ra một mục tiêu cố định để quyết định xem những thay đổi đó có cải thiện khả năng dự định hay không.</p>
+<p>Eval dạng container giúp quá trình này nhanh hơn. Tác vụ và môi trường giữ nguyên ổn định trong khi cấu hình agent thay đổi, nên người xây dựng có thể hoán đổi model, tool, prompt hoặc toàn bộ phiên bản agent và so sánh kết quả trực tiếp. Nhiều cấu hình có thể chạy song song.</p>
+<p>Môi trường có thể tái tạo được là yếu tố then chốt cho tín hiệu đó. Khi một eval phản chiếu đúng các tool, dữ liệu, quyền, trạng thái và kiểu thất bại liên quan từ production, người xây dựng có một bàn thử nghiệm ổn định mà vẫn đại diện cho cách agent vận hành. Họ có thể thử nghiệm nhanh mà không phụ thuộc vào các hệ thống production đang thay đổi hoặc ghi vào trạng thái production.</p>
+<p>Vòng lặp thu được là:</p>
+<p>khai thác trace -&gt; xác định một thất bại -&gt; xây dựng một eval -&gt; cải thiện agent -&gt; chạy lại</p>
+<h3>Thử ngay hôm nay</h3>
+<p>Eval Engineering Skill có sẵn trong <a href="https://github.com/langchain-ai/langchain-skills/tree/main/config/skills/eval-engineering" target="_blank" rel="noopener">repository langchain-ai/langchain-skills.</a></p>
+<p>Cài skill trong Codex hoặc Claude Code, mở repository chứa agent bạn muốn đánh giá, chỉ agent tới một bộ trace nếu có, và bắt đầu bằng một prompt đơn giản:</p>
+<p>Chúng tôi mong được mở rộng skill này và xây dựng công cụ để việc tự động xây dựng eval và khớp agent với chúng một cách tự chủ trở nên dễ dàng hơn.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @LangChain chia sẻ (quote) ngày 2026-07-23 00:08:39 (Asia/Saigon): <a href="https://x.com/LangChain/status/2079976932536414656" target="_blank" rel="noopener">https://x.com/LangChain/status/2079976932536414656</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN2FFdaWUAANmDF.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Today we’re releasing our Eval Engineering Skill, a skill that helps coding agents build evals using context from a repository and agent traces.</p>
+<p>The skill inspects how an agent is structured, mines patterns from traces if available, and proposes abilities to test.</p>
+<p>The skill is designed to interview the user who can give feedback on proposals and iteratively approve each eval.  The end product is a set of executable evals in <a href="https://github.com/harbor-framework/harbor" target="_blank" rel="noopener">Harbor</a> format.</p>
+<h3>Building the Environment &amp; Task</h3>
+<p>The skill first reads the repository and maps the agent surface including prompts, models, tools, skills, hooks, etc. It also identifies the data and services that back those behaviors such such as API calls.</p>
+<p>Users can also point the agent to traces which can be retrieved using tools like the langsmith-cli.  Traces show how tools behave in practice such as their arguments, results, and errors. These observed contracts help the skill reproduce relevant production behavior in a controlled environment.</p>
+<p>Crawling the repo and traces gives the agent knowledge of a which abilities are important for the agent as it proposes eval tasks. We found that interviewing the user, leads to much better eval acceptance than one-shot generation.  The user chooses from the proposed eval directions, and gives guidance on questions such as which tools &amp; dependencies should run live or need to be simulated.  For example, tool calls that incur costs or require writes to production can be simulated instead of being run on every eval invocation.</p>
+<p>We tested this flow on our documentation Q&amp;A agent, chat-langchain.  For this agent, the environment required a data corpus exposed through agent search tools modeled on the production agent. The tasks included realistic documentation question pulled from real traces and a verifier that checked the answer using a golden answer string and cited documents.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNztw2oWUAAsqbP.png?format=jpg&amp;name=large" alt=""></p>
+<h3>Eval Design is iterative</h3>
+<p>We found that while agents are sometimes able to one-shot evals, the best evals came from users providing feedback and specifying which capabilities were worth measuring in agents. Coding agents &amp; skills provide a natural interface where domain knowledge on how to build a good eval are encoded and users can iterate over them over time.</p>
+<p>For example, we found that when building verifiers, the first verifier was rarely the final one. A useful way to improve it was to run the eval and inspect both sides of the result:</p>
+<ul>
+<li><p>the agent trajectory, including its messages, tool calls, and actions.</p>
+</li>
+<li><p>the verifier trajectory, evidence, reasoning, and final score.</p>
+</li>
+</ul>
+<p>This helped reveal if the task or verifier design was measuring what we cared about or if it could be reward hacked where agents could take shortcuts.  These shortcuts could include overciting irrelevant sources to receive full credit on the eval, claim an action it never took, exploit exposed answer material, or satisfy a proxy without completing the task. Observing the traces for how agents solve problems often reveal the source of these failures. The task, environment, and verifier can then be revised and run again.</p>
+<h3>Evals are in Harbor format</h3>
+<p>The skill builds evals as <a href="https://www.harborframework.com/docs/tasks" target="_blank" rel="noopener">Harbor tasks</a>:</p>
+<ol>
+<li><p>An Instruction: the message given to the agent at start describing the task</p>
+</li>
+<li><p>An environment: given as a Dockerfile containing the setup for the task such as what tools to install or what data to populate in the filesystem</p>
+</li>
+<li><p>A verifier that scores whether the agent completed the task correctly.</p>
+</li>
+</ol>
+<p>The skill builds these components together as a Harbor task:</p>
+<pre><code class="language-markdown">evals/&lt;task-id&gt;/
+├── task.toml
+├── instruction.md
+├── environment/
+└── tests/
+</code></pre>
+<p>Harbor runs the agent in the environment and records its trajectory, artifacts, reward, and errors. The same eval can then run against different models, prompts, tools, and agent versions.</p>
+<h3>Why this matters</h3>
+<p><a href="https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem" target="_blank" rel="noopener">Continual learning can be thought of as a continuous data mining problem</a> where production data is used to build evals that improve agents over time. Teams mine traces to find recurring user requests, errors, failed tool calls, and incorrect state changes. which become evals so the same behavior can be measured and prevented in the future.</p>
+<p>Evals are training data for agents. Teams can fit agent behavior to them through harness engineering such as changing prompts &amp; tools or fine-tuning. The eval provides a fixed target for deciding whether those changes improved the intended capability.</p>
+<p>Containerized evals make this process faster. The task and environment remain stable while the agent configuration changes, so builders can swap models, tools, prompts, or complete agent versions and compare results directly. Multiple configurations can run in parallel.</p>
+<p>Reproducible environments are critical to that signal. When an eval mirrors the relevant tools, data, permissions, state, and failure modes from production, builders get a stable testbed that is still representative of how the agent operates. They can experiment quickly without relying on changing production systems or writing to production state.</p>
+<p>The resulting loop is:</p>
+<p>mine traces -&gt; identify a failure -&gt; build an eval -&gt; improve the agent -&gt; rerun</p>
+<h3>Try it today</h3>
+<p>The Eval Engineering Skill is available in the <a href="https://github.com/langchain-ai/langchain-skills/tree/main/config/skills/eval-engineering" target="_blank" rel="noopener">langchain-ai/langchain-skills repository.</a></p>
+<p>Install the skill in Codex or Claude Code, open the repository containing the agent you want to evaluate, point to agent to a set of traces if available, and start with a simple prompt:</p>
+<p>We’re looking forward to expanding this skill and building tooling to make it easier to automatically build evals and fit agents to them autonomously.</p>
+</article>
+</div><script>
+const T={vi:"Hướng tới tự động hóa kỹ thuật eval",en:"Towards Automating Eval Engineering"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuối cùng tôi đã phá được nó! Có một cách tốt hơn để chạy các agent Codex mà không bị rác. Thêm nữa — X Posts Tips</title>
+<meta name="description" content="Tác giả chia sẻ workflow graph engineering nâng cao kèm kiểm chứng để chạy agent Codex gọn hơn và tiết kiệm token. Agent tự xây các primitive tạo graph và reviewer tùy ý, chọn model theo hiệu quả chi ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/70_RayFernando1337_2084522860077568290/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cuối cùng tôi đã phá được nó! Có một cách tốt hơn để chạy các agent Codex mà không bị rác. Thêm nữa</h1>
+<p class="meta">Ray Fernando (@RayFernando1337) · 2026-08-04 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/RayFernando1337/status/2084522860077568290" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/7</h2>
+<p>Cuối cùng tôi đã phá được nó! Có một cách tốt hơn để chạy các agent Codex mà không bị rác. Thêm nữa nó còn giúp bạn tiết kiệm token! Các kỹ sư ở những công ty FANG hàng đầu đang dùng workflow này để phát hành phần mềm production. <a href="https://x.com/RayFernando1337/status/2084522860077568290/photo/1" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2084522860077568290/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HO2zWaGbYAAvwwY.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/7</h2>
+<p>Tôi đang học một buổi masterclass với @alexlavaee và anh ấy đang dạy tôi Graph engineering nâng cao kèm khả năng kiểm chứng. <a href="https://x.com/RayFernando1337/status/2084522861881123139/photo/1" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2084522861881123139/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HO2zxQkbgAALzvv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/7</h2>
+<p>Cho đến nay các agent đã xây dựng:</p>
+<ul>
+<li>Các primitive để xây dựng graph và reviewer tùy ý</li>
+<li>Lựa chọn model bằng phân tích hiệu quả Pareto về chi phí so với hiệu năng</li>
+<li>Các model tạo loop để kiểm tra công việc của chính chúng</li>
+</ul>
+<h2>Bài 4/7</h2>
+<p>Tôi cảm thấy cuối cùng mình đã có một cách để kết nối trí thông minh từ các model lại với nhau theo cách không đòi hỏi hàng trăm file skill tùy chỉnh, workflow, hay những thứ tôi phải duy trì/quản lý.</p>
+<h2>Bài 5/7</h2>
+<p>Cuối cùng chúng ta đã tiến hóa từ prompt -&gt; skill -&gt; workflow/graph đến công việc chạy dài hạn một cách đáng tin cậy. WOW! Sao không ai nói về điều này vậy?? Tôi sẽ khám phá thêm trên các buổi livestream tuần này để chia sẻ. Tôi không thể giữ bí mật này nữa.</p>
+<h2>Bài 6/7</h2>
+<p>Model có đủ primitive để xây dựng graph và reviewer tùy ý mà không cần tôi điều hướng nó :) <a href="https://x.com/RayFernando1337/status/2084556344036889072/photo/1" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2084556344036889072/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HO3Um-ebwAI7XMo.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/7</h2>
+<p><a href="https://x.com/RayFernando1337/status/2085052466832560603?s=20" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2085052466832560603?s=20</a></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/7</h2>
+<p>I finally cracked it! There is a better way to run Codex agents without the slop. As bonus it saves you tokens! Engineers at top FANG companies are using this workflow to ship production software. <a href="https://x.com/RayFernando1337/status/2084522860077568290/photo/1" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2084522860077568290/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HO2zWaGbYAAvwwY.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/7</h2>
+<p>I&#39;m going through a masterclass lesson with @alexlavaee and he&#39;s teaching me advanced Graph engineering with verifiability. <a href="https://x.com/RayFernando1337/status/2084522861881123139/photo/1" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2084522861881123139/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HO2zxQkbgAALzvv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/7</h2>
+<p>So far the agents built:</p>
+<ul>
+<li>Primitives to build arbitrary graphs and reviewers</li>
+<li>Model selection using Pareto efficiency analysis of cost vs performance</li>
+<li>Models create loops to check their own work</li>
+</ul>
+<h2>Bài 4/7</h2>
+<p>I feel like I finally have a way to tie together the intelligence from the models in a way that doesn&#39;t require hundreds of custom skill files, workflows, or things I have to maintain/manage.</p>
+<h2>Bài 5/7</h2>
+<p>We have finally evolved from prompts -&gt; skills -&gt; workflows/graphs to reliable long-running work. WOW! How come no one is talking about this?? I&#39;m going to explore more on my livestreams this week to share. I can&#39;t gatekeep this anymore.</p>
+<h2>Bài 6/7</h2>
+<p>The model has enough primitives to build arbitrary graphs and reviewers without me steering it :) <a href="https://x.com/RayFernando1337/status/2084556344036889072/photo/1" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2084556344036889072/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HO3Um-ebwAI7XMo.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/7</h2>
+<p><a href="https://x.com/RayFernando1337/status/2085052466832560603?s=20" target="_blank" rel="noopener">https://x.com/RayFernando1337/status/2085052466832560603?s=20</a></p>
+</article>
+</div><script>
+const T={vi:"Cuối cùng tôi đã phá được nó! Có một cách tốt hơn để chạy các agent Codex mà không bị rác. Thêm nữa",en:"I finally cracked it! There is a better way to run Codex agents without the slop. As bonus"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

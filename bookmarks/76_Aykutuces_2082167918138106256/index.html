@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giao thức MCP hôm nay đã nhận bản cập nhật lớn nhất của nó. Chẳng ai hiểu rõ nó là gì nhưng điều này — X Posts Tips</title>
+<meta name="description" content="Bài giải thích bản cập nhật MCP 2026-07-28, lớn nhất kể từ khi phát hành, chuyển MCP từ stateful sang stateless để triển khai serverless/edge và scale ngang dễ dàng. Ba lớp mới gồm MCP Apps render UI ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/76_Aykutuces_2082167918138106256/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Giao thức MCP hôm nay đã nhận bản cập nhật lớn nhất của nó. Chẳng ai hiểu rõ nó là gì nhưng điều này</h1>
+<p class="meta">Aykut ÜÇEŞ (@Aykutuces) · 2026-07-29 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/Aykutuces/status/2082167918138106256" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Giao thức MCP hôm nay đã nhận bản cập nhật lớn nhất của nó. Chẳng ai hiểu rõ nó là gì nhưng điều này thuộc về phía làm thay đổi lịch sử.</p>
+<p>MCP cũ: phải giữ state của mỗi session trên server. Nghĩa là không chạy được serverless, không đẩy lên edge được, phải buộc vào sau load balancer bằng sticky session. Phiền phức đối với doanh nghiệp, tốn kém đối với developer indie.</p>
+<p>MCP mới: stateless. Giờ bạn đẩy server lên Cloudflare Workers, Vercel Edge, hay lên Kubernetes cluster chỉ bằng một dòng YAML. Load balancer round-robin, scale ngang vô hạn.</p>
+<p>Bên trên còn có thêm ba lớp mới:</p>
+<blockquote>
+<p>MCP Apps: render UI riêng của agent bên trong iframe sandbox
+Tasks: các thao tác async kéo dài
+Enterprise Managed Auth: kiểm soát truy cập tập trung từ identity provider</p>
+</blockquote>
+<p>MCP giờ không còn chỉ là &quot;USB-C của AI&quot; nữa. Server của nó stateless, nó render được UI, chạy các task dài ở nền, và mở khóa doanh nghiệp bằng SSO.</p>
+<p>Nghĩa là giờ đây mỗi AI agent thực chất là một nền tảng SaaS mini.</p>
+<p>Giấc mơ của vibe coder đã thành hiện thực: viết một prompt, agent tự mình dựng cả tài khoản, UI lẫn auth.</p>
+<p>Hãy lưu lại, đây là một trong những bước đi kỹ thuật quan trọng nhất của năm 2026.</p>
+<hr>
+<h2>Bài được quote — ClaudeDevs (@ClaudeDevs)</h2>
+<p><a href="https://x.com/ClaudeDevs/status/2082164248697069935" target="_blank" rel="noopener">https://x.com/ClaudeDevs/status/2082164248697069935</a></p>
+<blockquote>
+<p>MCP 2026-07-28 đã chính thức ra mắt và đây là bản cập nhật lớn nhất của giao thức kể từ khi phát hành.</p>
+<p>MCP giờ đã stateless, giúp việc triển khai và scale các server từ xa dễ dàng hơn. </p>
+<p><a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude" target="_blank" rel="noopener">https://claude.com/blog/bringing-mcp-2026-07-28-to-claude</a></p>
+</blockquote>
+<p>🔗 <a href="https://t.co/K8KqxbUh4e" target="_blank" rel="noopener">Đặc tả MCP 2026-07-28: lõi stateless, sắp đến với Claude</a></p>
+</article>
+<article id="body-en" hidden><p>MCP protokolü bugün en büyük güncellemesini aldı. Kimse ne olduğunu tam anlamadı ama bu tarih değiştiren tarafta.</p>
+<p>Eski MCP: her session&#39;ın state&#39;ini serverda tutmak lazımdı. Yani serverless çalışmıyor, edge&#39;e atamıyor, load balancer arkasına sticky session&#39;la bağlıyordun. Enterprise için can sıkıcı, indie geliştirici için pahalı.</p>
+<p>Yeni MCP: stateless. Artık server&#39;ı Cloudflare Workers&#39;a, Vercel Edge&#39;e, tek satır YAML ile Kubernetes cluster&#39;a atıyorsun. Load balancer round-robin, sonsuz yatay scale.</p>
+<p>Üstüne üç yeni katman geldi:</p>
+<blockquote>
+<p>MCP Apps: agent&#39;ın kendi UI&#39;ını sandbox iframe içinde render ediyor
+Tasks: uzun süren async operasyonlar
+Enterprise Managed Auth: identity provider&#39;dan merkezi erişim kontrolü</p>
+</blockquote>
+<p>MCP artık sadece &quot;AI&#39;ın USB-C&#39;si&quot; değil. Server&#39;ı stateless, UI&#39;ı render eder, uzun task&#39;ları arka planda çalıştırır, SSO ile enterprise kilidini açar.</p>
+<p>Yani her AI agent artık aslında bir mini SaaS platformu.</p>
+<p>Vibe coder&#39;ın hayali gerçek oldu: bir prompt yaz, agent hem hesabı hem UI&#39;ı hem auth&#39;u tek başına kurar.</p>
+<p>Kaydet, 2026&#39;nın en önemli teknik hamlelerinden biriydi.</p>
+<hr>
+<h2>Bài được quote — ClaudeDevs (@ClaudeDevs)</h2>
+<p><a href="https://x.com/ClaudeDevs/status/2082164248697069935" target="_blank" rel="noopener">https://x.com/ClaudeDevs/status/2082164248697069935</a></p>
+<blockquote>
+<p>MCP 2026-07-28 is live and it&#39;s the largest update to the protocol since launch.</p>
+<p>MCP is now stateless, making it easier to deploy and scale remote servers. </p>
+<p><a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude" target="_blank" rel="noopener">https://claude.com/blog/bringing-mcp-2026-07-28-to-claude</a></p>
+</blockquote>
+<p>🔗 <a href="https://t.co/K8KqxbUh4e" target="_blank" rel="noopener">MCP 2026-07-28 spec: stateless core, coming to Claude</a></p>
+</article>
+</div><script>
+const T={vi:"Giao thức MCP hôm nay đã nhận bản cập nhật lớn nhất của nó. Chẳng ai hiểu rõ nó là gì nhưng điều này",en:"MCP protokolü bugün en büyük güncellemesini aldı. Kimse ne olduğunu tam anlamadı ama bu ta"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

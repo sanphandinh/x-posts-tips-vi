@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cẩm nang thực địa về Fable: Tìm ra những điều mình chưa biết — X Posts Tips</title>
+<meta name="description" content="Thariq chia sẻ bài học làm việc với Claude Fable 5: chất lượng bị giới hạn bởi khả năng làm rõ những điều chưa biết, tức khoảng cách giữa bản đồ (prompt, skill, ngữ cảnh) và lãnh thổ (codebase, ràng b">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/98_trq212_2073100352921215386/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cẩm nang thực địa về Fable: Tìm ra những điều mình chưa biết</h1>
+<p class="meta">Thariq (@trq212) · 2026-07-04 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/trq212/status/2073100352921215386" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUY_HnbcAAa51I.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Làm việc với Claude Fable 5 cứ dạy lại cho tôi một bài học cũ: bản đồ không phải là lãnh thổ.</p>
+<p>Bản đồ, tức hình ảnh đại diện cho công việc cần làm, là các prompt, skill và ngữ cảnh của tôi, là thứ tôi đưa cho Claude. Lãnh thổ là nơi công việc thực sự cần diễn ra: codebase, thế giới thật, và những ràng buộc thực tế của nó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUY0Dpa4AA__qj.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sự khác biệt giữa bản đồ và lãnh thổ là thứ tôi gọi là những điều chưa biết (unknowns). Khi Claude gặp một điều chưa biết, nó phải ra quyết định dựa trên phỏng đoán tốt nhất về điều tôi muốn. Càng làm nhiều việc, Claude càng có thể gặp nhiều điều chưa biết.</p>
+<p>Fable là model đầu tiên mà tôi thấy chất lượng công việc bị giới hạn bởi khả năng của tôi trong việc làm rõ những điều chưa biết của nó.</p>
+<p>Quan trọng là, chỉ lên kế hoạch trước thôi không phải lúc nào cũng đủ. Bạn có thể phát hiện những điều chưa biết ở sâu trong quá trình triển khai, hoặc những điều chưa biết đó có thể chỉ ra rằng thực ra bạn nên giải quyết vấn đề theo một cách hoàn toàn khác.</p>
+<p>Tôi nhận thấy làm việc với Fable là một quá trình lặp đi lặp lại để khám phá những điều mình chưa biết trước, trong và sau khi triển khai.</p>
+<p>Tôi đã làm một số <a href="https://thariqs.github.io/html-effectiveness/unknowns/" target="_blank" rel="noopener">artifact ví dụ để tìm ra những điều chưa biết ở đây,</a> nhưng hãy nhớ quay lại để xây dựng trực giác về khi nào nên dùng chúng.</p>
+<h3>Hiểu những điều mình chưa biết</h3>
+<p>Những điều bạn chưa biết là gì? Khi mang một vấn đề đến cho Claude, tôi thường chia nó thành 4 loại:</p>
+<ul>
+<li><p>Known Knowns (Điều đã biết mà mình biết là mình biết): Về cơ bản, đây là những gì có trong prompt của tôi. Tôi bảo agent rằng tôi muốn gì?</p>
+</li>
+<li><p>Known Unknowns (Điều chưa biết mà mình biết là mình chưa biết): Điều gì tôi chưa tìm ra, nhưng tôi ý thức được là mình chưa tìm ra?</p>
+</li>
+<li><p>Unknown Knowns (Điều đã biết mà mình không biết là mình biết): Điều gì hiển nhiên đến mức tôi sẽ không bao giờ viết ra, nhưng sẽ nhận ra ngay khi nhìn thấy?</p>
+</li>
+<li><p>Unknown Unknowns (Điều chưa biết mà mình không biết là mình chưa biết): Điều gì tôi chưa hề cân nhắc? Kiến thức nào tôi không ý thức được là mình thiếu? Tôi có biết một thứ có thể tốt đến mức nào không?</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUa_3jbcAAJeRy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Những người viết code bằng agent giỏi nhất có tương đối ít điều chưa biết. Nhìn ai đó như <a href="https://www.google.com/url?q=https://www.linkedin.com/in/bcherny&amp;sa=D&amp;source=editors&amp;ust=1783101769343560&amp;usg=AOvVaw0NSN4RLOEaJ_k7bIWfat2t" target="_blank" rel="noopener">Boris</a> hay Jarred viết prompt, tôi thấy rõ là họ biết chi tiết mình muốn gì. Họ đồng bộ sâu sắc với cả codebase lẫn hành vi của model.</p>
+<p>Nhưng họ cũng giả định là sẽ có những điều chưa biết. Theo nhiều cách, giảm thiểu và lên kế hoạch cho những điều chưa biết chính là kỹ năng của việc viết code bằng agent. Nhưng may mắn là, đây là kỹ năng bạn có thể cải thiện bằng cách làm việc với Claude.</p>
+<h3>Hãy giúp Claude giúp bạn</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUZ8FWacAAK4eL.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Chỉ dẫn cho Claude là một sự cân bằng tinh tế. Nếu bạn quá cụ thể, Claude sẽ làm theo chỉ dẫn của bạn ngay cả khi chuyển hướng có thể phù hợp hơn. Nếu bạn quá mơ hồ, Claude thường sẽ đưa ra các lựa chọn và giả định dựa trên các thông lệ tốt nhất trong ngành, mà những thứ đó có thể không phù hợp với công việc của bạn.</p>
+<p>Khi bạn không tính đến những điều mình chưa biết, bạn sẽ thất bại theo cả hai cách. Bạn không biết khi nào con đường sẽ đầy chướng ngại vật và bạn không biết khi nào con đường sẽ thông thoáng, nhưng bạn vẫn muốn Claude rẽ hướng.</p>
+<p>Claude có thể giúp bạn khám phá những điều mình chưa biết nhanh hơn. Nó có thể tìm kiếm trong codebase của bạn và trên internet cực kỳ nhanh, và nó biết nhiều hơn bạn về hầu hết các chủ đề thông thường. Nó cũng có thể lặp lại từ thất bại nhanh hơn.</p>
+<p>Phần quan trọng nhất của quá trình này là cung cấp cho Claude ngữ cảnh về điểm khởi đầu của bạn. Ví dụ, hãy nói cho nó biết bạn đang ở đâu trong quá trình suy nghĩ của mình; chia sẻ kinh nghiệm của bạn với vấn đề và codebase; và để nó làm việc với bạn như một đối tác tư duy.</p>
+<p>Trước đây tôi đã viết về việc sử dụng <a href="https://x.com/trq212/status/2052809885763747935" target="_blank" rel="noopener">HTML với Claude</a>, trong hầu hết các trường hợp này, một artifact HTML là cách tốt nhất để hình dung và thể hiện nó.</p>
+<p>Trong bài viết này, tôi trình bày chi tiết một số mẫu hình tôi dùng để khám phá những điều chưa biết này. Tôi không dùng mọi kỹ thuật mỗi lần, nhưng đây là một bộ sưu tập kỹ thuật hữu ích để có trong tay.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUbXPhaoAIKuhv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Trước khi triển khai</h2>
+<h3>Lượt rà soát điểm mù (Blind Spot Pass)</h3>
+<p>Khi bắt đầu công việc, một trong những điều hữu ích nhất bạn có thể làm là hiểu các điểm mù của mình. Ví dụ, nếu bạn đang viết một tính năng ở một phần mới của codebase hoặc dùng Claude để giúp bạn với công việc không quen thuộc như lặp lại cải tiến một thiết kế, bạn có khả năng có rất nhiều unknown unknowns.</p>
+<p>Bạn có thể không biết nên hỏi câu hỏi gì, thế nào là tốt, công việc lịch sử nào đã được làm, hoặc những cái hố nào cần tránh.</p>
+<p>Để làm điều này, bạn có thể yêu cầu Claude giúp bạn tìm ra các unknown unknowns của mình và giải thích chúng cho bạn. Tôi thích dùng đúng các cụm từ “blindspot pass” và “unknown unknowns”. Cung cấp cho nó ngữ cảnh về bạn là ai và bạn biết gì thường rất quan trọng cho việc này [ghi chú dịch: câu gốc bị cụt ở cuối].</p>
+<p>Ví dụ prompt:</p>
+<ul>
+<li><p>“Tôi đang thêm một nhà cung cấp xác thực (auth provider) mới nhưng tôi không biết gì về các module auth trong codebase này. Bạn có thể làm một lượt blindspot pass để giúp tôi tìm ra các unknown unknowns liên quan và giúp tôi viết prompt cho bạn tốt hơn không.”</p>
+</li>
+<li><p>“Tôi không biết color grading là gì nhưng tôi cần chỉnh màu cho video này. Bạn có thể dạy tôi hiểu các unknown unknowns của tôi về color grading, để tôi có thể viết prompt tốt hơn không?”</p>
+</li>
+</ul>
+<h3>Động não và tạo nguyên mẫu</h3>
+<p>Khi tôi làm việc trong một lĩnh vực có nhiều unknown knowns, liên quan đến các tiêu chí mà tôi chỉ biết cách định nghĩa khi nhìn thấy chúng, tôi thích yêu cầu Claude động não và tạo nguyên mẫu cùng tôi.</p>
+<p>Việc xác định và nói rõ các unknown knowns sớm trong quá trình tạo nguyên mẫu là cực kỳ giá trị, vì phát hiện chúng trong lúc triển khai có thể (tương đối) tốn kém. Những thay đổi nhỏ trong một tính năng hay đặc tả có thể dẫn đến các cách triển khai trong code khác biệt rất lớn, và agent của bạn có thể khó hoàn lại các thay đổi trước đó hơn.</p>
+<p>Ví dụ, bạn có thể chỉ muốn xem một nút được thêm vào một khung trông như thế nào mà không cần nối một route backend hay duy trì thêm state ở frontend.</p>
+<p>Thiết kế trực quan là thứ đối với tôi khó diễn đạt, nhưng tôi biết mình muốn gì khi nhìn thấy nó. Trong những trường hợp này, tôi sẽ yêu cầu vài hướng tiếp cận thiết kế cho một artifact.</p>
+<p>Tôi cũng bắt đầu gần như mọi phiên viết code bằng một giai đoạn khám phá hoặc động não. Điều này giúp tôi bắt đầu với ý định xác định phạm vi của dự án. Claude thường tìm ra những cách tiếp cận giá trị cao mà tôi đã bỏ lỡ, và đôi khi lại không thấy được toàn cảnh vì quá tập trung vào chi tiết. Động não ngăn tôi đặt phạm vi quá hẹp hoặc quá rộng.</p>
+<p>Ví dụ prompt:</p>
+<ul>
+<li><p>&quot;Tôi muốn một dashboard cho dữ liệu này nhưng tôi không có gu thẩm mỹ trực quan và không biết điều gì là khả thi. Hãy làm cho tôi một trang HTML với 4 hướng thiết kế hoàn toàn khác nhau để tôi có thể phản hồi về chúng.”</p>
+</li>
+<li><p>“Trước khi nối bất cứ thứ gì, hãy làm một file HTML duy nhất mô phỏng thanh công cụ của trình soạn thảo mới với dữ liệu giả. Tôi muốn phản hồi về bố cục trước khi bạn chạm vào ứng dụng thật.&quot;</p>
+</li>
+<li><p>&quot;Đây là vấn đề sơ lược của tôi: người dùng rời bỏ sau khi onboarding. Hãy tìm trong codebase và động não 10 nơi chúng ta có thể can thiệp, từ rẻ nhất đến tham vọng nhất. Tôi sẽ cho bạn biết cái nào gây ấn tượng với tôi.&quot;</p>
+</li>
+</ul>
+<h3>Phỏng vấn</h3>
+<p>Khi tôi đã động não đủ, có khả năng tôi vẫn còn những điều chưa biết.</p>
+<p>Trong trường hợp này, tôi yêu cầu Claude phỏng vấn tôi về bất kỳ điều chưa biết hay sự mơ hồ nào. Khi yêu cầu Claude phỏng vấn bạn, hãy cố gắng cung cấp cho nó ngữ cảnh về vấn đề của bạn để định hướng các câu hỏi của nó. Dưới đây là một số ví dụ.</p>
+<p>Ví dụ prompt:</p>
+<ul>
+<li>&quot;Hãy phỏng vấn tôi từng câu hỏi một về bất cứ điều gì mơ hồ, ưu tiên những câu hỏi mà câu trả lời của tôi sẽ thay đổi kiến trúc.&quot;</li>
+</ul>
+<h3>Tham chiếu</h3>
+<p>Đôi khi bạn không thể mô tả chi tiết điều mình muốn. Ví dụ, bạn có thể không có ngôn từ để diễn đạt, hoặc nó có thể phức tạp đến mức bạn sẽ mất khá nhiều thời gian.</p>
+<p>Trong trường hợp này, câu trả lời tốt nhất là một tham chiếu. Mặc dù bạn có thể đưa vào sơ đồ, tài liệu hay hình ảnh, tham chiếu tốt nhất tuyệt đối là mã nguồn.</p>
+<p>Nếu bạn có một thư viện triển khai một thứ gì đó theo một cách nhất định, hoặc một component thiết kế bạn thực sự thích, chỉ cần chỉ Fable tới thư mục đó và nói cho nó biết cần tìm gì, ngay cả khi nó ở một ngôn ngữ khác.</p>
+<p>Đây cũng là cách Claude Design hoạt động. Bạn không cần phải đưa cho nó một file (mặc dù bạn cũng có thể làm vậy). Bạn có thể chỉ nó tới một module trên một trang web bạn thích, và nó đọc mã nguồn bên dưới, không chỉ ảnh chụp màn hình. Điều này cung cấp chi tiết phong phú hơn nhiều về markup, cấu trúc, và cách component thực sự được xây dựng.</p>
+<p>Ví dụ prompt:</p>
+<ul>
+<li>Crate Rust này trong vendor/rate-limiter triển khai đúng hành vi backoff tôi muốn. Hãy đọc nó và triển khai lại cùng ngữ nghĩa đó trong API client TypeScript của chúng ta.</li>
+</ul>
+<h3>Kế hoạch triển khai</h3>
+<p>Khi tôi nghĩ mình đã sẵn sàng triển khai, tôi thường yêu cầu Claude lập một kế hoạch triển khai để tôi xem xét, tập trung vào những phần có khả năng thay đổi nhất, ví dụ để xem xét các mô hình dữ liệu, interface kiểu, hoặc luồng UX. Điều này cho phép Claude nêu ra những thứ tôi thực sự có thể cần thay đổi.</p>
+<p>Ví dụ prompt:</p>
+<ul>
+<li>Hãy viết một kế hoạch triển khai bằng HTML, nhưng hãy dẫn đầu bằng những quyết định tôi có khả năng điều chỉnh nhất: thay đổi mô hình dữ liệu, các interface kiểu mới, và bất cứ thứ gì hướng tới người dùng. Hãy chôn phần refactoring cơ học ở cuối, tôi tin tưởng bạn ở phần đó.&quot;</li>
+</ul>
+<h3>Trong khi triển khai</h3>
+<h3>Ghi chú triển khai</h3>
+<p>Khi tôi đã hài lòng với kế hoạch của mình, tôi tạo một phiên mới và truyền bất kỳ artifact nào vào prompt. Ví dụ, tôi có thể truyền vào một file đặc tả và một nguyên mẫu, rồi yêu cầu một agent triển khai nó.</p>
+<p>Nhưng sự thật là dù bạn lên kế hoạch bao nhiêu, luôn có những unknown unknowns rình rập. Agent có thể phát hiện trong lúc làm việc rằng nó cần đi một hướng khác do một trường hợp biên nó tìm thấy trong code.</p>
+<p>Tôi yêu cầu Claude Code giữ một file tạm thời ‘implementation-notes.md’ (hoặc .html) nơi nó theo dõi các quyết định nó đưa ra để chúng ta có thể học từ lần thử tiếp theo.</p>
+<p>Ví dụ prompt:</p>
+<ul>
+<li>&quot;Hãy giữ một file implementation-notes.md. Nếu bạn gặp một trường hợp biên buộc bạn phải đi lệch khỏi kế hoạch, hãy chọn phương án thận trọng, ghi nó vào mục &#39;Deviations&#39;, và tiếp tục.&quot;</li>
+</ul>
+<h2>Sau khi triển khai</h2>
+<h3>Bài thuyết trình và tài liệu giải thích</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUce7UaEAAegM5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Một trong những phần quan trọng nhất của việc ra mắt một thứ gì đó là giành được sự ủng hộ và phê duyệt. Xây dựng các artifact thuyết trình và giải thích trong tài liệu cuối cùng giúp:</p>
+<ul>
+<li><p>Tăng tốc độ hiểu khi người xem xét bắt đầu với cùng những điều chưa biết như bạn đã có</p>
+</li>
+<li><p>Tăng tốc độ phê duyệt khi các chuyên gia muốn thấy bạn đã tính đến những điều chưa biết và các điểm thất bại phổ biến mà họ đã lường trước</p>
+</li>
+</ul>
+<p>Ví dụ prompt:</p>
+<ul>
+<li>&quot;Hãy đóng gói nguyên mẫu, đặc tả, và ghi chú triển khai vào một tài liệu duy nhất tôi có thể thả vào Slack để giành sự ủng hộ. Hãy dẫn đầu bằng GIF demo.&quot;</li>
+</ul>
+<h3>Bài kiểm tra</h3>
+<p>Sau một phiên làm việc dài, Claude có thể đã hoàn thành nhiều hơn tôi nhận ra. Đọc các diff code chỉ có thể cho tôi hiểu biết nhẹ nhàng về những gì đã xảy ra, vì phần lớn hành vi sẽ phụ thuộc vào các đường code hiện có.</p>
+<p>Yêu cầu Claude kiểm tra tôi về thay đổi sau khi cung cấp cho tôi nhiều ngữ cảnh giúp tôi hiểu những gì xảy ra. Tôi chỉ merge sau khi vượt qua bài kiểm tra một cách hoàn hảo.</p>
+<p>Ví dụ prompt:</p>
+<ul>
+<li>“Tôi muốn chắc chắn mình hiểu mọi thứ đã xảy ra trong thay đổi này. Hãy cho tôi một báo cáo HTML về các thay đổi để tôi đọc và hiểu với ngữ cảnh, trực giác, những gì đã được làm, v.v. và một bài kiểm tra ở cuối về các thay đổi mà tôi phải vượt qua.”</li>
+</ul>
+<h3>Tất cả kết hợp lại như thế nào: ra mắt Fable</h3>
+<p><a href="https://www.google.com/url?q=https://x.com/ClaudeDevs/status/2064399512664526853&amp;sa=D&amp;source=editors&amp;ust=1783101769363678&amp;usg=AOvVaw1MyZd5YMjjShztWHzo8N9u" target="_blank" rel="noopener">Video ra mắt Fable</a> được chỉnh sửa hoàn toàn bởi Claude Code. Đây là một lĩnh vực mới đối với tôi và tôi hoàn toàn không phải chuyên gia.</p>
+<p>Vì vậy tôi bắt đầu với những gì mình biết. Tôi biết Claude có thể dùng code để chỉnh sửa video và phiên âm chúng, nhưng tôi không chắc liệu nó có đủ chính xác không. Sau đó tôi yêu cầu Claude giải thích cho tôi cách phiên âm như Whisper hoạt động, và liệu tôi có thể cắt bỏ chính xác những thứ như tiếng ừm hay những khoảng dừng dài bằng ffmpeg không.</p>
+<p>Tôi muốn Claude tạo một giao diện được căn thời gian theo những lời tôi đang nói, nhưng không chắc liệu nó có thể làm được không nên tôi yêu cầu Claude tạo một video nguyên mẫu bằng Remotion và một bản phiên âm để xem liệu nó có hoạt động không.</p>
+<p>Cuối cùng, bản thân video trông hơi nhạt, điều mà tôi biết là kết quả của color grading nhưng tôi thực sự không biết color grading là gì. Lần thử đầu tiên của tôi là cố gắng để Claude làm vài biến thể để chọn, nhưng tôi nhận ra mình không biết “tốt” trông như thế nào khi nói đến color grading. Vì vậy thay vào đó, tôi yêu cầu Claude dạy tôi về color grading để khám phá những điều mình chưa biết.</p>
+<p>Bạn có thể xem phần giải thích sâu hơn về điều đó <a href="https://x.com/trq212/status/2064826394589442448/video/1" target="_blank" rel="noopener">ở đây</a>.</p>
+<h3>Làm cho bản đồ và lãnh thổ khớp nhau</h3>
+<p>Model càng tốt, bạn càng có thể đạt được nhiều với cách tiếp cận đúng. Khi một nhiệm vụ dài hạn quay lại sai, có khả năng bạn cần dành nhiều thời gian hơn để xác định những điều mình chưa biết hoặc tạo một kế hoạch triển khai cho phép Claude ứng biến qua chúng.</p>
+<p>Mỗi tài liệu giải thích, buổi động não, cuộc phỏng vấn, nguyên mẫu, và tham chiếu đều là cách rẻ để tìm ra điều bạn không biết trước khi việc sửa chữa trở nên tốn kém.</p>
+<p>Vì vậy hãy bắt đầu dự án tiếp theo của bạn bằng cách yêu cầu Claude giúp bạn tìm ra những điều mình chưa biết.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUY_HnbcAAa51I.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Working with Claude Fable 5 keeps re-teaching me an old lesson: the map is not the territory.</p>
+<p>The map, a representation of the work to be done, is my prompts and skills and context, it’s what I give Claude. The territory is where the work needs to happen, the codebase, the real world, its actual constraints.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUY0Dpa4AA__qj.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The difference between the map and the territory is what I call unknowns. When Claude runs into an unknown, it needs to make a decision based on its best guess of what I want. The more work being done, the more unknowns Claude might run into</p>
+<p>Fable is the first model where I find the quality of the work is bottlenecked by my ability to clarify its unknowns.</p>
+<p>Importantly, just planning ahead isn’t always enough. You can find unknowns deep in implementation, or your unknowns may point you to the fact that you should actually be solving the problem in a different way altogether.</p>
+<p>I’ve found that working with Fable is an iterative process of discovering my unknowns before, during, and after implementation.</p>
+<p>I&#39;ve made some <a href="https://thariqs.github.io/html-effectiveness/unknowns/" target="_blank" rel="noopener">example artifacts for finding unknowns here,</a> but be sure to come back to build the intuition for when to use them.</p>
+<h3>Knowing your unknowns</h3>
+<p>What are your unknowns? When I come to Claude with a problem I tend to break it down in 4 ways:</p>
+<ul>
+<li><p>Known Knowns: This is essentially what is in my prompt. What do I tell the agent that I want?</p>
+</li>
+<li><p>Known Unknowns: What haven&#39;t I figured out yet, but I’m aware that I haven’t?</p>
+</li>
+<li><p>Unknown Knowns: What&#39;s so obvious I’d never write it down, but would recognize it if I saw it?</p>
+</li>
+<li><p>Unknown Unknowns: What haven&#39;t I considered at all? What knowledge am I not aware of? Do I know how good something can be?</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUa_3jbcAAJeRy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The best agentic coders are good have relatively few unknowns. Watching someone like <a href="https://www.google.com/url?q=https://www.linkedin.com/in/bcherny&amp;sa=D&amp;source=editors&amp;ust=1783101769343560&amp;usg=AOvVaw0NSN4RLOEaJ_k7bIWfat2t" target="_blank" rel="noopener">Boris</a> or Jarred prompt, it is obvious to me that they know what they want in-detail. They are deeply in-sync with both the codebase and the model behaviors.</p>
+<p>But they also assume unknowns. In many ways, reducing and planning for your unknowns is the skill of agentic coding. But luckily, this is a skill you can improve at, by working with Claude.</p>
+<h3>Help Claude help you</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUZ8FWacAAK4eL.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Instructing Claude is a delicate balance. If you are too specific, Claude will follow your instructions even when a pivot may be more appropriate. If you are too vague, Claude will often make choices and assumptions based on industry best practices that may not be a fit for your task.</p>
+<p>When you don’t account for your unknowns you fail both ways. You don&#39;t know when the path will be filled with obstacles and you don’t know when the path will be clear, but you still want Claude to veer.</p>
+<p>Claude can help you discover your unknowns faster. It can search through your codebase and the internet extremely quickly and it knows much more about the average topic than you. It can also iterate from failure faster.</p>
+<p>The most important part of this process is to give Claude context about your starting point. For example, tell it where you are in your thought process; disclose your experience with the problem and codebase; and let it work with you like a thought partner.</p>
+<p>I&#39;ve previously written about using <a href="https://x.com/trq212/status/2052809885763747935" target="_blank" rel="noopener">HTML with Claude</a>, in almost all of these cases, a HTML artifact is the best way to visualize and represent it.</p>
+<p>In this article I detail some of the patterns I use to uncover these unknowns. I don&#39;t use every technique each time, but it&#39;s a useful collection of techniques to have.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUbXPhaoAIKuhv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Pre-implementation</h2>
+<h3>Blind Spot Pass</h3>
+<p>When starting work, one of the most useful things you can do is understand your blindspots. For example, if you’re writing a feature in a new part of the codebase or using Claude to help you with unfamiliar work like iterating on a design, you’re likely to have a lot of unknown unknowns.</p>
+<p>You may not know what questions to ask, what good looks like, what historical work has been done or what potholes to avoid.</p>
+<p>To do this, you can ask Claude to help you find your unknown unknowns and explain them to you. I like to use the literal words “blindspot pass” and “unknown unknowns”. Giving it context on who you are and what you know is usually important for</p>
+<p>Example Prompts:</p>
+<ul>
+<li><p>“I&#39;m working on adding a new auth provider but I know nothing about the auth modules in this codebase. Can you do a blindspot pass to help me figure out my relevant unknown unknowns and help me prompt you better.”</p>
+</li>
+<li><p>“I don’t know what color grading is but I need to grade this video. Can you teach me to understand my unknown unknowns about color grading, so that I can prompt better?”</p>
+</li>
+</ul>
+<h3>Brainstorms and prototypes</h3>
+<p>When I’m working in an area with a lot of unknown knowns, involving criteria I only know to define when I see it, I like to ask Claude to brainstorm and prototype with me.</p>
+<p>It’s extremely valuable to identify and verbalize unknown knowns early during prototyping, because finding them out during implementation can be (relatively) expensive. Small changes in a feature or spec can cause drastically different implementations in code and it can be more difficult for your agent to revert previous changes.</p>
+<p>For example, you may just want to see how a button added to a frame looks without having to wire up a backend route or maintaining additional state in the frontend.</p>
+<p>Visual design is something that for me is difficult to articulate, but I know what I want when I see it. In these cases, I’ll ask for several design approaches to an artifact.</p>
+<p>I also start almost every coding session with an exploration or brainstorming phase. This helps me start with intent to define the project’s scope. Claude often finds high-value approaches I would have missed and sometimes misses the forest through the trees. Brainstorming prevents me from setting too narrow or too wide a scope.</p>
+<p>Example prompts:</p>
+<ul>
+<li><p>&quot;I want a dashboard for this data but I have no visual taste and don&#39;t know what&#39;s possible. Make me an HTML page with 4 wildly different design directions so I can react to them.”</p>
+</li>
+<li><p>“Before wiring anything up, make a single HTML file mocking the new editor toolbar with fake data. I want to react to the layout before you touch the treal app.&quot;</p>
+</li>
+<li><p>&quot;Here&#39;s my rough problem: users churn after onboarding. Search the codebase and brainstorm 10 places we could intervene, from cheapest to most ambitious. I&#39;ll tell you which ones resonate.&quot;</p>
+</li>
+</ul>
+<h3>Interviews</h3>
+<p>Once I’ve done sufficient brainstorming, I likely still have unknowns.</p>
+<p>In this case, I ask Claude to interview me about any unknowns or ambiguities. When asking Claude to interview you, try and give it context about your problem to guide its questions. Here are some examples.</p>
+<p>Example prompts:</p>
+<ul>
+<li>&quot;Interview me one question at a time about anything ambiguous, prioritize questions where my answer would change the architecture.&quot;</li>
+</ul>
+<h3>References</h3>
+<p>Sometimes you can’t describe what you want in detail. For example, you might not have the language or it might be so complicated that it would take you quite a while.</p>
+<p>In this case, the best answer is a reference. While you can include diagrams, documentation or pictures, the absolute best reference is source code.</p>
+<p>If you have a library that implements something in a certain way or a design component you really like, just point Fable at the folder and tell it what to look for, even if it’s in a different language.</p>
+<p>This is also the way Claude Design works. You don&#39;t have to hand it a file (although you can do that too). You can point it at a module on a website you like, and it reads the underlying code, not just the screenshot. This provides much richer detail around the markup, structure, and how the component is actually built.</p>
+<p>Example prompts:</p>
+<ul>
+<li>This Rust crate in vendor/rate-limiter implements the exact backoff behavior I want. Read it and reimplement the same semantics in our TypeScript API client.</li>
+</ul>
+<h3>Implementation Plans</h3>
+<p>When I think I’m ready to implement, I tend to ask Claude to put together an implementation plan for me to review that focuses on the parts that might be most likely to change, for example to review data models, type interfaces or UX flows. This allows Claude to surface things I might actually need to alter.</p>
+<p>Example Prompts:</p>
+<ul>
+<li>Write an implementation plan in HTML, but lead with the decisions I&#39;m most likely to tweak with: data model changes, new type interfaces, and anything user-facing. Bury the mechanical refactoring at the bottom, I trust you on that part.&quot;</li>
+</ul>
+<h3>During implementation</h3>
+<h3>Implementation notes</h3>
+<p>Once I am satisfied with my plan, I make a new session and pass any artifacts to the prompt. For example, I might pass in a spec file and a prototype and ask an agent to implement it.</p>
+<p>But the truth is that no matter how much planning you do, there are always unknown unknowns lurking. The agent may find during its work that it needs to take a different tack due to an edge case it found in the code.</p>
+<p>I ask Claude Code to keep a temporary ‘implementation-notes.md’ (or .html) file where it keeps track of decisions it makes so we can learn from our next attempt.</p>
+<p>Example prompts:</p>
+<ul>
+<li>&quot;Keep an implementation-notes.md file. If you hit an edge case that forces you to deviate from the plan, pick the conservative option, log it under &#39;Deviations&#39;, and keep going.&quot;</li>
+</ul>
+<h2>Post implementation</h2>
+<h3>Pitches and explainers</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMUce7UaEAAegM5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>One of the most important parts of shipping something is getting buy-in and approvals.  Building pitch and explainer artifacts in the final document helps:</p>
+<ul>
+<li><p>Accelerate understanding when reviewers start with the same unknowns you did</p>
+</li>
+<li><p>Accelerate approvals when experts want to see you accounted for the unknowns and common failure points they would have anticipated</p>
+</li>
+</ul>
+<p>Example prompts:</p>
+<ul>
+<li>&quot;Package the prototype, the spec, and the implementation notes into a single doc I can drop in Slack to get buy-in. Lead with the demo GIF.&quot;</li>
+</ul>
+<h3>Quizzes</h3>
+<p>After a long working session, Claude might have accomplished a lot more than I realized. Reading the code diffs can only give me a light understanding of what happened, since much of the behavior will depend on existing code paths.</p>
+<p>Asking Claude to quiz me about the change after giving me a bunch of context helps me understand what happens. I only merge after I pass the quiz perfectly.</p>
+<p>Example prompts:</p>
+<ul>
+<li>“I want to make sure I understand everything that&#39;s happened in this change. Give me a HTML report on the changes for me to read and understand with context, intuition, what was done, etc. and a quiz at the bottom on the changes that I must pass.”</li>
+</ul>
+<h3>How this comes together: launching Fable</h3>
+<p>The <a href="https://www.google.com/url?q=https://x.com/ClaudeDevs/status/2064399512664526853&amp;sa=D&amp;source=editors&amp;ust=1783101769363678&amp;usg=AOvVaw1MyZd5YMjjShztWHzo8N9u" target="_blank" rel="noopener">launch video for Fable</a> was edited entirely by Claude Code. This was a new domain for me and I’m by no means an expert.</p>
+<p>So I started with what I did know. I knew that Claude could use code to edit videos and transcribe them, but I wasn’t sure if it was accurate enough. I then asked Claude to explain to me how transcription like Whisper worked, and whether I would be able to accurately cut out things like ums or large pauses using ffmpeg.</p>
+<p>I wanted Claude to create a UI that was timed with the words I was saying, but wasn’t sure if it would be able to so I asked Claude to create a prototype video using Remotion and a transcription to see if it would work.</p>
+<p>Finally, the video itself looked a bit muted, which I knew was the result of color grading but I didn’t really know what color grading was. My first pass attempt was to try and get Claude to do a few variations to pick, but I realized that I didn’t know what “good” looked like when it came to color grading. So instead, I asked Claude to teach me about color grading to discover my unknowns.</p>
+<p>You can watch a more in-depth explanation on that <a href="https://x.com/trq212/status/2064826394589442448/video/1" target="_blank" rel="noopener">here</a>.</p>
+<h3>Matching the Map and Territory</h3>
+<p>The better models get, the more you can achieve with the right approach. When a long-horizon task comes back wrong, it&#39;s likely you need to spend more time defining your unknowns or creating an implementation plan that allows for Claude to improvise through them.</p>
+<p>Every explainer, brainstorm, interview, prototype, and reference is a cheap way to find out what you didn&#39;t know before it gets expensive to fix.</p>
+<p>So start your next project by asking Claude to help you find your unknowns.</p>
+</article>
+</div><script>
+const T={vi:"Cẩm nang thực địa về Fable: Tìm ra những điều mình chưa biết",en:"A Field Guide to Fable: Finding Your Unknowns"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

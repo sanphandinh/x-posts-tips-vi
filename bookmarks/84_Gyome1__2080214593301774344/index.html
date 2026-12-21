@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cẩm nang Graph Engineering hoàn chỉnh cho Claude Code — X Posts Tips</title>
+<meta name="description" content="Cẩm nang hướng dẫn dùng Claude Code như hệ thống phân tán nhỏ thay vì một thực tập sinh đắt đỏ, bằng cách thiết kế đường đi của thông tin: linear, fan-out, reduce, verify, synthesize. Mỗi agent là nod">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/84_Gyome1__2080214593301774344/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cẩm nang Graph Engineering hoàn chỉnh cho Claude Code</h1>
+<p class="meta">Gyomei (@Gyome1_) · 2026-07-23 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/Gyome1_/status/2080214593301774344" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5nN_JWgAADlpx.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hầu hết mọi người vẫn đang dùng Claude Code như một thực tập sinh cực kỳ đắt đỏ.</p>
+<p>Họ giao cho nó một nhiệm vụ, chờ một câu trả lời, rồi tự quyết định thủ công việc gì sẽ xảy ra tiếp theo.</p>
+<p>Nhưng những đội nhóm khai thác được nhiều đòn bẩy nhất từ AI đang xây dựng thứ gì đó gần giống một hệ thống phân tán nhỏ hơn.</p>
+<p><a href="https://x.com/Gyome1_/status/2080214593301774344" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2080213055313510400/img/F5twqjVA3i3Z58UU.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>Một agent xác định phạm vi vấn đề.
+Năm agent rẻ hơn tìm kiếm song song.
+Một script xác định (deterministic) loại bỏ các bản trùng lặp.
+Ba agent hoài nghi cố phá vỡ các phát hiện.
+Một model hàng đầu đưa ra phán quyết cuối cùng.</p>
+<p>Đó là graph engineering.</p>
+<hr>
+<h3>Trước khi bạn đọc tiếp:</h3>
+<p>Hãy bookmark hướng dẫn này để bạn có thể quay lại các mẫu graph khi bắt đầu xây dựng workflow Claude của riêng mình.</p>
+<blockquote>
+<p>Và hãy follow @Gyome1_ - tôi phân tích Claude Code, các AI agent, và những hệ thống biến một model thành một workflow kỹ thuật đáng tin cậy.</p>
+</blockquote>
+<p>Tôi đã dành nhiều tuần mổ xẻ các kiến trúc agent thực tế, sơ đồ workflow và các mẫu production để dựng lại Graph Engineering thành một cẩm nang thực tế duy nhất.</p>
+<hr>
+<p>Thay vì viết một prompt dài hơn, bạn thiết kế con đường mà thông tin đi qua hệ thống:</p>
+<p>linear → fan-out → reduce → verify → synthesize</p>
+<p>Mỗi agent trở thành một node với một công việc có giới hạn rõ ràng. Mỗi edge mang dữ liệu có cấu trúc. Router quyết định nhánh nào chạy. Verifier loại bỏ các đầu ra yếu. Loop tiếp tục cho đến khi graph không còn tìm thấy điều gì mới.</p>
+<p>Sự thay đổi quan trọng là Claude Code không còn phải hành xử như một trí tuệ duy nhất xử lý một checklist khổng lồ nữa.</p>
+<p>Nó có thể tạo ra code điều phối (orchestration), sinh ra một đội subagent chuyên biệt, định tuyến đầu ra của chúng qua các model khác nhau, và chỉ lắp ráp kết quả cuối cùng sau khi bằng chứng sống sót qua bước kiểm chứng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5nkeZXwAA5FIm.png?format=jpg&amp;name=large" alt=""></p>
+<p>Các mẫu cơ bản không hề mới. Các kỹ sư phần mềm đã dùng DAG, pipeline, barrier, MapReduce và worker phân tán trong nhiều thập kỷ.</p>
+<p>Điều thay đổi là thứ giờ đây nằm bên trong mỗi node.</p>
+<p>Một node có thể tìm kiếm một repository, kiểm toán một cuộc migration, thách thức một quyết định kiến trúc, kiểm tra các test thất bại, hoặc tổng hợp năm mươi phát hiện độc lập thành một báo cáo có trích dẫn.</p>
+<p>Hướng dẫn này phân tích toàn bộ hệ thống từ agent tuyến tính đơn giản nhất đến các graph hình kim cương, node router, hội đồng verifier đối kháng, loop hội tụ, phân tầng model, và các workflow động được tạo trực tiếp bên trong Claude Code.</p>
+<p>Đến cuối bài, bạn sẽ có thể nhìn vào một nhiệm vụ lớn và ngừng hỏi: 
+&quot;Tôi nên viết prompt nào?&quot;</p>
+<hr>
+<h3>1. GRAPH ENGINEERING BẮT ĐẦU TỪ HÓA ĐƠN</h3>
+<p>Graph engineering thường được giới thiệu như một cách để chạy nhiều agent hơn.</p>
+<p>Cách đóng khung đó bỏ sót phần đắt đỏ.</p>
+<p>Bạn có thể khởi chạy hai mươi agent Claude trên cùng một repository và nhận về hai mươi báo cáo chồng chéo, context lặp lại, các kết luận mâu thuẫn, và một hóa đơn API lớn hơn nhiều.</p>
+<p>Một graph hữu ích kiểm soát nơi việc tính toán diễn ra, model nào xử lý mỗi quyết định, và các phát hiện chưa chắc chắn di chuyển qua workflow như thế nào.</p>
+<p>Hãy tưởng tượng bạn yêu cầu Claude Code chuẩn bị một cuộc migration production:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5foK-WIAAL4kt.jpg?format=jpg&amp;name=large" alt=""></p>
+<blockquote>
+<p>Kiểm tra repository, tìm mọi dependency, đề xuất cuộc migration, xác định rủi ro, kiểm chứng kế hoạch, và viết bản brief cuối cùng.</p>
+</blockquote>
+<p>Bên trong một prompt, việc này trở thành một quá trình dài và mờ đục. Claude tìm kiếm codebase, lưu các phát hiện trong context, thiết kế cuộc migration, tự review kế hoạch của mình, và tạo ra báo cáo cuối cùng.</p>
+<p>Khi báo cáo thất bại, nguồn gốc của thất bại rất khó xác định. Claude có thể đã bỏ sót một file, hiểu sai một dependency, làm mất một chi tiết trước đó, hoặc chấp nhận một giả định yếu trong lúc kiểm chứng.</p>
+<p>Mỗi giai đoạn cũng có thể chạy trên cùng một model đắt đỏ, ngay cả khi một phần nhiệm vụ chỉ liên quan đến việc trích xuất hoặc sắp xếp đơn giản.</p>
+<p>Graph engineering mở workflow đó ra và cho mỗi quyết định một vị trí có thể nhìn thấy được.</p>
+<p>Các nhánh kiểm tra chạy cùng lúc vì chúng dùng cùng một nhiệm vụ đã xác định phạm vi và không phụ thuộc vào đầu ra của nhau.</p>
+<p>Các phát hiện của chúng gặp nhau tại một giai đoạn reduce, nơi các bản trùng lặp biến mất và bằng chứng được nén thành một tập dữ liệu nhỏ hơn.</p>
+<p>Sau đó một router đọc mức độ nghiêm trọng. Các thay đổi thường quy đi qua một bước review nhẹ. Các phát hiện rủi ro cao nhận được phân tích sâu hơn từ nhiều reviewer độc lập trước khi đến model cuối cùng.</p>
+<p>Kết quả là một workflow trong đó độ trễ, chi phí model, kích thước context và độ sâu kiểm chứng được kiểm soát thông qua cấu trúc của graph.</p>
+<h3>Một node nên đưa ra một quyết định</h3>
+<p>Một node hữu ích có trách nhiệm có giới hạn rõ ràng.</p>
+<blockquote>
+<p>Tìm mọi lời gọi đến API đã bị deprecated.
+Phân loại mỗi rủi ro migration là thấp, trung bình hoặc cao.
+Kiểm tra kế hoạch rollback với các trường hợp thất bại.</p>
+</blockquote>
+<p>Mỗi node cần một đầu vào rõ ràng, một đầu ra được định nghĩa, và một bề mặt quyết định giới hạn.</p>
+<p>Một node vừa tìm kiếm repository, ước tính tác động kinh doanh, thiết kế bản sửa, vừa viết khuyến nghị thì vẫn chứa nhiều giai đoạn ẩn. Việc debug vẫn khó vì lý luận trung gian bị chôn bên trong một lần gọi model duy nhất.</p>
+<p>Các ranh giới nhỏ hơn cho thấy bằng chứng đã đi vào hệ thống ở đâu và ý nghĩa của nó đã thay đổi ở đâu.</p>
+<h3>Một edge nên mang bằng chứng</h3>
+<p>Một edge đại diện cho dữ liệu mà node tiếp theo cần.</p>
+<p>Scanner có thể trả về một object có thể dự đoán được:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5jdl-X0AAizFy.jpg?format=jpg&amp;name=large" alt=""></p>
+<pre><code>{
+  &quot;file&quot;: &quot;src/auth/session.ts&quot;,
+  &quot;lines&quot;: [84, 119],
+  &quot;dependency&quot;: &quot;legacySessionClient&quot;,
+  &quot;confidence&quot;: 0.94,
+  &quot;evidence&quot;: &quot;Both call sites depend on the deprecated refresh method.&quot;
+}
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong>
+{
+&quot;file&quot;: &quot;src/auth/session.ts&quot;,
+&quot;lines&quot;: [84, 119],
+&quot;dependency&quot;: &quot;legacySessionClient&quot;,
+&quot;confidence&quot;: 0.94,
+&quot;evidence&quot;: &quot;Cả hai vị trí gọi đều phụ thuộc vào phương thức refresh đã bị deprecated.&quot;
+}</p>
+</blockquote>
+<p>Risk classifier giờ nhận được cùng các trường cho mọi phát hiện. Nó có thể loại bỏ các kết quả không đầy đủ, nhóm các file liên quan, và định tuyến bằng chứng chưa chắc chắn vào một vòng review khác.</p>
+<p>Schema làm giảm sự trôi dạt trong diễn giải giữa các node. Các đoạn văn tự do buộc mọi agent ở phía sau phải tái dựng ý nghĩa của agent trước. Qua nhiều giai đoạn, những mơ hồ nhỏ có thể làm thay đổi kết luận cuối cùng.</p>
+<p>Đầu ra có cấu trúc giữ cho bằng chứng ổn định trong khi nó di chuyển qua graph.</p>
+<hr>
+<h3>Một số node là code thông thường</h3>
+<p>Giả sử tám agent tìm kiếm trả về tám mươi phát hiện.</p>
+<p>Workflow cần kết hợp các mảng, loại bỏ các phản hồi rỗng, xóa các bản trùng lặp, và sắp xếp các mục còn lại.</p>
+<p>Các thao tác này có đáp án xác định:</p>
+<pre><code>const uniqueFindings = [
+  ...new Map(
+    results
+      .flatMap(batch =&gt; batch ?? [])
+      .map(item =&gt; [`${item.file}:${item.lines.join(&quot;-&quot;)}`, item])
+  ).values()
+];
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong> Tạo danh sách các phát hiện duy nhất bằng cách làm phẳng các batch kết quả, dùng file và các dòng của mỗi mục làm khóa để loại bỏ trùng lặp, rồi lấy các giá trị còn lại.</p>
+</blockquote>
+<p>Một phép biến đổi JavaScript xử lý việc này ngay lập tức và tạo ra cùng một đầu ra ở mọi lần chạy. Gửi cùng nhiệm vụ đó cho một model khác làm tăng chi phí token và tạo thêm một nơi mà bằng chứng có thể biến mất.</p>
+<p>Các node model thuộc về tìm kiếm, phân loại, so sánh, review và tổng hợp. Code có thể xử lý validation, loại bỏ trùng lặp, sắp xếp, các quy tắc định tuyến rõ ràng, và các phép biến đổi có thể dự đoán khác.</p>
+<p>Sự phân chia này trở thành nền tảng của graph.</p>
+<p>Mỗi lần gọi model nên tương ứng với một quyết định thực sự cần đến phán đoán.</p>
+<h3>2. HÌNH KIM CƯƠNG: CÁCH CÁC GRAPH AGENT THỰC TẾ DI CHUYỂN CÔNG VIỆC</h3>
+<p>Hầu hết các graph agent nghiêm túc cuối cùng đều có cùng một hình dạng.</p>
+<p>Một nhiệm vụ bắt đầu với một phạm vi dùng chung, tách ra cho nhiều worker độc lập, chờ đầu ra của chúng, nén bằng chứng, và chuyển kết quả vào một quyết định cuối cùng.</p>
+<p>Hình dạng đó là hình kim cương.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5kVHbWUAAqLRQ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Phía bên trái là fan-out.</p>
+<p>Điểm ở giữa nơi mọi nhánh gặp nhau là barrier.</p>
+<p>Phía bên phải là fan-in.</p>
+<p>Mẫu này xuất hiện ở khắp nơi một khi một nhiệm vụ trở nên quá lớn đối với một context window.</p>
+<p>Một cuộc kiểm toán repository có thể tách theo hệ thống con. Một báo cáo thị trường có thể tách theo nguồn. Một nhiệm vụ nghiên cứu có thể tách theo giả thuyết. Một cuộc review migration có thể tách theo việc sử dụng API, thay đổi cơ sở dữ liệu, rủi ro triển khai và độ bao phủ test.</p>
+<p>Mỗi worker nhận cùng một phạm vi với một nhiệm vụ hẹp hơn.</p>
+<p>Sau đó graph chờ cho đến khi đủ bằng chứng hữu ích quay về.</p>
+<h3>Fan-out nên tạo ra công việc độc lập</h3>
+<p>Một nhánh thuộc về fan-out khi nó có thể bắt đầu từ đầu vào dùng chung và tạo ra một kết quả hữu ích mà không cần đọc đầu ra của một nhánh khác.</p>
+<p>Đối với một cuộc kiểm toán bảo mật, việc tách có thể trông như thế này:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5k7tZXsAAH2_A.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Claude Code có thể khởi chạy các lời gọi này đồng thời bằng một nguyên thủy barrier như parallel()</p>
+<pre><code>const findings = await parallel(
+  checks.map(check =&gt; async () =&gt; {
+    return agent({
+      task: check.task,
+      context: auditScope,
+      schema: FINDING_SCHEMA
+    });
+  })
+);
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong> Chạy song song mọi kiểm tra; mỗi kiểm tra khởi chạy một agent với nhiệm vụ của nó, phạm vi kiểm toán dùng chung và schema phát hiện, rồi chờ tất cả các phát hiện.</p>
+</blockquote>
+<p>Việc điều phối vẫn nằm trong JavaScript thông thường. Mỗi nhánh nhận một nhiệm vụ có giới hạn và trả về một object đã được validate.</p>
+<p>Kết quả đến dưới dạng một tập hợp các đầu ra có thể được lọc, kiểm tra và chuyển sang giai đoạn tiếp theo.</p>
+<p>Một fan-out lớn vẫn cần một lý do đằng sau mỗi nhánh.</p>
+<p>Tách một nhiệm vụ mơ hồ thành mười hai agent gần như giống hệt nhau thường tạo ra các phát hiện lặp lại với cách diễn đạt hơi khác nhau. Tính song song hữu ích đến từ các nguồn, góc nhìn, vùng code hoặc giả thuyết khác biệt.</p>
+<h3>Barrier tạo ra một điểm quyết định</h3>
+<p>Một barrier tạm dừng giai đoạn tiếp theo cho đến khi các nhánh yêu cầu đã hoàn thành.</p>
+<p>Sự tạm dừng đó quan trọng vì một số quyết định phụ thuộc vào toàn bộ tập hợp.</p>
+<p>Một node xếp hạng không thể xác định lỗ hổng quan trọng nhất trong khi một nửa repository vẫn đang được kiểm tra. Một model tổng hợp không thể viết một kế hoạch migration hoàn chỉnh trong khi cuộc review triển khai vẫn đang chạy.</p>
+<p>Tại barrier, graph có cơ hội kiểm tra trạng thái của lần chạy:</p>
+<pre><code>const completed = findings.filter(Boolean);
+
+if (completed.length &lt; MIN_REQUIRED_RESULTS) {
+  throw new Error(&quot;Insufficient audit coverage&quot;);
+}
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong>
+const completed = findings.filter(Boolean);</p>
+<p>if (completed.length &lt; MIN_REQUIRED_RESULTS) {
+throw new Error(&quot;Độ bao phủ kiểm toán không đủ&quot;);
+}</p>
+</blockquote>
+<p>Đây là nơi các thất bại một phần trở nên nhìn thấy được.</p>
+<p>Một worker có thể hết thời gian chờ, trả về dữ liệu sai định dạng, hoặc không tạo ra phát hiện nào. Lọc các giá trị null giữ cho lần chạy tiếp tục, nhưng các workflow production thường cần một chính sách rõ ràng hơn:</p>
+<ul>
+<li><p>cần bao nhiêu nhánh thành công;</p>
+</li>
+<li><p>nhánh nào là bắt buộc;</p>
+</li>
+<li><p>một node thất bại có nên thử lại hay không;</p>
+</li>
+<li><p>kết quả cuối cùng có nên được đánh dấu là không đầy đủ hay không.</p>
+</li>
+</ul>
+<p>Do đó barrier là một phần của mô hình độ tin cậy, không chỉ là một cơ chế đồng bộ hóa.</p>
+<h3>Reduce trước khi bạn tổng hợp</h3>
+<p>Sau fan-out, graph có thể nắm giữ hàng chục phát hiện chồng chéo.</p>
+<p>Gửi tất cả chúng trực tiếp vào một model hàng đầu tạo ra một context lớn, lặp lại cùng một bằng chứng, và khiến các chi tiết quan trọng khó phân biệt hơn.</p>
+<p>Giai đoạn reduce chuẩn bị bằng chứng.</p>
+<p>Một phần việc giảm thiểu có thể diễn ra trong code:</p>
+<pre><code>const unique = deduplicateByKey(
+  completed.flatMap(result =&gt; result.findings),
+  finding =&gt; `${finding.file}:${finding.line}:${finding.type}`
+);
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong> Làm phẳng các phát hiện từ mọi kết quả đã hoàn thành và loại bỏ trùng lặp theo khóa gồm file, dòng và loại của mỗi phát hiện.</p>
+</blockquote>
+<p>Lớp tiếp theo có thể cần đến phán đoán:</p>
+<pre><code>const curated = await agent({
+  task: `
+    Group related findings.
+    Preserve all file and line references.
+    Rank each group by operational impact.
+    Return the strongest evidence for every conclusion.
+  `,
+  input: unique,
+  schema: CURATED_FINDINGS_SCHEMA
+});
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong>
+const curated = await agent({
+task: <code>Nhóm các phát hiện liên quan. Giữ lại mọi tham chiếu file và dòng. Xếp hạng mỗi nhóm theo tác động vận hành. Trả về bằng chứng mạnh nhất cho mỗi kết luận.</code>,
+input: unique,
+schema: CURATED_FINDINGS_SCHEMA
+});</p>
+</blockquote>
+<p>Việc reduce kiểm soát thứ gì đến được model cuối cùng.</p>
+<p>Một reducer tốt loại bỏ sự lặp lại trong khi vẫn giữ lại bằng chứng. Một reducer quá mạnh tay có thể nén nhiều rủi ro khác biệt thành một bản tóm tắt mơ hồ và xóa mất các chi tiết cần thiết cho việc kiểm chứng.</p>
+<p>Mẫu an toàn nhất giữ một liên kết giữa mỗi khẳng định đã reduce và các mục nguồn của nó.</p>
+<pre><code>{
+  &quot;risk&quot;: &quot;Session refresh may fail after migration&quot;,
+  &quot;severity&quot;: &quot;high&quot;,
+  &quot;sourceFindingIds&quot;: [&quot;AUTH-04&quot;, &quot;API-11&quot;, &quot;TEST-07&quot;],
+  &quot;evidence&quot;: [
+    &quot;Three services call the deprecated refresh method&quot;,
+    &quot;No fallback path exists&quot;,
+    &quot;Integration coverage is missing&quot;
+  ]
+}
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong>
+{
+&quot;risk&quot;: &quot;Việc refresh session có thể thất bại sau migration&quot;,
+&quot;severity&quot;: &quot;high&quot;,
+&quot;sourceFindingIds&quot;: [&quot;AUTH-04&quot;, &quot;API-11&quot;, &quot;TEST-07&quot;],
+&quot;evidence&quot;: [
+&quot;Ba service gọi phương thức refresh đã bị deprecated&quot;,
+&quot;Không tồn tại đường dự phòng nào&quot;,
+&quot;Thiếu độ bao phủ integration&quot;
+]
+}</p>
+</blockquote>
+<p>Giờ node tổng hợp nhận được một tập dữ liệu nhỏ hơn mà không mất khả năng truy vết.</p>
+<h3>3. ĐỘ TIN CẬY LÀ MỘT PHẦN CỦA GRAPH</h3>
+<p>Một graph có thể hoàn thành nhanh mà vẫn tạo ra một câu trả lời tệ.</p>
+<p>Một khi nhiều agent bắt đầu tìm kiếm, phân loại và review cùng một nhiệm vụ, vấn đề chính trở thành việc kiểm soát.</p>
+<p>Hệ thống cần các quy tắc để quyết định phát hiện nào xứng đáng với công việc sâu hơn, đầu ra nào nên bị loại bỏ, và khi nào workflow đã tìm kiếm đủ.</p>
+<h3>Định tuyến theo rủi ro</h3>
+<p>Một node router đọc đầu ra có cấu trúc và chọn nhánh tiếp theo.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5l49RXwAAZQqA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Việc phân loại có thể đến từ một model, trong khi bản thân nhánh vẫn rõ ràng trong code.</p>
+<pre><code>const route =
+  finding.severity === &quot;high&quot;
+    ? runFullAudit(finding)
+    : runQuickReview(finding);
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong> Nếu mức độ nghiêm trọng của phát hiện là &quot;high&quot; thì chạy kiểm toán đầy đủ, ngược lại chạy review nhanh.</p>
+</blockquote>
+<p>Điều này giữ cho việc review đắt đỏ tập trung quanh các phát hiện có tác động đáng kể.</p>
+<p>Một router hữu ích dựa vào các trường mà graph có thể kiểm tra: mức độ nghiêm trọng, độ tin cậy, các hệ thống bị ảnh hưởng, mức phơi nhiễm tài chính, hoặc sự hiện diện của bằng chứng còn thiếu.</p>
+<h3>Thêm kiểm chứng độc lập</h3>
+<p>Một agent tự review kết luận của chính mình mang cùng những giả định vào cả hai giai đoạn.</p>
+<p>Một graph mạnh hơn gửi các phát hiện quan trọng đến nhiều reviewer với các nhiệm vụ khác nhau.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5mVL1W8AAL0Qy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Các reviewer không nên nhận chỉ thị cải thiện câu trả lời gốc. Nhiệm vụ của họ là tìm kiếm lý do vì sao nó có thể không đầy đủ hoặc sai.</p>
+<p>Graph có thể yêu cầu sự đồng thuận trước khi một phát hiện được đi tiếp:</p>
+<pre><code>const accepted = votes.filter(vote =&gt; vote.approve).length &gt;= 2;
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong> Một phát hiện được chấp nhận khi có ít nhất hai phiếu phê duyệt.</p>
+</blockquote>
+<h3>Cách ly các agent thay đổi code</h3>
+<p>Các agent viết code song song có thể can thiệp lẫn nhau khi chúng chỉnh sửa cùng một thư mục làm việc.</p>
+<p>Một agent có thể ghi đè một file trong khi một agent khác vẫn đang đọc nó. Test có thể chạy trên một hỗn hợp các thay đổi không liên quan.</p>
+<p>Git worktree cho mỗi nhánh một bản sao repository riêng của nó.</p>
+<pre><code>main repository
+      │
+      ├→ worktree/auth-fix
+      ├→ worktree/db-migration
+      └→ worktree/test-repair
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong>
+repository chính
+│
+├→ worktree/auth-fix
+├→ worktree/db-migration
+└→ worktree/test-repair</p>
+</blockquote>
+<p>Mỗi agent có thể sửa file và chạy test bên trong môi trường riêng của mình. Một node về sau so sánh các patch, kiểm tra xung đột, và chọn thứ nên được merge.</p>
+<p>Điều này biến việc cách ly thành một phần của graph thay vì một bước dọn dẹp thủ công.</p>
+<h3>Để việc khám phá hội tụ</h3>
+<p>Một số nhiệm vụ không thể hoàn thành trong một lượt.</p>
+<p>Một cuộc kiểm toán repository có thể phát hiện một dependency trỏ tới một package khác. Package đó có thể tiết lộ một vị trí gọi khác. Graph cần một cách có kiểm soát để tiếp tục tìm kiếm mà không lặp lại mọi thứ nó đã thấy.</p>
+<pre><code>const seen = new Set();
+let dryRounds = 0;
+
+while (dryRounds &lt; 2) {
+  const findings = await discoverNext([...seen]);
+  const fresh = findings.filter(item =&gt; !seen.has(item.id));
+
+  fresh.forEach(item =&gt; seen.add(item.id));
+  dryRounds = fresh.length === 0 ? dryRounds + 1 : 0;
+}
+</code></pre>
+<blockquote>
+<p><strong>Bản dịch:</strong> Tiếp tục khám phá trong khi số vòng khô (không có phát hiện mới) vẫn dưới hai; mỗi vòng, chỉ giữ các phát hiện chưa từng thấy, thêm chúng vào tập đã thấy, và tăng số vòng khô khi không có gì mới, ngược lại đặt lại về 0.</p>
+</blockquote>
+<p>Chi tiết quan trọng là loại bỏ trùng lặp so với mọi mục đã từng thấy trước đó.</p>
+<p>Chỉ loại bỏ trùng lặp so với các phát hiện đã được xác nhận cho phép các mục bị loại bỏ hoặc chưa chắc chắn quay lại ở lượt tiếp theo và tiêu tốn cùng một công việc một lần nữa.</p>
+<p>Loop dừng sau vài vòng khô, một ngân sách cố định, hoặc một số vòng lặp tối đa. Các graph production thường cần cả ba.</p>
+<h3>Ghép model với node</h3>
+<p>Mỗi node không cần model mạnh nhất hiện có.</p>
+<p>Trích xuất, phân loại cơ bản và các tìm kiếm hẹp thường có thể chạy trên một tầng nhanh hơn. Review kiến trúc, kiểm chứng đối kháng và tổng hợp cuối cùng có thể biện minh cho một model mạnh hơn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5nCGVWkAEFLPr.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Phân tầng model trở thành một thuộc tính khác của graph.</p>
+<p>Ngân sách được quyết định bởi số node chạy, tần suất loop lặp lại, lượng context đi qua mỗi edge, và model nào xử lý mỗi giai đoạn.</p>
+<p>Một graph với hai mươi lời gọi tìm kiếm rẻ vẫn có thể tốn kém hơn một lời gọi mạnh duy nhất. Kiến trúc cần một ngân sách token trước khi nó cần thêm một nhánh.</p>
+<h3>Biết khi nào ngừng vẽ</h3>
+<p>Các nhiệm vụ nhỏ hiếm khi cần router, hội đồng bỏ phiếu, worktree và loop hội tụ.</p>
+<p>Chi phí phụ trội của graph bao gồm code điều phối, schema, các lần thử lại, logging, lưu trữ trung gian, và nhiều trạng thái thất bại hơn để debug.</p>
+<p>Một workflow tuyến tính thường là đủ khi một model có thể nắm giữ context liên quan, nhiệm vụ có ít nhánh độc lập, và chi phí của một câu trả lời sai là thấp.</p>
+<p>Graph engineering trở nên hữu ích khi nhiệm vụ có thêm công việc song song, các quyết định đắt đỏ, các tập bằng chứng lớn, hoặc các yêu cầu kiểm chứng đáng kể.</p>
+<p>Workflow hoàn chỉnh cuối cùng có thể trông như thế này:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5npbZWAAArESq.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Giá trị đến từ việc làm cho sự di chuyển của công việc trở nên nhìn thấy được.</p>
+<p>Mỗi node có một trách nhiệm giới hạn. Mỗi edge mang bằng chứng có cấu trúc. Mỗi nhánh có một lý do để tồn tại. Mỗi loop có một điều kiện dừng.</p>
+<p>Tại điểm đó, Claude Code không còn xử lý một chỉ thị dài duy nhất nữa.</p>
+<p>Nó đang thực thi một hệ thống đã được thiết kế kỹ thuật.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5nN_JWgAADlpx.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Most people are still using Claude Code like a very expensive intern.</p>
+<p>They give it one task, wait for one answer, then manually decide what happens next.</p>
+<p>But the teams getting the most leverage from AI are building something closer to a small distributed system.</p>
+<p><a href="https://x.com/Gyome1_/status/2080214593301774344" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2080213055313510400/img/F5twqjVA3i3Z58UU.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>One agent scopes the problem.
+Five cheaper agents search in parallel.
+A deterministic script removes duplicates.
+Three skeptical agents try to break the findings.
+One top-tier model makes the final judgment.</p>
+<p>That is graph engineering.</p>
+<hr>
+<h3>Before you keep reading:</h3>
+<p>Bookmark this guide so you can return to the graph patterns when you start building your own Claude workflows.</p>
+<blockquote>
+<p>And follow @Gyome1_ - I break down Claude Code, AI agents, and the systems that turn one model into a reliable engineering workflow.</p>
+</blockquote>
+<p>I spent weeks dissecting real agent architectures, workflow diagrams, and production patterns to rebuild Graph Engineering into one practical playbook.</p>
+<hr>
+<p>Instead of writing a longer prompt, you design the path information takes through the system:</p>
+<p>linear → fan-out → reduce → verify → synthesize</p>
+<p>Each agent becomes a node with a bounded job. Each edge carries structured data. Routers decide which branch runs. Verifiers reject weak outputs. Loops continue until the graph stops finding anything new.</p>
+<p>The important shift is that Claude Code no longer has to behave like one intelligence working through a giant checklist.</p>
+<p>It can generate the orchestration code, spawn a fleet of specialized subagents, route their outputs through different models, and assemble the final result only after the evidence survives verification.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5nkeZXwAA5FIm.png?format=jpg&amp;name=large" alt=""></p>
+<p>The basic patterns are not new. Software engineers have used DAGs, pipelines, barriers, MapReduce, and distributed workers for decades.</p>
+<p>What changed is what now sits inside each node.</p>
+<p>A node can search a repository, audit a migration, challenge an architectural decision, inspect test failures, or synthesize fifty independent findings into one cited report.</p>
+<p>This guide breaks the entire system down from the simplest linear agent to diamond graphs, router nodes, adversarial verifier panels, converging loops, model tiering, and dynamic workflows generated directly inside Claude Code.</p>
+<p>By the end, you will be able to look at a large task and stop asking: 
+&quot;What prompt should I write?&quot;</p>
+<hr>
+<h3>1. GRAPH ENGINEERING STARTS WITH THE BILL</h3>
+<p>Graph engineering is often presented as a way to run more agents.</p>
+<p>That framing misses the expensive part.</p>
+<p>You can launch twenty Claude agents against the same repository and receive twenty overlapping reports, repeated context, conflicting conclusions, and a much larger API bill.</p>
+<p>A useful graph controls where computation happens, which model handles each decision, and how uncertain findings move through the workflow.</p>
+<p>Imagine asking Claude Code to prepare a production migration:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5foK-WIAAL4kt.jpg?format=jpg&amp;name=large" alt=""></p>
+<blockquote>
+<p>Inspect the repository, find every dependency, propose the migration, identify risks, verify the plan, and write the final brief.</p>
+</blockquote>
+<p>Inside one prompt, this becomes a long opaque process. Claude searches the codebase, stores findings in context, designs the migration, reviews its own plan, and produces the final report.</p>
+<p>When the report fails, the source of the failure is difficult to locate. Claude may have missed a file, misunderstood a dependency, lost an earlier detail, or accepted a weak assumption during verification.</p>
+<p>Every stage may also run on the same expensive model, even when parts of the task involve simple extraction or sorting.</p>
+<p>Graph engineering opens that workflow and gives every decision a visible place.</p>
+<p>The inspection branches run at the same time because they use the same scoped task and do not depend on each other’s output.</p>
+<p>Their findings meet at a reduce stage, where duplicates disappear and evidence is compressed into a smaller dataset.</p>
+<p>A router then reads the severity. Routine changes move through a lightweight review. High-risk findings receive deeper analysis from several independent reviewers before reaching the final model.</p>
+<p>The result is a workflow where latency, model cost, context size, and verification depth are controlled through the graph’s structure.</p>
+<h3>A node should make one decision</h3>
+<p>A useful node has a bounded responsibility.</p>
+<blockquote>
+<p>Find every call to the deprecated API.
+Classify each migration risk as low, medium, or high.
+Test the rollback plan for failure cases.</p>
+</blockquote>
+<p>Each node needs a clear input, a defined output, and a limited decision surface.</p>
+<p>A node that searches the repository, estimates business impact, designs the fix, and writes the recommendation still contains several hidden stages. Debugging remains difficult because the intermediate reasoning is buried inside one model call.</p>
+<p>Smaller boundaries reveal where evidence entered the system and where its meaning changed.</p>
+<h3>An edge should carry evidence</h3>
+<p>An edge represents data required by the next node.</p>
+<p>The scanner can return a predictable object:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5jdl-X0AAizFy.jpg?format=jpg&amp;name=large" alt=""></p>
+<pre><code>{
+  &quot;file&quot;: &quot;src/auth/session.ts&quot;,
+  &quot;lines&quot;: [84, 119],
+  &quot;dependency&quot;: &quot;legacySessionClient&quot;,
+  &quot;confidence&quot;: 0.94,
+  &quot;evidence&quot;: &quot;Both call sites depend on the deprecated refresh method.&quot;
+}
+</code></pre>
+<p>The risk classifier now receives the same fields for every finding. It can reject incomplete results, group related files, and route uncertain evidence into another review.</p>
+<p>Schemas reduce interpretation drift between nodes. Free-form paragraphs force every downstream agent to reconstruct the previous agent’s meaning. Over several stages, small ambiguities can alter the final conclusion.</p>
+<p>Structured output keeps the evidence stable while it moves through the graph.</p>
+<hr>
+<h3>Some nodes are ordinary code</h3>
+<p>Suppose eight search agents return eighty findings.</p>
+<p>The workflow needs to combine arrays, discard empty responses, remove duplicates, and sort the remaining items.</p>
+<p>These operations have deterministic answers:</p>
+<pre><code>const uniqueFindings = [
+  ...new Map(
+    results
+      .flatMap(batch =&gt; batch ?? [])
+      .map(item =&gt; [`${item.file}:${item.lines.join(&quot;-&quot;)}`, item])
+  ).values()
+];
+</code></pre>
+<p>A JavaScript transform handles this instantly and produces the same output on every run. Sending the same task to another model adds token cost and creates another place where evidence can disappear.</p>
+<p>Model nodes belong around search, classification, comparison, review, and synthesis. Code can handle validation, deduplication, sorting, explicit routing rules, and other predictable transformations.</p>
+<p>This division becomes the foundation of the graph.</p>
+<p>Every model call should correspond to a decision that genuinely requires judgment.</p>
+<h3>2. THE DIAMOND: HOW REAL AGENT GRAPHS MOVE WORK</h3>
+<p>Most serious agent graphs eventually take the same shape.</p>
+<p>A task begins with one shared scope, splits across several independent workers, waits for their outputs, compresses the evidence, and passes the result into a final decision.</p>
+<p>That shape is the diamond.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5kVHbWUAAqLRQ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The left side is fan-out.</p>
+<p>The middle point where all branches meet is the barrier.</p>
+<p>The right side is fan-in.</p>
+<p>This pattern appears everywhere once a task becomes too large for one context window.</p>
+<p>A repository audit can split by subsystem. A market report can split by source. A research task can split by hypothesis. A migration review can split across API usage, database changes, deployment risk, and test coverage.</p>
+<p>Each worker receives the same scope with a narrower assignment.</p>
+<p>The graph then waits until enough useful evidence has returned.</p>
+<h3>Fan-out should create independent work</h3>
+<p>A branch belongs in the fan-out when it can begin from the shared input and produce a useful result without reading the output of another branch.</p>
+<p>For a security audit, the split might look like this:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5k7tZXsAAH2_A.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Claude Code can launch these calls concurrently with a barrier primitive such as parallel()</p>
+<pre><code>const findings = await parallel(
+  checks.map(check =&gt; async () =&gt; {
+    return agent({
+      task: check.task,
+      context: auditScope,
+      schema: FINDING_SCHEMA
+    });
+  })
+);
+</code></pre>
+<p>The orchestration stays in ordinary JavaScript. Each branch receives a bounded task and returns a validated object.</p>
+<p>The result arrives as a collection of outputs that can be filtered, inspected, and passed into the next stage.</p>
+<p>A large fan-out still needs a reason behind every branch.</p>
+<p>Splitting one vague assignment into twelve nearly identical agents often produces repeated findings with slightly different wording. Useful parallelism comes from distinct sources, perspectives, code regions, or hypotheses.</p>
+<h3>The barrier creates a decision point</h3>
+<p>A barrier pauses the next stage until the required branches have completed.</p>
+<p>That pause matters because some decisions depend on the full set.</p>
+<p>A ranking node cannot identify the most important vulnerability while half of the repository is still being inspected. A synthesis model cannot write a complete migration plan while the deployment review is still running.</p>
+<p>At the barrier, the graph has a chance to inspect the state of the run:</p>
+<pre><code>const completed = findings.filter(Boolean);
+
+if (completed.length &lt; MIN_REQUIRED_RESULTS) {
+  throw new Error(&quot;Insufficient audit coverage&quot;);
+}
+</code></pre>
+<p>This is where partial failures become visible.</p>
+<p>A worker may time out, return malformed data, or produce no findings. Filtering null values keeps the run moving, but production workflows usually need a clearer policy:</p>
+<ul>
+<li><p>how many successful branches are required;</p>
+</li>
+<li><p>which branches are mandatory;</p>
+</li>
+<li><p>whether a failed node should retry;</p>
+</li>
+<li><p>whether the final result should be marked incomplete.</p>
+</li>
+</ul>
+<p>The barrier is therefore part of the reliability model, not just a synchronization mechanism.</p>
+<h3>Reduce before you synthesize</h3>
+<p>After fan-out, the graph may hold dozens of overlapping findings.</p>
+<p>Sending all of them directly into a top-tier model creates a large context, repeats the same evidence, and makes important details harder to distinguish.</p>
+<p>The reduce stage prepares the evidence.</p>
+<p>Some reduction can happen in code:</p>
+<pre><code>const unique = deduplicateByKey(
+  completed.flatMap(result =&gt; result.findings),
+  finding =&gt; `${finding.file}:${finding.line}:${finding.type}`
+);
+</code></pre>
+<p>The next layer may require judgment:</p>
+<pre><code>const curated = await agent({
+  task: `
+    Group related findings.
+    Preserve all file and line references.
+    Rank each group by operational impact.
+    Return the strongest evidence for every conclusion.
+  `,
+  input: unique,
+  schema: CURATED_FINDINGS_SCHEMA
+});
+</code></pre>
+<p>Reduction controls what reaches the final model.</p>
+<p>A good reducer removes repetition while preserving evidence. An aggressive reducer may compress several distinct risks into one vague summary and erase the details needed for verification.</p>
+<p>The safest pattern keeps a link between every reduced claim and its source items.</p>
+<pre><code>{
+  &quot;risk&quot;: &quot;Session refresh may fail after migration&quot;,
+  &quot;severity&quot;: &quot;high&quot;,
+  &quot;sourceFindingIds&quot;: [&quot;AUTH-04&quot;, &quot;API-11&quot;, &quot;TEST-07&quot;],
+  &quot;evidence&quot;: [
+    &quot;Three services call the deprecated refresh method&quot;,
+    &quot;No fallback path exists&quot;,
+    &quot;Integration coverage is missing&quot;
+  ]
+}
+</code></pre>
+<p>Now the synthesis node receives a smaller dataset without losing traceability.</p>
+<h3>3. RELIABILITY IS PART OF THE GRAPH</h3>
+<p>A graph can finish quickly and still produce a bad answer.</p>
+<p>Once several agents begin searching, classifying, and reviewing the same task, the main problem becomes control.</p>
+<p>The system needs rules for deciding which findings deserve deeper work, which outputs should be rejected, and when the workflow has searched enough.</p>
+<h3>Route by risk</h3>
+<p>A router node reads structured output and chooses the next branch.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5l49RXwAAZQqA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The classification can come from a model, while the branch itself stays explicit in code.</p>
+<pre><code>const route =
+  finding.severity === &quot;high&quot;
+    ? runFullAudit(finding)
+    : runQuickReview(finding);
+</code></pre>
+<p>This keeps expensive review concentrated around findings with meaningful impact.</p>
+<p>A useful router relies on fields the graph can inspect: severity, confidence, affected systems, financial exposure, or the presence of missing evidence.</p>
+<h3>Add independent verification</h3>
+<p>One agent reviewing its own conclusion carries the same assumptions into both stages.</p>
+<p>A stronger graph sends important findings to several reviewers with different assignments.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5mVL1W8AAL0Qy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The reviewers should not receive instructions to improve the original answer. Their task is to search for reasons it may be incomplete or wrong.</p>
+<p>The graph can require agreement before a finding moves forward:</p>
+<pre><code>const accepted = votes.filter(vote =&gt; vote.approve).length &gt;= 2;
+</code></pre>
+<h3>Isolate agents that change code</h3>
+<p>Parallel coding agents can interfere with each other when they edit the same working directory.</p>
+<p>One agent may overwrite a file while another is still reading it. Tests may run against a mixture of unrelated changes.</p>
+<p>Git worktrees give each branch its own copy of the repository.</p>
+<pre><code>main repository
+      │
+      ├→ worktree/auth-fix
+      ├→ worktree/db-migration
+      └→ worktree/test-repair
+</code></pre>
+<p>Each agent can modify files and run tests inside its own environment. A later node compares the patches, checks conflicts, and selects what should be merged.</p>
+<p>This turns isolation into part of the graph rather than a manual cleanup step.</p>
+<h3>Let discovery converge</h3>
+<p>Some tasks cannot be completed in one pass.</p>
+<p>A repository audit may uncover a dependency that points toward another package. That package may reveal another call site. The graph needs a controlled way to continue searching without repeating everything it has already seen.</p>
+<pre><code>const seen = new Set();
+let dryRounds = 0;
+
+while (dryRounds &lt; 2) {
+  const findings = await discoverNext([...seen]);
+  const fresh = findings.filter(item =&gt; !seen.has(item.id));
+
+  fresh.forEach(item =&gt; seen.add(item.id));
+  dryRounds = fresh.length === 0 ? dryRounds + 1 : 0;
+}
+</code></pre>
+<p>The important detail is deduplicating against every previously seen item.</p>
+<p>Deduplicating only against confirmed findings allows rejected or uncertain items to return on the next pass and consume the same work again.</p>
+<p>The loop stops after several dry rounds, a fixed budget, or a maximum number of iterations. Production graphs usually need all three.</p>
+<h3>Match the model to the node</h3>
+<p>Every node does not need the strongest available model.</p>
+<p>Extraction, basic classification, and narrow searches can often run on a faster tier. Architecture review, adversarial verification, and final synthesis may justify a stronger model.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5nCGVWkAEFLPr.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Model tiering becomes another property of the graph.</p>
+<p>The budget is determined by how many nodes run, how often loops repeat, how much context crosses each edge, and which model handles each stage.</p>
+<p>A graph with twenty cheap search calls can still cost more than one strong call. The architecture needs a token budget before it needs another branch.</p>
+<h3>Know when to stop drawing</h3>
+<p>Small tasks rarely need routers, voting panels, worktrees, and convergence loops.</p>
+<p>Graph overhead includes orchestration code, schemas, retries, logging, intermediate storage, and more failure states to debug.</p>
+<p>A linear workflow is usually sufficient when one model can hold the relevant context, the task has few independent branches, and the cost of a wrong answer is low.</p>
+<p>Graph engineering becomes useful as the task gains parallel work, expensive decisions, large evidence sets, or meaningful verification requirements.</p>
+<p>The complete workflow may eventually look like this:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN5npbZWAAArESq.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The value comes from making the movement of work visible.</p>
+<p>Every node has a limited responsibility. Every edge carries structured evidence. Every branch has a reason to exist. Every loop has a stopping condition.</p>
+<p>At that point, Claude Code is no longer working through one long instruction.</p>
+<p>It is executing an engineered system.</p>
+</article>
+</div><script>
+const T={vi:"Cẩm nang Graph Engineering hoàn chỉnh cho Claude Code",en:"The complete Graph Engineering playbook for Claude Code"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

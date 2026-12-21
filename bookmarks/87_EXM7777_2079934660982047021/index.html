@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách làm chủ graph engineering (Khóa học đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Khóa học hướng dẫn xây agent graph đầu tiên cho doanh nghiệp: đội AI agent nghiên cứu song song, tự phản biện phát hiện của mình và hợp nhất kết quả với cổng phê duyệt của con người. Bài bao quát grap">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/87_EXM7777_2079934660982047021/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách làm chủ graph engineering (Khóa học đầy đủ)</h1>
+<p class="meta">Machina (@EXM7777) · 2026-07-22 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/EXM7777/status/2079934660982047021" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pfpdaEAAZMeZ.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi sẽ chỉ cho bạn cách xây agent graph đầu tiên của mình và đưa nó vào làm việc trong doanh nghiệp của bạn ngay hôm nay: một đội AI agent nghiên cứu song song, cố gắng giết chết chính các phát hiện của mình, và trao cho bạn một kết quả đã hợp nhất, với sự phê duyệt của bạn là tiếng &quot;yes&quot; cuối cùng trước khi bất cứ thứ gì được đưa ra ngoài</p>
+<p>khóa học này bao quát toàn bộ phương pháp: graph là gì, mẫu duy nhất tự hoàn vốn, quy tắc dừng bảo vệ hóa đơn của bạn, và 3 bản build hoàn chỉnh cho doanh nghiệp của bạn: một bàn nghiên cứu, một cỗ máy nội dung SEO, và một bộ kit go-to-market</p>
+<p>một chút bối cảnh nhanh trước khi bắt đầu, vì xu hướng này có một câu chuyện</p>
+<p>kỹ sư đã xây Claude Code nói rằng anh ta không còn prompt nó nữa, anh ta viết các loop để prompt nó, và vài tuần sau cùng một góc của internet tuyên bố loop đã là tin cũ và chuyển sang graph</p>
+<p>dưới tất cả tiếng ồn đó có một nghề thủ công thật sự, nó đơn giản hơn những gì các bài viết làm cho nó trông có vẻ, và bạn không cần phải là kỹ sư cho bất cứ phần nào trong đó</p>
+<p>bản đồ khóa học:</p>
+<ul>
+<li><p>bài 1: graph thực sự là gì</p>
+</li>
+<li><p>bài 2: mẫu diamond</p>
+</li>
+<li><p>bài 3: quy tắc dừng</p>
+</li>
+<li><p>bài 4: cổng con người</p>
+</li>
+<li><p>graph 1 - bàn nghiên cứu sâu (build + prompt)</p>
+</li>
+<li><p>graph 2 - cỗ máy nội dung SEO (build + prompt)</p>
+</li>
+<li><p>graph 3 - bộ kit go-to-market (build + prompt)</p>
+</li>
+<li><p>playbook</p>
+</li>
+</ul>
+<hr>
+<p>nếu bạn muốn đi sâu hơn bài viết này và học cách biến những hệ thống như thế này thành tiền, đó chính xác là lý do tôi xây cộng đồng real time AI ops: weeklyaiops.com</p>
+<hr>
+<h3>bài 1: graph thực sự là gì</h3>
+<p>graph là một kế hoạch cho công việc AI của bạn, được vẽ ra để bạn có thể nhìn thấy nó</p>
+<p>nó trả lời hai câu hỏi: những công việc nào cần xảy ra, và công việc nào phải chờ công việc nào</p>
+<p>mỗi công việc là thứ bạn sẽ giao cho một trợ lý, như nghiên cứu một đối thủ cạnh tranh, viết một bản nháp, hoặc kiểm tra một tuyên bố</p>
+<p>khi một công việc cần kết quả của một công việc khác trước khi nó có thể bắt đầu, bạn nối hai công việc bằng một mũi tên</p>
+<p>và một tập hợp nhỏ các ghi chú đang chạy đi kèm với công việc, giữ những gì đã được tìm thấy, những gì đã được quyết định, và những gì vẫn còn phải làm</p>
+<p>tôi đã biến toàn bộ từ vựng này thành thẻ bên dưới, vì vậy hãy lưu nó một lần và bạn sẽ không bao giờ cần một định nghĩa nữa:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pgO8aQAAth8F.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>bây giờ tôi khuyên bạn làm một việc tối nay, trước khi bạn chạm vào bất kỳ công cụ mới nào</p>
+<p>hãy nhìn vào hệ thống AI bạn đang chạy hôm nay và, với mỗi chỗ &quot;và rồi&quot; bên trong nó, hãy hỏi liệu công việc tiếp theo có cần kết quả của công việc trước hay không</p>
+<p>một mũi tên chỉ là thật khi công việc chảy qua nó</p>
+<p>&quot;tóm tắt file này và rồi kiểm tra lịch của tôi&quot; nghe như một trình tự, nhưng bước lịch không bao giờ cần bản tóm tắt, vì vậy hai công việc đó không bao giờ phải chờ nhau</p>
+<p>khi câu trả lời là không, mũi tên đó là giả và việc chờ đợi là lãng phí, và bạn sẽ tìm thấy hai hoặc ba cạnh giả như thế này trong bất kỳ hệ thống nào bạn vẽ</p>
+<p>ngay bây giờ hệ thống của bạn chạy như một đường thẳng trong đó mỗi công việc chờ công việc trước nó, và điều đó hiệu quả, nhưng đó là cách chậm nhất có thể để chạy mọi thứ, vì một công việc bị kẹt sẽ chặn mọi thứ phía sau nó</p>
+<p>một điều nữa trước khi chúng ta build: các kỹ sư đã phản bác xu hướng này trong vòng vài giờ, chỉ ra rằng đó là một mẫu đã có từ hàng thập kỷ khoác một cái tên mới, và họ đúng</p>
+<p>tôi xem đó là tin tốt, vì một mẫu đã chạy các hệ thống quan trọng trong hàng thập kỷ chính xác là thứ bạn muốn tin tưởng giao cho doanh nghiệp của mình</p>
+<h3>bài 2: diamond - mẫu duy nhất sinh lời</h3>
+<p>hãy xem bất kỳ hệ thống agent nghiêm túc nào làm việc và cùng một bức tranh cứ xuất hiện</p>
+<p>công việc tách ra, nhiều worker đào bới song song cạnh nhau, một thứ gì đó kiểm tra những gì chúng tìm thấy, và mọi thứ hợp nhất trở lại thành một câu trả lời</p>
+<p>bức tranh đó được gọi là diamond, và tôi tự tin nói rằng đó là mẫu duy nhất bạn cần trong năm nay</p>
+<p>tính năng nghiên cứu bên trong Claude chạy chính xác điều này trong production, một lead lên kế hoạch, các worker thu thập song song, và các phát hiện được kiểm tra trước khi chúng đến với bạn</p>
+<p>bây giờ là phần mọi người bỏ qua, bước kiểm tra, và bạn nên coi nó là không thể thương lượng</p>
+<p>mọi thử nghiệm nghiêm túc về việc AI tự đánh giá đều đi đến cùng một kết luận: các model bỏ sót hầu hết lỗi của chính chúng</p>
+<p>vì vậy bạn không bao giờ nên để cùng một agent chấm bài tập về nhà của chính nó</p>
+<p>hãy giao việc kiểm tra cho một công việc riêng biệt mà nhiệm vụ duy nhất của nó là giết các phát hiện yếu trước khi chúng đến với bạn, và giao cho mỗi checker một câu hỏi khác nhau... một hỏi liệu nó có đúng không, một hỏi liệu nó có cập nhật không, một hỏi liệu nguồn có thật không</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pgwiaIAA_sNU.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>bài 3: quy tắc dừng</h3>
+<p>nhiều agent hơn không tự động tốt hơn, và đây là phần của khóa học giúp bạn tiết kiệm tiền thật</p>
+<p>khi các nhà nghiên cứu giao cho một đội agent và một agent duy nhất cùng một ngân sách, đội thắng rõ ràng ở công việc tách thành các mảnh độc lập, và thua rõ ràng không kém ở công việc mà mỗi bước cần bước trước đó</p>
+<p>vì vậy đây là quy tắc dừng</p>
+<p>graph mua bề rộng, nó không mua khả năng phán đoán tốt hơn</p>
+<p>lời khuyên của tôi đơn giản: khi mỗi bước cần bức tranh toàn cảnh, bạn nên ở lại với một agent, và khoảnh khắc công việc tách thành các công việc không bao giờ đọc kết quả của nhau, đó là lúc graph bắt đầu sinh lời</p>
+<p>vì vậy trước khi bạn thêm một agent duy nhất, hãy hỏi câu hỏi duy nhất quyết định hóa đơn... công việc của tôi tách ra ở đâu</p>
+<h3>bài 4: cổng con người</h3>
+<p>bạn là node quan trọng nhất trong graph của chính mình, và bài học này nói về chính xác bạn nên đứng ở đâu</p>
+<p>mọi hệ thống nghiêm túc đều định tuyến đến một con người trước bất cứ điều gì không thể đảo ngược, vì việc gửi, việc xuất bản, việc hoàn tiền và hóa đơn là những mũi tên nên kết thúc ở bạn, và sự phê duyệt đó là tiếng &quot;yes&quot; cuối cùng giữa một pipeline đã soạn thảo và thế giới bên ngoài</p>
+<p>ngay cả Klarna cũng học được điều này một cách công khai, dồn toàn lực vào hỗ trợ AI, thừa nhận việc cắt giảm chi phí đã đi quá xa, và đưa dịch vụ con người trở lại làm tầng cao cấp</p>
+<p>quy tắc thiết kế vừa trong một dòng</p>
+<p>hãy đặt sự phê duyệt của bạn ở nơi một sai lầm sẽ đắt đỏ để hoàn tác, không phải ở mọi bước</p>
+<p>một cổng ở mọi thứ biến bạn thành nút thắt cổ chai, và một cổng ở không gì cả có nghĩa là không ai đang theo dõi</p>
+<p>tôi cũng khuyên bạn đánh giá toàn bộ hệ thống bằng những con số không thể cãi lại, tiền đã về, khách hàng đã ở lại, các test đã chạy, vì một hệ thống chỉ chấm các báo cáo của chính nó thì sai một cách tự tin</p>
+<p>bốn quy tắc nhỏ giữ cho mọi thứ không trở thành một tai nạn đắt đỏ, và thẻ bên dưới là phiên bản bạn lưu lại: mọi loop đều có số vòng tối đa, chỉ một công việc ghi vào bất kỳ một file nào, việc định tuyến nằm trong các bước đã viết trong khi AI lấp đầy các công việc, và luôn có giới hạn về số agent có thể spawn</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1phTFbwAEGA_U.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h3>các bản build - ba graph tự hoàn vốn</h3>
+<p>mọi bản build ở đây đều chạy trong Claude Code, kết thúc bằng prompt chính xác bạn dán vào, và giữ bạn làm cổng</p>
+<p>một từ trong mỗi prompt làm phần việc nặng: &quot;workflow&quot; bảo Claude xây một đội phối hợp thay vì làm việc qua một dòng bước duy nhất</p>
+<h3>graph 1 - bàn nghiên cứu sâu</h3>
+<p>hãy nghĩ về quyết định gần nhất bạn đưa ra với tiền thật phía sau nó, một thay đổi giá, một offer mới, một thị trường bạn suýt bước vào</p>
+<p>bạn có lẽ đã quyết định nó dựa trên một tuần googling, hoặc một hóa đơn analyst đắt đỏ, và bản build này thay thế cả hai</p>
+<p>câu hỏi của bạn tách thành năm góc độ, năm nhà nghiên cứu đào bới cùng lúc, một kẻ hoài nghi tấn công mọi phát hiện, và chỉ những kẻ sống sót mới đến được báo cáo cuối cùng với nguồn của chúng đính kèm</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1ph0YaAAEuE55.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li><p>mở Claude Code trong một thư mục trống</p>
+</li>
+<li><p>viết câu hỏi thật của bạn trong một câu, loại có tiền phía sau... &quot;tôi có nên tăng giá không&quot; hoặc &quot;tôi nên ra mắt offer nào trong hai offer này&quot;</p>
+</li>
+<li><p>dán prompt bên dưới với câu hỏi của bạn trong đó</p>
+</li>
+<li><p>xem fan-out, năm nhà nghiên cứu làm việc song song, rồi lượt kẻ hoài nghi</p>
+</li>
+<li><p>đọc báo cáo, và chỉ những gì sống sót qua lần đọc của bạn mới đi vào quyết định</p>
+</li>
+</ol>
+<p>prompt:</p>
+<p>&quot;i need decision-grade research on: [your question]. use a workflow: split the question into 5 distinct angles, run one researcher per angle in parallel, every finding needs a source link and a date, then run a skeptic against each finding that tries to disprove it, drop what fails, merge the survivors into one report ranked by confidence, save it as research-report.md and show me the top findings&quot;</p>
+<blockquote>
+<p>Bản dịch: &quot;tôi cần nghiên cứu ở cấp độ ra quyết định về: [câu hỏi của bạn]. hãy dùng một workflow: chia câu hỏi thành 5 góc độ riêng biệt, chạy một nhà nghiên cứu cho mỗi góc độ song song, mọi phát hiện đều cần một link nguồn và một ngày tháng, rồi chạy một kẻ hoài nghi đối với mỗi phát hiện để cố bác bỏ nó, loại bỏ những gì thất bại, hợp nhất những kẻ sống sót thành một báo cáo xếp hạng theo độ tin cậy, lưu nó dưới dạng research-report.md và cho tôi xem các phát hiện hàng đầu&quot;</p>
+</blockquote>
+<p>lần chạy đầu tiên của bạn mất vài phút thay vì vài ngày, và tôi cảm thấy lượt kẻ hoài nghi là sản phẩm thật ở đây, vì đó là sự khác biệt giữa nghiên cứu và thu thập tin đồn</p>
+<h3>graph 2 - cỗ máy nội dung SEO</h3>
+<p>hãy thành thật về lịch xuất bản của bạn trong một giây, vì đối với nhiều doanh nghiệp nó hoặc tốn một khoản retainer hàng tháng hoặc nó đơn giản là đã ngừng xảy ra</p>
+<p>bản build này viết một bản nháp sẵn sàng xếp hạng cho mỗi lần chạy, và nó không bao giờ xuất bản mà không có bạn</p>
+<p>ba nhà nghiên cứu làm việc cạnh nhau, một về những gì các trang hàng đầu hiện tại bao quát, một về những câu hỏi thật mọi người hỏi, một về những gì mọi người bỏ sót, rồi công việc của chúng hợp nhất thành một dàn ý, một bản nháp được viết và kiểm chứng sự thật, và nó chờ trong thư mục của bạn để chờ tiếng &quot;yes&quot; của bạn</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1piWMbAAAlOCq.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li><p>chọn chủ đề duy nhất khách hàng của bạn gõ vào google</p>
+</li>
+<li><p>dán prompt bên dưới</p>
+</li>
+<li><p>ba công việc nghiên cứu chạy cùng lúc, các trang hàng đầu, các câu hỏi thật, các khoảng trống</p>
+</li>
+<li><p>bản nháp đáp xuống thư mục drafts của bạn với mọi tuyên bố đã được kiểm tra và những tuyên bố yếu được gắn cờ ở trên cùng</p>
+</li>
+<li><p>bạn đọc nó, sửa những gì chỉ bạn mới biết, và tự xuất bản nó</p>
+</li>
+<li><p>rồi bảo Claude lưu workflow, và mỗi thứ Hai điều này trở thành một lệnh thay vì một buổi chiều</p>
+</li>
+</ol>
+<p>prompt:</p>
+<p>&quot;i want an article that can rank for: [topic]. use a workflow: run three research jobs in parallel, one lists what the current top-ranking pages cover, one collects the real questions people ask about this topic, one finds what the top pages skip, merge all three into an outline, write a full draft from the outline, then run a fact-checker that flags every claim without a source, save the draft to drafts/ with the flagged claims listed at the top, never publish anything&quot;</p>
+<blockquote>
+<p>Bản dịch: &quot;tôi muốn một bài viết có thể xếp hạng cho: [chủ đề]. hãy dùng một workflow: chạy ba công việc nghiên cứu song song, một liệt kê những gì các trang xếp hạng hàng đầu hiện tại bao quát, một thu thập những câu hỏi thật mọi người hỏi về chủ đề này, một tìm những gì các trang hàng đầu bỏ qua, hợp nhất cả ba thành một dàn ý, viết một bản nháp đầy đủ từ dàn ý, rồi chạy một fact-checker gắn cờ mọi tuyên bố không có nguồn, lưu bản nháp vào drafts/ với các tuyên bố bị gắn cờ được liệt kê ở trên cùng, không bao giờ xuất bản bất cứ thứ gì&quot;</p>
+</blockquote>
+<h3>graph 3 - bộ kit go-to-market</h3>
+<p>bạn đang ra mắt một thứ gì đó, một sản phẩm, một offer, một dịch vụ, và các lựa chọn thành thật luôn là nhiều tuần chuẩn bị hoặc ra mắt mù quáng</p>
+<p>bản build này tạo ra bộ kit đầy đủ trong một lần chạy, với bạn phê duyệt mọi mảnh</p>
+<p>ba nhà nghiên cứu hồ sơ hóa người mua, các kênh và đối thủ cạnh tranh song song, công việc của chúng hợp nhất thành một tài liệu định vị một trang, và hệ thống tạm dừng ở đó để bạn có thể đọc nó, vì trang đó trở thành nền tảng mà mọi tài sản được kiểm tra đối chiếu</p>
+<p>rồi ba người viết soạn thảo nội dung landing, các bài đăng ra mắt và các tin nhắn tiếp cận cạnh nhau, một checker gắn cờ bất cứ thứ gì lệch khỏi định vị, và bộ kit đáp xuống một thư mục nơi không có gì tự lên sóng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pi38a4AAJ7Rb.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li><p>nêu tên sản phẩm và người mà nó dành cho, mỗi thứ một dòng</p>
+</li>
+<li><p>dán prompt bên dưới</p>
+</li>
+<li><p>đọc trang định vị khi hệ thống tạm dừng, đây là bước duy nhất tôi không bao giờ bỏ qua</p>
+</li>
+<li><p>để ba người viết tạo ra các tài sản song song</p>
+</li>
+<li><p>xem xét những gì checker đã gắn cờ</p>
+</li>
+<li><p>phê duyệt từng mảnh, không có gì được đưa ra ngoài mà không có bạn</p>
+</li>
+</ol>
+<p>prompt:</p>
+<p>&quot;i&#39;m launching [product] for [audience]. use a workflow: run three research jobs in parallel, one profiles the buyer and collects the exact words they use, one maps where these buyers spend time online, one collects how competitors pitch them, merge into a one-page positioning doc and pause to show it to me, then run three writers in parallel from that doc: landing page copy, a week of launch posts, a set of outreach messages, then run a checker that compares every asset against the positioning doc and flags anything off, save everything to launch-kit/ and change nothing after that without asking me&quot;</p>
+<blockquote>
+<p>Bản dịch: &quot;tôi đang ra mắt [sản phẩm] cho [đối tượng]. hãy dùng một workflow: chạy ba công việc nghiên cứu song song, một hồ sơ hóa người mua và thu thập chính xác những từ họ dùng, một lập bản đồ nơi những người mua này dành thời gian trực tuyến, một thu thập cách các đối thủ cạnh tranh chào mời họ, hợp nhất thành một tài liệu định vị một trang và tạm dừng để cho tôi xem, rồi chạy ba người viết song song từ tài liệu đó: nội dung trang landing, một tuần bài đăng ra mắt, một bộ tin nhắn tiếp cận, rồi chạy một checker so sánh mọi tài sản với tài liệu định vị và gắn cờ bất cứ thứ gì lệch, lưu mọi thứ vào launch-kit/ và không thay đổi gì sau đó mà không hỏi tôi&quot;</p>
+</blockquote>
+<hr>
+<h3>playbook</h3>
+<ul>
+<li><p>các cạnh giả trước: không có gì mới chạy cho đến khi các mũi tên không-có-công-việc biến mất</p>
+</li>
+<li><p>chỉ tách những gì không bao giờ đọc ngược lại, một agent giữ mọi thứ từng bước một</p>
+</li>
+<li><p>không phát hiện nào di chuyển mà chưa được kiểm tra, và không có hai checker nào hỏi cùng một câu hỏi</p>
+</li>
+<li><p>mọi loop đều có số vòng tối đa</p>
+</li>
+<li><p>một người viết cho mỗi file, kế hoạch nằm trong các bước đã viết, AI lấp đầy các công việc</p>
+</li>
+<li><p>tiếng &quot;yes&quot; cuối cùng nằm chính xác ở nơi một sai lầm sẽ đắt đỏ để hoàn tác</p>
+</li>
+<li><p>một công cụ là đủ cho đến khi bạn có thể nêu lý do nó không đủ</p>
+</li>
+</ul>
+<p>bỏ qua tiếng &quot;yes&quot; cuối cùng đó và graph sẽ gửi sai lầm tự tin đầu tiên của nó thẳng đến một khách hàng</p>
+<hr>
+<p>hãy vẽ hệ thống AI hiện tại của bạn tối nay, chỉ các công việc và các mũi tên giữa chúng</p>
+<p>đếm các cạnh giả, rồi xóa chúng</p>
+<p>đó là bước đi đầu tiên của toàn bộ nghề thủ công này, nó không tốn gì, và nó thường loại bỏ nhiều thời gian chờ hơn bất kỳ công cụ nào bạn có thể mua</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pfpdaEAAZMeZ.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I&#39;m going to show you how to build your first agent graph and put it to work in your business today: A team of AI agents that researches in parallel, tries to kill its own findings, and hands you one merged result with your approval as the last yes before anything ships</p>
+<p>this course covers the whole method: what a graph is, the one pattern that pays for itself, the stop rule that protects your bill, and 3 complete builds for your business: a research desk, an SEO content machine, and a go-to-market kit</p>
+<p>some quick context before we start, because this trend has a story</p>
+<p>the engineer who built Claude Code said he doesn&#39;t prompt it anymore, he writes loops that prompt it, and a few weeks later the same corner of the internet declared loops old news and moved on to graphs</p>
+<p>under all that noise there is a real craft, it is simpler than the posts make it look, and you don&#39;t need to be an engineer for any of it</p>
+<p>the course map:</p>
+<ul>
+<li><p>lesson 1: what a graph actually is</p>
+</li>
+<li><p>lesson 2: the diamond pattern</p>
+</li>
+<li><p>lesson 3: the stop rule</p>
+</li>
+<li><p>lesson 4: the human gate</p>
+</li>
+<li><p>graph 1 - the deep research desk (build + prompt)</p>
+</li>
+<li><p>graph 2 - the SEO content machine (build + prompt)</p>
+</li>
+<li><p>graph 3 - the go-to-market kit (build + prompt)</p>
+</li>
+<li><p>the playbook</p>
+</li>
+</ul>
+<hr>
+<p>if you want to go deeper than this article and learn how to turn systems like these into money, that is exactly what i built the real time AI ops community for: weeklyaiops.com</p>
+<hr>
+<h3>lesson 1: what a graph actually is</h3>
+<p>a graph is a plan for your AI work, drawn out so you can see it</p>
+<p>it answers two questions: which jobs need to happen, and which job has to wait for which</p>
+<p>every job is something you would hand to one assistant, like researching a competitor, writing one draft, or checking one claim</p>
+<p>when a job needs the result of another job before it can start, you connect the two with an arrow</p>
+<p>and a small set of running notes travels along with the work, holding what was found, what was decided, and what is still left to do</p>
+<p>i turned this whole vocabulary into the card below, so save it once and you will never need a definition again:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pgO8aQAAth8F.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>now i would advise you to do one thing tonight, before you touch any new tool</p>
+<p>look at the AI system you run today and, for every &quot;and then&quot; inside it, ask whether the next job needs the last job&#39;s result</p>
+<p>an arrow is real only when work flows through it</p>
+<p>&quot;summarize this file and then check my calendar&quot; sounds like a sequence, but the calendar step never needs the summary, so those two jobs never had to wait for each other</p>
+<p>when the answer is no, the arrow is fake and the waiting is wasted, and you will find two or three of these fake edges in any system you draw</p>
+<p>right now your system runs as a straight line where every job waits for the one before it, and that works, but it is the slowest possible way to run things, because one stuck job blocks everything behind it</p>
+<p>one more thing before we build: engineers pushed back on this trend within hours, pointing out that it is a decades-old pattern wearing a new name, and they are right</p>
+<p>i see that as the good news, because a pattern that has run critical systems for decades is exactly what you want to trust with your business</p>
+<h3>lesson 2: the diamond - the one pattern that pays</h3>
+<p>watch any serious agent system work and the same picture keeps appearing</p>
+<p>the work splits, several workers dig side by side, something checks what they found, and everything merges back into one answer</p>
+<p>that picture is called the diamond, and i feel confident saying it is the only pattern you need this year</p>
+<p>the research feature inside Claude runs exactly this in production, one lead plans, workers gather in parallel, and the findings get checked before they reach you</p>
+<p>now the part everyone skips, the checking step, and you should treat it as non-negotiable</p>
+<p>every serious test of AI self-review lands on the same conclusion: models miss most of their own mistakes</p>
+<p>so you should never let the same agent grade its own homework</p>
+<p>give the checking to a separate job whose only task is to kill weak findings before they reach you, and give every checker a different question... one asks if it is correct, one asks if it is current, one asks if the source is real</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pgwiaIAA_sNU.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>lesson 3: the stop rule</h3>
+<p>more agents is not automatically better, and this is the part of the course that saves you real money</p>
+<p>when researchers hand a team of agents and a single agent the same budget, the team wins clearly on work that splits into independent pieces, and loses just as clearly on work where each step needs the previous one</p>
+<p>so here is the stop rule</p>
+<p>a graph buys breadth, it does not buy better judgment</p>
+<p>my advice is simple: when every step needs the full picture, you should stay with one agent, and the moment the work splits into jobs that never read each other&#39;s results, that is when the graph starts paying</p>
+<p>so before you add a single agent, ask the only question that decides the bill... where does my work split</p>
+<h3>lesson 4: the human gate</h3>
+<p>you are the most important node in your own graph, and this lesson is about where exactly you should stand</p>
+<p>every serious system routes to a human before anything irreversible, because the send, the publish, the refund and the invoice are arrows that should end at you, and that approval is the last yes between a drafted pipeline and the world</p>
+<p>even Klarna learned this in public, going all in on AI support, admitting the cost cutting went too far, and bringing human service back as the premium tier</p>
+<p>the design rule fits in one line</p>
+<p>put your approval where a mistake would be expensive to undo, not on every step</p>
+<p>a gate on everything makes you the bottleneck, and a gate on nothing means nobody is watching</p>
+<p>i would also advise you to judge the whole system on numbers that cannot argue back, money that landed, customers that stayed, tests that ran, because a system that only grades its own reports is confidently wrong</p>
+<p>four small rules keep everything from becoming an expensive accident, and the card below is the version you save: every loop gets a maximum number of rounds, only one job writes to any one file, the routing lives in written steps while the AI fills the jobs, and there is always a cap on how many agents can spawn</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1phTFbwAEGA_U.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h3>the builds - three graphs that pay for themselves</h3>
+<p>every build here runs in Claude Code, ends with the exact prompt you paste, and keeps you as the gate</p>
+<p>one word in each prompt does the heavy lifting: &quot;workflow&quot; tells Claude to build a coordinated team instead of working through a single line of steps</p>
+<h3>graph 1 - the deep research desk</h3>
+<p>think of the last decision you made with real money behind it, a price change, a new offer, a market you almost entered</p>
+<p>you probably decided it on a week of googling, or an expensive analyst invoice, and this build replaces both</p>
+<p>your question splits into five angles, five researchers dig at once, a skeptic attacks every finding, and only the survivors reach the final report with their sources attached</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1ph0YaAAEuE55.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li><p>open Claude Code in an empty folder</p>
+</li>
+<li><p>write your real question in one sentence, the kind with money behind it... &quot;should i raise my price&quot; or &quot;which of these two offers do i launch&quot;</p>
+</li>
+<li><p>paste the prompt below with your question in it</p>
+</li>
+<li><p>watch the fan-out, five researchers working in parallel, then the skeptic pass</p>
+</li>
+<li><p>read the report, and only what survives your read enters the decision</p>
+</li>
+</ol>
+<p>the prompt:</p>
+<p>&quot;i need decision-grade research on: [your question]. use a workflow: split the question into 5 distinct angles, run one researcher per angle in parallel, every finding needs a source link and a date, then run a skeptic against each finding that tries to disprove it, drop what fails, merge the survivors into one report ranked by confidence, save it as research-report.md and show me the top findings&quot;</p>
+<p>your first run takes minutes instead of days, and i feel like the skeptic pass is the real product here, because it is the difference between research and rumor collection</p>
+<h3>graph 2 - the SEO content machine</h3>
+<p>be honest about your publishing schedule for a second, because for a lot of businesses it either costs a monthly retainer or it simply stopped happening</p>
+<p>this build writes one ranking-ready draft per run, and it never publishes without you</p>
+<p>three researchers work side by side, one on what the current top pages cover, one on the real questions people ask, one on what everyone misses, then their work merges into an outline, a draft gets written and fact-checked, and it waits in your folder for your yes</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1piWMbAAAlOCq.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li><p>pick the one topic your customers type into google</p>
+</li>
+<li><p>paste the prompt below</p>
+</li>
+<li><p>the three research jobs run at once, top pages, real questions, gaps</p>
+</li>
+<li><p>the draft lands in your drafts folder with every claim checked and the weak ones flagged at the top</p>
+</li>
+<li><p>you read it, fix what only you would know, and publish it yourself</p>
+</li>
+<li><p>then ask Claude to save the workflow, and every monday this becomes one command instead of one afternoon</p>
+</li>
+</ol>
+<p>the prompt:</p>
+<p>&quot;i want an article that can rank for: [topic]. use a workflow: run three research jobs in parallel, one lists what the current top-ranking pages cover, one collects the real questions people ask about this topic, one finds what the top pages skip, merge all three into an outline, write a full draft from the outline, then run a fact-checker that flags every claim without a source, save the draft to drafts/ with the flagged claims listed at the top, never publish anything&quot;</p>
+<h3>graph 3 - the go-to-market kit</h3>
+<p>you are launching something, a product, an offer, a service, and the honest options were always weeks of prep or launching blind</p>
+<p>this build produces the full kit in one run, with you approving every piece</p>
+<p>three researchers profile the buyer, the channels and the competition in parallel, their work merges into a one-page positioning doc, and the system pauses there so you can read it, because that page becomes the foundation every asset gets checked against</p>
+<p>then three writers draft the landing copy, the launch posts and the outreach messages side by side, a checker flags anything that drifts from the positioning, and the kit lands in a folder where nothing goes live on its own</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HN1pi38a4AAJ7Rb.jpg?format=jpg&amp;name=large" alt=""></p>
+<ol>
+<li><p>name the product and the person it is for, one line each</p>
+</li>
+<li><p>paste the prompt below</p>
+</li>
+<li><p>read the positioning page when the system pauses, this is the one step i would never skip</p>
+</li>
+<li><p>let the three writers produce the assets in parallel</p>
+</li>
+<li><p>review what the checker flagged</p>
+</li>
+<li><p>approve piece by piece, nothing ships without you</p>
+</li>
+</ol>
+<p>the prompt:</p>
+<p>&quot;i&#39;m launching [product] for [audience]. use a workflow: run three research jobs in parallel, one profiles the buyer and collects the exact words they use, one maps where these buyers spend time online, one collects how competitors pitch them, merge into a one-page positioning doc and pause to show it to me, then run three writers in parallel from that doc: landing page copy, a week of launch posts, a set of outreach messages, then run a checker that compares every asset against the positioning doc and flags anything off, save everything to launch-kit/ and change nothing after that without asking me&quot;</p>
+<hr>
+<h3>the playbook</h3>
+<ul>
+<li><p>fake edges first: nothing new runs until the no-work arrows are gone</p>
+</li>
+<li><p>split only what never reads back, one agent keeps everything step-by-step</p>
+</li>
+<li><p>no finding travels unchecked, and no two checkers ask the same question</p>
+</li>
+<li><p>every loop has a maximum number of rounds</p>
+</li>
+<li><p>one writer per file, the plan lives in written steps, the AI fills the jobs</p>
+</li>
+<li><p>the last yes sits exactly where a mistake would be expensive to undo</p>
+</li>
+<li><p>one tool is enough until you can name the reason it isn&#39;t</p>
+</li>
+</ul>
+<p>skip that last yes and the graph ships its first confident mistake straight to a customer</p>
+<hr>
+<p>draw your current AI system tonight, just the jobs and the arrows between them</p>
+<p>count the fake edges, then delete them</p>
+<p>that is the first move of the whole craft, it costs nothing, and it usually removes more waiting than any tool you could buy</p>
+</article>
+</div><script>
+const T={vi:"Cách làm chủ graph engineering (Khóa học đầy đủ)",en:"How to master graph engineering (Full Course)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

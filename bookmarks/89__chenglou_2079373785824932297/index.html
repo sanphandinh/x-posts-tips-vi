@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các bạn lập trình viên UI, những người làm ML, và những người yêu ngôn ngữ lập trình thân mến của tôi: — X Posts Tips</title>
+<meta name="description" content="Cheng Lou giới thiệu Freerange, công cụ zero-API tự động suy ra khoảng giá trị số trong code để biến vibe coding thành proof engineering, bắt đầu từ việc làm giao diện người dùng có thể kiểm chứng đượ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/89__chenglou_2079373785824932297/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Các bạn lập trình viên UI, những người làm ML, và những người yêu ngôn ngữ lập trình thân mến của tôi:</h1>
+<p class="meta">Cheng Lou (@_chenglou) · 2026-07-21 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/_chenglou/status/2079373785824932297" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/11</h2>
+<p>Các bạn lập trình viên UI, những người làm ML, và những người yêu ngôn ngữ lập trình thân mến của tôi:</p>
+<p>Sau nhiều tháng và hàng tỷ token, tôi tự hào giới thiệu với các bạn bước đầu tiên trong hành trình chung dài, rất dài của chúng ta để biến vibe coding thành proof engineering (kỹ thuật chứng minh), bắt đầu bằng: làm cho giao diện người dùng có thể kiểm chứng được.</p>
+<p>Xin giới thiệu: Freerange, một công cụ zero-API tự động suy ra các khoảng giá trị số trong code của bạn. Nhờ đó, Freerange có thể chứng minh chẳng hạn rằng:</p>
+<ul>
+<li>các layout TS của bạn tuân thủ kích thước bạn đã chỉ định</li>
+<li>chúng không chứa NaN và Infinity</li>
+<li>các chỉ số mảng của bạn luôn nằm trong giới hạn</li>
+</ul>
+<p>Tất cả những điều đó, được làm một cách tĩnh (statically). Không cần trình duyệt, không cần chạy code, có thể thả vào bất kỳ codebase nào, và dành cho dân ML: thân thiện với RL</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtfFlobEAAHeEk.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/11</h2>
+<p>Ứng dụng của bạn có rất nhiều con số. Nếu bạn hỏi “chúng ta biết gì về những con số này”, hầu hết các ngôn ngữ lập trình sẽ nói với bạn “không chắc” hoặc giỏi lắm là “đây là các số nguyên”. Điều này không giúp được gì cho bạn lẫn các AI agent</p>
+<h2>Bài 3/11</h2>
+<p>Hãy xét logic thanh tiến trình này. Chúng ta biết gì về start và end ở đây? À, chúng không nên bằng nhau. Nếu không, bạn đang chia cho 0 và BÙM, bạn sẽ mang theo một giá trị Infinity làm ô nhiễm mọi thứ ở phía sau. Freerange audit bắt được điều này <a href="https://x.com/_chenglou/status/2079374007724544448/photo/1" target="_blank" rel="noopener">https://x.com/_chenglou/status/2079374007724544448/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtroP1bEAA9gCK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/11</h2>
+<p>Một ví dụ nữa, nơi chúng tôi phát hiện sự xung đột giữa kích thước thanh điều hướng của bạn và chiều rộng của trang web trên di động. Không còn những trang web di động xấu xí với kích thước cột tồi nữa! “number -&gt; number” là “string -&gt; string” mới <a href="https://x.com/_chenglou/status/2079374193171603778/photo/1" target="_blank" rel="noopener">https://x.com/_chenglou/status/2079374193171603778/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtrtRAaEAAf6Lu.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtru0ybkAANyqb.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/11</h2>
+<p>Ý tưởng của Freerange không hề mới; những công cụ chứng minh mạnh mẽ đã tồn tại ngoài kia rồi. AlphaProof của Google càng thông minh hơn khi họ ném càng nhiều kiểm chứng vào nó. Nhưng trước thời AI, thật không thực tế khi yêu cầu một lập trình viên:</p>
+<ul>
+<li>kiểm chứng tĩnh một số script bẩn khi đang lặp nhanh trên sản phẩm</li>
+<li>đặc biệt là trong các ngôn ngữ thực dụng (dù thiếu nguyên tắc)</li>
+<li>và đặc biệt là khi nó đòi hỏi viết lại từng đoạn code để phục vụ tính thân thiện với chứng minh theo cách kém tiện dụng hơn</li>
+</ul>
+<h2>Bài 6/11</h2>
+<p>Nhưng AI không quan tâm; nó sẽ xuyên qua những lớp dày được làm cho con người và viết lại code nhanh và tốt như cần thiết</p>
+<p>Điểm ngọt của cái gọi là “code tốt” đang dần dịch chuyển trong thời đại AI; chúng ta đã phản ứng chậm chạp</p>
+<h2>Bài 7/11</h2>
+<p>Ngày đầu tiên chúng tôi đưa Freerange vào codebase Midjourney của mình, chúng tôi đã bắt được 12 lỗi layout đã lọt qua những agent giỏi nhất. Thật khó trách các LLM vì không bắt được những lỗi đó giữa hàng nghìn file và những phép tính số thực (floating point) chao đảo.</p>
+<h2>Bài 8/11</h2>
+<p>Như một hiệu ứng bậc hai, chúng ta càng dùng những công cụ như Freerange nhiều, các mô hình AI càng trở nên tốt hơn, vì chúng ta sẽ cho nó ăn dữ liệu code đúng hơn và học tăng cường tốt hơn. Còn gì tốt hơn để dạy cho AI, nếu không phải là toán học thực dụng hơn?</p>
+<h2>Bài 9/11</h2>
+<p>Khi lượng code bùng nổ trong vài năm tới, tôi hy vọng những người lo lắng về chất lượng có thể yên tâm rằng có bằng chứng cho thấy khả năng kiểm chứng ngay cả đoạn vibe code tùy tiện nhất của chúng ta có thể theo kịp lượng slop (code rác) đó</p>
+<p>Hóa ra toán học là bản đặc tả (spec) tối thượng</p>
+<h2>Bài 10/11</h2>
+<p>Tôi mời bạn xem xét lại lĩnh vực của chính mình một cách cẩn thận và xem liệu một điểm bùng phát đã đến với bạn chưa: bao nhiêu phần trong những gì chúng ta làm, trong các pattern “best practice” hiện có của chúng ta, nên được viết lại để tận dụng một lập trình viên đủ thông minh? Hãy hỏi agent của bạn; bạn có thể sẽ ngạc nhiên!</p>
+<h2>Bài 11/11</h2>
+<p><a href="https://github.com/chenglou/freerange" target="_blank" rel="noopener">https://github.com/chenglou/freerange</a>
+Hãy chạy nó qua các codebase của bạn và cho một ít phản hồi!</p>
+<p>🔗 <a href="https://t.co/2meoiB2nFj" target="_blank" rel="noopener">GitHub - chenglou/freerange: Kiểm chứng tĩnh code layout của bạn</a></p>
+<blockquote>
+<p>Kiểm chứng tĩnh code layout của bạn. Đóng góp cho quá trình phát triển chenglou/freerange bằng cách tạo một tài khoản trên GitHub.</p>
+</blockquote>
+</article>
+<article id="body-en" hidden><h2>Bài 1/11</h2>
+<p>My dear UI developers, ML practitioners, and fans of programming language:</p>
+<p>Many months &amp; billions of tokens later, I’m proud to present to you the first step in our long, long collective journey to turn vibe coding onto proof engineering, starting with: making user interfaces verifiable.</p>
+<p>Introducing: Freerange, a zero-API tool that automatically deduces your code’s numerical ranges. By doing so, Freerange is able to prove that e.g.:</p>
+<ul>
+<li>your TS layouts obey your specified sizing</li>
+<li>that they’re free of NaNs and Infinity</li>
+<li>that your array indices stay within bounds</li>
+</ul>
+<p>All of that, done statically. No browser, no running code, droppable into any codebase, and for the ML folks: RL-friendly</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtfFlobEAAHeEk.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/11</h2>
+<p>Your app has lots of numbers. If you ask “what do we know about these numbers”, most programming languages will tell you “not sure” or at best, “these are integers”. This doesn’t help you nor the AI agents</p>
+<h2>Bài 3/11</h2>
+<p>Consider this progress bar logic. What do we know about start and end here? Well they shouldn’t be equal. Otherwise you’re dividing by zero and BAM, you’d be carrying around an Infinity that pollutes everything downstream. Freerange audit catches this <a href="https://x.com/_chenglou/status/2079374007724544448/photo/1" target="_blank" rel="noopener">https://x.com/_chenglou/status/2079374007724544448/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtroP1bEAA9gCK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/11</h2>
+<p>Another one, where we found a clash between your navigation bar size and the mobile site’s width. No more ugly mobile websites with bad column sizings! “number -&gt; number” is the new “string -&gt; string” <a href="https://x.com/_chenglou/status/2079374193171603778/photo/1" target="_blank" rel="noopener">https://x.com/_chenglou/status/2079374193171603778/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtrtRAaEAAf6Lu.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNtru0ybkAANyqb.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/11</h2>
+<p>The idea of Freerange isn’t new at all; powerful provers exist already in the wild. Google’s AlphaProof gets smarter the more verification they threw at it. But pre-AI, it was rather unrealistic to ask a dev to:</p>
+<ul>
+<li>statically verify some dirty scripts when quickly iterating on products</li>
+<li>especially in practical (though unprincipled) languages</li>
+<li>and especially when it involves rewriting chunks of code to cater to proof-friendliness in a way that was less ergonomic</li>
+</ul>
+<h2>Bài 6/11</h2>
+<p>But AI doesn’t care; it’ll cut through the thick layers made for humans and rewrite code as fast and as well as needed</p>
+<p>The sweet spot of what constitutes “good code” is gradually shifting in the age of AI; we’ve been having delayed reactions</p>
+<h2>Bài 7/11</h2>
+<p>The first day we introduced Freerange into our Midjourney codebase, we’ve caught 12 layout bugs that slipped through the best agents. Can’t really blame LLMs for not catching those across thousands of files and shaky floating point calculations.</p>
+<h2>Bài 8/11</h2>
+<p>As a second order effect, the more we use tools like Freerange, the better the AI models become, because we’d feed it more correct code data &amp; better reinforcement learning. What better to teach to AI, if not more practical maths?</p>
+<h2>Bài 9/11</h2>
+<p>As the quantity of code explodes in the next few years, I hope the folks worrying about quality can rest assured that there’s evidence that our ability to verify even the most casual vibe code can keep up with the amount of slop</p>
+<p>Turns out that math was the ultimate spec</p>
+<h2>Bài 10/11</h2>
+<p>I invite you to re-examine your own domain carefully and see whether a tipping point is already here for you: how much of what we do, of our existing “best practice” patterns, should be rewritten to leverage a sufficiently smart coder? Ask your agent; you might be surprised!</p>
+<h2>Bài 11/11</h2>
+<p><a href="https://github.com/chenglou/freerange" target="_blank" rel="noopener">https://github.com/chenglou/freerange</a>
+Run it through your codebases and give some feedback!</p>
+<p>🔗 <a href="https://t.co/2meoiB2nFj" target="_blank" rel="noopener">GitHub - chenglou/freerange: Statically verify your layout code</a></p>
+<blockquote>
+<p>Statically verify your layout code. Contribute to chenglou/freerange development by creating an account on GitHub.</p>
+</blockquote>
+</article>
+</div><script>
+const T={vi:"Các bạn lập trình viên UI, những người làm ML, và những người yêu ngôn ngữ lập trình thân mến của tôi:",en:"My dear UI developers, ML practitioners, and fans of programming language:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

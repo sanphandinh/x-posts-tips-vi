@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà máy phần mềm mã nguồn mở của LangChain — X Posts Tips</title>
+<meta name="description" content="LangChain giới thiệu bộ công cụ mã nguồn mở tạo thành nhà máy agent kỹ thuật phần mềm của họ: dcode cho coding local, OpenSWE cho agent cloud mở PR, OpenSWE Review cho review tự động và OpenWiki cho t">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/91_LangChain_2078559153422024988/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Nhà máy phần mềm mã nguồn mở của LangChain</h1>
+<p class="meta">LangChain (@LangChain) · 2026-07-19 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/LangChain/status/2078559153422024988" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @LangChain chia sẻ (quote) ngày 2026-07-19 02:14:54 (Asia/Saigon): <a href="https://x.com/LangChain/status/2078559153422024988" target="_blank" rel="noopener">https://x.com/LangChain/status/2078559153422024988</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiF6CFbAAAB3Ua.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Ở LangChain, chúng tôi làm việc với các agent kỹ thuật phần mềm từ terminal, Slack, Linear, GitHub và CI.</p>
+<p>Workflow khác nhau cần agent khác nhau. Viết code ở máy local thì nên có cảm giác tương tác trực tiếp. Viết code trên cloud thì nên chạy nền và mở PR. Review code thì nên cẩn thận và gắn chặt với GitHub. Tài liệu của repo nên nằm gần code và cung cấp ngữ cảnh hữu ích cho agent.</p>
+<p>Chúng tôi đã xây hệ thống đó thành một bộ công cụ mã nguồn mở:</p>
+<ul>
+<li><p><a href="https://docs.langchain.com/oss/python/deepagents/code/overview" target="_blank" rel="noopener">dcode</a> cho việc viết code ở máy local</p>
+</li>
+<li><p><a href="https://github.com/langchain-ai/open-swe" target="_blank" rel="noopener">OpenSWE</a> cho các agent viết code trên cloud</p>
+</li>
+<li><p><a href="https://github.com/langchain-ai/open-swe/blob/main/agent/reviewer.py" target="_blank" rel="noopener">OpenSWE Review</a> cho việc review code tự động</p>
+</li>
+<li><p><a href="https://github.com/langchain-ai/openwiki" target="_blank" rel="noopener">OpenWiki</a> cho tài liệu repo và bộ nhớ của agent</p>
+</li>
+</ul>
+<p>Gộp lại, chúng tạo thành nhà máy agent kỹ thuật phần mềm của chúng tôi. Đây là hình dạng chúng tôi dùng nội bộ: agent local, agent cloud, agent review, bộ nhớ repo, các model mở, và trace của LangSmith xuyên suốt hệ thống.</p>
+<h3>Vì sao mã nguồn mở quan trọng</h3>
+<p>Các agent kỹ thuật phần mềm đọc code, sửa code, review PR và tham gia vào các workflow kỹ thuật. Các đội cần hiểu và kiểm soát cách những agent đó hoạt động.</p>
+<p>Điều đó rất khó nếu agent là một hệ thống đóng. Bạn bị giới hạn trong các model, hành vi review, tích hợp và khả năng quan sát mà nhà cung cấp hỗ trợ.</p>
+<p>Chúng tôi muốn những agent mà các đội có thể kiểm tra, chỉnh sửa và thích ứng với workflow của chính họ, bao gồm tiêu chuẩn review riêng, quy ước repo, lựa chọn model và các công cụ nội bộ. Đó là lý do các dự án này là mã nguồn mở.</p>
+<h3>Các mảnh ghép</h3>
+<p>dcode</p>
+<p><a href="https://docs.langchain.com/oss/python/deepagents/code/overview" target="_blank" rel="noopener">dcode</a> là agent viết code local mà chúng tôi dùng từ terminal.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiF_OLawAEXGzE.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>CLI và runtime của agent chạy local trên máy của bạn, trong khi model vẫn có thể được host ở nơi khác. Điều đó cho phép lập trình viên làm việc trực tiếp trên một repo local trong khi vẫn dùng các model viết code lớn mà laptop có thể không chạy nổi.</p>
+<p>Chúng tôi dùng dcode cho công việc viết code tương tác: khám phá một repo, thực hiện các chỉnh sửa, và chạy các tác vụ triển khai từ terminal.</p>
+<p>OpenSWE</p>
+<p><a href="https://github.com/langchain-ai/open-swe" target="_blank" rel="noopener">OpenSWE</a> là agent viết code trên cloud mà chúng tôi dùng khi công việc nên diễn ra ở chế độ nền.</p>
+<p>Rất nhiều công việc kỹ thuật bắt đầu ngoài terminal. Một bug xuất hiện trong Slack. Một yêu cầu tính năng nằm trong Linear. Một tác vụ bảo trì repo cần chạy theo lịch.</p>
+<p>OpenSWE có thể được kích hoạt từ Slack, Linear, GitHub hoặc giao diện web. Nó chạy trên cloud, làm việc trên code, và có thể mở một pull request khi hoàn thành.</p>
+<p>Nội bộ, đây đã trở thành một trong những workflow agent được dùng nhiều nhất của chúng tôi. Chỉ trong tuần vừa qua, chúng tôi đã kích hoạt OpenSWE gần 1,000 lần chỉ riêng từ Slack, chưa tính việc dùng qua Linear hay giao diện.</p>
+<p>Vì OpenSWE chạy trong một sandbox trên cloud, chúng tôi có thể chạy nhiều agent viết code song song mà không chiếm dụng môi trường local của bất kỳ ai.</p>
+<p>OpenSWE cũng có một giao diện để kiểm tra công việc của agent, trò chuyện với agent viết code trên cloud, cấu hình model và prompt, xem số liệu phân tích, và thiết lập các tự động hoá theo lịch.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiGBbAakAAv1rp.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>OpenSWE Review</p>
+<p>OpenSWE Review kết nối với GitHub và tự động review các pull request. Nó phát hiện bug và regression trước khi code được merge.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiGC9hb0AAXW9M.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nó cũng thể hiện cực kỳ tốt trên các benchmark bên ngoài. Trên <a href="https://codereview.withmartian.com/?mode=offline" target="_blank" rel="noopener">Offline Code Review Benchmark</a>, OpenSWE Review đạt 47% khi chạy GPT-5.5 với mức reasoning medium. Điều đó xếp nó ở vị trí #6 toàn cục và #1 trong số các agent review code mã nguồn mở.</p>
+<p>Review code mang tính đặc thù tổ chức rất cao. Các đội khác nhau ở chỗ họ quan tâm vấn đề gì, họ diễn đạt comment thế nào, và khi nào họ muốn agent chặn, gợi ý, hay im lặng.</p>
+<p>OpenSWE Review cho chúng tôi một mặc định mạnh mà chúng tôi có thể thích ứng bằng cách thay đổi prompt, workflow, lựa chọn model và hành vi riêng cho từng repo.</p>
+<p>OpenWiki</p>
+<p><a href="https://github.com/langchain-ai/openwiki" target="_blank" rel="noopener">OpenWiki</a> tạo và duy trì <a href="https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md" target="_blank" rel="noopener">tài liệu codebase</a> bằng Open Knowledge Format của Google.</p>
+<p>Tài liệu nằm cùng với code và được giữ cập nhật tự động thông qua một GitHub action. Điều đó cho cả con người lẫn agent một lớp tri thức được bảo trì cho repo, mà không cần lo về việc duy trì tài liệu (OpenWiki làm việc đó cho bạn!).</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiGFO0bsAAi7hW.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nếu một agent phải khám phá lại kiến trúc của một repo mỗi lần nó chạy, nó lãng phí token và bỏ lỡ các quy ước quan trọng. OpenWiki cho các agent viết code và review một điểm khởi đầu tốt hơn, đồng thời hỗ trợ một luồng tự động cập nhật để bạn không bao giờ cần nghĩ đến việc duy trì tài liệu agent của mình nữa.</p>
+<h3>Ngăn xếp công nghệ</h3>
+<p>Deep Agents</p>
+<p>dcode, OpenSWE, OpenSWE Review và OpenWiki đều được xây trên Deep Agents.</p>
+<p>Các workflow khác nhau, nhưng chúng chia sẻ cùng một nền tảng agent bên dưới. Điều đó cho chúng tôi một cách nhất quán để xây dựng, tuỳ chỉnh và cải thiện agent xuyên suốt viết code local, viết code cloud, review và tài liệu. Việc chia sẻ code, tài nguyên và kinh nghiệm kỹ thuật càng dễ dàng hơn khi tất cả đều được xây trong cùng một framework.</p>
+<p>Các model mở</p>
+<p>Chúng tôi đã tối ưu ngăn xếp này cho các model mở.</p>
+<p>Các agent SWE nhanh chóng trở nên đắt đỏ khi chúng chạy khắp một tổ chức. Viết code local, viết code cloud, review code, tài liệu, bảo trì theo lịch và phân tích repo lặp đi lặp lại đều dùng token.</p>
+<p>Các model mở cho chúng tôi nhiều quyền kiểm soát hơn về chi phí (lý do chính), độ trễ và lựa chọn triển khai. Chúng cũng cho phép các đội định tuyến các tác vụ khác nhau tới các model khác nhau, thử nghiệm với các model viết code mở, hoặc thậm chí fine-tune model cho repo và workflow của chính họ.</p>
+<p>LangSmith</p>
+<p>Chúng tôi trace các agent này bằng <a href="https://langsmith.com/" target="_blank" rel="noopener">LangSmith</a>.</p>
+<p>Khi một agent mở một PR, để lại một comment review, hoặc thất bại ở một tác vụ, trace cho thấy các file nó đã kiểm tra, ngữ cảnh nó đã nạp, các lần gọi công cụ nó đã thực hiện, và chỗ nó bị kẹt.</p>
+<p>Những trace đó giúp chúng tôi debug từng lần chạy riêng lẻ và cải thiện hệ thống theo thời gian. Chúng tôi dùng chúng để xác định các kiểu thất bại, cải thiện prompt, so sánh model, và đưa các ví dụ chất lượng cao hơn vào các workflow cải thiện liên tục với <a href="https://www.langchain.com/langsmith/engine" target="_blank" rel="noopener">LangSmith Engine</a>.</p>
+<p>Engine cho các agent viết code là một workflow mới mà chúng tôi đang thử nghiệm, trong đó chúng tôi cho Engine chạy qua các trace của agent viết code, xác định những thiếu sót, và đề xuất các tối ưu hoá. Vì mọi lần chạy agent viết code của mọi nhân viên tại LangChain đều được trace, Engine có thể xác định và thực hiện các tối ưu hoá này từ góc nhìn toàn cảnh, thay vì riêng lẻ trên trace của từng kỹ sư cụ thể.</p>
+<h3>Xây nhà máy agent kỹ thuật phần mềm của riêng bạn</h3>
+<p>Ngăn xếp này phản ánh cách chúng tôi dùng các agent kỹ thuật phần mềm tại LangChain, nhưng các mảnh ghép là mã nguồn mở để các đội khác có thể thích ứng chúng, và giữ toàn quyền kiểm soát nhà máy phần mềm của chính mình.</p>
+<p>Bạn có thể bắt đầu nhỏ:</p>
+<ol>
+<li><p>Dùng <a href="https://docs.langchain.com/oss/python/deepagents/code/overview" target="_blank" rel="noopener">dcode</a> cho việc viết code local.</p>
+</li>
+<li><p>Thêm <a href="https://github.com/langchain-ai/open-swe" target="_blank" rel="noopener">OpenSWE</a> để chạy các agent viết code từ Slack, Linear, GitHub hoặc giao diện web.</p>
+</li>
+<li><p>Bật OpenSWE Review để review PR tự động.</p>
+</li>
+<li><p>Dùng <a href="https://github.com/langchain-ai/openwiki" target="_blank" rel="noopener">OpenWiki</a> để duy trì tri thức repo cho con người và agent.</p>
+</li>
+<li><p>Kết nối trace tới LangSmith nếu bạn muốn khả năng quan sát và các vòng lặp cải thiện xuyên suốt hệ thống.</p>
+</li>
+</ol>
+<p>Mục tiêu không phải là chuyển mọi workflow kỹ thuật vào một giao diện agent duy nhất. Mà là đặt đúng agent vào những nơi công việc kỹ thuật vốn đã diễn ra, với đủ quyền kiểm soát để làm cho chúng phù hợp với repo, model và quy ước đội của bạn.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @LangChain chia sẻ (quote) ngày 2026-07-19 02:14:54 (Asia/Saigon): <a href="https://x.com/LangChain/status/2078559153422024988" target="_blank" rel="noopener">https://x.com/LangChain/status/2078559153422024988</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiF6CFbAAAB3Ua.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>At LangChain, we interact with software engineering agents from the terminal, Slack, Linear, GitHub, and CI.</p>
+<p>Different workflows need different agents. Local coding should feel interactive. Cloud coding should run in the background and open PRs. Code review should be careful and tied into GitHub. Repo documentation should stay close to the code and give agents useful context.</p>
+<p>We’ve built that system as a set of open-source tools:</p>
+<ul>
+<li><p><a href="https://docs.langchain.com/oss/python/deepagents/code/overview" target="_blank" rel="noopener">dcode</a> for local coding</p>
+</li>
+<li><p><a href="https://github.com/langchain-ai/open-swe" target="_blank" rel="noopener">OpenSWE</a> for cloud coding agents</p>
+</li>
+<li><p><a href="https://github.com/langchain-ai/open-swe/blob/main/agent/reviewer.py" target="_blank" rel="noopener">OpenSWE Review</a> for automated code review</p>
+</li>
+<li><p><a href="https://github.com/langchain-ai/openwiki" target="_blank" rel="noopener">OpenWiki</a> for repo documentation and agent memory</p>
+</li>
+</ul>
+<p>Together, they form our software engineering agent factory. This is the shape we use internally: local agents, cloud agents, review agents, repo memory, open models, and LangSmith traces across the system.</p>
+<h3>Why open source matters</h3>
+<p>Software engineering agents read code, edit code, review PRs, and participate in engineering workflows. Teams need to understand and control how those agents behave.</p>
+<p>That is hard if the agent is a closed system. You are limited to the provider’s supported models, review behavior, integrations, and observability.</p>
+<p>We want agents that teams can inspect, modify, and adapt to their own workflows, including their own review standards, repo conventions, model choices, and internal tools. That is why these projects are open source.</p>
+<h3>The pieces</h3>
+<p>dcode</p>
+<p><a href="https://docs.langchain.com/oss/python/deepagents/code/overview" target="_blank" rel="noopener">dcode</a> is the local coding agent we use from the terminal.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiF_OLawAEXGzE.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The CLI and agent runtime run locally on your machine, while the model can still be hosted. That lets developers work directly against a local repo while using large coding models that may not run on a laptop.</p>
+<p>We use dcode for interactive coding work: exploring a repo, making edits, and running implementation tasks from the terminal.</p>
+<p>OpenSWE</p>
+<p><a href="https://github.com/langchain-ai/open-swe" target="_blank" rel="noopener">OpenSWE</a> is the cloud coding agent we use when work should happen in the background.</p>
+<p>A lot of engineering work starts outside the terminal. A bug comes up in Slack. A feature request lives in Linear. A repo maintenance task needs to run on a schedule.</p>
+<p>OpenSWE can be triggered from Slack, Linear, GitHub, or the web UI. It runs in the cloud, works on the code, and can open a pull request when it is done.</p>
+<p>Internally, this has become one of our most-used agent workflows. In just the last week, we triggered OpenSWE almost 1,000 times from Slack alone, not including Linear or UI usage.</p>
+<p>Because OpenSWE runs in a sandbox in the cloud, we can run many coding agents in parallel without tying up anyone’s local environment.</p>
+<p>OpenSWE also includes a UI for inspecting agent work, chatting with the cloud coding agent, configuring models and prompts, viewing analytics, and setting up scheduled automations.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiGBbAakAAv1rp.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>OpenSWE Review</p>
+<p>OpenSWE Review connects to GitHub and automatically reviews pull requests. It identifies bugs and regressions before code merges.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiGC9hb0AAXW9M.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>It also performs extremely well on external benchmarks. On the <a href="https://codereview.withmartian.com/?mode=offline" target="_blank" rel="noopener">Offline Code Review Benchmark</a>, OpenSWE Review scores 47% when running GPT-5.5 with medium reasoning. That places it #6 overall and #1 among open-source code review agents.</p>
+<p>Code review is highly organization-specific. Teams differ in what issues they care about, how they phrase comments, and when they want an agent to block, suggest, or stay quiet.</p>
+<p>OpenSWE Review gives us a strong default that we can adapt by changing prompts, workflows, model choices, and repo-specific behavior.</p>
+<p>OpenWiki</p>
+<p><a href="https://github.com/langchain-ai/openwiki" target="_blank" rel="noopener">OpenWiki</a> generates and main<a href="https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md" target="_blank" rel="noopener">tains codebase docume</a>ntation using Google’s Open Knowledge Format.</p>
+<p>The docs live with the code and are kept up to date automatically via a GitHub action. That gives both humans and agents a maintained knowledge layer for the repo, without needing to worry about maintaining the docs (OpenWiki does that for you!).</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNiGFO0bsAAi7hW.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>If an agent has to rediscover the architecture of a repo every time it runs, it wastes tokens and misses important conventions. OpenWiki gives coding and review agents a better starting point, while supporting an auto-update flow so you never need to think about maintaining your agent docs again.</p>
+<h3>The stack</h3>
+<p>Deep Agents</p>
+<p>dcode, OpenSWE, OpenSWE Review, and OpenWiki are all built on Deep Agents.</p>
+<p>The workflows are different, but they share the same underlying agent foundation. That gives us a consistent way to build, customize, and improve agents across local coding, cloud coding, review, and documentation. Sharing code, resources and engineering know-how is made even easier when they’re all built in the same framework.</p>
+<p>Open models</p>
+<p>We’ve optimized the stack for open models.</p>
+<p>SWE agents get expensive quickly when they run across an organization. Local coding, cloud coding, code review, documentation, scheduled maintenance, and repeated repo analysis all use tokens.</p>
+<p>Open models give us more control over cost (the key reason), latency, and deployment choices. They also let teams route different tasks to different models, experiment with open coding models, or even fine-tune models for their own repos and workflows.</p>
+<p>LangSmith</p>
+<p>We trace these agents with <a href="https://langsmith.com/" target="_blank" rel="noopener">LangSmith</a>.</p>
+<p>When an agent opens a PR, leaves a review comment, or fails on a task, traces show the files it inspected, the context it loaded, the tool calls it made, and where it got stuck.</p>
+<p>Those traces help us debug individual runs and improve the system over time. We use them to identify failure modes, improve prompts, compare models, and feed higher-quality examples into continual improvement workflows with <a href="https://www.langchain.com/langsmith/engine" target="_blank" rel="noopener">LangSmith Engine</a>.</p>
+<p>Engine for coding agents is a new workflow we’ve been experimenting with, where we have Engine run over coding agent traces, identify shortfalls, and propose optimizations. Since every coding agent run from every employee at LangChain is traced, Engine is able to do identify and preform these optimizations from birds eye view, instead of individually on specific engineers traces.</p>
+<h3>Build your own software engineering agent factory</h3>
+<p>This stack reflects how we use software engineering agents at LangChain, but the pieces are open source so other teams can adapt them, and retain full control over your own software factory.</p>
+<p>You can start small:</p>
+<ol>
+<li><p>Use <a href="https://docs.langchain.com/oss/python/deepagents/code/overview" target="_blank" rel="noopener">dcode</a> for local coding.</p>
+</li>
+<li><p>Add <a href="https://github.com/langchain-ai/open-swe" target="_blank" rel="noopener">OpenSWE</a> to run coding agents from Slack, Linear, GitHub, or the web UI.</p>
+</li>
+<li><p>Turn on OpenSWE Review for automated PR review.</p>
+</li>
+<li><p>Use <a href="https://github.com/langchain-ai/openwiki" target="_blank" rel="noopener">OpenWiki</a> to maintain repo knowledge for humans and agents.</p>
+</li>
+<li><p>Connect traces to LangSmith if you want observability and improvement loops across the system.</p>
+</li>
+</ol>
+<p>The goal is not to move every engineering workflow into one agent interface. It is to put the right agents in the places where engineering work already happens, with enough control to make them fit your repos, models, and team conventions.</p>
+</article>
+</div><script>
+const T={vi:"Nhà máy phần mềm mã nguồn mở của LangChain",en:"LangChain’s Open-Source Software Factory"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>
