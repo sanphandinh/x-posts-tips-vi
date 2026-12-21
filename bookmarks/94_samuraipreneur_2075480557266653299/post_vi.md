@@ -1,35 +1,54 @@
-# OpenAI vừa ra gpt-5.6: sol, terra, luna — masterclass 49 phút với Codex
+# chết tiệt.. OpenAI vừa tung gpt-5.6
 
 - **Tác giả:** The SamurAI (@samuraipreneur)
 - **Thời gian:** 2026-07-10 14:21:40 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/samuraipreneur/status/2075480557266653299
-- **ID:** 2075480557266653299
-- **Tương tác (lúc tải):** likes: 11, reposts: 3, replies: 3, quotes: 0, bookmarks: 11, impressions: 8,985
-- **Loại:** Bài viết thường
-- **Bookmark #:** 94/99
-- **Ngôn ngữ gốc:** en
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Anh. Tên model và thông số giữ theo lời tác giả, không xác minh. Video 211,6 MB (≥ 50 MB) không đưa vào repo, chỉ để link.
+- **Bài gốc:** https://x.com/samuraipreneur/status/2075480557266653299
+- **Loại:** thread (4 bài)
 
+## Bài 1/4
 
-## Nội dung bài (bản dịch đầy đủ)
-
-trời.. OpenAI vừa thả gpt-5.6
+chết tiệt.. OpenAI vừa tung gpt-5.6
 
 > sol
 > terra
 > luna
 
-ngữ cảnh 1,05 triệu
-đầu ra 128K
+context 1.05M
+output 128K
 
-với ⅓ giá của Fable.
+với giá ⅓ của Fable.
 
-chúng ta CHƯA sẵn sàng cho cái này.
+chúng ta KHÔNG sẵn sàng cho điều này.
 
-49 phút MASTERCLASS ĐẦY ĐỦ về cách chạy đời sống cá nhân/doanh nghiệp với GPT-5.6 + CODEX:
+MASTERCLASS ĐẦY ĐỦ 49 phút về cách vận hành cuộc sống cá nhân/doanh nghiệp của bạn với GPT-5.6 + CODEX:
 
-https://t.co/iZ6dECztzh
+https://x.com/gregisenberg/status/2075278451116818795/video/1
 
-## Video
+[![Video](image_01.jpg)](https://x.com/samuraipreneur/status/2075480557266653299)
 
-- Không đưa file vào repo (dung lượng 211.6 MB ≥ 50 MB). video, 1280x720, 2956.3s, bitrate 2176000. Link: https://video.twimg.com/amplify_video/2075274310122373120/vid/avc1/1280x720/VQxPHhnzTvcQ055e.mp4
+*Video (2956s) — bấm vào ảnh để xem trên X.*
+
+## Bài 2/4
+
+- Chi phí thấp hơn
+- Agent song song
+- Frontend tốt hơn
+- Hiệu quả cao hơn
+- Dùng tool mạnh hơn
+- Model coding tốt nhất
+- Trí tuệ frontier
+- Bảng tính tốt hơn
+- Workflow đầu-cuối
+- Dùng máy tính được cải thiện
+- An ninh mạng nâng cao
+- Bền bỉ với tác vụ dài hơn
+
+ngoài ra, app desktop chatgpt mới và chatgpt work.
+
+## Bài 3/4
+
+và nó là model giỏi nhất từ trước đến nay trong việc định hướng trong một tình huống nó chưa từng gặp trước đó:
+
+## Bài 4/4
+
+chatgpt work:

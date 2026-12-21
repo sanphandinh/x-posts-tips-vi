@@ -1,38 +1,42 @@
-# Meta LOOP: Fable 5 cố vấn, GPT-5.5 điều phối, Gemini 3.5 Flash làm thợ
+# Meta LOOP mới là hướng đi đúng.
 
 - **Tác giả:** Shubham Saboo (@Saboo_Shubham_)
 - **Thời gian:** 2026-07-09 12:05:01 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/Saboo_Shubham_/status/2075083780046618712
-- **ID:** 2075083780046618712
-- **Tương tác (lúc tải):** likes: 461, reposts: 70, replies: 20, quotes: 4, bookmarks: 574, impressions: 67,325
-- **Loại:** Bài viết thường (quote)
-- **Bookmark #:** 96/99
-- **Ngôn ngữ gốc:** en
-- **Ghi chú dịch:** Bản dịch tiếng Việt đầy đủ từ `post.md`. Nội dung gốc tiếng Anh, gồm bài được quote. Tên model giữ nguyên.
+- **Bài gốc:** https://x.com/Saboo_Shubham_/status/2075083780046618712
+- **Loại:** thread (2 bài)
 
+## Bài 1/2
 
-## Nội dung bài (bản dịch đầy đủ)
+Meta LOOP mới là hướng đi đúng.
 
-Meta LOOP là cách nên đi.
+Fable 5 làm cố vấn (advisor), GPT-5.5 làm điều phối viên (orchestrator) và Gemini 3.5 Flash làm người thực thi (worker).
 
-Fable 5 làm cố vấn, GPT-5.5 làm điều phối và Gemini 3.5 Flash làm thợ.
+Tôi đã biến cách này thành một Agent skill mà bạn có thể cài trong 10 giây. https://x.com/Saboo_Shubham_/status/2075083780046618712/photo/1
 
-Tôi đã biến cái này thành một Agent skill mà bạn có thể cài trong 10 giây. https://t.co/T9BZZvUhvv https://t.co/17RSRH7zUZ
+![](image_01.jpg)
 
-## Bài được quote
+## Bài 2/2
 
-Vài mô thức chúng tôi thường dùng với Fable 5:
+Giờ đã có trong repo mã nguồn mở Awesome LLM Apps (117,000+ stars): https://github.com/Shubhamsaboo/awesome-llm-apps
 
-Dùng Fable 5 như một "cố vấn."
+https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/advisor-orchestrator-worker
 
-Một executor (Sonnet 5) gọi Fable 5 để xin hướng dẫn.
+🔗 [GitHub - Shubhamsaboo/awesome-llm-apps: 100+ AI Agents, Agent Skills và RAG Apps - Miễn phí và mã nguồn mở...](https://t.co/Sce88yQpi6)
 
-Hầu hết token được tính ở mức giá executor thấp hơn. https://t.co/JIiZ2gm99Y
+> 100+ AI Agents, Agent Skills và RAG Apps - Miễn phí và mã nguồn mở. - Shubhamsaboo/awesome-llm-apps
 
-## Ảnh của bài được quote
+---
 
-- `quoted_image_01.jpg` — 1992x872, nguồn: https://pbs.twimg.com/media/HMp3rAEaAAAUpHe?format=jpg&name=orig
+## Bài được quote — ClaudeDevs (@ClaudeDevs)
 
-## Ảnh
+https://x.com/ClaudeDevs/status/2074606058128224365
 
-- `image_01.jpg` — 1924x902, nguồn: https://pbs.twimg.com/media/HMwInz_a8AAgTfj?format=jpg&name=orig
+> Một vài pattern chúng tôi thường dùng với Fable 5: 
+>     
+> Dùng Fable 5 như một "cố vấn" (advisor).
+>  
+> Một executor (Sonnet 5) gọi Fable 5 để xin hướng dẫn.
+> 
+> Hầu hết token được tính theo mức giá thấp hơn của executor. https://x.com/ClaudeDevs/status/2074606058128224365/photo/1
+
+![](image_02.jpg)

@@ -1,21 +1,17 @@
-# Bài đăng của @samuraipreneur
+# damn.. OpenAI just dropped gpt-5.6
 
 - **Tác giả:** The SamurAI (@samuraipreneur)
 - **Thời gian:** 2026-07-10 14:21:40 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/samuraipreneur/status/2075480557266653299
-- **ID:** 2075480557266653299
-- **Tương tác (lúc tải):** likes: 11, reposts: 3, replies: 3, quotes: 0, bookmarks: 11, impressions: 8,985
-- **Loại:** Bài viết thường
-- **Bookmark #:** 94/99
-- **Ngôn ngữ gốc:** en
+- **Bài gốc:** https://x.com/samuraipreneur/status/2075480557266653299
+- **Loại:** thread (4 bài)
 
-## Nội dung bài
+## Bài 1/4
 
 damn.. OpenAI just dropped gpt-5.6
 
-&gt; sol
-&gt; terra
-&gt; luna
+> sol
+> terra
+> luna
 
 1.05M context
 128K output
@@ -26,8 +22,33 @@ we’re NOT prepared for this.
 
 49mins FULL MASTERCLASS on how to run your personal/business life with GPT-5.6 + CODEX:
 
-https://t.co/iZ6dECztzh
+https://x.com/gregisenberg/status/2075278451116818795/video/1
 
-## Video
+[![Video](image_01.jpg)](https://x.com/samuraipreneur/status/2075480557266653299)
 
-- Không đưa file vào repo (dung lượng 211.6 MB ≥ 50 MB). video, 1280x720, 2956.3s, bitrate 2176000. Link: https://video.twimg.com/amplify_video/2075274310122373120/vid/avc1/1280x720/VQxPHhnzTvcQ055e.mp4
+*Video (2956s) — bấm vào ảnh để xem trên X.*
+
+## Bài 2/4
+
+- Lower cost
+- Parallel agents
+- Better frontend
+- Higher efficiency
+- Stronger tool use
+- Best coding model
+- Frontier intelligence
+- Better spreadsheets
+- End-to-end workflows
+- Improved computer use
+- Advanced cybersecurity
+- Longer task persistence
+
+also, new chatgpt desktop app and chatgpt work.
+
+## Bài 3/4
+
+and it is the best model ever at orienting in a situation it’s never encountered before:
+
+## Bài 4/4
+
+chatgpt work:
