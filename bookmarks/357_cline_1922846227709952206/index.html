@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nếu bạn là kỹ sư đang cảm thấy e dè hoặc choáng ngợp trước tốc độ đổi mới của AI c — X Posts Tips</title>
+<meta name="description" content="Bản thread 19 bài của Cline về các kiến thức nền tảng của kỹ thuật AI: lên kế hoạch cùng AI trước khi code, quản lý chủ động cửa sổ ngữ cảnh, chọn model mạnh cho công việc agent phức tạp, và dùng Rule">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/357_cline_1922846227709952206/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Nếu bạn là kỹ sư đang cảm thấy e dè hoặc choáng ngợp trước tốc độ đổi mới của AI c</h1>
+<p class="meta">Cline (@cline) · 2025-05-15 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/cline/status/1922846227709952206" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/19</h2>
+<p>Nếu bạn là kỹ sư đang cảm thấy e dè hoặc choáng ngợp trước tốc độ đổi mới của việc code bằng AI, thread này dành cho bạn.</p>
+<p>Đây là 10% kiến thức nền tảng sẽ đưa bạn vào nhóm dẫn đầu ở phân vị 90 của các kỹ sư AI.</p>
+<p>🧵/many</p>
+<h2>Bài 2/19</h2>
+<p>Trước hết, một thay đổi tư duy quan trọng: ngừng coi AI như một máy bán hàng tự động cho code. Kỹ thuật AI hiệu quả là sự cộng tác ngay trong IDE. Đó là một quan hệ đối tác chiến lược, kết hợp hiểu biết của bạn với khả năng của AI.</p>
+<p>Hãy nghĩ về AI như một lập trình viên cặp rất giỏi (nhưng hay quên).</p>
+<h2>Bài 3/19</h2>
+<p>Đòn bẩy lớn nhất duy nhất để có code do AI tạo ra tốt hơn? Lên kế hoạch trước khi AI viết bất kỳ code nào. Đưa trước mọi ngữ cảnh liên quan -- file, các pattern hiện có, mục tiêu tổng thể. Rồi cùng AI xây dựng một chiến lược.</p>
+<p>(đây là lý do Cline có chế độ Plan/Act) <a href="https://x.com/cline/status/1922846244185178189/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846244185178189/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gq9SeDOaQAAPzF6.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/19</h2>
+<p>Vì sao lên kế hoạch hiệu quả đến vậy?</p>
+<p>Nó đảm bảo một hiểu biết chung, để AI thực sự nắm được điều bạn đang cố đạt được và các ràng buộc của nó.</p>
+<h2>Bài 5/19</h2>
+<p>Điều này cải thiện đáng kể độ chính xác và dẫn đến code liên quan hơn, giảm mạnh việc làm lại bằng cách bắt được hiểu lầm từ sớm.</p>
+<p>Đầu tư thời gian ở đây; tiết kiệm gấp 10 lần ở phía sau.</p>
+<h2>Bài 6/19</h2>
+<p>Tiếp theo, bạn cần làm chủ &quot;cửa sổ ngữ cảnh&quot; của AI. Đây là bộ nhớ ngắn hạn của nó, chứa chỉ dẫn, code, lịch sử chat của bạn, v.v.</p>
+<p>Nó hữu hạn. Khi nó quá đầy (thường &gt;50% với nhiều model), hiệu năng của AI có thể giảm. Nó có thể bắt đầu &quot;quên&quot; các phần trước của cuộc thảo luận.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gq9SgXQaAAIB6b-.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/19</h2>
+<p>Quản lý ngữ cảnh chủ động là chìa khóa để tránh điều này.</p>
+<p>Hãy ý thức cửa sổ đầy đến đâu. Với các chat dài, hãy dùng kỹ thuật tóm tắt lịch sử (/newtask). <a href="https://x.com/cline/status/1922846376783905171/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846376783905171/video/1</a></p>
+<p><a href="https://x.com/cline/status/1922846376783905171" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1922846298224590849/img/oQbnJPmFYIfENCF8.jpg" alt="Video"></a></p>
+<p><em>Video (28s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/19</h2>
+<p>Với các task kéo dài, hãy chia nhỏ chúng (/smol). Bắt đầu &quot;task mới&quot; hoặc phiên mới, chỉ mang theo ngữ cảnh thiết yếu đã được tóm tắt để giữ AI tập trung. <a href="https://x.com/cline/status/1922846460489629825/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846460489629825/video/1</a></p>
+<p><a href="https://x.com/cline/status/1922846460489629825" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1922846389840846848/img/Qrv68NVePVVqDmpD.jpg" alt="Video"></a></p>
+<p><em>Video (22s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/19</h2>
+<p>Khi chọn một model AI, hãy đơn giản hóa cách tiếp cận bằng cách ưu tiên các model có khả năng suy luận, tuân theo chỉ dẫn và code mạnh.</p>
+<h2>Bài 10/19</h2>
+<p>Các model hàng đầu như Gemini 2.5 Pro hoặc Claude 3.7 Sonnet là điểm khởi đầu tuyệt vời. Dù đắt so với các model kém hiệu năng hơn, hầu hết lập trình viên thấy ROI đáng giá.</p>
+<p>Đừng tiếc tiền cho chất lượng model ở đây. <a href="https://x.com/cline/status/1922846489199718527/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846489199718527/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gq9SsRhaMAA1eff.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/19</h2>
+<p>Trong khi các model rẻ hơn hoặc nhỏ hơn có thể ổn cho các task đơn giản, độc lập, đối với kỹ thuật AI phức tạp, nhiều bước, dựa vào việc dùng công cụ đáng tin cậy, đầu tư vào một model có năng lực hơn thường mang lại lợi ích đáng kể về tốc độ, chất lượng và giảm bực bội.</p>
+<h2>Bài 12/19</h2>
+<p>Giờ hãy nói về việc hướng dẫn AI để bạn ngừng giải thích lại cùng một thứ mỗi phiên. Hãy dùng &quot;Rules Files&quot; -- về cơ bản là chỉ dẫn tùy chỉnh -- để hướng dẫn hành vi của AI một cách bền vững.</p>
+<p>Đây là vài cái yêu thích của chúng tôi: <a href="https://github.com/cline/prompts" target="_blank" rel="noopener">https://github.com/cline/prompts</a></p>
+<p>🔗 <a href="https://t.co/2XmtYqyRLG" target="_blank" rel="noopener">GitHub - cline/prompts: Thư viện prompt từ cộng đồng Cline</a></p>
+<blockquote>
+<p>Thư viện prompt từ cộng đồng Cline. Đóng góp cho việc phát triển cline/prompts bằng cách tạo một tài khoản trên GitHub.</p>
+</blockquote>
+<h2>Bài 13/19</h2>
+<p>Những thứ này có thể thực thi tiêu chuẩn code của bạn, định nghĩa ngữ cảnh dự án như tech stack hoặc kiến trúc, hoặc tự động hóa các quy trình phổ biến.</p>
+<h2>Bài 14/19</h2>
+<p>Bổ sung cho Rules Files bằng &quot;Memory Banks&quot;. Đây là một pattern tạo tài liệu dự án có cấu trúc (ví dụ trong thư mục <code>memory-bank/</code> với các file như <code>project_brief.md</code>, <code>tech_context.md</code>) mà AI của bạn đọc vào đầu các phiên.</p>
+<p><a href="https://docs.cline.bot/improving-your-prompting-skills/cline-memory-bank" target="_blank" rel="noopener">https://docs.cline.bot/improving-your-prompting-skills/cline-memory-bank</a></p>
+<h2>Bài 15/19</h2>
+<p>Điều này cho phép AI &quot;ghi nhớ&quot; các chi tiết, pattern và quyết định quan trọng của dự án theo thời gian.</p>
+<h2>Bài 16/19</h2>
+<p>Lợi ích của việc triển khai các hệ thống &quot;bộ nhớ&quot; này là rất lớn:</p>
+<p>Bạn có hành vi AI nhất quán, phù hợp với dự án của mình, giảm nhu cầu giải thích lặp lại, và onboarding thành viên mới nhanh hơn.</p>
+<p>Đó là một cách có khả năng mở rộng để quản lý kiến thức khi dự án lớn lên.</p>
+<h2>Bài 17/19</h2>
+<p>Vậy, để tóm tắt các kiến thức nền tảng mang lại tác động vượt trội trong kỹ thuật AI:</p>
+<h2>Bài 18/19</h2>
+<ol>
+<li>Cộng tác chiến lược với AI của bạn; đừng chỉ prompt.</li>
+<li>Luôn lên kế hoạch CÙNG AI của bạn trước khi nó code.</li>
+<li>Quản lý chủ động cửa sổ ngữ cảnh của AI.</li>
+<li>Dùng các model có năng lực cho công việc phức tạp, mang tính agent.</li>
+<li>Cho AI của bạn kiến thức bền vững qua Rules Files &amp; Memory Banks.</li>
+</ol>
+<h2>Bài 19/19</h2>
+<p>Tập trung vào các kiến thức nền tảng này, và bạn sẽ hiểu 10% điều quan trọng trong việc code bằng AI.</p>
+<p>Mục tiêu là xây phần mềm tốt hơn, nhanh hơn.</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/19</h2>
+<p>If you&#39;re an engineer who&#39;s feeling hesitant or overwhelmed by the innovation pace of AI coding, this thread is for you.</p>
+<p>Here&#39;s the 10% of fundamentals that will put you in the 90th percentile of AI engineers.</p>
+<p>🧵/many</p>
+<h2>Bài 2/19</h2>
+<p>First, a crucial mindset shift: stop treating AI like a vending machine for code. Effective AI Engineering is IDE-native collaboration. It&#39;s a strategic partnership blending your insight with AI&#39;s capabilities.</p>
+<p>Think of AI as a highly skilled (but forgetful) pair programmer.</p>
+<h2>Bài 3/19</h2>
+<p>The single biggest lever for better AI-generated code? Planning before AI writes any code. Frontload all relevant context -- files, existing patterns, overall goals. Then, collaboratively develop a strategy with your AI.</p>
+<p>(this is why Cline has Plan/Act modes) <a href="https://x.com/cline/status/1922846244185178189/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846244185178189/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gq9SeDOaQAAPzF6.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/19</h2>
+<p>Why does planning work so well?</p>
+<p>It ensures a shared understanding, so AI truly grasps what you&#39;re trying to achieve and its constraints.</p>
+<h2>Bài 5/19</h2>
+<p>This drastically improves accuracy and leads to more relevant code, massively reducing rework by catching misunderstandings early.</p>
+<p>Invest time here; save 10x downstream.</p>
+<h2>Bài 6/19</h2>
+<p>Next up, you need to master the AI&#39;s &quot;context window.&quot; This is its short-term memory, holding your instructions, code, chat history, etc.</p>
+<p>It&#39;s finite. When it gets too full (often &gt;50% for many models), AI performance can dip. It might start to &quot;forget&quot; earlier parts of your discussion.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gq9SgXQaAAIB6b-.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/19</h2>
+<p>Proactive context management is key to avoiding this.</p>
+<p>Be aware of how full the window is. For long chats, use techniques to summarize the history (/newtask). <a href="https://x.com/cline/status/1922846376783905171/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846376783905171/video/1</a></p>
+<p><a href="https://x.com/cline/status/1922846376783905171" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1922846298224590849/img/oQbnJPmFYIfENCF8.jpg" alt="Video"></a></p>
+<p><em>Video (28s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/19</h2>
+<p>For extended tasks, break them down (/smol). Start &quot;new tasks&quot; or sessions, carrying over only essential, summarized context to keep the AI focused. <a href="https://x.com/cline/status/1922846460489629825/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846460489629825/video/1</a></p>
+<p><a href="https://x.com/cline/status/1922846460489629825" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1922846389840846848/img/Qrv68NVePVVqDmpD.jpg" alt="Video"></a></p>
+<p><em>Video (22s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/19</h2>
+<p>When it comes to choosing an AI model, simplify your approach by prioritizing models with strong reasoning, instruction following, and coding capabilities.</p>
+<h2>Bài 10/19</h2>
+<p>Top-tier models like Gemini 2.5 Pro or Claude 3.7 Sonnet are excellent starting points. Though expensive compared to less-performant models, most developers find the ROI worth it.</p>
+<p>Don&#39;t skimp on model quality here. <a href="https://x.com/cline/status/1922846489199718527/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1922846489199718527/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gq9SsRhaMAA1eff.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 11/19</h2>
+<p>While cheaper or smaller models can be fine for simple, isolated tasks, for intricate, multi-step AI engineering that relies on reliable tool use, investing in a more capable model usually pays off significantly in speed, quality, and reduced frustration.</p>
+<h2>Bài 12/19</h2>
+<p>Now, let&#39;s talk about giving your AI guidance so you stop re-explaining the same things every session. Use &quot;Rules Files&quot; -- essentially custom instructions -- to persistently guide AI behavior.</p>
+<p>Here are some of our favorites: <a href="https://github.com/cline/prompts" target="_blank" rel="noopener">https://github.com/cline/prompts</a></p>
+<p>🔗 <a href="https://t.co/2XmtYqyRLG" target="_blank" rel="noopener">GitHub - cline/prompts: Library of prompts from the Cline community</a></p>
+<blockquote>
+<p>Library of prompts from the Cline community. Contribute to cline/prompts development by creating an account on GitHub.</p>
+</blockquote>
+<h2>Bài 13/19</h2>
+<p>These can enforce your coding standards, define project context like tech stack or architecture, or automate common workflows.</p>
+<h2>Bài 14/19</h2>
+<p>Complement Rules Files with &quot;Memory Banks.&quot; This is a pattern of creating structured project documentation (e.g., in a <code>memory-bank/</code> folder with files like <code>project_brief.md</code>, <code>tech_context.md</code>) that your AI reads at the start of sessions.</p>
+<p><a href="https://docs.cline.bot/improving-your-prompting-skills/cline-memory-bank" target="_blank" rel="noopener">https://docs.cline.bot/improving-your-prompting-skills/cline-memory-bank</a></p>
+<h2>Bài 15/19</h2>
+<p>This allows the AI to &quot;remember&quot; critical project details, patterns, and decisions over time.</p>
+<h2>Bài 16/19</h2>
+<p>The payoff for implementing these &quot;memory&quot; systems is huge:</p>
+<p>You get consistent AI behavior aligned with your project, a reduced need for repetitive explanations, and faster onboarding for new team members.</p>
+<p>It’s a scalable way to manage knowledge as projects grow.</p>
+<h2>Bài 17/19</h2>
+<p>So, to recap the fundamentals that deliver outsized impact in AI engineering:</p>
+<h2>Bài 18/19</h2>
+<ol>
+<li>Collaborate strategically with your AI; don&#39;t just prompt.</li>
+<li>Always plan WITH your AI before it codes.</li>
+<li>Proactively manage the AI&#39;s context window.</li>
+<li>Use capable models for complex, agentic work.</li>
+<li>Give your AI persistent knowledge through Rules Files &amp; Memory Banks.</li>
+</ol>
+<h2>Bài 19/19</h2>
+<p>Focus on these fundamentals, and you&#39;ll be understand the 10% of what matters in AI coding.</p>
+<p>The goal is to build better software, faster.</p>
+</article>
+</div><script>
+const T={vi:"Nếu bạn là kỹ sư đang cảm thấy e dè hoặc choáng ngợp trước tốc độ đổi mới của AI c",en:"If you're an engineer who's feeling hesitant or overwhelmed by the innovation pace of AI c"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

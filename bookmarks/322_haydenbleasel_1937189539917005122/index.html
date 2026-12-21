@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giới thiệu Ultracite v5: formatter sẵn sàng cho AI — X Posts Tips</title>
+<meta name="description" content="Hayden Bleasel giới thiệu Ultracite v5, preset Biome không cần cấu hình cho Next.js/TypeScript/React, nay dùng Biome v2. Bản mới thêm quy tắc cho AI editor, MCP server, tích hợp Husky/lint-staged và h">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/322_haydenbleasel_1937189539917005122/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Giới thiệu Ultracite v5: formatter sẵn sàng cho AI</h1>
+<p class="meta">Hayden Bleasel (@haydenbleasel) · 2025-06-23 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/haydenbleasel/status/1937189539917005122" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/10</h2>
+<p>✨ Tôi vô cùng hào hứng giới thiệu Ultracite v5: formatter sẵn sàng cho AI giúp bạn viết và tạo code nhanh hơn.</p>
+<p>🙅 Không cần cấu hình
+⚡ Nhanh như chớp
+🤖 Thiết kế cho con người và AI
+💪 An toàn kiểu tối đa
+🔗 Chơi tốt với các công cụ khác</p>
+<p>Đây là bản tóm tắt ngắn 👇🧵 <a href="https://x.com/haydenbleasel/status/1937189539917005122/video/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189539917005122/video/1</a></p>
+<p><a href="https://x.com/haydenbleasel/status/1937189539917005122" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1937189348010835968/img/Y5bjxyxMXyJAP8AQ.jpg" alt="Video"></a></p>
+<p><em>Video (271s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/10</h2>
+<p>Trước khi đi vào chi tiết, nói nhanh nếu bạn chưa quen.</p>
+<p>Ultracite là một preset của @biomejs, mang lại trải nghiệm lint và format chắc chắn cho các đội làm việc với dự án @nextjs / Typescript / React.</p>
+<p><a href="https://www.ultracite.ai/" target="_blank" rel="noopener">https://www.ultracite.ai/</a></p>
+<p>Giờ đến những thứ mới...</p>
+<p>🔗 <a href="https://t.co/HiCS1W9GOF" target="_blank" rel="noopener">Ultracite — Công cụ lint và format cho phát triển với agent</a></p>
+<blockquote>
+<p>Ultracite cho nhà phát triển và các coding agent cùng một bộ quy tắc lint và mặc định format, với các preset không cần cấu hình cho Oxlint, Biome và ESLint.</p>
+</blockquote>
+<h2>Bài 3/10</h2>
+<p>1️⃣ Biome v2</p>
+<p>Thay đổi lớn nhất là việc dùng Biome v2. Đội Biome đã làm một việc xuất sắc. 🙏</p>
+<p>Một số thay đổi (cụ thể là những thay đổi cần Scanner) ảnh hưởng khá nặng đến hiệu năng, nên hiện tại chúng tôi đã tắt những thứ đó để giữ Ultracite nhanh như chớp.</p>
+<h2>Bài 4/10</h2>
+<p>2️⃣ Quy tắc cho AI Editor</p>
+<p>Một trong những vấn đề lớn nhất mà tôi và nhiều dev khác gặp khi dùng LLM để tạo code là chúng thiếu nhất quán trong format.</p>
+<p>Ultracite giờ tạo một file quy tắc cho Windsurf, Cursor, Zed và/hoặc VSCode (GitHub Copilot) để cải thiện format code AI của bạn. <a href="https://x.com/haydenbleasel/status/1937189589707554892/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189589707554892/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHqgXa0AApAey.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/10</h2>
+<p>@windsurf_ai @cursor_ai @zeddotdev @code @GitHubCopilot 3️⃣ MCP Server</p>
+<p>Khi dùng agent ngoài IDE như Claude Desktop, bạn vẫn muốn code trả về tuân theo các thực hành tốt nhất về format.</p>
+<p>Cho việc này, bạn có thể dùng MCP server của Ultracite để cung cấp một bộ hướng dẫn toàn diện cho agent của mình. 👌 <a href="https://x.com/haydenbleasel/status/1937189617519989189/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189617519989189/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHrx8agAU4brN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 6/10</h2>
+<p>4️⃣ Tích hợp sẵn ngay từ đầu</p>
+<p>Nhiều người dùng Ultracite thích nối nó với Husky và lint-staged, nên tôi đã thêm việc đó như một phần tùy chọn của quá trình cài đặt.</p>
+<p>🔗 Chỉ cần chọn các tích hợp bạn muốn và chúng tôi sẽ tạo / cập nhật các file cần thiết để thêm Ultracite. <a href="https://x.com/haydenbleasel/status/1937189642098581875/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189642098581875/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHtkYaYAABhW_.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/10</h2>
+<p>5️⃣ Hỗ trợ monorepo tốt hơn</p>
+<p>Dù Ultracite luôn được thiết kế cho monorepo, quá trình cài đặt chưa mượt như tôi mong muốn.</p>
+<p>Giờ với v5, chúng tôi tự động phát hiện monorepo và cập nhật các cờ cài đặt. Đây là một ví dụ với Turborepo. 📦 <a href="https://x.com/haydenbleasel/status/1937189668455596362/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189668455596362/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHu0WagAEENkr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/10</h2>
+<p>@turborepo Đó là tất cả những thứ lớn! Để xem nó hoạt động, chỉ cần chạy lệnh này trong Terminal của bạn: <a href="https://x.com/haydenbleasel/status/1937189685690012095/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189685690012095/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHwLKaIAAol6b.jpg?format=jpg&amp;name=large" alt="npx ultracite@latest init"></p>
+<h2>Bài 9/10</h2>
+<p>Ngoài ra, đây là mã nguồn nếu bạn muốn xem nó hoạt động thế nào / những quy tắc nào được bật. <a href="https://github.com/haydenbleasel/ultracite" target="_blank" rel="noopener">https://github.com/haydenbleasel/ultracite</a></p>
+<p>🔗 <a href="https://t.co/8KmEUEQ0vx" target="_blank" rel="noopener">GitHub - haydenbleasel/ultracite: Công cụ lint và format cho phát triển với agent.</a></p>
+<blockquote>
+<p>Công cụ lint và format cho phát triển với agent. Đóng góp cho việc phát triển haydenbleasel/ultracite bằng cách tạo tài khoản trên GitHub.</p>
+</blockquote>
+<h2>Bài 10/10</h2>
+<p>Hy vọng bạn thấy Ultracite hữu ích!</p>
+<p>Theo dõi tôi @haydenbleasel để cập nhật.</p>
+<p>Ngoài ra, hãy Like/Repost bài trích dẫn bên dưới nếu bạn có thể:</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/10</h2>
+<p>✨ I&#39;m unbelievably excited to introduce Ultracite v5: the AI-ready formatter that helps you write and generate code faster.</p>
+<p>🙅 Zero-config
+⚡ Lightning fast
+🤖 Designed for humans and AI
+💪 Maximum type safety
+🔗 Plays nice with others</p>
+<p>Here&#39;s the TL;DR 👇🧵 <a href="https://x.com/haydenbleasel/status/1937189539917005122/video/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189539917005122/video/1</a></p>
+<p><a href="https://x.com/haydenbleasel/status/1937189539917005122" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1937189348010835968/img/Y5bjxyxMXyJAP8AQ.jpg" alt="Video"></a></p>
+<p><em>Video (271s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/10</h2>
+<p>Before I jump into it, quick heads up if you&#39;re not familiar.</p>
+<p>Ultracite is a @biomejs preset that provides a robust linting and formatting experience for teams working on @nextjs / Typescript / React projects.</p>
+<p><a href="https://www.ultracite.ai/" target="_blank" rel="noopener">https://www.ultracite.ai/</a></p>
+<p>Now, for the new stuff...</p>
+<p>🔗 <a href="https://t.co/HiCS1W9GOF" target="_blank" rel="noopener">Ultracite — The linter and formatter for agentic development</a></p>
+<blockquote>
+<p>Ultracite gives developers and coding agents the same lint rules and formatting defaults with zero-config presets for Oxlint, Biome and ESLint.</p>
+</blockquote>
+<h2>Bài 3/10</h2>
+<p>1️⃣ Biome v2</p>
+<p>The biggest change is the adoption of Biome v2. The Biome team have done an exceptional job. 🙏</p>
+<p>Some of the changes (namely those that require Scanner) impact performance quite heavily, so we&#39;ve opted out of those for now to keep Ultracite lightning fast.</p>
+<h2>Bài 4/10</h2>
+<p>2️⃣ AI Editor Rules</p>
+<p>One of the biggest issues myself and many other devs had using LLMs to generate code is their lack of consistency in formatting.</p>
+<p>Ultracite now generates a rules file for Windsurf, Cursor, Zed and/or VSCode (GitHub Copilot) to improve your AI code formatting. <a href="https://x.com/haydenbleasel/status/1937189589707554892/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189589707554892/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHqgXa0AApAey.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/10</h2>
+<p>@windsurf_ai @cursor_ai @zeddotdev @code @GitHubCopilot 3️⃣ MCP Server</p>
+<p>When using agents outside your IDE like Claude Desktop, you still want the code that&#39;s returned to follow best practices when it comes to formatting.</p>
+<p>For this, you can use the Ultracite MCP server to provide a comprehensive set of instructions to your agent. 👌 <a href="https://x.com/haydenbleasel/status/1937189617519989189/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189617519989189/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHrx8agAU4brN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 6/10</h2>
+<p>4️⃣ Integrations out of the box</p>
+<p>Many folks that use Ultracite like to link it up with Husky and lint-staged, so I&#39;ve added that as an optional part of the setup process.</p>
+<p>🔗 Just select the integrations you want and we&#39;ll generate / update the required files to add Ultracite. <a href="https://x.com/haydenbleasel/status/1937189642098581875/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189642098581875/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHtkYaYAABhW_.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 7/10</h2>
+<p>5️⃣ Better monorepo support</p>
+<p>While Ultracite has always been designed for monorepos, the install process wasn&#39;t seamless as I wanted it to be.</p>
+<p>Now with v5, we automatically detect monorepos and update the install flags. Here&#39;s an example with Turborepo. 📦 <a href="https://x.com/haydenbleasel/status/1937189668455596362/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189668455596362/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHu0WagAEENkr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 8/10</h2>
+<p>@turborepo That&#39;s all the big stuff! To see it in action, just run this in your Terminal: <a href="https://x.com/haydenbleasel/status/1937189685690012095/photo/1" target="_blank" rel="noopener">https://x.com/haydenbleasel/status/1937189685690012095/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GuJHwLKaIAAol6b.jpg?format=jpg&amp;name=large" alt="npx ultracite@latest init"></p>
+<h2>Bài 9/10</h2>
+<p>Also, here&#39;s the source code if you want to see how it works / what rules are enabled. <a href="https://github.com/haydenbleasel/ultracite" target="_blank" rel="noopener">https://github.com/haydenbleasel/ultracite</a></p>
+<p>🔗 <a href="https://t.co/8KmEUEQ0vx" target="_blank" rel="noopener">GitHub - haydenbleasel/ultracite: The linter and formatter for agentic development.</a></p>
+<blockquote>
+<p>The linter and formatter for agentic development. Contribute to haydenbleasel/ultracite development by creating an account on GitHub.</p>
+</blockquote>
+<h2>Bài 10/10</h2>
+<p>Hope you find Ultracite useful!</p>
+<p>Follow me @haydenbleasel for updates.</p>
+<p>Also, Like/Repost the quote below if you can:</p>
+</article>
+</div><script>
+const T={vi:"Giới thiệu Ultracite v5: formatter sẵn sàng cho AI",en:"✨ I'm unbelievably excited to introduce Ultracite v5: the AI-ready formatter that helps yo"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

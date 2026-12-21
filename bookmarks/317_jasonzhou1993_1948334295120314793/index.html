@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi đã dùng Claude Code sai cách... — X Posts Tips</title>
+<meta name="description" content="Thread chia sẻ cách tối đa hoá hiệu năng Claude Code, từ thiết lập IDE, /init và CLAUDE.md đến phát triển theo đặc tả, hooks, lệnh tuỳ chỉnh và quản lý phiên bản. Tác giả cũng hướng dẫn tiếp tục/xuất ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/317_jasonzhou1993_1948334295120314793/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi đã dùng Claude Code sai cách...</h1>
+<p class="meta">Jason Zhou (@jasonzhou1993) · 2025-07-24 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/jasonzhou1993/status/1948334295120314793" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/9</h2>
+<p>Tôi đã dùng Claude Code sai cách...</p>
+<p>Đây là những gì tôi đã học được và cách tôi tối đa hoá hiệu năng của Claude Code</p>
+<ul>
+<li>Những mẹo hay nhất THỰC SỰ hữu ích</li>
+</ul>
+<p>👇 Thread ở bên dưới <a href="https://x.com/jasonzhou1993/status/1948334295120314793/photo/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334295120314793/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GwncyssaAAACiAq.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/9</h2>
+<p>Cách thiết lập Claude Code</p>
+<ul>
+<li>Kết nối IDE</li>
+<li>/init để quét codebase</li>
+<li><a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a></li>
+<li>... <a href="https://x.com/jasonzhou1993/status/1948334298261799380/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334298261799380/video/1</a></li>
+</ul>
+<p><a href="https://x.com/jasonzhou1993/status/1948334298261799380" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948332642396700672/img/5cX67c4yRtrGv7h0.jpg" alt="Video"></a></p>
+<p><em>Video (129s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 3/9</h2>
+<p>Phát triển theo đặc tả (spec-driven development)</p>
+<p>Kiro đã giới thiệu thuật ngữ này,</p>
+<p>Nhưng tôi đã làm vậy trong Claude Code từ mấy tuần nay</p>
+<p>Đây là cách tôi đưa việc phát triển theo đặc tả &amp; lập kế hoạch vào quy trình của mình</p>
+<p>Tôi có prompt đầy đủ trong @aibuilderclub_ <a href="https://x.com/jasonzhou1993/status/1948334300820377603/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334300820377603/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334300820377603" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948332674579668995/img/rGh9cEhRxzcazjc9.jpg" alt="Video"></a></p>
+<p><em>Video (334s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 4/9</h2>
+<p>Hầu hết mọi người không hiểu cách dùng hooks,</p>
+<p>hoặc chỉ dùng cho những việc cơ bản như thông báo</p>
+<p>Nhưng đó là một thứ rất mạnh</p>
+<p>Đây là cách tôi dùng nó <a href="https://x.com/jasonzhou1993/status/1948334303672492409/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334303672492409/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334303672492409" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948332893174181888/img/4Ch7hu1_g_d5lGi9.jpg" alt="Video"></a></p>
+<p><em>Video (183s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 5/9</h2>
+<p>Super Claude &amp; Các lệnh tuỳ chỉnh</p>
+<p>Một bộ sưu tập tốt các lệnh được tạo sẵn <a href="https://x.com/jasonzhou1993/status/1948334306566234146/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334306566234146/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334306566234146" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333074976215040/img/3FTqB6b6FQ59pxby.jpg" alt="Video"></a></p>
+<p><em>Video (142s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 6/9</h2>
+<p>Bạn có thể tiếp tục/xuất cuộc trò chuyện</p>
+<p>Điều này cho phép tôi chuyển đổi giữa Claude Code/Cursor/ChatGPT mà không mất ngữ cảnh <a href="https://x.com/jasonzhou1993/status/1948334309825507390/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334309825507390/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334309825507390" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333345173364736/img/Ao3hEJF9Gpf6OK8Y.jpg" alt="Video"></a></p>
+<p><em>Video (38s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 7/9</h2>
+<p>Cách đúng để hoàn tác các thay đổi &amp; quản lý phiên bản</p>
+<p>Bạn có thể nhấn esc + esc để quay lại lịch sử</p>
+<ul>
+<li>ccundo HOẶC yoyo để quản lý phiên bản đúng cách <a href="https://x.com/jasonzhou1993/status/1948334312501473383/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334312501473383/video/1</a></li>
+</ul>
+<p><a href="https://x.com/jasonzhou1993/status/1948334312501473383" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333485179203584/img/Ow__7tf1v3MTBbY-.jpg" alt="Video"></a></p>
+<p><em>Video (64s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/9</h2>
+<p>Bạn thực sự có thể kết nối tới các model khác trong Claude Code bằng cách thay đổi base url</p>
+<p>Và bạn chỉ cần thay đổi trong ~/.zshrc hoặc ~/.bashrc một lần cho tất cả <a href="https://x.com/jasonzhou1993/status/1948334315181572332/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334315181572332/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334315181572332" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333794035171328/img/0eT8gdbZHHNQEERV.jpg" alt="Video"></a></p>
+<p><em>Video (107s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/9</h2>
+<p>Bên dưới là <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> cho việc lập kế hoạch</p>
+<p>Hooks và các ghi chú khác nằm trong @aibuilderclub_, Nếu bạn quan tâm, tôi cũng sẽ chia sẻ cách Claude Code được xây dựng trong các buổi hàng tuần sắp tới của @aibuilderclub_</p>
+<pre><code class="language-##">
+### Before starting work
+- Always in plan mode to make a plan
+- After get the plan, make sure you Write the plan to .claude/tasks/TASK_NAME.md.
+- The plan should be a detailed implementation plan and the reasoning behind them, as well as tasks broken down.
+- If the task require external knowledge or certain package, also research to get latest knowledge (Use Task tool for research)
+- Don&#39;t over plan it, always think MVP.
+- Once you write the plan, firstly ask me to review it. Do not continue until I approve the plan.
+
+### While implementing
+- You should update the plan as you work.
+- After you complete tasks in the plan, you should update and append detailed descriptions of the changes you made, so following tasks can be easily hand over to other engineers.```
+
+**Bản dịch:**
+
+**Kế hoạch &amp; Rà soát**
+
+**Trước khi bắt đầu làm việc**
+- Luôn ở chế độ lập kế hoạch (plan mode) để lập kế hoạch
+- Sau khi có kế hoạch, hãy đảm bảo bạn viết kế hoạch vào .claude/tasks/TASK_NAME.md.
+- Kế hoạch nên là một kế hoạch triển khai chi tiết và lý do đằng sau chúng, cũng như các nhiệm vụ được chia nhỏ.
+- Nếu nhiệm vụ cần kiến thức bên ngoài hoặc một package nhất định, hãy nghiên cứu thêm để có kiến thức mới nhất (Dùng công cụ Task để nghiên cứu)
+- Đừng lập kế hoạch quá mức, luôn nghĩ theo hướng MVP.
+- Khi bạn viết xong kế hoạch, trước tiên hãy yêu cầu tôi rà soát nó. Đừng tiếp tục cho đến khi tôi phê duyệt kế hoạch.
+
+**Trong khi triển khai**
+- Bạn nên cập nhật kế hoạch trong lúc làm việc.
+- Sau khi hoàn thành các nhiệm vụ trong kế hoạch, bạn nên cập nhật và bổ sung mô tả chi tiết về các thay đổi bạn đã thực hiện, để các nhiệm vụ tiếp theo có thể dễ dàng bàn giao cho các kỹ sư khác.
+</code></pre>
+</article>
+<article id="body-en" hidden><h2>Bài 1/9</h2>
+<p>I was using Claude Code wrong...</p>
+<p>Here’s what I learnt and how I maximise Claude Code performance</p>
+<ul>
+<li>Best tips that ACTUALLY useful</li>
+</ul>
+<p>👇 Thread below <a href="https://x.com/jasonzhou1993/status/1948334295120314793/photo/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334295120314793/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GwncyssaAAACiAq.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/9</h2>
+<p>The Claude Code setup</p>
+<ul>
+<li>Connect IDE</li>
+<li>/init for codebase scan</li>
+<li><a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a></li>
+<li>... <a href="https://x.com/jasonzhou1993/status/1948334298261799380/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334298261799380/video/1</a></li>
+</ul>
+<p><a href="https://x.com/jasonzhou1993/status/1948334298261799380" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948332642396700672/img/5cX67c4yRtrGv7h0.jpg" alt="Video"></a></p>
+<p><em>Video (129s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 3/9</h2>
+<p>Spec-driven development</p>
+<p>Kiro introduced this term,</p>
+<p>But I&#39;ve been doing that in Claude Code for weeks</p>
+<p>Here is how I bake spec development &amp; plan into my process</p>
+<p>I have the full prompt in @aibuilderclub_ <a href="https://x.com/jasonzhou1993/status/1948334300820377603/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334300820377603/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334300820377603" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948332674579668995/img/rGh9cEhRxzcazjc9.jpg" alt="Video"></a></p>
+<p><em>Video (334s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 4/9</h2>
+<p>Most people didn&#39;t understand how to use hooks,</p>
+<p>or only use for basic stuff like notification</p>
+<p>But It is a powerful thing</p>
+<p>Here is how i use it <a href="https://x.com/jasonzhou1993/status/1948334303672492409/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334303672492409/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334303672492409" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948332893174181888/img/4Ch7hu1_g_d5lGi9.jpg" alt="Video"></a></p>
+<p><em>Video (183s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 5/9</h2>
+<p>Super Claude &amp; Custom commands</p>
+<p>A good collection of pre-built commands <a href="https://x.com/jasonzhou1993/status/1948334306566234146/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334306566234146/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334306566234146" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333074976215040/img/3FTqB6b6FQ59pxby.jpg" alt="Video"></a></p>
+<p><em>Video (142s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 6/9</h2>
+<p>You can resume/export conversation</p>
+<p>This allows me to switch between Claude Code/Cursor/ChatGPT without losing context <a href="https://x.com/jasonzhou1993/status/1948334309825507390/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334309825507390/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334309825507390" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333345173364736/img/Ao3hEJF9Gpf6OK8Y.jpg" alt="Video"></a></p>
+<p><em>Video (38s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 7/9</h2>
+<p>The proper way to revert changes &amp; version control</p>
+<p>You can do esc + esc to revery history</p>
+<ul>
+<li>ccundo OR yoyo for proper version control <a href="https://x.com/jasonzhou1993/status/1948334312501473383/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334312501473383/video/1</a></li>
+</ul>
+<p><a href="https://x.com/jasonzhou1993/status/1948334312501473383" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333485179203584/img/Ow__7tf1v3MTBbY-.jpg" alt="Video"></a></p>
+<p><em>Video (64s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/9</h2>
+<p>You can actually connect to other models in Claude Code by change base url</p>
+<p>And you can just change in ~/.zshrc or ~/.bashrc once for all <a href="https://x.com/jasonzhou1993/status/1948334315181572332/video/1" target="_blank" rel="noopener">https://x.com/jasonzhou1993/status/1948334315181572332/video/1</a></p>
+<p><a href="https://x.com/jasonzhou1993/status/1948334315181572332" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1948333794035171328/img/0eT8gdbZHHNQEERV.jpg" alt="Video"></a></p>
+<p><em>Video (107s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/9</h2>
+<p>Below is the <a href="http://CLAUDE.md" target="_blank" rel="noopener">http://CLAUDE.md</a> for plan</p>
+<p>Hooks and other notes are in @aibuilderclub_, If you are interested, I will share how Claude Code is built in the upcoming @aibuilderclub_ weekly sessions too</p>
+<pre><code class="language-##">
+### Before starting work
+- Always in plan mode to make a plan
+- After get the plan, make sure you Write the plan to .claude/tasks/TASK_NAME.md.
+- The plan should be a detailed implementation plan and the reasoning behind them, as well as tasks broken down.
+- If the task require external knowledge or certain package, also research to get latest knowledge (Use Task tool for research)
+- Don&#39;t over plan it, always think MVP.
+- Once you write the plan, firstly ask me to review it. Do not continue until I approve the plan.
+
+### While implementing
+- You should update the plan as you work.
+- After you complete tasks in the plan, you should update and append detailed descriptions of the changes you made, so following tasks can be easily hand over to other engineers.```
+</code></pre>
+</article>
+</div><script>
+const T={vi:"Tôi đã dùng Claude Code sai cách...",en:"I was using Claude Code wrong..."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

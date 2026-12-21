@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách tôi xây dựng ThinkAI cho khách hàng trong 3 tuần bằng @lovable + @cursor_ai — X Posts Tips</title>
+<meta name="description" content="Tác giả chia sẻ quy trình xây dựng ThinkAI, một trợ lý học tập bằng AI, trong 3 tuần mà không tự viết dòng code nào cho MVP. Quy trình đi từ brief dự án, danh sách tính năng, PRD theo MoSCoW và tài li">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/386_PrajwalTomar__1886431220449345798/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách tôi xây dựng ThinkAI cho khách hàng trong 3 tuần bằng @lovable + @cursor_ai</h1>
+<p class="meta">Prajwal Tomar (@PrajwalTomar_) · 2025-02-03 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/PrajwalTomar_/status/1886431220449345798" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/11</h2>
+<p>Cách tôi xây dựng ThinkAI cho khách hàng trong 3 tuần bằng @lovable + @cursor_ai</p>
+<p>Tôi không viết một dòng code nào cho MVP này.</p>
+<p>Đây là quy trình chính xác tôi đã làm theo để xây dựng nó, NHANH và hiệu quả. <a href="https://x.com/PrajwalTomar_/status/1886431220449345798/video/1" target="_blank" rel="noopener">https://x.com/PrajwalTomar_/status/1886431220449345798/video/1</a></p>
+<p><a href="https://x.com/PrajwalTomar_/status/1886431220449345798" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/ext_tw_video_thumb/1886420567919558656/pu/img/LxfsgeHkDD2Zouo0.jpg" alt="Video"></a></p>
+<p><em>Video (80s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/11</h2>
+<ol>
+<li>Bắt đầu với một bản brief dự án thật chắc</li>
+</ol>
+<p>Trước khi viết bất kỳ dòng code nào, sự rõ ràng là chìa khóa.</p>
+<p>Tôi bắt đầu bằng cách xác định:</p>
+<ul>
+<li>Sản phẩm là gì? Một web app để học sinh chủ động tương tác với tài liệu học tập.</li>
+<li>Dành cho ai? Sinh viên đại học và những người học suốt đời.</li>
+<li>Nó giải quyết vấn đề gì? Giúp người dùng ghi nhớ các chủ đề phức tạp thông qua các bài quiz, bản tóm tắt và phản hồi do AI tạo ra.</li>
+</ul>
+<p>Prompt:
+&quot;I’m building a web app called ThinkAI, an AI-powered study assistant that helps students retain information better through quizzes and summaries. Could you help me draft a structured project brief for this MVP?&quot;</p>
+<p>Bản dịch prompt: &quot;Tôi đang xây dựng một web app tên ThinkAI, một trợ lý học tập ứng dụng AI giúp học sinh ghi nhớ thông tin tốt hơn thông qua các bài quiz và bản tóm tắt. Bạn có thể giúp tôi soạn một bản brief dự án có cấu trúc cho MVP này không?&quot;</p>
+<p>Một bản brief rõ ràng đảm bảo mọi quyết định đều khớp với mục tiêu cuối cùng.</p>
+<h2>Bài 3/11</h2>
+<ol start="2">
+<li>Tạo danh sách tính năng bằng AI</li>
+</ol>
+<p>Khi vấn đề đã rõ, tôi chuyển sang ChatGPT để xác định bộ tính năng.</p>
+<p>Prompt:
+&quot;Here’s the project brief: [Insert Brief]. Generate a list of key features and technical requirements for building this MVP.&quot;</p>
+<p>Bản dịch prompt: &quot;Đây là bản brief dự án: [Chèn brief]. Hãy tạo danh sách các tính năng chính và yêu cầu kỹ thuật để xây dựng MVP này.&quot;</p>
+<p>Các tính năng cốt lõi được xác định cho ThinkAI:</p>
+<ul>
+<li>Theo dõi tiến độ thủ công: Người dùng nhập số trang hoặc mốc thời gian để đồng bộ tiến độ học.</li>
+<li>Quiz theo nhu cầu: AI tạo quiz dựa trên nội dung người dùng đang học.</li>
+<li>Quiz theo lịch: Lời nhắc định kỳ gợi ý người dùng kiểm tra kiến thức của mình.</li>
+<li>Tóm tắt bằng AI: Các bản tóm tắt học tập nhanh được tạo từ tài liệu gần đây.</li>
+<li>Phản hồi cá nhân hóa: Gợi ý cải thiện dựa trên kết quả học tập.</li>
+</ul>
+<p>Điều này cho tôi một nền tảng có cấu trúc để làm việc.</p>
+<h2>Bài 4/11</h2>
+<ol start="3">
+<li>Soạn PRD</li>
+</ol>
+<p>Bây giờ, tôi cần sắp xếp và ưu tiên các tính năng thành một Tài liệu Yêu cầu Sản phẩm (PRD - Product Requirements Document).</p>
+<p>Tôi dùng framework MoSCoW để phân loại tính năng:</p>
+<ul>
+<li>Must-Have (Bắt buộc có): Theo dõi thủ công, quiz, tóm tắt, phản hồi.</li>
+<li>Should-Have (Nên có): Độ khó quiz thích ứng (dự kiến làm sau).</li>
+<li>Could-Have (Có thể có): Giải thích dạng hội thoại bằng AI (phạm vi tương lai).</li>
+<li>Won’t-Have (Sẽ không có): Phân tích video tự động (dự kiến ở giai đoạn 2).</li>
+</ul>
+<p>Prompt:
+&quot;Here’s the feature list: [Insert feature list]. Use the MoSCoW framework to categorize features based on their importance for the MVP, ensuring a fast and focused release.&quot;</p>
+<p>Bản dịch prompt: &quot;Đây là danh sách tính năng: [Chèn danh sách tính năng]. Hãy dùng framework MoSCoW để phân loại các tính năng dựa trên mức độ quan trọng của chúng đối với MVP, đảm bảo ra mắt nhanh và tập trung.&quot;</p>
+<p>Một PRD rõ ràng đảm bảo tôi chỉ xây những gì thiết yếu cho lúc ra mắt.</p>
+<h2>Bài 5/11</h2>
+<ol start="4">
+<li>Chuẩn bị tài liệu thiết yếu</li>
+</ol>
+<p>Trước khi bắt đầu phát triển, hãy chuẩn bị sẵn các tài liệu chính này:</p>
+<ul>
+<li>Tài liệu Yêu cầu Dự án: Xác định phạm vi, tính năng và mục tiêu của MVP</li>
+<li>Tài liệu Tech Stack: Nêu rõ các framework và công nghệ</li>
+<li>Tài liệu Luồng Ứng dụng: Vẽ ra toàn bộ hành trình của người dùng</li>
+<li>Tài liệu Hướng dẫn Frontend: Đảm bảo UI nhất quán</li>
+<li>Tài liệu Cấu trúc Backend: Thiết lập các API route, schema DB và logic cốt lõi</li>
+</ul>
+<p>Lưu các tài liệu này dưới dạng file .md trong thư mục gốc của cả Cursor và Lovable. Giữ mọi thứ ngăn nắp ngay từ đầu giúp việc cộng tác suôn sẻ hơn và tăng tốc phát triển.</p>
+<h2>Bài 6/11</h2>
+<ol start="5">
+<li>Vẽ ra các màn hình và cấu trúc</li>
+</ol>
+<p>Tiếp theo, tôi vẽ ra các màn hình cốt lõi cần cho Thinkai.</p>
+<p>Prompt:
+&quot;Based on this PRD and core features, list all the screens required for the MVP.&quot;</p>
+<p>Bản dịch prompt: &quot;Dựa trên PRD này và các tính năng cốt lõi, hãy liệt kê tất cả các màn hình cần cho MVP.&quot;</p>
+<p>ThinkAI cần:</p>
+<ul>
+<li>Landing Page – Giới thiệu sản phẩm.</li>
+<li>Đăng ký/Đăng nhập – Xác thực người dùng.</li>
+<li>Dashboard học tập – Theo dõi tiến độ học.</li>
+<li>Giao diện Quiz – Tạo các câu hỏi bằng AI.</li>
+<li>Trang Tóm tắt – Hiển thị các bản tóm tắt học tập do AI tạo.</li>
+</ul>
+<p>Với lộ trình này trong tay, tôi chuyển sang phát triển.</p>
+<h2>Bài 7/11</h2>
+<ol start="6">
+<li>Xây dựng 70-80% MVP trong Lovable</li>
+</ol>
+<p>Tôi dùng Lovable để xử lý phần nền tảng.</p>
+<p>Phần này bao gồm:</p>
+<ul>
+<li>Thiết kế UI cho dashboard học tập.</li>
+<li>Xác thực với Supabase.</li>
+<li>Thiết lập database để theo dõi tiến độ học và lưu kết quả quiz.</li>
+</ul>
+<p>Lovable loại bỏ công việc boilerplate và để tôi tập trung vào chức năng.</p>
+<h2>Bài 8/11</h2>
+<ol start="7">
+<li>Tích hợp GitHub</li>
+</ol>
+<p>Lovable tự động tạo một repo GitHub cho dự án, giữ mọi thay đổi được quản lý phiên bản.</p>
+<p>Điều này giúp đồng bộ dự án vào Cursor một cách liền mạch để thêm logic nâng cao.</p>
+<h2>Bài 9/11</h2>
+<ol start="8">
+<li>Supabase cho thiết lập backend</li>
+</ol>
+<p>Đối với xác thực, lưu trữ dữ liệu và kết nối API, tôi dùng Supabase.</p>
+<p>Tôi thiết lập:</p>
+<ul>
+<li>Đăng ký và đăng nhập người dùng bằng xác thực email.</li>
+<li>Một database để lưu tiến độ học, các bài quiz và bản tóm tắt do AI tạo.</li>
+<li>Các API endpoint để lấy gợi ý học tập.</li>
+</ul>
+<p>Prompt:
+&quot;Set up Supabase authentication using phone authentication as the provider.&quot;</p>
+<p>Bản dịch prompt: &quot;Thiết lập xác thực Supabase dùng xác thực qua điện thoại làm nhà cung cấp.&quot;</p>
+<h2>Bài 10/11</h2>
+<ol start="9">
+<li>Quiz và tóm tắt bằng AI</li>
+</ol>
+<p>Giá trị cốt lõi của ThinkAI đến từ các bài quiz và bản tóm tắt do AI tạo.</p>
+<p>Dùng API của OpenAI, tôi triển khai:</p>
+<ul>
+<li>Quiz theo nhu cầu: Người dùng có thể tự kiểm tra bất cứ lúc nào.</li>
+<li>Quiz theo lịch: Một lời nhắc gợi ý họ theo các khoảng thời gian đã đặt.</li>
+<li>Tóm tắt: AI tạo các ý chính dựa trên tài liệu học.</li>
+</ul>
+<p>Prompt:
+&quot;Integrate OpenAI’s API to generate quizzes based on study material input and provide AI summaries on demand.&quot;</p>
+<p>Bản dịch prompt: &quot;Tích hợp API của OpenAI để tạo quiz dựa trên tài liệu học được nhập vào và cung cấp bản tóm tắt bằng AI theo nhu cầu.&quot;</p>
+<p>Điều này biến ThinkAI thành một công cụ học tập chủ động thay vì chỉ là một công cụ ghi chú thụ động.</p>
+<h2>Bài 11/11</h2>
+<ol start="10">
+<li>Chuyển sang Cursor cho logic nâng cao</li>
+</ol>
+<p>Khi ứng dụng cốt lõi đã được xây trong Lovable, tôi chuyển sang Cursor để tinh chỉnh sâu hơn.</p>
+<p>Ở đây, tôi triển khai:</p>
+<ul>
+<li>Theo dõi buổi học: Người dùng nhập thủ công số trang hoặc mốc thời gian.</li>
+<li>Phân tích kết quả quiz: Hệ thống theo dõi câu trả lời đúng/sai và gợi ý các điểm yếu.</li>
+<li>Gợi ý cá nhân hóa: Người dùng nhận gợi ý học tập dựa trên kết quả quiz.</li>
+</ul>
+<p>Prompt:
+&quot;Optimize the study progress tracking feature and implement quiz performance analysis with targeted recommendations.&quot;</p>
+<p>Bản dịch prompt: &quot;Tối ưu tính năng theo dõi tiến độ học và triển khai phân tích kết quả quiz với các gợi ý có mục tiêu.&quot;</p>
+<p>Phát triển có AI hỗ trợ của Cursor giúp việc debug và tinh chỉnh các tính năng này nhanh hơn nhiều.</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/11</h2>
+<p>How I Built ThinkAI for my client in 3 Weeks Using @lovable  + @cursor_ai </p>
+<p>I didn’t write a single line of code for this MVP.</p>
+<p>Here’s the exact process I followed to build it, FAST and efficiently. <a href="https://x.com/PrajwalTomar_/status/1886431220449345798/video/1" target="_blank" rel="noopener">https://x.com/PrajwalTomar_/status/1886431220449345798/video/1</a></p>
+<p><a href="https://x.com/PrajwalTomar_/status/1886431220449345798" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/ext_tw_video_thumb/1886420567919558656/pu/img/LxfsgeHkDD2Zouo0.jpg" alt="Video"></a></p>
+<p><em>Video (80s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/11</h2>
+<ol>
+<li>Start With a Solid Project Brief</li>
+</ol>
+<p>Before writing any code, clarity is key.</p>
+<p>I started by defining:</p>
+<ul>
+<li>What’s the product? A web app for students to actively engage with study materials.</li>
+<li>Who’s it for? University students and lifelong learners.</li>
+<li>What problem does it solve? Helps users retain complex topics through AI-generated quizzes, summaries, and feedback.</li>
+</ul>
+<p>Prompt:
+&quot;I’m building a web app called ThinkAI, an AI-powered study assistant that helps students retain information better through quizzes and summaries. Could you help me draft a structured project brief for this MVP?&quot;</p>
+<p>A clear brief ensures every decision aligns with the end goal.</p>
+<h2>Bài 3/11</h2>
+<ol start="2">
+<li>Generate Features Using AI</li>
+</ol>
+<p>Once the problem was clear, I turned to ChatGPT to define the feature set.</p>
+<p>Prompt:
+&quot;Here’s the project brief: [Insert Brief]. Generate a list of key features and technical requirements for building this MVP.&quot;</p>
+<p>The core features identified for ThinkAI:</p>
+<ul>
+<li>Manual Progress Tracking: Users input page numbers or timestamps to sync study progress.</li>
+<li>On-Demand Quizzes: AI generates quizzes based on what the user is studying.</li>
+<li>Scheduled Quizzes: Periodic reminders prompt users to test their knowledge.</li>
+<li>AI Summaries: Quick study summaries generated from recent material.</li>
+<li>Personalized Feedback: Performance-based recommendations for improvement.</li>
+</ul>
+<p>This gave me a structured foundation to work with.</p>
+<h2>Bài 4/11</h2>
+<ol start="3">
+<li>Draft the PRD</li>
+</ol>
+<p>Now, I needed to organize and prioritize the features into a Product Requirements Document (PRD).</p>
+<p>I used the MoSCoW framework to categorize features:</p>
+<ul>
+<li>Must-Have: Manual tracking, quizzes, summaries, feedback.</li>
+<li>Should-Have: Adaptive quiz difficulty (planned for later).</li>
+<li>Could-Have: AI-powered conversational explanations (future scope).</li>
+<li>Won’t-Have: Automated video analysis (planned for phase 2).</li>
+</ul>
+<p>Prompt:
+&quot;Here’s the feature list: [Insert feature list]. Use the MoSCoW framework to categorize features based on their importance for the MVP, ensuring a fast and focused release.&quot;</p>
+<p>A clear PRD ensures I build only what’s essential for launch.</p>
+<h2>Bài 5/11</h2>
+<ol start="4">
+<li>Prepare Essential Documentation</li>
+</ol>
+<p>Before starting development, have these key documents ready:</p>
+<ul>
+<li>Project Requirements Doc: Defines MVP scope, features, and objectives</li>
+<li>Tech Stack Doc: Outlines frameworks and technologies</li>
+<li>App Flow Doc: Maps the entire user journey</li>
+<li>Frontend Guidelines Doc: Ensures UI consistency</li>
+<li>Backend Structure Doc: Sets up API routes, DB schemas, and core logic</li>
+</ul>
+<p>Save these as .md files in both Cursor and Lovable root directories. Keeping everything organized from the start makes collaboration smoother and accelerates development.</p>
+<h2>Bài 6/11</h2>
+<ol start="5">
+<li>Map Out the Screens and Structure</li>
+</ol>
+<p>Next, I mapped out the core screens needed for Thinkai.</p>
+<p>Prompt:
+&quot;Based on this PRD and core features, list all the screens required for the MVP.&quot;</p>
+<p>ThinkAI needed:</p>
+<ul>
+<li>Landing Page – Introduces the product.</li>
+<li>Signup/Login – User authentication.</li>
+<li>Study Dashboard – Tracks study progress.</li>
+<li>Quiz Interface – Generates AI-powered questions.</li>
+<li>Summary Page – Displays AI-generated study summaries.</li>
+</ul>
+<p>With this roadmap in place, I moved to development.</p>
+<h2>Bài 7/11</h2>
+<ol start="6">
+<li>Building 70-80% of the MVP in Lovable</li>
+</ol>
+<p>I used Lovable to handle the foundation.</p>
+<p>This covered:</p>
+<ul>
+<li>UI design for the study dashboard.</li>
+<li>Authentication with Supabase.</li>
+<li>Database setup for tracking study progress and storing quiz results.</li>
+</ul>
+<p>Lovable eliminated boilerplate work and let me focus on functionality.</p>
+<h2>Bài 8/11</h2>
+<ol start="7">
+<li>GitHub Integration</li>
+</ol>
+<p>Lovable automatically created a GitHub repo for the project, keeping all changes version-controlled.</p>
+<p>This made it seamless to sync the project into Cursor for adding advanced logic.</p>
+<h2>Bài 9/11</h2>
+<ol start="8">
+<li>Supabase for Backend Setup</li>
+</ol>
+<p>For authentication, data storage, and API connections, I used Supabase.</p>
+<p>I set up:</p>
+<ul>
+<li>User signups and logins with email authentication.</li>
+<li>A database to store study progress, quizzes, and AI-generated summaries.</li>
+<li>API endpoints to retrieve study recommendations.</li>
+</ul>
+<p>Prompt:
+&quot;Set up Supabase authentication using phone authentication as the provider.&quot;</p>
+<h2>Bài 10/11</h2>
+<ol start="9">
+<li>AI-Powered Quizzes and Summaries</li>
+</ol>
+<p>The core value of ThinkAI comes from AI-generated quizzes and summaries.</p>
+<p>Using OpenAI’s API, I implemented:</p>
+<ul>
+<li>On-Demand Quizzes: Users can test themselves at any time.</li>
+<li>Scheduled Quizzes: A reminder prompts them at set intervals.</li>
+<li>Summaries: AI generates key takeaways based on study material.</li>
+</ul>
+<p>Prompt:
+&quot;Integrate OpenAI’s API to generate quizzes based on study material input and provide AI summaries on demand.&quot;</p>
+<p>This turned ThinkAI into an active study tool rather than just a passive note-taker.</p>
+<h2>Bài 11/11</h2>
+<ol start="10">
+<li>Moving to Cursor for Advanced Logic</li>
+</ol>
+<p>Once the core app was built in Lovable, I moved to Cursor for deeper refinements.</p>
+<p>Here, I implemented:</p>
+<ul>
+<li>Study session tracking: Users manually input page numbers or timestamps.</li>
+<li>Quiz performance analysis: The system tracks correct/incorrect answers and suggests weak areas.</li>
+<li>Personalized recommendations: Users get study suggestions based on quiz results.</li>
+</ul>
+<p>Prompt:
+&quot;Optimize the study progress tracking feature and implement quiz performance analysis with targeted recommendations.&quot;</p>
+<p>Cursor’s AI-assisted development made debugging and refining these features much faster.</p>
+</article>
+</div><script>
+const T={vi:"Cách tôi xây dựng ThinkAI cho khách hàng trong 3 tuần bằng @lovable + @cursor_ai",en:"How I Built ThinkAI for my client in 3 Weeks Using @lovable  + @cursor_ai "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

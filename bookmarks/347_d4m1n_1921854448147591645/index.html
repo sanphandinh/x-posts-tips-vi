@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cứ thất bại khi xây bất cứ thứ gì phức tạp bằng AI — X Posts Tips</title>
+<meta name="description" content="Dan Mindru chia sẻ quy trình dùng TaskMaster AI với Cursor để xây cả một ứng dụng phức tạp: viết yêu cầu chi tiết, tạo PRD, dùng hệ thống quản lý task và vòng lặp build chỉ làm việc theo task. Anh cũn">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/347_d4m1n_1921854448147591645/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cứ thất bại khi xây bất cứ thứ gì phức tạp bằng AI</h1>
+<p class="meta">Dan Mindru (@d4m1n) · 2025-05-12 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/d4m1n/status/1921854448147591645" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/14</h2>
+<p>Cứ thất bại khi xây bất cứ thứ gì phức tạp bằng AI</p>
+<p>Cho đến khi tôi thử cách này: <a href="https://x.com/d4m1n/status/1921854448147591645/photo/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854448147591645/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvGximWoAAzmDN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/14</h2>
+<p>Nếu bạn thích xem video hơn thì tôi có cho bạn đây
+<a href="https://www.youtube.com/watch?v=dH4mc9VQ96g" target="_blank" rel="noopener">https://www.youtube.com/watch?v=dH4mc9VQ96g</a> 🙌</p>
+<p>Để tôi kể cách tôi đã làm:</p>
+<p>🔗 <a href="https://t.co/UtNwkcHS8V" target="_blank" rel="noopener">Hướng dẫn cài đặt TaskMaster AI và Cursor để vibe coding toàn bộ ứng dụng với Claude Sonnet</a></p>
+<blockquote>
+<p>Tất cả prompt có tại <a href="https://shipixen.com/tutorials/reduce-ai-coding-erro" target="_blank" rel="noopener">https://shipixen.com/tutorials/reduce-ai-coding-erro</a>...</p>
+</blockquote>
+<h2>Bài 3/14</h2>
+<p>Tôi đã xây cả một ứng dụng bằng cách này.</p>
+<p><a href="https://imgxai.com/imgxai" target="_blank" rel="noopener">https://imgxai.com/imgxai</a></p>
+<p>Đó là một giao diện tạo ảnh ChatGPT miễn phí, dùng key của chính bạn, với rất nhiều tùy chọn nâng cao: tạo nhiều ảnh, hệ thống hàng đợi, các job chạy song song và kiểm soát chi tiết từ tỉ lệ khung hình đến chất lượng đến masking. <a href="https://x.com/d4m1n/status/1921854455378567329/video/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854455378567329/video/1</a></p>
+<p><a href="https://x.com/d4m1n/status/1921854455378567329" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1921851551846469633/img/tUrPAGYhNAOIqIXs.jpg" alt="Video"></a></p>
+<p><em>Video (24s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 4/14</h2>
+<ol>
+<li>Viết yêu cầu chi tiết.
+Dành 15-20 phút và suy nghĩ kỹ việc này. AI không biết bạn muốn xây gì.</li>
+</ol>
+<p>Hãy ngắn gọn nhưng trình bày mọi chi tiết, bao gồm cả tech stack. <a href="https://x.com/d4m1n/status/1921854458582978786/photo/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854458582978786/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvIEHLXsAAOiUg.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/14</h2>
+<ol start="2">
+<li>Tạo một file PRD.txt / tài liệu yêu cầu sản phẩm.
+(Prompt có trong bài blog bên dưới)</li>
+</ol>
+<p>Lấy phần trên và tạo các yêu cầu.
+Kiểm tra lại các yêu cầu này. <a href="https://x.com/d4m1n/status/1921854462156538097/photo/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854462156538097/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvITL8WoAAWZhm.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvIXdxWMAA9e9B.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvId1lXMAAveZ-.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvIeg0X0AAP4m-.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 6/14</h2>
+<ol start="3">
+<li><p>Dùng một hệ thống quản lý task.
+Có vài lựa chọn:</p>
+</li>
+<li><p>Taskmaster AI <a href="https://www.task-master.dev/" target="_blank" rel="noopener">https://www.task-master.dev/</a></p>
+</li>
+<li><p>Roocode Boomerang Tasks <a href="https://docs.roocode.com/features/boomerang-tasks" target="_blank" rel="noopener">https://docs.roocode.com/features/boomerang-tasks</a></p>
+</li>
+<li><p>Shrimp Task Manager <a href="https://github.com/cjo4m06/mcp-shrimp-task-manager" target="_blank" rel="noopener">https://github.com/cjo4m06/mcp-shrimp-task-manager</a></p>
+</li>
+<li><p>Cline Task Tool <a href="https://docs.cline.bot/exploring-clines-tools/new-task-tool" target="_blank" rel="noopener">https://docs.cline.bot/exploring-clines-tools/new-task-tool</a></p>
+</li>
+</ol>
+<p>Sau khi thử tất cả, tôi thích TaskMaster AI hơn.
+MCP của nó hoạt động rất tốt với Cursor, nhưng bạn cũng có thể dùng CLI trực tiếp.</p>
+<h2>Bài 7/14</h2>
+<p>Nhưng lý do lớn nhất để dùng TaskMaster AI:
+Nó dùng Perplexity để tìm kiếm trên web và có vẻ giỏi hơn nhiều trong việc xác định độ phức tạp nhờ vậy.</p>
+<p>Theo những gì tôi thấy, nó cũng xác định đúng các dependency và giỏi triển khai các task theo thứ tự hợp lý.</p>
+<p>Quay lại việc xây dựng.</p>
+<h2>Bài 8/14</h2>
+<ol start="4">
+<li>Dùng một vòng lặp build đơn giản mà <em>chỉ</em> làm việc với các task, bất kể thế nào.</li>
+</ol>
+<p>Đây là vòng lặp prompt:</p>
+<p>&quot;Show tasks&quot;
+&quot;Hiển thị các task&quot;
+&quot;What&#39;s the next task I should work on? Please consider dependencies and priorities.&quot;
+&quot;Task tiếp theo tôi nên làm là gì? Hãy cân nhắc các dependency và mức ưu tiên.&quot;
+&quot;Implement task 2 and all of its subtasks.&quot;
+&quot;Triển khai task 2 và tất cả subtask của nó.&quot;
+&quot;I&#39;d like to add a new task that ...&quot;
+&quot;Tôi muốn thêm một task mới là ...&quot;</p>
+<p>Thêm vài ví dụ nữa trong bài blog bên dưới, nhưng cũng không có gì nhiều. Chỉ là đừng đi ra ngoài hệ thống quản lý task, mọi thứ sẽ bắt đầu sai lệch khi ứng dụng của bạn trở nên phức tạp.</p>
+<h2>Bài 9/14</h2>
+<p>Mẹo:</p>
+<ul>
+<li><p>Luôn bắt đầu từ một codebase đã được bootstrap sẵn. Đừng bao giờ bắt đầu từ con số không. Lý tưởng nhất là bootstrap nó với một thư viện component, nhưng cũng hãy cân nhắc validation form và database v.v.</p>
+</li>
+<li><p>Coi bug như task. Đừng chỉ nói &quot;sửa đi&quot; — hãy mô tả bug, điều bạn kỳ vọng, và nó đang lỗi thế nào. Rồi tạo một task mới và để AI xử lý một cách có hệ thống. Nếu bạn để nó vá víu bug, bạn chỉ đang đẩy vấn đề về sau.</p>
+</li>
+<li><p>Khi prompt AI làm task tiếp theo, hãy đảm bảo cung cấp thêm ngữ cảnh, ví dụ sở thích về UI, tài liệu API v.v. Bạn cũng có thể đính kèm hình ảnh!</p>
+</li>
+<li><p>Luôn bắt đầu một chat mới khi triển khai task tiếp theo</p>
+</li>
+<li><p>Hãy linh hoạt: loại bỏ các task đã lỗi thời và thêm task mới trong quá trình làm, nhưng nhớ yêu cầu nó phân tích.</p>
+</li>
+</ul>
+<h2>Bài 10/14</h2>
+<p>Tất cả các prompt này và nhiều hơn nữa có trong bài blog này:</p>
+<p><a href="https://shipixen.com/tutorials/reduce-ai-coding-errors-with-taskmaster-ai" target="_blank" rel="noopener">https://shipixen.com/tutorials/reduce-ai-coding-errors-with-taskmaster-ai</a> 💪</p>
+<p>🔗 <a href="https://t.co/MUaE9dG7Vq" target="_blank" rel="noopener">Cách giảm lỗi khi code bằng AI với Claude TaskMaster AI, một MCP quản lý task</a></p>
+<blockquote>
+<p>Học cách cài đặt một MCP server quản lý task (Claude TaskMaster AI) để giảm lỗi code bằng AI trong Cursor, Windsurf, Lovable. Viết PRD, phân tích độ phức tạp và chia nhỏ task.</p>
+</blockquote>
+<h2>Bài 11/14</h2>
+<p>Tôi mất vài giờ để xây Imgx AI.</p>
+<p>Trong trường hợp tốt nhất, tôi có thể đạt mức này trong vài ngày thay vì vậy, nên tôi khá ấn tượng với những gì cách này làm được ngay cả với các model hiện tại.</p>
+<p>Cái này trong tay một lập trình viên giỏi là một combo tuyệt vời!
+Bạn nghĩ sao về ứng dụng?
+Nó cũng khá hay phải không?</p>
+<p><a href="https://imgxai.com/imgx" target="_blank" rel="noopener">https://imgxai.com/imgx</a></p>
+<p>🔗 <a href="https://t.co/PVXNniZD6z" target="_blank" rel="noopener">Tạo ảnh chuyên nghiệp với API gpt-image-1</a></p>
+<blockquote>
+<p>Giao diện tạo ảnh ChatGPT còn thiếu. Làm cho người dùng Pro.</p>
+</blockquote>
+<h2>Bài 12/14</h2>
+<p>Cảm ơn @EyalToledano RẤT NHIỀU vì đã làm công cụ này.</p>
+<p>Nó cực kỳ tuyệt vời và đã thay đổi hoàn toàn góc nhìn của tôi về việc code bằng AI.</p>
+<p>CẢM ƠN 🙏</p>
+<h2>Bài 13/14</h2>
+<p>Xin lỗi tôi đúng là ngốc, link là: <a href="https://imgxai.com/imgx" target="_blank" rel="noopener">https://imgxai.com/imgx</a> 🤦‍♂️</p>
+<p>🔗 <a href="https://t.co/JI1knmxmrR" target="_blank" rel="noopener">Tạo ảnh chuyên nghiệp với API gpt-image-1</a></p>
+<blockquote>
+<p>Giao diện tạo ảnh ChatGPT còn thiếu. Làm cho người dùng Pro.</p>
+</blockquote>
+<h2>Bài 14/14</h2>
+<p>Đây là điều tuyệt đối tốt nhất bạn có thể làm để thành công lâu dài:</p>
+<p>Chia nhỏ các file lớn hơn 500 dòng.
+AI không giỏi xử lý file lớn.
+Nó sẽ xóa mất thứ này thứ kia và làm hỏng UI.</p>
+<p>Vì vậy nếu bạn có một file lớn hơn 500 dòng, hãy chia nó thành các module nhỏ hơn trước khi làm một task mới.</p>
+<p>Đây là prompt bạn có thể dùng:
+&quot;Break down this file into logical modules so it&#39;s easier to ready.
+Create directories if needed and move utils and interfaces to separate files, maintaining a domain-driven file structure.&quot;
+&quot;Chia file này thành các module hợp lý để dễ đọc hơn.
+Tạo thư mục nếu cần và chuyển utils và interface sang các file riêng, duy trì cấu trúc file theo hướng domain-driven.&quot;</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/14</h2>
+<p>kept failing at building anything complex with AI</p>
+<p>until I tried this: <a href="https://x.com/d4m1n/status/1921854448147591645/photo/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854448147591645/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvGximWoAAzmDN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/14</h2>
+<p>if you like to watch a video instead, I got you 
+<a href="https://www.youtube.com/watch?v=dH4mc9VQ96g" target="_blank" rel="noopener">https://www.youtube.com/watch?v=dH4mc9VQ96g</a> 🙌</p>
+<p>Let me tell you how I did it:</p>
+<p>🔗 <a href="https://t.co/UtNwkcHS8V" target="_blank" rel="noopener">TaskMaster AI and Cursor setup guide for vibe coding entire apps with Claude Sonnet</a></p>
+<blockquote>
+<p>All prompts on <a href="https://shipixen.com/tutorials/reduce-ai-coding-erro" target="_blank" rel="noopener">https://shipixen.com/tutorials/reduce-ai-coding-erro</a>...</p>
+</blockquote>
+<h2>Bài 3/14</h2>
+<p>I built an entire app with this. </p>
+<p><a href="https://imgxai.com/imgxai" target="_blank" rel="noopener">https://imgxai.com/imgxai</a></p>
+<p>It&#39;s a free, bring you own key ChatGPT image gen UI with a ton of advanced options: multiple image generation, a queue system, parallel jobs and detailed controlled from aspect ratio to quality to masking. <a href="https://x.com/d4m1n/status/1921854455378567329/video/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854455378567329/video/1</a></p>
+<p><a href="https://x.com/d4m1n/status/1921854455378567329" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1921851551846469633/img/tUrPAGYhNAOIqIXs.jpg" alt="Video"></a></p>
+<p><em>Video (24s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 4/14</h2>
+<ol>
+<li>Write detailed requirements. 
+Spend 15-20m and think this through. The AI doesn&#39;t know what you want to build.</li>
+</ol>
+<p>Be concise but lay out all details, including tech stack. <a href="https://x.com/d4m1n/status/1921854458582978786/photo/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854458582978786/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvIEHLXsAAOiUg.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/14</h2>
+<ol start="2">
+<li>Create a PRD.txt / Product requirements document.
+(Prompt in the blog post below)</li>
+</ol>
+<p>Take the above and create requirements.
+Double check these. <a href="https://x.com/d4m1n/status/1921854462156538097/photo/1" target="_blank" rel="noopener">https://x.com/d4m1n/status/1921854462156538097/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvITL8WoAAWZhm.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvIXdxWMAA9e9B.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvId1lXMAAveZ-.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GqvIeg0X0AAP4m-.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 6/14</h2>
+<ol start="3">
+<li><p>Use a task management system.
+There are a few options: </p>
+</li>
+<li><p>Taskmaster AI <a href="https://www.task-master.dev/" target="_blank" rel="noopener">https://www.task-master.dev/</a></p>
+</li>
+<li><p>Roocode Boomerang Tasks <a href="https://docs.roocode.com/features/boomerang-tasks" target="_blank" rel="noopener">https://docs.roocode.com/features/boomerang-tasks</a> </p>
+</li>
+<li><p>Shrimp Task Manager <a href="https://github.com/cjo4m06/mcp-shrimp-task-manager" target="_blank" rel="noopener">https://github.com/cjo4m06/mcp-shrimp-task-manager</a></p>
+</li>
+<li><p>Cline Task Tool <a href="https://docs.cline.bot/exploring-clines-tools/new-task-tool" target="_blank" rel="noopener">https://docs.cline.bot/exploring-clines-tools/new-task-tool</a></p>
+</li>
+</ol>
+<p>After trying them all, I prefer TaskMaster AI.
+The MCP works great with Cursor, but you can also use the CLI directly.</p>
+<h2>Bài 7/14</h2>
+<p>But biggest reason to use TaskMaster AI:
+It uses Perplexity to do web searches &amp; seems a lot better at figuring out complexity because of it.</p>
+<p>From what I&#39;ve seen, it also identifies dependencies correctly &amp; is good at implementing tasks in logical order.</p>
+<p>Back to building.</p>
+<h2>Bài 8/14</h2>
+<ol start="4">
+<li>Use a simple build loop that <em>only</em> works with tasks, no matter what.</li>
+</ol>
+<p>Here&#39;s the prompt loop:</p>
+<p>&quot;Show tasks&quot;
+&quot;What&#39;s the next task I should work on? Please consider dependencies and priorities.&quot;
+&quot;Implement task 2 and all of its subtasks.&quot;
+&quot;I&#39;d like to add a new task that ...&quot;</p>
+<p>Some more examples in the blog post below, but there isn&#39;t a lot to it. Just don&#39;t go outside of the task management system, things will start to go wrong when your app gets complex.</p>
+<h2>Bài 9/14</h2>
+<p>Tips:</p>
+<ul>
+<li><p>Always start from a bootstrapped codebase. Don&#39;t ever start from scratch. Ideally, bootstrap it with a component library, but also consider form validation and database etc. </p>
+</li>
+<li><p>Treat bugs like tasks. Don&#39;t just say “fix it” — describe the bug, what you expected, and how it&#39;s failing. Then create a new task and let the AI go at it systematically. If you let it band-aid bugs, you&#39;re just kicking the problem down the road.</p>
+</li>
+<li><p>When prompting the AI to work on the next task, ensure to provide additional context on e.g. UI preferences, API docs etc. You can also attach images!</p>
+</li>
+<li><p>Always start a new chat when implementing the next task</p>
+</li>
+<li><p>Be flexible: deprecate outdated tasks and add new ones as you go, but remember to ask it to analyze.</p>
+</li>
+</ul>
+<h2>Bài 10/14</h2>
+<p>All of these prompts and more are available in this blog post:</p>
+<p><a href="https://shipixen.com/tutorials/reduce-ai-coding-errors-with-taskmaster-ai" target="_blank" rel="noopener">https://shipixen.com/tutorials/reduce-ai-coding-errors-with-taskmaster-ai</a> 💪</p>
+<p>🔗 <a href="https://t.co/MUaE9dG7Vq" target="_blank" rel="noopener">How to Reduce AI Coding Errors with a Claude TaskMaster AI, a task manager MCP</a></p>
+<blockquote>
+<p>Learn how to set up a task manager MCP server (Claude TaskMaster AI) to reduce AI coding errors in Cursor, Windsurf, Lovable. Write a PRD, analyze complexity and break down tasks.</p>
+</blockquote>
+<h2>Bài 11/14</h2>
+<p>It took me hours to build Imgx AI.</p>
+<p>At best I could achieve this level in days instead, so I am quite impressed with what this can do even with current models.</p>
+<p>This at a hands of a good developer is a fantastic combo!
+What do you think of the app? 
+Isn&#39;t it kinda cool?</p>
+<p><a href="https://imgxai.com/imgx" target="_blank" rel="noopener">https://imgxai.com/imgx</a></p>
+<p>🔗 <a href="https://t.co/PVXNniZD6z" target="_blank" rel="noopener">Pro image generation with the gpt-image-1 API</a></p>
+<blockquote>
+<p>The missing ChatGPT image generation interface. Made for Pro users.</p>
+</blockquote>
+<h2>Bài 12/14</h2>
+<p>a HUGE thanks to @EyalToledano for making this tool.</p>
+<p>It is incredibly awesome and has completely changed my perspective on AI coding.</p>
+<p>THANK YOU 🙏</p>
+<h2>Bài 13/14</h2>
+<p>sorry I am such an idiot, the link is: <a href="https://imgxai.com/imgx" target="_blank" rel="noopener">https://imgxai.com/imgx</a> 🤦‍♂️</p>
+<p>🔗 <a href="https://t.co/JI1knmxmrR" target="_blank" rel="noopener">Pro image generation with the gpt-image-1 API</a></p>
+<blockquote>
+<p>The missing ChatGPT image generation interface. Made for Pro users.</p>
+</blockquote>
+<h2>Bài 14/14</h2>
+<p>Here&#39;s the absolute best thing you can for continued success:</p>
+<p>Break down files that are large than 500 lines. 
+AI is not great at handling large files. 
+It&#39;ll remove things and mess up the UI.</p>
+<p>So if you have a file that is larger than 500 lines, break it down into smaller modules before working on a new task.</p>
+<p>Here&#39;s a prompt you can use:
+&quot;Break down this file into logical modules so it&#39;s easier to ready.
+Create directories if needed and move utils and interfaces to separate files, maintaining a domain-driven file structure.&quot;</p>
+</article>
+</div><script>
+const T={vi:"Cứ thất bại khi xây bất cứ thứ gì phức tạp bằng AI",en:"kept failing at building anything complex with AI"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

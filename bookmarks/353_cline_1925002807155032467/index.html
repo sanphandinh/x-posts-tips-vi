@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đây là một trong những cách @pashmerepat đang dùng Workflows để tự động hóa review PR với Cline 👇 — X Posts Tips</title>
+<meta name="description" content="Cline giới thiệu Workflows trong v3.16 qua ví dụ tự động hóa review PR: các script tự động hóa tùy chỉnh viết bằng file Markdown trong dự án, tạo qua tab Workflows và gọi bằng tên file. Chúng kết hợp ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/353_cline_1925002807155032467/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Đây là một trong những cách @pashmerepat đang dùng Workflows để tự động hóa review PR với Cline 👇</h1>
+<p class="meta">Cline (@cline) · 2025-05-21 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/cline/status/1925002807155032467" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/9</h2>
+<p>Đây là một trong những cách @pashmerepat đang dùng Workflows để tự động hóa review PR với Cline 👇 <a href="https://x.com/cline/status/1925002807155032467/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002807155032467/video/1</a></p>
+<p><a href="https://x.com/cline/status/1925002807155032467" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1925002623796842496/img/qRdWvQAhgbRzzuld.jpg" alt="Video"></a></p>
+<p><em>Video (339s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/9</h2>
+<p>Vậy, Workflows là gì? Chúng là các script tự động hóa tùy chỉnh của bạn, được viết trong các file Markdown đơn giản (.md) và lưu ngay trong dự án của bạn. <a href="https://x.com/cline/status/1925002822380355843/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002822380355843/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Grb73cxbAAIWKUT.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/9</h2>
+<p>Tạo chúng qua tab &quot;Workflows&quot; mới trong Cline, rồi gọi bất kỳ workflow nào bằng tên file của nó, chẳng hạn /[<a href="http://workflow-name.md%5D" target="_blank" rel="noopener">http://workflow-name.md]</a>. <a href="https://x.com/cline/status/1925002837597290666/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002837597290666/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Grb74S6bsAA2F0z.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/9</h2>
+<p>Hãy nghĩ về chúng như các khối LEGO cho quy trình phát triển của bạn.</p>
+<p>Bạn có thể kết hợp:</p>
+<ul>
+<li>Các công cụ tích hợp sẵn của Cline (read_file, ask_followup_question, v.v.)</li>
+<li>Các lệnh CLI (như gh, docker)</li>
+<li>Các lời gọi công cụ MCP</li>
+</ul>
+<h2>Bài 5/9</h2>
+<p>Làm sao để nhận ra một nhiệm vụ hoàn hảo cho một Workflow? Hãy tự hỏi: &quot;Tôi có thường làm X, rồi Y, rồi Z không?&quot;</p>
+<p>Nếu bạn có thể mô tả một chuỗi, đó là một ứng cử viên hàng đầu.</p>
+<h2>Bài 6/9</h2>
+<p>Những việc dễ làm mà bạn nên nghĩ đến việc tự động hóa:</p>
+<ul>
+<li>Quy trình phát hành: lấy các PR, xây changelog, tăng phiên bản.</li>
+<li>Thiết lập dự án mới: cấu trúc thư mục, cài đặt dependency, file cấu hình.</li>
+<li>Báo cáo tùy chỉnh: thu thập số liệu, định dạng dữ liệu.</li>
+</ul>
+<h2>Bài 7/9</h2>
+<p>Thật sự, trí tưởng tượng của bạn là giới hạn cho việc tinh gọn các nhiệm vụ hằng ngày.</p>
+<h2>Bài 8/9</h2>
+<p>Khám phá tài liệu Workflows mới:
+<a href="https://docs.cline.bot/features/slash-commands/workflows" target="_blank" rel="noopener">https://docs.cline.bot/features/slash-commands/workflows</a></p>
+<h2>Bài 9/9</h2>
+<p>Đọc thông báo đầy đủ về v3.16 trên blog của chúng tôi:
+<a href="https://cline.bot/blog/cline-v3-16-one-shot-automation-with-workflows-plus-ui-stability-gains" target="_blank" rel="noopener">https://cline.bot/blog/cline-v3-16-one-shot-automation-with-workflows-plus-ui-stability-gains</a></p>
+<p>🔗 <a href="https://t.co/0qwwrFUnPs" target="_blank" rel="noopener">Cline v3.16: Tự động hóa một phát với Workflows, cộng thêm cải thiện độ ổn định UI</a></p>
+<blockquote>
+<p>Chào mừng đến với Cline v3.16! Chúng tôi thật sự hào hứng về bản phát hành này, đặc biệt là một tính năng mới đã tạo ra khác biệt lớn cho chính đội của chúng tôi: Workflows. Nó đã giúp đội của chúng tôi tiết kiệm vô số...</p>
+</blockquote>
+<hr>
+<h2>Bài được quote — Cline (@cline)</h2>
+<p><a href="https://x.com/cline/status/1925002086405832987" target="_blank" rel="noopener">https://x.com/cline/status/1925002086405832987</a></p>
+<blockquote>
+<p>→ WORKFLOWS →</p>
+<p>&amp; nhiều hơn nữa, tất cả đều mới trong Cline v3.16!</p>
+<p>Đây là những gì chúng tôi có cho bạn 🧵 <a href="https://x.com/cline/status/1925002086405832987/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002086405832987/video/1</a></p>
+</blockquote>
+<p><a href="https://x.com/cline/status/1925002086405832987" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1925002007104122880/img/wNUviAQVq8WZ_Nm9.jpg" alt="Video"></a></p>
+<p><em>Video (45s) — bấm vào ảnh để xem trên X.</em></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/9</h2>
+<p>Here&#39;s one of the ways @pashmerepat is using Workflows to automate PR reviews with Cline 👇 <a href="https://x.com/cline/status/1925002807155032467/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002807155032467/video/1</a></p>
+<p><a href="https://x.com/cline/status/1925002807155032467" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1925002623796842496/img/qRdWvQAhgbRzzuld.jpg" alt="Video"></a></p>
+<p><em>Video (339s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/9</h2>
+<p>So, what are Workflows? They&#39;re your custom automation scripts, written in simple Markdown files (.md) and stored right in your project. <a href="https://x.com/cline/status/1925002822380355843/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002822380355843/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Grb73cxbAAIWKUT.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/9</h2>
+<p>Create them via the new &quot;Workflows&quot; tab in Cline, then invoke any workflow using its filename, like /[<a href="http://workflow-name.md%5D" target="_blank" rel="noopener">http://workflow-name.md]</a>. <a href="https://x.com/cline/status/1925002837597290666/photo/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002837597290666/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Grb74S6bsAA2F0z.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/9</h2>
+<p>Think of them as LEGO blocks for your development process.</p>
+<p>You can combine:</p>
+<ul>
+<li>Cline&#39;s built-in tools (read_file, ask_followup_question, etc.)</li>
+<li>CLI commands (like gh, docker)</li>
+<li>MCP tool calls</li>
+</ul>
+<h2>Bài 5/9</h2>
+<p>How do you spot a task perfect for a Workflow? Ask yourself: &quot;Do I often do X, then Y, then Z?&quot;</p>
+<p>If you can describe a sequence, it’s a prime candidate.</p>
+<h2>Bài 6/9</h2>
+<p>Low-hanging fruit you should think about automating:</p>
+<ul>
+<li>Release processes: grabbing PRs, building changelogs, version bumps.</li>
+<li>New project setups: folder structures, dependency installs, config files.</li>
+<li>Custom reports: gathering stats, formatting data.</li>
+</ul>
+<h2>Bài 7/9</h2>
+<p>Truly, your imagination is the limit for streamlining your daily tasks.</p>
+<h2>Bài 8/9</h2>
+<p>Explore the new Workflows Documentation:
+<a href="https://docs.cline.bot/features/slash-commands/workflows" target="_blank" rel="noopener">https://docs.cline.bot/features/slash-commands/workflows</a></p>
+<h2>Bài 9/9</h2>
+<p>Read the full v3.16 announcement on our blog:
+<a href="https://cline.bot/blog/cline-v3-16-one-shot-automation-with-workflows-plus-ui-stability-gains" target="_blank" rel="noopener">https://cline.bot/blog/cline-v3-16-one-shot-automation-with-workflows-plus-ui-stability-gains</a></p>
+<p>🔗 <a href="https://t.co/0qwwrFUnPs" target="_blank" rel="noopener">Cline v3.16: One-Shot Automation with Workflows, Plus UI &amp; Stability Gains</a></p>
+<blockquote>
+<p>Welcome to Cline v3.16! We&#39;re really excited about this release, especially a new feature that&#39;s already making a big difference for our own team: Workflows. It&#39;s already saving our team countless...</p>
+</blockquote>
+<hr>
+<h2>Bài được quote — Cline (@cline)</h2>
+<p><a href="https://x.com/cline/status/1925002086405832987" target="_blank" rel="noopener">https://x.com/cline/status/1925002086405832987</a></p>
+<blockquote>
+<p>→ WORKFLOWS →</p>
+<p>&amp; more, all new in Cline v3.16!</p>
+<p>Here&#39;s what we&#39;ve got for ya 🧵 <a href="https://x.com/cline/status/1925002086405832987/video/1" target="_blank" rel="noopener">https://x.com/cline/status/1925002086405832987/video/1</a></p>
+</blockquote>
+<p><a href="https://x.com/cline/status/1925002086405832987" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1925002007104122880/img/wNUviAQVq8WZ_Nm9.jpg" alt="Video"></a></p>
+<p><em>Video (45s) — bấm vào ảnh để xem trên X.</em></p>
+</article>
+</div><script>
+const T={vi:"Đây là một trong những cách @pashmerepat đang dùng Workflows để tự động hóa review PR với Cline 👇",en:"Here's one of the ways @pashmerepat is using Workflows to automate PR reviews with Cline 👇"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

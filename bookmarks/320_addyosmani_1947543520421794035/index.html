@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẹo: Cline là trợ lý lập trình AI miễn phí, thuộc hàng tốt nhất cho VS Code — X Posts Tips</title>
+<meta name="description" content="Addy Osmani giới thiệu Cline nhân kỷ niệm một năm, nhấn mạnh việc dùng API key riêng để truy cập không hạn chế các model tiên tiến từ nhiều nhà cung cấp. Bài viết khen khả năng hiểu toàn bộ codebase, ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/320_addyosmani_1947543520421794035/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Mẹo: Cline là trợ lý lập trình AI miễn phí, thuộc hàng tốt nhất cho VS Code</h1>
+<p class="meta">Addy Osmani (@addyosmani) · 2025-07-22 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/addyosmani/status/1947543520421794035" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Mẹo: @cline là trợ lý lập trình AI miễn phí, thuộc hàng tốt nhất cho @code! Nó được thiết kế cho các kỹ sư coi trọng quyền truy cập không hạn chế vào các model AI tiên tiến và khả năng hiểu codebase một cách toàn diện.</p>
+<p>Vào dịp kỷ niệm một năm của nó, đây vẫn là công cụ lập trình AI mà tôi lựa chọn, với nhiều người hâm mộ tại Google.</p>
+<p>Không giống như các công cụ giới hạn ngữ cảnh một cách nhân tạo để duy trì giá đăng ký, Cline hoạt động với API key của riêng bạn trên nhiều nhà cung cấp - Google Gemini, Anthropic, OpenAI, Groq, Deepseek, Kimi, các model cục bộ (Ollama/LMStudio), và nhiều hơn nữa - mang đến cho bạn quyền truy cập đầy đủ vào toàn bộ khả năng agentic của các model mà không có những ràng buộc nhân tạo.</p>
+<p>Kiến trúc của nó khác biệt một cách căn bản: thay vì các cửa sổ ngữ cảnh bị nén được tối ưu hoá cho việc quản lý chi phí, Cline phân tích toàn bộ cấu trúc file của bạn, chạy phân tích AST, thực hiện tìm kiếm bằng regex, và đọc tất cả các file liên quan để thực sự hiểu dự án của bạn trước khi đưa ra gợi ý.</p>
+<p>Nhưng nơi Cline thực sự vượt trội là khả năng tự chủ của nó - nó có thể thực thi các lệnh terminal, theo dõi đầu ra của dev server, khởi chạy các ứng dụng trong trình duyệt headless với đầy đủ khả năng sử dụng máy tính để nhấp, cuộn, và chụp ảnh màn hình nhằm gỡ lỗi trực quan. Đây là những điều ban đầu đã thu hút sự chú ý của tôi. Chế độ plan/act cho phép bạn hướng dẫn các nhiệm vụ refactor phức tạp theo thời gian thực, trong khi hệ thống checkpoint tự động chụp lại workspace của bạn ở mỗi bước, cho phép khám phá các cách tiếp cận khác nhau một cách an toàn với khả năng quay lui dễ dàng.</p>
+<p>Cline mở rộng khả năng của mình thông qua Model Context Protocol (MCP), cho phép bạn yêu cầu nó &quot;add a tool that fetches Jira tickets&quot; (thêm một công cụ lấy các ticket Jira) hoặc &quot;add a tool that manages cloud infrastructure&quot; (thêm một công cụ quản lý hạ tầng đám mây), và nó sẽ tạo, cài đặt, và tích hợp các công cụ tuỳ chỉnh này trực tiếp vào quy trình làm việc của nó.</p>
+<p>Các tính năng ngữ cảnh như kéo vào một url để lấy tài liệu trực tiếp, hoặc các vấn đề (problems) để phân tích lỗi trong workspace, và các thư mục cho các thao tác file hàng loạt, kết hợp với việc theo dõi lỗi linter và compiler theo thời gian thực, tạo ra một môi trường phát triển nơi AI thực sự hiểu cả kiến trúc codebase lẫn ngữ cảnh vận hành của bạn.</p>
+<p>Điểm cốt lõi về kiến trúc là khi bạn dùng API key của riêng mình (hiện tôi dùng Cline với Gemini nhiều nhất), bạn có quyền truy cập vào khả năng không bị lọc của các model tiên tiến - cửa sổ ngữ cảnh đầy đủ, chuỗi suy luận hoàn chỉnh, và khả năng duy trì sự hiểu biết về dự án qua các nhiệm vụ phức tạp, nhiều bước.</p>
+<p>Cline có thể làm việc liền mạch trên toàn bộ stack phát triển của bạn: phân tích hệ thống phân cấp component React, hiểu các mối quan hệ trong schema cơ sở dữ liệu, thực thi các lệnh terminal để chạy test, khởi chạy trình duyệt để xác minh chức năng, và thậm chí tạo các công cụ tuỳ chỉnh để tích hợp với hạ tầng cụ thể của bạn.</p>
+<p>Cline hiểu các mối quan hệ giữa các dịch vụ, hiểu các mẫu triển khai, có thể kiểm thử các thay đổi từ đầu đến cuối trong trình duyệt, và suy luận về các vấn đề xuyên suốt nhiều repository - tất cả trong khi vẫn duy trì đầy đủ khả năng suy luận của các model tiên tiến mà không có những giới hạn do các công cụ được tối ưu hoá cho kinh tế đăng ký thay vì sự xuất sắc trong kỹ thuật áp đặt.</p>
+<p>Hãy cùng tôi chúc mừng @sdrzn @pashmerepat và đội ngũ nhân cột mốc một năm của họ! 🥳 @cline rất đáng để thử nếu bạn nghiêm túc với kỹ thuật có sự hỗ trợ của AI.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GwcPHuKbEAUDdBS.jpg?format=jpg&amp;name=large" alt="Một bộ cờ vua Cline để kỷ niệm một năm thành lập của họ"></p>
+</article>
+<article id="body-en" hidden><p>Tip: @cline is a free, best-in-class AI coding assistant for @code! It&#39;s designed for engineers who value unrestricted access to frontier AI models and comprehensive codebase understanding. </p>
+<p>On its one year anniversary, it&#39;s still my AI-coding tool of choice, with many fans at Google.</p>
+<p>Unlike tools that artificially limit context to maintain subscription pricing, Cline works with your own API keys across multiple providers - Google Gemini, Anthropic, OpenAI, Groq, Deepseek, Kimi, Local models (Ollama/LMStudio), and many more - giving you full access to models complete agentic capabilities without artificial constraints. </p>
+<p>The architecture is fundamentally different: instead of compressed context windows optimized for cost management, Cline analyzes your entire file structure, runs AST analysis, performs regex searches, and reads all relevant files to truly understand your project before making suggestions. </p>
+<p>But where Cline truly excels is in its autonomous capabilities - it can execute terminal commands, monitor dev server output, launch applications in headless browsers with full computer use capabilities to click, scroll, and capture screenshots for visual debugging. These are what originally caught my attention. The plan/act mode lets you guide complex refactoring tasks in real-time, while the checkpoint system automatically snapshots your workspace at each step, enabling safe exploration of different approaches with easy rollback capabilities. </p>
+<p>Cline extends its capabilities through the Model Context Protocol (MCP), allowing you to ask it to &quot;add a tool that fetches Jira tickets&quot; or &quot;add a tool that manages cloud infrastructure,&quot; and it will create, install, and integrate these custom tools directly into its workflow. </p>
+<p>Context features like pulling in a url for live documentation, or problems for workspace error analysis, and folders for bulk file operations, combined with real-time linter and compiler error monitoring, create a development environment where the AI genuinely understands both your codebase architecture and operational context. </p>
+<p>The key architectural insight is that when you use your own API keys (I now use Cline with Gemini the most), you get access to the unfiltered capabilities of frontier models - full context windows, complete reasoning chains, and the ability to maintain project understanding across complex, multi-step tasks. </p>
+<p>Cline can seamlessly work across your entire development stack: analyzing React component hierarchies, understanding database schema relationships, executing terminal commands to run tests, launching browsers to verify functionality, and even creating custom tools to integrate with your specific infrastructure.</p>
+<p>Cline comprehends service relationships, understands deployment patterns, can test changes end-to-end in a browser, and reasons about cross-cutting concerns that span multiple repositories - all while maintaining the full reasoning capabilities of frontier models without the limitations imposed by tools optimized for subscription economics rather than engineering excellence.</p>
+<p>Join me in congratulating @sdrzn @pashmerepat and  the team on their one year milestone! 🥳 @cline is well worth checking out if you’re serious about AI-assisted engineering.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GwcPHuKbEAUDdBS.jpg?format=jpg&amp;name=large" alt="A Cline chess set to commemorate their one year anniversary"></p>
+</article>
+</div><script>
+const T={vi:"Mẹo: Cline là trợ lý lập trình AI miễn phí, thuộc hàng tốt nhất cho VS Code",en:"Tip: @cline is a free, best-in-class AI coding assistant for @code! It's designed for engi"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

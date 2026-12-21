@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giới thiệu OpenHands CLI, một CLI lập trình mới — X Posts Tips</title>
+<meta name="description" content="OpenHands ra mắt CLI lập trình mã nguồn mở giấy phép MIT, độ chính xác tương tự Claude Code, không phụ thuộc mô hình và cài bằng pip mà không cần Docker. CLI có lệnh slash và chế độ xác nhận lệnh, kèm">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/327_OpenHandsDev_1934990437627936949/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Giới thiệu OpenHands CLI, một CLI lập trình mới</h1>
+<p class="meta">OpenHands (@OpenHandsDev) · 2025-06-17 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/OpenHandsDev/status/1934990437627936949" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/4</h2>
+<p>Giới thiệu OpenHands CLI, một CLI lập trình mới:</p>
+<ul>
+<li>Có độ chính xác hàng đầu (tương tự Claude Code)</li>
+<li>Hoàn toàn mã nguồn mở, giấy phép MIT</li>
+<li>Không phụ thuộc vào mô hình, dùng một API hoặc mang mô hình của riêng bạn</li>
+<li>Đơn giản để cài đặt và chạy <code>pip install openhands-ai</code> và <code>openhands</code> (không cần Docker!) <a href="https://x.com/allhands_ai/status/1934990437627936949/video/1" target="_blank" rel="noopener">https://x.com/allhands_ai/status/1934990437627936949/video/1</a></li>
+</ul>
+<p><a href="https://x.com/OpenHandsDev/status/1934990437627936949" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1934988253502885888/img/s8kIvBLZusnx1_LQ.jpg" alt="Video"></a></p>
+<p><em>Video (118s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/4</h2>
+<p>OpenHands từ lâu đã là một trong những agent lập trình tốt nhất nói chung, và đặc biệt là các agent mã nguồn mở hàng đầu. Nhưng chạy nó đòi hỏi một sandbox Docker và giao diện đồ họa, và nhiều người dùng của chúng tôi đã yêu cầu một lựa chọn nhẹ hơn. CLI này giải quyết điều đó.</p>
+<h2>Bài 3/4</h2>
+<p>Khi triển khai điều này, chúng tôi đã thêm một vài tính năng:</p>
+<ol>
+<li>các lệnh slash để dễ dàng thay đổi cài đặt</li>
+<li>một chế độ xác nhận để cho phép bạn kiểm tra các lệnh trước khi chạy chúng <a href="https://x.com/allhands_ai/status/1934990441088491804/photo/1" target="_blank" rel="noopener">https://x.com/allhands_ai/status/1934990441088491804/photo/1</a></li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gtp2nALbsAAUb5C.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/4</h2>
+<p>Chúng tôi thích dùng CLI khi đăng nhập vào các máy chủ, hoặc chỉ để khởi tạo một phiên một cách ít ma sát. Hy vọng bạn cũng thích nó!</p>
+<p>Đây là:</p>
+<ul>
+<li>Một blog với thêm chi tiết: <a href="https://www.all-hands.dev/blog/the-openhands-cli-ai-powered-development-in-your-terminal" target="_blank" rel="noopener">https://www.all-hands.dev/blog/the-openhands-cli-ai-powered-development-in-your-terminal</a></li>
+<li>Tài liệu: <a href="https://docs.all-hands.dev/usage/how-to/cli-mode#cli" target="_blank" rel="noopener">https://docs.all-hands.dev/usage/how-to/cli-mode#cli</a></li>
+<li>Slack để hỗ trợ: <a href="https://join.slack.com/t/openhands-ai/shared_invite/zt-34zm4j0gj-Qz5kRHoca8DFCbqXPS~f_A" target="_blank" rel="noopener">https://join.slack.com/t/openhands-ai/shared_invite/zt-34zm4j0gj-Qz5kRHoca8DFCbqXPS~f_A</a></li>
+</ul>
+<p>🔗 <a href="https://t.co/tAsHZfxeTy" target="_blank" rel="noopener">OpenHands CLI: Phát triển bằng AI ngay trong terminal của bạn</a></p>
+<blockquote>
+<p>Trải nghiệm toàn bộ sức mạnh của các agent phát triển OpenHands trực tiếp từ dòng lệnh của bạn. Không cần Docker, chỉ cần cài đặt và bắt đầu lập trình với AI…</p>
+</blockquote>
+</article>
+<article id="body-en" hidden><h2>Bài 1/4</h2>
+<p>Introducing the OpenHands CLI, a new coding CLI that:</p>
+<ul>
+<li>Has top accuracy (similar to Claude Code)</li>
+<li>Is completely open source, MIT licensed</li>
+<li>Is model agnostic, use an API or bring your own</li>
+<li>Is simple to install and run <code>pip install openhands-ai</code> and <code>openhands</code> (no Docker!) <a href="https://x.com/allhands_ai/status/1934990437627936949/video/1" target="_blank" rel="noopener">https://x.com/allhands_ai/status/1934990437627936949/video/1</a></li>
+</ul>
+<p><a href="https://x.com/OpenHandsDev/status/1934990437627936949" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1934988253502885888/img/s8kIvBLZusnx1_LQ.jpg" alt="Video"></a></p>
+<p><em>Video (118s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/4</h2>
+<p>OpenHands has long been one of the best coding agents overall, and especially top open source agents. But running it required a docker sandbox and GUI, and many of our users asked for a more light-weight alternative. This CLI solves this.</p>
+<h2>Bài 3/4</h2>
+<p>In implementing this, we added a few pieces of functionality:</p>
+<ol>
+<li>slash commands to make it easy to change settings</li>
+<li>a confirmation mode to allow you to check commands before you run them <a href="https://x.com/allhands_ai/status/1934990441088491804/photo/1" target="_blank" rel="noopener">https://x.com/allhands_ai/status/1934990441088491804/photo/1</a></li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gtp2nALbsAAUb5C.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/4</h2>
+<p>We&#39;re enjoying using the CLI when logged in to servers, or just to spin up a session in a low-friction way. Hope that you like it too!</p>
+<p>Here is:</p>
+<ul>
+<li>A blog with more details: <a href="https://www.all-hands.dev/blog/the-openhands-cli-ai-powered-development-in-your-terminal" target="_blank" rel="noopener">https://www.all-hands.dev/blog/the-openhands-cli-ai-powered-development-in-your-terminal</a></li>
+<li>Docs: <a href="https://docs.all-hands.dev/usage/how-to/cli-mode#cli" target="_blank" rel="noopener">https://docs.all-hands.dev/usage/how-to/cli-mode#cli</a></li>
+<li>Slack for support: <a href="https://join.slack.com/t/openhands-ai/shared_invite/zt-34zm4j0gj-Qz5kRHoca8DFCbqXPS~f_A" target="_blank" rel="noopener">https://join.slack.com/t/openhands-ai/shared_invite/zt-34zm4j0gj-Qz5kRHoca8DFCbqXPS~f_A</a></li>
+</ul>
+<p>🔗 <a href="https://t.co/tAsHZfxeTy" target="_blank" rel="noopener">The OpenHands CLI: AI-Powered Development in Your Terminal</a></p>
+<blockquote>
+<p>Experience the full power of OpenHands development agents directly from your command line. No Docker required, just install and start coding with AI…</p>
+</blockquote>
+</article>
+</div><script>
+const T={vi:"Giới thiệu OpenHands CLI, một CLI lập trình mới",en:"Introducing the OpenHands CLI, a new coding CLI that:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

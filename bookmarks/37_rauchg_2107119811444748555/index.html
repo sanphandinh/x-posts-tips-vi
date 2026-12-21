@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giới thiệu gdp-ts: Ghosts of Departed Proofs cho TypeScript. — X Posts Tips</title>
+<meta name="description" content="Guillermo Rauch giới thiệu gdp-ts, thư viện, linter và AI skill giúp thiết kế API TypeScript an toàn hơn bằng cách yêu cầu các hàm nhạy cảm phải có proof rằng bên gọi đã kiểm tra ủy quyền. Typechecker">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/37_rauchg_2107119811444748555/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Giới thiệu gdp-ts: Ghosts of Departed Proofs cho TypeScript.</h1>
+<p class="meta">Guillermo Rauch (@rauchg) · 2026-10-05 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/rauchg/status/2107119811444748555" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Giới thiệu gdp-ts: Ghosts of Departed Proofs cho TypeScript.</p>
+<p>gdp-ts là một thư viện, linter và AI skill cho việc thiết kế API an toàn hơn. Theo hợp đồng này, các hàm nhạy cảm yêu cầu &#39;proof&#39; rằng bên gọi đã thực hiện kiểm tra ủy quyền.</p>
+<p>Typechecker xác minh các proof này tại thời điểm biên dịch, ngăn đội của bạn và các agent phát hành những lỗi bảo mật thảm khốc (và các loại lỗi khác).</p>
+<p>Dù những pattern này đã tồn tại khá lâu, đặc biệt trong các hệ sinh thái như Haskell, ① việc review code bởi con người và ② chi phí nhận thức cùng cú pháp đã khiến các giải pháp này chỉ ở thị trường ngách.</p>
+<p>Giờ tình hình đã đảo ngược. Các agent đang viết nhiều code hơn mức chúng ta có thể review, và chúng <em>phát huy tốt</em> trong những vòng lặp chặt chẽ với các ràng buộc cứng mà chúng ta sẽ thấy bực bội. Chúng ta thấy điều này qua sự trỗi dậy của Rust, borrow checker, cuộc tranh luận về thẩm mỹ code và tất cả những thứ đó.</p>
+<p>README và các ví dụ mô hình hóa một ràng buộc sản phẩm API thực tế của Vercel: việc đổi mật khẩu trên một Project yêu cầu proof về một role nhất định + một entitlement nhất định. Cảm ơn Matt Noonan và Ollie Charles vì nghiên cứu của họ trong lĩnh vực này.</p>
+<p><a href="https://github.com/rauchg/gdp-ts" target="_blank" rel="noopener">https://github.com/rauchg/gdp-ts</a></p>
+<p><a href="https://x.com/rauchg/status/2107119811444748555" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2107106516126044160/img/3ROIYvdWPrn9RSac.jpg" alt="Video"></a></p>
+<p><em>Video (6s) — bấm vào ảnh để xem trên X.</em></p>
+</article>
+<article id="body-en" hidden><p>Introducing gdp-ts: Ghosts of Departed Proofs for TypeScript.</p>
+<p>gdp-ts is a library, linter and AI skill for safer API design. Under this contract, sensitive functions require &#39;proofs&#39; that the caller performed an authorization check.</p>
+<p>The typechecker verifies these proofs at compile time, preventing your team and agents from shipping catastrophic security (and other kinds of) bugs.</p>
+<p>While these patterns have existed for quite some time, especially in ecosystems like Haskell, ① human code review and ② cognitive and syntactic overhead made these solutions niche.</p>
+<p>The situation is now inverted. Agents are writing more code than we can review, and they <em>thrive</em> in tight loops with hard constraints that would frustrate us. We see this with the rise of Rust, borrow checker, code aesthetics debate and all.</p>
+<p>The README and examples model a real-world Vercel API product constraint: changing the password on a Project requires a proof of a certain role + a certain entitlement. Thanks to Matt Noonan and Ollie Charles for their research in this space.</p>
+<p><a href="https://github.com/rauchg/gdp-ts" target="_blank" rel="noopener">https://github.com/rauchg/gdp-ts</a></p>
+<p><a href="https://x.com/rauchg/status/2107119811444748555" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2107106516126044160/img/3ROIYvdWPrn9RSac.jpg" alt="Video"></a></p>
+<p><em>Video (6s) — bấm vào ảnh để xem trên X.</em></p>
+</article>
+</div><script>
+const T={vi:"Giới thiệu gdp-ts: Ghosts of Departed Proofs cho TypeScript.",en:"Introducing gdp-ts: Ghosts of Departed Proofs for TypeScript."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

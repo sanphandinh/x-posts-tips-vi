@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hầu hết mọi người nghĩ AI đưa ra câu trả lời sai vì nó &quot;không biết đủ.&quot; — X Posts Tips</title>
+<meta name="description" content="Bài giới thiệu Maieutic Prompting: thay vì tin một lời giải thích, mô hình tạo cây giải thích đệ quy, kiểm tra cả mệnh đề đúng và điều ngược lại sai để lộ mâu thuẫn logic. Tác giả kèm 6 mẫu prompt áp ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/364_alex_verem_1916475063190086002/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Hầu hết mọi người nghĩ AI đưa ra câu trả lời sai vì nó &quot;không biết đủ.&quot;</h1>
+<p class="meta">Alex V. (@alex_verem) · 2025-04-27 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/alex_verem/status/1916475063190086002" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/14</h2>
+<p>Hầu hết mọi người nghĩ AI đưa ra câu trả lời sai vì nó &quot;không biết đủ.&quot;</p>
+<p>Nhưng có một kỹ thuật thay đổi mọi thứ.</p>
+<p>Nó được gọi là Maieutic Prompting.</p>
+<p>Đây là phần phân tích nhanh kèm các prompt 🧵:</p>
+<h2>Bài 2/14</h2>
+<p>1/ Năm 2022, các nhà nghiên cứu từ UW và AI2 nhận thấy một điều kỳ lạ:</p>
+<p>Các mô hình ngôn ngữ lớn có thể giải thích câu trả lời nhưng vẫn đi đến kết luận sai.</p>
+<p>Họ nhận ra vấn đề không chỉ là kiến thức yếu - mà là cách các mô hình suy luận. <a href="https://x.com/alex_prompter/status/1916475065811472772/photo/1" target="_blank" rel="noopener">https://x.com/alex_prompter/status/1916475065811472772/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gpisj1GW4AAEwDv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/14</h2>
+<p>2/ Để sửa điều này, họ giới thiệu Maieutic Prompting:</p>
+<p>Thay vì tin một lời giải thích, mô hình tạo ra cả một cây giải thích đệ quy.</p>
+<p>Maieutic nghĩa là &quot;khơi gợi ý tưởng mới thông qua đặt câu hỏi khéo léo,&quot; một phương pháp được Socrates làm cho nổi tiếng.</p>
+<p>Cách tiếp cận này biến những suy nghĩ lộn xộn của AI thành một bài toán logic có cấu trúc mà bạn có thể giải.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GpivOWkWwAAC872.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/14</h2>
+<p>3/ Ý tưởng lớn là gì? Tính toàn vẹn logic.</p>
+<p>Thay vì hỏi một mệnh đề có đúng không, họ kiểm tra:</p>
+<ul>
+<li>Mệnh đề có đúng không?</li>
+<li>Điều ngược lại có sai không?</li>
+</ul>
+<p>Nếu cả hai nhất quán, niềm tin của mô hình đáng tin cậy. Nếu không, đào sâu hơn. <a href="https://x.com/alex_prompter/status/1916475072920891611/photo/1" target="_blank" rel="noopener">https://x.com/alex_prompter/status/1916475072920891611/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GpivUNgWsAAQlYV.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/14</h2>
+<p>4/ Điều này thay đổi mọi thứ.</p>
+<p>Thay vì hy vọng một mô hình giải thích đúng một lần, họ xác thực các lời giải thích bằng cách hỏi đệ quy về chính đầu ra của chúng - cho đến khi các mâu thuẫn bị phơi bày hoặc được giải quyết.</p>
+<p>👇 Đây là 6 mẫu prompt:</p>
+<h2>Bài 6/14</h2>
+<p>5/ Mẫu #1: Phân tích Đúng/Sai cơ bản</p>
+<p>Prompt:
+I need to analyze whether the following claim is true or false:</p>
+<p>CLAIM: [INSERT CLAIM]</p>
+<p>First, let&#39;s explore why this claim might be TRUE:
+[CLAIM] True, because: </p>
+<p>Now, let&#39;s explore why this claim might be FALSE:
+[CLAIM] False, because:</p>
+<p>Let&#39;s analyze the logical consistency of both explanations:</p>
+<p>For the TRUE explanation:</p>
+<ul>
+<li>Is this explanation internally consistent?</li>
+<li>Would this explanation still be valid if we considered opposing evidence?</li>
+</ul>
+<p>For the FALSE explanation:</p>
+<ul>
+<li>Is this explanation internally consistent?</li>
+<li>Would this explanation still be valid if we considered opposing evidence?</li>
+</ul>
+<p>Based on this analysis, what is the most logically consistent conclusion about whether [CLAIM] is true or false? Explain your reasoning step by step.</p>
+<p><strong>Bản dịch:</strong></p>
+<p>Prompt:
+Tôi cần phân tích xem khẳng định sau là đúng hay sai:</p>
+<p>KHẲNG ĐỊNH: [CHÈN KHẲNG ĐỊNH]</p>
+<p>Trước tiên, hãy khám phá vì sao khẳng định này có thể ĐÚNG:
+[KHẲNG ĐỊNH] Đúng, vì:</p>
+<p>Bây giờ, hãy khám phá vì sao khẳng định này có thể SAI:
+[KHẲNG ĐỊNH] Sai, vì:</p>
+<p>Hãy phân tích tính nhất quán logic của cả hai lời giải thích:</p>
+<p>Đối với lời giải thích ĐÚNG:</p>
+<ul>
+<li>Lời giải thích này có nhất quán nội tại không?</li>
+<li>Lời giải thích này có còn giá trị nếu chúng ta xét bằng chứng đối lập không?</li>
+</ul>
+<p>Đối với lời giải thích SAI:</p>
+<ul>
+<li>Lời giải thích này có nhất quán nội tại không?</li>
+<li>Lời giải thích này có còn giá trị nếu chúng ta xét bằng chứng đối lập không?</li>
+</ul>
+<p>Dựa trên phân tích này, kết luận nhất quán logic nhất về việc [KHẲNG ĐỊNH] đúng hay sai là gì? Giải thích suy luận của bạn từng bước.</p>
+<h2>Bài 7/14</h2>
+<p>6/ Mẫu #2: Quyết định chiến dịch marketing</p>
+<p>Prompt:
+I need to decide whether to launch the following marketing campaign:</p>
+<p>[INSERT CAMPAIGN DESCRIPTION]</p>
+<p>Let&#39;s use a structured reasoning approach:</p>
+<p>PART 1: OPPOSING VIEWPOINTS</p>
+<p>Reasons to LAUNCH this campaign:
+1. 
+2.
+3.</p>
+<p>Reasons NOT to launch this campaign:
+1.
+2.
+3.</p>
+<p>PART 2: TESTING KEY ASSUMPTIONS</p>
+<p>For the primary reason TO launch:</p>
+<ul>
+<li>What evidence supports this reasoning?</li>
+<li>Under what conditions might this reasoning be flawed?</li>
+<li>What would be the implications if this reasoning is correct?</li>
+</ul>
+<p>For the primary reason NOT to launch:</p>
+<ul>
+<li>What evidence supports this reasoning?</li>
+<li>Under what conditions might this reasoning be flawed?</li>
+<li>What would be the implications if this reasoning is correct?</li>
+</ul>
+<p>PART 3: LOGICAL CONCLUSION</p>
+<p>Based on this analysis:</p>
+<ol>
+<li>Should we launch [CAMPAIGN_DESCRIPTION]? (Yes/No/Conditional)</li>
+<li>What are the key determining factors for this recommendation?</li>
+<li>What specific metrics should we monitor to validate this decision?</li>
+<li>Under what specific conditions should we reconsider this decision?</li>
+</ol>
+<p><strong>Bản dịch:</strong></p>
+<p>Prompt:
+Tôi cần quyết định có nên ra mắt chiến dịch marketing sau hay không:</p>
+<p>[CHÈN MÔ TẢ CHIẾN DỊCH]</p>
+<p>Hãy dùng cách tiếp cận suy luận có cấu trúc:</p>
+<p>PHẦN 1: CÁC QUAN ĐIỂM ĐỐI LẬP</p>
+<p>Lý do để RA MẮT chiến dịch này:
+1.
+2.
+3.</p>
+<p>Lý do KHÔNG ra mắt chiến dịch này:
+1.
+2.
+3.</p>
+<p>PHẦN 2: KIỂM TRA CÁC GIẢ ĐỊNH CHÍNH</p>
+<p>Đối với lý do chính ĐỂ ra mắt:</p>
+<ul>
+<li>Bằng chứng nào hỗ trợ suy luận này?</li>
+<li>Trong điều kiện nào suy luận này có thể có sai sót?</li>
+<li>Hệ quả sẽ là gì nếu suy luận này đúng?</li>
+</ul>
+<p>Đối với lý do chính KHÔNG ra mắt:</p>
+<ul>
+<li>Bằng chứng nào hỗ trợ suy luận này?</li>
+<li>Trong điều kiện nào suy luận này có thể có sai sót?</li>
+<li>Hệ quả sẽ là gì nếu suy luận này đúng?</li>
+</ul>
+<p>PHẦN 3: KẾT LUẬN LOGIC</p>
+<p>Dựa trên phân tích này:</p>
+<ol>
+<li>Chúng ta có nên ra mắt [MÔ_TẢ_CHIẾN_DỊCH] không? (Có/Không/Có điều kiện)</li>
+<li>Các yếu tố quyết định chính cho khuyến nghị này là gì?</li>
+<li>Chúng ta nên theo dõi những chỉ số cụ thể nào để xác thực quyết định này?</li>
+<li>Trong những điều kiện cụ thể nào chúng ta nên xem xét lại quyết định này?</li>
+</ol>
+<h2>Bài 8/14</h2>
+<p>7/ Mẫu #3: Hiệu quả thông điệp marketing</p>
+<p>Prompt:
+I need to evaluate which of these marketing messages would be most effective for our target audience:</p>
+<p>[INSERT MESSAGE OPTIONS]</p>
+<p>Target Audience: [INSERT TARGET AUDIENCE]</p>
+<p>Let&#39;s analyze this using a structured reasoning approach:</p>
+<p>PART 1: MESSAGE ANALYSIS</p>
+<p>For Message Option 1:</p>
+<ul>
+<li>Potential strengths for this audience:</li>
+<li>Potential weaknesses for this audience:</li>
+<li>Key assumption this message makes about the audience:</li>
+</ul>
+<p>For Message Option 2:</p>
+<ul>
+<li>Potential strengths for this audience:</li>
+<li>Potential weaknesses for this audience:</li>
+<li>Key assumption this message makes about the audience:</li>
+</ul>
+<p>PART 2: ASSUMPTION TESTING</p>
+<p>For the key assumption in Message 1:</p>
+<ul>
+<li>Evidence supporting this assumption:</li>
+<li>Evidence contradicting this assumption:</li>
+<li>Logical consistency of this assumption:</li>
+</ul>
+<p>For the key assumption in Message 2:</p>
+<ul>
+<li>Evidence supporting this assumption:</li>
+<li>Evidence contradicting this assumption:</li>
+<li>Logical consistency of this assumption:</li>
+</ul>
+<p>PART 3: COMPARATIVE ANALYSIS</p>
+<ol>
+<li>Which message&#39;s underlying assumptions are most logically sound?</li>
+<li>Which message addresses the audience&#39;s likely objections most effectively?</li>
+<li>Which message creates the most compelling logical path to action?</li>
+</ol>
+<p>PART 4: RECOMMENDATION</p>
+<p>Based on this structured analysis:</p>
+<ol>
+<li>Which message is most likely to be effective with [TARGET_AUDIENCE]?</li>
+<li>What specific elements make this message more logically compelling?</li>
+<li>How could the message be further strengthened?</li>
+<li>What specific response metrics would validate this analysis?</li>
+</ol>
+<p><strong>Bản dịch:</strong></p>
+<p>Prompt:
+Tôi cần đánh giá thông điệp marketing nào trong số này sẽ hiệu quả nhất với đối tượng mục tiêu của chúng ta:</p>
+<p>[CHÈN CÁC LỰA CHỌN THÔNG ĐIỆP]</p>
+<p>Đối tượng mục tiêu: [CHÈN ĐỐI TƯỢNG MỤC TIÊU]</p>
+<p>Hãy phân tích điều này bằng cách tiếp cận suy luận có cấu trúc:</p>
+<p>PHẦN 1: PHÂN TÍCH THÔNG ĐIỆP</p>
+<p>Đối với Lựa chọn thông điệp 1:</p>
+<ul>
+<li>Điểm mạnh tiềm năng với đối tượng này:</li>
+<li>Điểm yếu tiềm năng với đối tượng này:</li>
+<li>Giả định chính thông điệp này đưa ra về đối tượng:</li>
+</ul>
+<p>Đối với Lựa chọn thông điệp 2:</p>
+<ul>
+<li>Điểm mạnh tiềm năng với đối tượng này:</li>
+<li>Điểm yếu tiềm năng với đối tượng này:</li>
+<li>Giả định chính thông điệp này đưa ra về đối tượng:</li>
+</ul>
+<p>PHẦN 2: KIỂM TRA GIẢ ĐỊNH</p>
+<p>Đối với giả định chính trong Thông điệp 1:</p>
+<ul>
+<li>Bằng chứng hỗ trợ giả định này:</li>
+<li>Bằng chứng mâu thuẫn với giả định này:</li>
+<li>Tính nhất quán logic của giả định này:</li>
+</ul>
+<p>Đối với giả định chính trong Thông điệp 2:</p>
+<ul>
+<li>Bằng chứng hỗ trợ giả định này:</li>
+<li>Bằng chứng mâu thuẫn với giả định này:</li>
+<li>Tính nhất quán logic của giả định này:</li>
+</ul>
+<p>PHẦN 3: PHÂN TÍCH SO SÁNH</p>
+<ol>
+<li>Giả định nền tảng của thông điệp nào vững chắc nhất về mặt logic?</li>
+<li>Thông điệp nào xử lý các phản đối có khả năng của đối tượng hiệu quả nhất?</li>
+<li>Thông điệp nào tạo ra con đường logic thuyết phục nhất dẫn đến hành động?</li>
+</ol>
+<p>PHẦN 4: KHUYẾN NGHỊ</p>
+<p>Dựa trên phân tích có cấu trúc này:</p>
+<ol>
+<li>Thông điệp nào có khả năng hiệu quả nhất với [ĐỐI_TƯỢNG_MỤC_TIÊU]?</li>
+<li>Những yếu tố cụ thể nào làm thông điệp này thuyết phục hơn về mặt logic?</li>
+<li>Thông điệp có thể được củng cố thêm như thế nào?</li>
+<li>Những chỉ số phản hồi cụ thể nào sẽ xác thực phân tích này?</li>
+</ol>
+<h2>Bài 9/14</h2>
+<p>8/ Mẫu #4: Phân tích quyết định kinh doanh</p>
+<p>I&#39;m trying to make a critical business decision:</p>
+<p>Should we [INSERT PROPOSED ACTION]?</p>
+<p>Let&#39;s use a structured logical reasoning approach:</p>
+<p>PART 1: GENERATE ALTERNATIVE EXPLANATIONS
+A. Reasons to proceed with [PROPOSED ACTION]:</p>
+<ol>
+<li>[PROPOSED ACTION] is advisable because:</li>
+</ol>
+<p>B. Reasons NOT to proceed with [PROPOSED ACTION]:</p>
+<ol>
+<li>[PROPOSED ACTION] is inadvisable because:</li>
+</ol>
+<p>PART 2: ANALYZE LOGICAL INTEGRITY</p>
+<p>For the primary reason TO proceed:</p>
+<ol>
+<li>Is &quot;[EXPLANATION FROM A1]&quot; factually accurate and logically sound? What evidence supports or contradicts this?</li>
+<li>Under what conditions might &quot;[EXPLANATION FROM A1]&quot; be false?</li>
+<li>What are the logical implications if &quot;[EXPLANATION FROM A1]&quot; is true?</li>
+</ol>
+<p>For the primary reason NOT to proceed:</p>
+<ol>
+<li>Is &quot;[EXPLANATION FROM B1]&quot; factually accurate and logically sound? What evidence supports or contradicts this?</li>
+<li>Under what conditions might &quot;[EXPLANATION FROM B1]&quot; be false?</li>
+<li>What are the logical implications if &quot;[EXPLANATION FROM B1]&quot; is true?</li>
+</ol>
+<p>PART 3: IDENTIFY RELATIONSHIPS &amp; CONSTRAINTS</p>
+<ol>
+<li>Are there logical contradictions between any of our explanations?</li>
+<li>What business constraints must be satisfied regardless of our decision?</li>
+<li>Are there time-sensitive factors that affect the weight of certain considerations?</li>
+</ol>
+<p>PART 4: FINAL ASSESSMENT
+Based on this logical analysis, what is the most coherent recommendation regarding [PROPOSED ACTION]? Please provide:</p>
+<ol>
+<li>The recommended decision</li>
+<li>The key determining factors</li>
+<li>The logical structure that led to this conclusion</li>
+<li>Any contingencies or monitoring required</li>
+</ol>
+<p><strong>Bản dịch:</strong></p>
+<p>Tôi đang cố đưa ra một quyết định kinh doanh quan trọng:</p>
+<p>Chúng ta có nên [CHÈN HÀNH ĐỘNG ĐỀ XUẤT] không?</p>
+<p>Hãy dùng cách tiếp cận suy luận logic có cấu trúc:</p>
+<p>PHẦN 1: TẠO CÁC LỜI GIẢI THÍCH THAY THẾ
+A. Lý do để tiến hành [HÀNH ĐỘNG ĐỀ XUẤT]:</p>
+<ol>
+<li>[HÀNH ĐỘNG ĐỀ XUẤT] là nên làm vì:</li>
+</ol>
+<p>B. Lý do KHÔNG tiến hành [HÀNH ĐỘNG ĐỀ XUẤT]:</p>
+<ol>
+<li>[HÀNH ĐỘNG ĐỀ XUẤT] là không nên làm vì:</li>
+</ol>
+<p>PHẦN 2: PHÂN TÍCH TÍNH TOÀN VẸN LOGIC</p>
+<p>Đối với lý do chính ĐỂ tiến hành:</p>
+<ol>
+<li>&quot;[LỜI GIẢI THÍCH TỪ A1]&quot; có chính xác về mặt thực tế và vững chắc về mặt logic không? Bằng chứng nào hỗ trợ hoặc mâu thuẫn với điều này?</li>
+<li>Trong điều kiện nào &quot;[LỜI GIẢI THÍCH TỪ A1]&quot; có thể sai?</li>
+<li>Hệ quả logic là gì nếu &quot;[LỜI GIẢI THÍCH TỪ A1]&quot; đúng?</li>
+</ol>
+<p>Đối với lý do chính KHÔNG tiến hành:</p>
+<ol>
+<li>&quot;[LỜI GIẢI THÍCH TỪ B1]&quot; có chính xác về mặt thực tế và vững chắc về mặt logic không? Bằng chứng nào hỗ trợ hoặc mâu thuẫn với điều này?</li>
+<li>Trong điều kiện nào &quot;[LỜI GIẢI THÍCH TỪ B1]&quot; có thể sai?</li>
+<li>Hệ quả logic là gì nếu &quot;[LỜI GIẢI THÍCH TỪ B1]&quot; đúng?</li>
+</ol>
+<p>PHẦN 3: XÁC ĐỊNH MỐI QUAN HỆ &amp; RÀNG BUỘC</p>
+<ol>
+<li>Có mâu thuẫn logic nào giữa bất kỳ lời giải thích nào của chúng ta không?</li>
+<li>Những ràng buộc kinh doanh nào phải được thỏa mãn bất kể quyết định của chúng ta?</li>
+<li>Có yếu tố nhạy cảm về thời gian nào ảnh hưởng đến trọng số của một số cân nhắc nhất định không?</li>
+</ol>
+<p>PHẦN 4: ĐÁNH GIÁ CUỐI CÙNG
+Dựa trên phân tích logic này, khuyến nghị mạch lạc nhất về [HÀNH ĐỘNG ĐỀ XUẤT] là gì? Vui lòng cung cấp:</p>
+<ol>
+<li>Quyết định được khuyến nghị</li>
+<li>Các yếu tố quyết định chính</li>
+<li>Cấu trúc logic dẫn đến kết luận này</li>
+<li>Bất kỳ phương án dự phòng hoặc việc theo dõi nào cần thiết</li>
+</ol>
+<h2>Bài 10/14</h2>
+<p>9/ Mẫu #5: Đánh giá chiến lược tăng trưởng kinh doanh</p>
+<p>Prompt:
+I need to evaluate the following growth strategy for my business:</p>
+<p>[INSERT GROWTH STRATEGY]</p>
+<p>Current business situation: [INSERT BUSINESS CONTEXT]</p>
+<p>Let&#39;s analyze this systematically:</p>
+<p>PART 1: OPPOSING PERSPECTIVES</p>
+<p>Reasons this strategy WILL drive significant growth:
+1. 
+2.
+3.</p>
+<p>Reasons this strategy WILL NOT drive significant growth:
+1.
+2.
+3.</p>
+<p>PART 2: ASSUMPTION TESTING</p>
+<p>For the strongest reason supporting growth:</p>
+<ul>
+<li>What evidence validates this reasoning?</li>
+<li>What conditions would need to be true for this to work?</li>
+<li>What is the logical counterargument to this point?</li>
+</ul>
+<p>For the strongest reason against growth:</p>
+<ul>
+<li>What evidence validates this reasoning?</li>
+<li>What conditions would need to be true for this to be concerning?</li>
+<li>What is the logical counterargument to this point?</li>
+</ul>
+<p>PART 3: IMPLEMENTATION ANALYSIS</p>
+<p>If we implement [GROWTH_STRATEGY]:</p>
+<ul>
+<li>What are the most logical immediate outcomes?</li>
+<li>What are the likely second-order effects?</li>
+<li>What resources would be required vs. available?</li>
+<li>What specific metrics would indicate success?</li>
+</ul>
+<p>PART 4: CONCLUSION</p>
+<p>Based on this structured analysis:</p>
+<ol>
+<li>Should we pursue this growth strategy? (Yes/No/Modified approach)</li>
+<li>What modifications would make this strategy more logically sound?</li>
+<li>What specific milestones would validate this analysis?</li>
+<li>What specific conditions would require us to pivot from this strategy?</li>
+</ol>
+<p><strong>Bản dịch:</strong></p>
+<p>Prompt:
+Tôi cần đánh giá chiến lược tăng trưởng sau cho doanh nghiệp của mình:</p>
+<p>[CHÈN CHIẾN LƯỢC TĂNG TRƯỞNG]</p>
+<p>Tình hình kinh doanh hiện tại: [CHÈN BỐI CẢNH KINH DOANH]</p>
+<p>Hãy phân tích điều này một cách hệ thống:</p>
+<p>PHẦN 1: CÁC GÓC NHÌN ĐỐI LẬP</p>
+<p>Lý do chiến lược này SẼ thúc đẩy tăng trưởng đáng kể:
+1.
+2.
+3.</p>
+<p>Lý do chiến lược này SẼ KHÔNG thúc đẩy tăng trưởng đáng kể:
+1.
+2.
+3.</p>
+<p>PHẦN 2: KIỂM TRA GIẢ ĐỊNH</p>
+<p>Đối với lý do mạnh nhất hỗ trợ tăng trưởng:</p>
+<ul>
+<li>Bằng chứng nào xác thực suy luận này?</li>
+<li>Những điều kiện nào cần đúng để điều này hiệu quả?</li>
+<li>Phản biện logic cho điểm này là gì?</li>
+</ul>
+<p>Đối với lý do mạnh nhất chống lại tăng trưởng:</p>
+<ul>
+<li>Bằng chứng nào xác thực suy luận này?</li>
+<li>Những điều kiện nào cần đúng để điều này đáng lo ngại?</li>
+<li>Phản biện logic cho điểm này là gì?</li>
+</ul>
+<p>PHẦN 3: PHÂN TÍCH TRIỂN KHAI</p>
+<p>Nếu chúng ta triển khai [CHIẾN_LƯỢC_TĂNG_TRƯỞNG]:</p>
+<ul>
+<li>Kết quả tức thì logic nhất là gì?</li>
+<li>Các hiệu ứng cấp hai có khả năng là gì?</li>
+<li>Nguồn lực nào sẽ cần so với nguồn lực sẵn có?</li>
+<li>Chỉ số cụ thể nào sẽ cho thấy thành công?</li>
+</ul>
+<p>PHẦN 4: KẾT LUẬN</p>
+<p>Dựa trên phân tích có cấu trúc này:</p>
+<ol>
+<li>Chúng ta có nên theo đuổi chiến lược tăng trưởng này không? (Có/Không/Cách tiếp cận đã sửa đổi)</li>
+<li>Những sửa đổi nào sẽ làm chiến lược này vững chắc hơn về mặt logic?</li>
+<li>Những cột mốc cụ thể nào sẽ xác thực phân tích này?</li>
+<li>Những điều kiện cụ thể nào sẽ yêu cầu chúng ta chuyển hướng khỏi chiến lược này?</li>
+</ol>
+<h2>Bài 11/14</h2>
+<p>10/ Mẫu #6: Đánh giá nguồn doanh thu mới</p>
+<p>Prompt:
+I need to evaluate the potential of the following new revenue stream:</p>
+<p>[INSERT REVENUE IDEA]</p>
+<p>My current business model is: 
+[INSERT YOUR BUSINESS MODEL]</p>
+<p>Let&#39;s analyze this using a structured reasoning approach:</p>
+<p>PART 1: VIABILITY ASSESSMENT</p>
+<p>Reasons this revenue stream IS viable:
+1.
+2.
+3.</p>
+<p>Reasons this revenue stream IS NOT viable:
+1.
+2.
+3.</p>
+<p>PART 2: LOGICAL INTEGRITY CHECK</p>
+<p>For the primary viability factor:</p>
+<ul>
+<li>What evidence supports or contradicts this factor?</li>
+<li>What assumptions underlie this factor?</li>
+<li>Are these assumptions logically consistent with market realities?</li>
+</ul>
+<p>For the primary challenge factor:</p>
+<ul>
+<li>What evidence supports or contradicts this challenge?</li>
+<li>What assumptions underlie this concern?</li>
+<li>Are these assumptions logically consistent with market realities?</li>
+</ul>
+<p>PART 3: MARKET FIT ANALYSIS</p>
+<p>If we launched [REVENUE_IDEA]:</p>
+<ul>
+<li>Who would be our most logical customer segment?</li>
+<li>What would be their most compelling reason to pay?</li>
+<li>What would be their strongest objection?</li>
+<li>How does this fit with our existing [BUSINESS_MODEL]?</li>
+</ul>
+<p>PART 4: IMPLEMENTATION REQUIREMENTS</p>
+<p>To succeed with [REVENUE_IDEA], we would logically need:</p>
+<ol>
+<li>Key resources:</li>
+<li>Critical capabilities:</li>
+<li>Essential partnerships:</li>
+<li>Time to revenue:</li>
+<li>Initial investment:</li>
+</ol>
+<p>PART 5: FINAL RECOMMENDATION</p>
+<p>Based on this structured analysis:</p>
+<ol>
+<li>Should we pursue [REVENUE_IDEA]? (Yes/No/Test first)</li>
+<li>What is the most logical first step to validate this opportunity?</li>
+<li>What specific metrics would indicate early success?</li>
+<li>What would be the logical exit criteria if it&#39;s not working?</li>
+</ol>
+<p><strong>Bản dịch:</strong></p>
+<p>Prompt:
+Tôi cần đánh giá tiềm năng của nguồn doanh thu mới sau:</p>
+<p>[CHÈN Ý TƯỞNG DOANH THU]</p>
+<p>Mô hình kinh doanh hiện tại của tôi là:
+[CHÈN MÔ HÌNH KINH DOANH CỦA BẠN]</p>
+<p>Hãy phân tích điều này bằng cách tiếp cận suy luận có cấu trúc:</p>
+<p>PHẦN 1: ĐÁNH GIÁ TÍNH KHẢ THI</p>
+<p>Lý do nguồn doanh thu này KHẢ THI:
+1.
+2.
+3.</p>
+<p>Lý do nguồn doanh thu này KHÔNG khả thi:
+1.
+2.
+3.</p>
+<p>PHẦN 2: KIỂM TRA TÍNH TOÀN VẸN LOGIC</p>
+<p>Đối với yếu tố khả thi chính:</p>
+<ul>
+<li>Bằng chứng nào hỗ trợ hoặc mâu thuẫn với yếu tố này?</li>
+<li>Những giả định nào nằm dưới yếu tố này?</li>
+<li>Những giả định này có nhất quán logic với thực tế thị trường không?</li>
+</ul>
+<p>Đối với yếu tố thách thức chính:</p>
+<ul>
+<li>Bằng chứng nào hỗ trợ hoặc mâu thuẫn với thách thức này?</li>
+<li>Những giả định nào nằm dưới mối lo ngại này?</li>
+<li>Những giả định này có nhất quán logic với thực tế thị trường không?</li>
+</ul>
+<p>PHẦN 3: PHÂN TÍCH PHÙ HỢP THỊ TRƯỜNG</p>
+<p>Nếu chúng ta ra mắt [Ý_TƯỞNG_DOANH_THU]:</p>
+<ul>
+<li>Phân khúc khách hàng logic nhất của chúng ta sẽ là ai?</li>
+<li>Lý do thuyết phục nhất để họ trả tiền sẽ là gì?</li>
+<li>Phản đối mạnh nhất của họ sẽ là gì?</li>
+<li>Điều này phù hợp như thế nào với [MÔ_HÌNH_KINH_DOANH] hiện có của chúng ta?</li>
+</ul>
+<p>PHẦN 4: YÊU CẦU TRIỂN KHAI</p>
+<p>Để thành công với [Ý_TƯỞNG_DOANH_THU], về mặt logic chúng ta sẽ cần:</p>
+<ol>
+<li>Nguồn lực chính:</li>
+<li>Năng lực quan trọng:</li>
+<li>Quan hệ đối tác thiết yếu:</li>
+<li>Thời gian đến doanh thu:</li>
+<li>Đầu tư ban đầu:</li>
+</ol>
+<p>PHẦN 5: KHUYẾN NGHỊ CUỐI CÙNG</p>
+<p>Dựa trên phân tích có cấu trúc này:</p>
+<ol>
+<li>Chúng ta có nên theo đuổi [Ý_TƯỞNG_DOANH_THU] không? (Có/Không/Kiểm tra trước)</li>
+<li>Bước đầu tiên logic nhất để xác thực cơ hội này là gì?</li>
+<li>Chỉ số cụ thể nào sẽ cho thấy thành công sớm?</li>
+<li>Tiêu chí rút lui logic sẽ là gì nếu nó không hiệu quả?</li>
+</ol>
+<h2>Bài 12/14</h2>
+<p>11/ Bằng cách xây &quot;Cây Maieutic&quot; này, họ:</p>
+<ul>
+<li>Nắm bắt cả nhánh đúng và sai</li>
+<li>Kiểm tra các liên kết logic giữa mỗi nhánh</li>
+<li>Cắt bỏ các đường không nhất quán</li>
+<li>Giải quyết để tìm câu trả lời mạch lạc nhất tổng thể <a href="https://x.com/alex_prompter/status/1916475093175222514/photo/1" target="_blank" rel="noopener">https://x.com/alex_prompter/status/1916475093175222514/photo/1</a></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gpiv5CDWwAABucc.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 13/14</h2>
+<p>12/ Điểm rút ra chính là gì?</p>
+<p>Đừng chỉ hỏi một câu trả lời.</p>
+<p>Hãy làm AI giải thích vì sao - rồi thẩm vấn chéo chính lý do của nó một cách đệ quy.</p>
+<p>Maieutic Prompting cho thấy đặt câu hỏi tốt hơn = suy luận AI tốt hơn.</p>
+<h2>Bài 14/14</h2>
+<p>Bạn muốn mua một ly cà phê, hay một gói đăng ký cho thành công kinh doanh của mình?</p>
+<p>→ Chỉ $15/tháng cho TẤT CẢ Prompt AI của tôi (dùng thử miễn phí 7 ngày)
+→ Chỉ $3.99/tháng cho một Gói ChatGPT cụ thể
+→ Chỉ $9.99/tháng cho Gói tổng hợp ChatGPT</p>
+<p>👇 Tham gia Cuộc cách mạng AI hôm nay:
+<a href="https://godofprompt.ai/pricing" target="_blank" rel="noopener">https://godofprompt.ai/pricing</a></p>
+<p>🔗 <a href="https://t.co/VzDRriRjlX" target="_blank" rel="noopener">Gói tổng hợp AI hoàn chỉnh | God of Prompt</a></p>
+<blockquote>
+<p>Mọi sản phẩm trả phí, mọi đợt ra mắt trong tương lai, mọi cập nhật, khóa trọn đời. Một gói tổng hợp, truy cập trọn đời.</p>
+</blockquote>
+</article>
+<article id="body-en" hidden><h2>Bài 1/14</h2>
+<p>Most people think AI gives wrong answers because it &quot;doesn&#39;t know enough.&quot;</p>
+<p>But there’s a technique that changes everything.</p>
+<p>It’s called Maieutic Prompting.</p>
+<p>Here’s a quick breakdown with prompts 🧵:</p>
+<h2>Bài 2/14</h2>
+<p>1/ In 2022, researchers from UW and AI2 noticed something strange:</p>
+<p>Large language models could explain answers but still reach wrong conclusions.</p>
+<p>They realized the problem wasn’t just weak knowledge - it was how models reasoned. <a href="https://x.com/alex_prompter/status/1916475065811472772/photo/1" target="_blank" rel="noopener">https://x.com/alex_prompter/status/1916475065811472772/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gpisj1GW4AAEwDv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/14</h2>
+<p>2/ To fix this, they introduced Maieutic Prompting:</p>
+<p>Instead of trusting one explanation, the model generates a whole tree of recursive explanations.</p>
+<p>Maieutic means &quot;eliciting new ideas through smart questioning,&quot; a method made famous by Socrates.</p>
+<p>This approach turns messy AI thoughts into a structured logic problem you can solve.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GpivOWkWwAAC872.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/14</h2>
+<p>3/ The big idea? Logical integrity.</p>
+<p>Instead of asking if a statement is true, they check:</p>
+<ul>
+<li>Is the statement true?</li>
+<li>Is the opposite false?</li>
+</ul>
+<p>If both are consistent, the model’s belief is trustworthy. If not, dig deeper. <a href="https://x.com/alex_prompter/status/1916475072920891611/photo/1" target="_blank" rel="noopener">https://x.com/alex_prompter/status/1916475072920891611/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/GpivUNgWsAAQlYV.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 5/14</h2>
+<p>4/ This changes everything.</p>
+<p>Instead of hoping a model explains things right once, they validate explanations by recursively asking about their own outputs - until contradictions are exposed or resolved.</p>
+<p>👇 Here&#39;s 6 prompt templates:</p>
+<h2>Bài 6/14</h2>
+<p>5/ Template #1: Basic True/False Analysis</p>
+<p>Prompt:
+I need to analyze whether the following claim is true or false:</p>
+<p>CLAIM: [INSERT CLAIM]</p>
+<p>First, let&#39;s explore why this claim might be TRUE:
+[CLAIM] True, because: </p>
+<p>Now, let&#39;s explore why this claim might be FALSE:
+[CLAIM] False, because:</p>
+<p>Let&#39;s analyze the logical consistency of both explanations:</p>
+<p>For the TRUE explanation:</p>
+<ul>
+<li>Is this explanation internally consistent?</li>
+<li>Would this explanation still be valid if we considered opposing evidence?</li>
+</ul>
+<p>For the FALSE explanation:</p>
+<ul>
+<li>Is this explanation internally consistent?</li>
+<li>Would this explanation still be valid if we considered opposing evidence?</li>
+</ul>
+<p>Based on this analysis, what is the most logically consistent conclusion about whether [CLAIM] is true or false? Explain your reasoning step by step.</p>
+<h2>Bài 7/14</h2>
+<p>6/ Template #2: Marketing Campaign Decision</p>
+<p>Prompt:
+I need to decide whether to launch the following marketing campaign:</p>
+<p>[INSERT CAMPAIGN DESCRIPTION]</p>
+<p>Let&#39;s use a structured reasoning approach:</p>
+<p>PART 1: OPPOSING VIEWPOINTS</p>
+<p>Reasons to LAUNCH this campaign:
+1. 
+2.
+3.</p>
+<p>Reasons NOT to launch this campaign:
+1.
+2.
+3.</p>
+<p>PART 2: TESTING KEY ASSUMPTIONS</p>
+<p>For the primary reason TO launch:</p>
+<ul>
+<li>What evidence supports this reasoning?</li>
+<li>Under what conditions might this reasoning be flawed?</li>
+<li>What would be the implications if this reasoning is correct?</li>
+</ul>
+<p>For the primary reason NOT to launch:</p>
+<ul>
+<li>What evidence supports this reasoning?</li>
+<li>Under what conditions might this reasoning be flawed?</li>
+<li>What would be the implications if this reasoning is correct?</li>
+</ul>
+<p>PART 3: LOGICAL CONCLUSION</p>
+<p>Based on this analysis:</p>
+<ol>
+<li>Should we launch [CAMPAIGN_DESCRIPTION]? (Yes/No/Conditional)</li>
+<li>What are the key determining factors for this recommendation?</li>
+<li>What specific metrics should we monitor to validate this decision?</li>
+<li>Under what specific conditions should we reconsider this decision?</li>
+</ol>
+<h2>Bài 8/14</h2>
+<p>7/ Template #3: Marketing Message Effectiveness</p>
+<p>Prompt:
+I need to evaluate which of these marketing messages would be most effective for our target audience:</p>
+<p>[INSERT MESSAGE OPTIONS]</p>
+<p>Target Audience: [INSERT TARGET AUDIENCE]</p>
+<p>Let&#39;s analyze this using a structured reasoning approach:</p>
+<p>PART 1: MESSAGE ANALYSIS</p>
+<p>For Message Option 1:</p>
+<ul>
+<li>Potential strengths for this audience:</li>
+<li>Potential weaknesses for this audience:</li>
+<li>Key assumption this message makes about the audience:</li>
+</ul>
+<p>For Message Option 2:</p>
+<ul>
+<li>Potential strengths for this audience:</li>
+<li>Potential weaknesses for this audience:</li>
+<li>Key assumption this message makes about the audience:</li>
+</ul>
+<p>PART 2: ASSUMPTION TESTING</p>
+<p>For the key assumption in Message 1:</p>
+<ul>
+<li>Evidence supporting this assumption:</li>
+<li>Evidence contradicting this assumption:</li>
+<li>Logical consistency of this assumption:</li>
+</ul>
+<p>For the key assumption in Message 2:</p>
+<ul>
+<li>Evidence supporting this assumption:</li>
+<li>Evidence contradicting this assumption:</li>
+<li>Logical consistency of this assumption:</li>
+</ul>
+<p>PART 3: COMPARATIVE ANALYSIS</p>
+<ol>
+<li>Which message&#39;s underlying assumptions are most logically sound?</li>
+<li>Which message addresses the audience&#39;s likely objections most effectively?</li>
+<li>Which message creates the most compelling logical path to action?</li>
+</ol>
+<p>PART 4: RECOMMENDATION</p>
+<p>Based on this structured analysis:</p>
+<ol>
+<li>Which message is most likely to be effective with [TARGET_AUDIENCE]?</li>
+<li>What specific elements make this message more logically compelling?</li>
+<li>How could the message be further strengthened?</li>
+<li>What specific response metrics would validate this analysis?</li>
+</ol>
+<h2>Bài 9/14</h2>
+<p>8/ Template #4: Business Decision Analysis</p>
+<p>I&#39;m trying to make a critical business decision:</p>
+<p>Should we [INSERT PROPOSED ACTION]?</p>
+<p>Let&#39;s use a structured logical reasoning approach:</p>
+<p>PART 1: GENERATE ALTERNATIVE EXPLANATIONS
+A. Reasons to proceed with [PROPOSED ACTION]:</p>
+<ol>
+<li>[PROPOSED ACTION] is advisable because:</li>
+</ol>
+<p>B. Reasons NOT to proceed with [PROPOSED ACTION]:</p>
+<ol>
+<li>[PROPOSED ACTION] is inadvisable because:</li>
+</ol>
+<p>PART 2: ANALYZE LOGICAL INTEGRITY</p>
+<p>For the primary reason TO proceed:</p>
+<ol>
+<li>Is &quot;[EXPLANATION FROM A1]&quot; factually accurate and logically sound? What evidence supports or contradicts this?</li>
+<li>Under what conditions might &quot;[EXPLANATION FROM A1]&quot; be false?</li>
+<li>What are the logical implications if &quot;[EXPLANATION FROM A1]&quot; is true?</li>
+</ol>
+<p>For the primary reason NOT to proceed:</p>
+<ol>
+<li>Is &quot;[EXPLANATION FROM B1]&quot; factually accurate and logically sound? What evidence supports or contradicts this?</li>
+<li>Under what conditions might &quot;[EXPLANATION FROM B1]&quot; be false?</li>
+<li>What are the logical implications if &quot;[EXPLANATION FROM B1]&quot; is true?</li>
+</ol>
+<p>PART 3: IDENTIFY RELATIONSHIPS &amp; CONSTRAINTS</p>
+<ol>
+<li>Are there logical contradictions between any of our explanations?</li>
+<li>What business constraints must be satisfied regardless of our decision?</li>
+<li>Are there time-sensitive factors that affect the weight of certain considerations?</li>
+</ol>
+<p>PART 4: FINAL ASSESSMENT
+Based on this logical analysis, what is the most coherent recommendation regarding [PROPOSED ACTION]? Please provide:</p>
+<ol>
+<li>The recommended decision</li>
+<li>The key determining factors</li>
+<li>The logical structure that led to this conclusion</li>
+<li>Any contingencies or monitoring required</li>
+</ol>
+<h2>Bài 10/14</h2>
+<p>9/ Template #5: Business Growth Strategy Evaluation</p>
+<p>Prompt:
+I need to evaluate the following growth strategy for my business:</p>
+<p>[INSERT GROWTH STRATEGY]</p>
+<p>Current business situation: [INSERT BUSINESS CONTEXT]</p>
+<p>Let&#39;s analyze this systematically:</p>
+<p>PART 1: OPPOSING PERSPECTIVES</p>
+<p>Reasons this strategy WILL drive significant growth:
+1. 
+2.
+3.</p>
+<p>Reasons this strategy WILL NOT drive significant growth:
+1.
+2.
+3.</p>
+<p>PART 2: ASSUMPTION TESTING</p>
+<p>For the strongest reason supporting growth:</p>
+<ul>
+<li>What evidence validates this reasoning?</li>
+<li>What conditions would need to be true for this to work?</li>
+<li>What is the logical counterargument to this point?</li>
+</ul>
+<p>For the strongest reason against growth:</p>
+<ul>
+<li>What evidence validates this reasoning?</li>
+<li>What conditions would need to be true for this to be concerning?</li>
+<li>What is the logical counterargument to this point?</li>
+</ul>
+<p>PART 3: IMPLEMENTATION ANALYSIS</p>
+<p>If we implement [GROWTH_STRATEGY]:</p>
+<ul>
+<li>What are the most logical immediate outcomes?</li>
+<li>What are the likely second-order effects?</li>
+<li>What resources would be required vs. available?</li>
+<li>What specific metrics would indicate success?</li>
+</ul>
+<p>PART 4: CONCLUSION</p>
+<p>Based on this structured analysis:</p>
+<ol>
+<li>Should we pursue this growth strategy? (Yes/No/Modified approach)</li>
+<li>What modifications would make this strategy more logically sound?</li>
+<li>What specific milestones would validate this analysis?</li>
+<li>What specific conditions would require us to pivot from this strategy?</li>
+</ol>
+<h2>Bài 11/14</h2>
+<p>10/ Template #6: New Revenue Stream Evaluation</p>
+<p>Prompt:
+I need to evaluate the potential of the following new revenue stream:</p>
+<p>[INSERT REVENUE IDEA]</p>
+<p>My current business model is: 
+[INSERT YOUR BUSINESS MODEL]</p>
+<p>Let&#39;s analyze this using a structured reasoning approach:</p>
+<p>PART 1: VIABILITY ASSESSMENT</p>
+<p>Reasons this revenue stream IS viable:
+1.
+2.
+3.</p>
+<p>Reasons this revenue stream IS NOT viable:
+1.
+2.
+3.</p>
+<p>PART 2: LOGICAL INTEGRITY CHECK</p>
+<p>For the primary viability factor:</p>
+<ul>
+<li>What evidence supports or contradicts this factor?</li>
+<li>What assumptions underlie this factor?</li>
+<li>Are these assumptions logically consistent with market realities?</li>
+</ul>
+<p>For the primary challenge factor:</p>
+<ul>
+<li>What evidence supports or contradicts this challenge?</li>
+<li>What assumptions underlie this concern?</li>
+<li>Are these assumptions logically consistent with market realities?</li>
+</ul>
+<p>PART 3: MARKET FIT ANALYSIS</p>
+<p>If we launched [REVENUE_IDEA]:</p>
+<ul>
+<li>Who would be our most logical customer segment?</li>
+<li>What would be their most compelling reason to pay?</li>
+<li>What would be their strongest objection?</li>
+<li>How does this fit with our existing [BUSINESS_MODEL]?</li>
+</ul>
+<p>PART 4: IMPLEMENTATION REQUIREMENTS</p>
+<p>To succeed with [REVENUE_IDEA], we would logically need:</p>
+<ol>
+<li>Key resources:</li>
+<li>Critical capabilities:</li>
+<li>Essential partnerships:</li>
+<li>Time to revenue:</li>
+<li>Initial investment:</li>
+</ol>
+<p>PART 5: FINAL RECOMMENDATION</p>
+<p>Based on this structured analysis:</p>
+<ol>
+<li>Should we pursue [REVENUE_IDEA]? (Yes/No/Test first)</li>
+<li>What is the most logical first step to validate this opportunity?</li>
+<li>What specific metrics would indicate early success?</li>
+<li>What would be the logical exit criteria if it&#39;s not working?</li>
+</ol>
+<h2>Bài 12/14</h2>
+<p>11/ By building this &quot;Maieutic Tree,&quot; they:</p>
+<ul>
+<li>Capture both true and false branches</li>
+<li>Test logical links between each</li>
+<li>Prune inconsistent paths</li>
+<li>Solve for the most coherent overall answer <a href="https://x.com/alex_prompter/status/1916475093175222514/photo/1" target="_blank" rel="noopener">https://x.com/alex_prompter/status/1916475093175222514/photo/1</a></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gpiv5CDWwAABucc.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 13/14</h2>
+<p>12/ The key takeaway?</p>
+<p>Don’t just ask for an answer.</p>
+<p>Make the AI explain why - then cross-examine its own reasons recursively.</p>
+<p>Maieutic Prompting shows that better questioning = better AI reasoning.</p>
+<h2>Bài 14/14</h2>
+<p>Do you want to buy a coffee, or a subscription to your business success?</p>
+<p>→ Just $15/mo for ALL of my AI Prompts (7-day free trial)
+→ Just $3.99/mo for a specific ChatGPT Pack
+→ Just $9.99/mo for ChatGPT Bundle</p>
+<p>👇 Join the AI Revolution today:
+<a href="https://godofprompt.ai/pricing" target="_blank" rel="noopener">https://godofprompt.ai/pricing</a></p>
+<p>🔗 <a href="https://t.co/VzDRriRjlX" target="_blank" rel="noopener">The Complete AI Bundle | God of Prompt</a></p>
+<blockquote>
+<p>Every paid product, every future drop, every update, locked in for life. One bundle, lifetime access.</p>
+</blockquote>
+</article>
+</div><script>
+const T={vi:"Hầu hết mọi người nghĩ AI đưa ra câu trả lời sai vì nó \"không biết đủ.\"",en:"Most people think AI gives wrong answers because it \"doesn't know enough.\""};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

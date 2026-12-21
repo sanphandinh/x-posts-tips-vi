@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cầm tay chỉ việc: dùng Opus 5.5 / Astra + Tripo làm game 3D — X Posts Tips</title>
+<meta name="description" content="Bài hướng dẫn chi tiết quy trình dùng AI làm game 3D Hoàng tử bé có thể khám phá, từng đạt gần 3 triệu lượt xem, với phần sản xuất chính do AI đảm nhiệm. Quy trình kết hợp Fable làm PRD, Image tạo hìn">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/31_Saccc_c_2110694725640474759/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cầm tay chỉ việc: dùng Opus 5.5 / Astra + Tripo làm game 3D</h1>
+<p class="meta">Sac (@Saccc_c) · 2026-10-15 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/Saccc_c/status/2110694725640474759" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUqwAreaUAEJ474.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tuần này, tôi đã dùng Opus 5.5 + Tripo + Blender để biến chuyến du hành giữa các vì sao trong 《Hoàng tử bé》 thành một game 3D mà bạn có thể tự mình khám phá. Sau khi phát hành, nó thu về gần 300w lượt xem trên toàn mạng [ghi chú dịch: 300w = 3 triệu].</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2109962425512734739" target="_blank" rel="noopener">https://x.com/i/status/2109962425512734739</a></p>
+</blockquote>
+<p>Rất nhiều bạn rất thích game này. Mà từ dựng cảnh, làm nhân vật, cho đến phát triển code và gỡ lỗi, phần việc sản xuất chính đằng sau đều giao cho AI hoàn thành.</p>
+<p>Vì vậy, tôi quyết định công khai quy trình sản xuất lần này, kết hợp với các trường hợp thực tế và prompt có thể tham khảo, cầm tay chỉ việc dẫn mọi người nhập môn làm game 3D bằng AI, để bạn cũng có thể bắt đầu dựng nên thế giới trong tưởng tượng của mình.</p>
+<p>Bài viết này chủ yếu chia thành ba phần:</p>
+<p>1、Quy trình phát triển game và chuẩn bị sản xuất</p>
+<p>2、Dựng cảnh (scene)</p>
+<p>3、Dựng nhân vật</p>
+<h3>1、Quy trình phát triển game và chuẩn bị sản xuất</h3>
+<p>Quy trình phát triển game:  Fable 5.1 phụ trách làm PRD, sắp xếp các cảnh cốt lõi, nhân vật và mạch cốt truyện của game  + Image 2.5 tạo hình ảnh cảnh và nhân vật + Tripo tạo các tài sản 3D cốt lõi + Opus 5.5 dựng code cốt lõi +  Astra lặp lại để tối ưu và sửa bug  </p>
+<p>Cấu hình công cụ game:   </p>
+<ul>
+<li><p>Blender: Tải Blender CLI, dùng để tối ưu mô hình 3D do Tripo tạo ra và hoàn thành việc dựng hình 3D tổng thể của game; cài plugin trả phí Auto-Rig pro, dùng cho việc gắn xương và skinning nhân vật, tiện cho việc làm tương tác chuyển động  </p>
+</li>
+<li><p>Unity：Cài Unity App（<a href="https://unity.com/%EF%BC%89" target="_blank" rel="noopener">https://unity.com/）</a>, làm game engine để đóng gói cảnh, nhân vật, hiệu ứng tương tác thành một game hoàn chỉnh; cài Unity CLI, và trong dự án cài gói Pipeline, để Claude thông qua Unity MCP chính thức trực tiếp thao tác dự án Unity</p>
+</li>
+</ul>
+<p>Tiếp theo, bài viết này sẽ tập trung giải thích việc dựng cảnh và làm nhân vật.</p>
+<h3>2、Dựng cảnh</h3>
+<p>Nói đơn giản: Image 2.5 tạo hình cảnh — tách các tài sản 3D và tạo trong Tripo — Opus 5.5 thao tác Blender+Unity để dựng hình cảnh </p>
+<p>Các bước chi tiết như sau👇：</p>
+<p>(1) Dùng GPT Image 2.5 tạo hình tham khảo cảnh, biến ý tưởng thành hình ảnh rõ ràng</p>
+<p>Dựa trên nhu cầu game đã sắp xếp trước đó, dùng Image 2.5 tạo hình tham khảo cảnh, xác định phong cách vẽ tổng thể, phối màu, và vị trí của các vật thể chính.</p>
+<p>Nên xác định trước một hình hiệu ứng cảnh ưng ý, rồi xoay quanh nó bổ sung các góc khác (đặc biệt đối với cảnh có cả trong nhà và ngoài trời). Trong đó, hình nhìn từ trên xuống chủ yếu dùng để thuyết minh bố cục cảnh, hình nhìn nghiêng từ phía bên dùng để bổ sung chiều cao, tạo hình và quan hệ lớp lang của vật thể, đương nhiên cũng có thể trực tiếp tạo một hình nhìn tổng thể như dưới đây:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpgX9Jb0AAZWIv.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Prompt tham khảo có thể tái sử dụng:</p>
+<blockquote>
+<p>Dựa trên hình tham khảo cảnh đã tải lên, giúp tôi tạo một hình tham khảo toàn cảnh của cảnh đó, bao gồm hình nhìn đa góc của môi trường tổng thể và phần trình bày chi tiết cục bộ.</p>
+</blockquote>
+<p>(2) Để AI tách các tài sản của cảnh, lọc ra những mô hình cần tạo riêng trong Tripo  </p>
+<p>Có hình tham khảo rồi, có thể trực tiếp dùng AI phán đoán trong cảnh những tài sản nào cần tạo riêng trong Tripo, những tài sản nào có thể giao cho Opus 5.5 dựng trong Blender/Unity.</p>
+<p>Prompt tham khảo</p>
+<blockquote>
+<p>Tôi bây giờ muốn phát triển game, tech stack của tôi là Tripo + Blender + Unity. Bạn dựa trên hình tham khảo cảnh chúng ta đã tạo ở trên, giúp tôi phân tích sâu xem những tài sản nào phù hợp dùng Tripo tạo, còn những tài sản nào phù hợp dùng Blender trực tiếp dựng.
+Đánh dấu trong hình những tài sản cần Tripo tạo, tiện cho tôi xác nhận.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpi6bPboAAW7av.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Mà đối với việc làm tài sản 3D đạo cụ cảnh trong Tripo, nên dùng mô hình H3.1, nó có thể đảm bảo chi tiết độ chính xác cao của tài sản.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpj0-mbIAAQUr-.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>(3) Thông qua prompt chuyên nghiệp để Opus 5.5 điều khiển Blender, Unity bắt đầu dựng hình, mấu chốt của dựng hình là cung cấp hình tham khảo chi tiết và lặp lại ở nhiều vị trí máy quay</p>
+<p>Sau khi tạo và xuất trong Tripo những đạo cụ 3D cần làm riêng, giao những tài sản này và hình tham khảo cảnh ở bước đầu tiên cho Opus 5.5, để nó điều khiển Blender + Unity dựng môi trường tổng thể, và theo hình tham khảo bày đặt đạo cụ, điều chỉnh tỉ lệ và vị trí.</p>
+<p>Prompt tham khảo như sau:</p>
+<blockquote>
+<p>Dựa trên hình tham khảo đa góc trong-ngoài cảnh đã tải lên và các tài sản 3D Tripo đã tạo xong, bạn hãy đối chiếu hình tham khảo để sao chép ở cấp độ hoàn hảo. Yêu cầu đạt được chất cảm kinh ngạc và mức độ khôi phục chi tiết giống như hình tham khảo.</p>
+</blockquote>
+<h3>3、Dựng hình nhân vật</h3>
+<p>Image 2.5 tạo hình nhân vật — trong Tripo tạo mô hình 3D nhân vật — plugin Auto-Rig pro của Blender tiến hành gắn xương và skinning — đưa chuyển động mixamo vào — tương tác phức tạp thì điều chỉnh lần hai trong blender (tùy chọn)</p>
+<p>Ở đây chúng ta lấy thiết kế Hoàng tử bé làm ví dụ để giải thích cụ thể </p>
+<p>(1) Dùng Image 2.5 tạo hình tham khảo đa góc của nhân vật</p>
+<p>Dựa trên hình tượng và thiết lập nhân vật, trước tiên dùng Image 2.5 tạo hình bốn mặt T-pose của Hoàng tử bé, và đảm bảo chi tiết nhân vật ở các góc nhìn thống nhất với nhau.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpkpDca4AActDR.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>(2) Dùng mô hình Smart Mesh P2.0 của Tripo tạo tài sản nhân vật 3D</p>
+<p>Smart Mesh P2.0 là một mô hình tạo 3D chuyên hướng tới game và nội dung tương tác, đặc điểm của nó là có thể tạo cấu trúc nhân vật có số mặt kiểm soát được, dễ chỉnh sửa, tiện cho việc gắn xương và làm animation về sau</p>
+<p>Chúng ta trong Tripo chọn「Tạo 3D từ nhiều hình nhìn」và lần lượt tải lên hình bốn mặt, topology mặc định là tứ giác, độ chính xác có thể kéo lên cao nhất, chọn mô hình P2.0 và bắt đầu tạo</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpkyEwakAEzlkG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sau đó nếu phát hiện lưới mô hình trắng (white model) tạo ra bước đầu ngay ngắn không lỗi, thì có thể bấm「Texture（kết cấu bề mặt）」tạo texture cho mô hình; nếu hình dạng lưới không hợp lý, thì có thể chọn「edit mesh」để tạo lại cục bộ</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpk4llbAAAQGLP.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>(3) Trong Blender lợi dụng plugin Auto-Rig pro tiến hành gắn xương và skinning tự động cho nhân vật</p>
+<p>Cấu hình xong plugin đó, trực tiếp tải mô hình nhân vật lên Claude, và nhập prompt dưới đây mà tôi đã đúc kết sau nhiều lần gỡ lỗi lặp đi lặp lại để gắn xương và skinning hiệu quả👇：</p>
+<blockquote>
+<p>Dùng Auto-Rig Pro hoàn thành gắn xương và skinning cho nhân vật, đảm bảo vị trí xương khớp với các khớp của nhân vật. Sau khi hoàn thành, kiểm tra các động tác cơ bản như giơ tay, gập chân, xoay người, kiểm tra và sửa những vấn đề biến dạng, kéo giãn và xuyên mô hình rõ ràng.</p>
+</blockquote>
+<p>(4) Đi mixamo tải file chuyển động nhân vật cần, và để Opus 5.5 thích ứng với xương nhân vật tương ứng</p>
+<p>Dựa trên thiết lập game, đi mixamo（<a href="https://www.mixamo.com/%EF%BC%89" target="_blank" rel="noopener">https://www.mixamo.com/）</a> theo từ khóa tìm kiếm chuyển động Hoàng tử bé cần, và tải file chuyển động FBX tương ứng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUplDeeagAA8Qq5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sau đó chúng ta có thể để Opus kiểm tra các chuyển động liên quan có khớp với xương thật của Hoàng tử bé hay không, và hoàn thành việc đưa vào</p>
+<p>ps. Mọi người nếu cũng muốn thử dùng Tripo tiến hành sáng tạo 3D của riêng mình, có thể đi qua link của tôi để đăng ký, có thể nhận miễn phí 500 credits：<a href="https://t.co/hoJWBHyMLZ" target="_blank" rel="noopener">
+https://studio.tripo3d.ai/home?invite_code=H2DB1X&amp;utm_source=X&amp;utm_medium=kol&amp;utm_campaign=kol_Saccc</a></p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUqwAreaUAEJ474.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>本周，我用 Opus 5.5 + Tripo + Blender，把《小王子》中的星际旅行做成了一款可以亲自探索的 3D 游戏。发布后，全网累计收获近 300w 浏览。</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2109962425512734739" target="_blank" rel="noopener">https://x.com/i/status/2109962425512734739</a></p>
+</blockquote>
+<p>很多朋友都非常喜欢这个游戏。而从场景搭建、人物制作，到代码开发和调试，背后的主要制作工作，都交给了 AI 完成。</p>
+<p>于是，我决定把这次的制作流程公开出来，结合实际案例和可参考的提示词，手把手带大家入门 AI 3D 游戏制作，让你也能开始搭建自己想象中的世界。</p>
+<p>本篇文章主要分为三个部分：</p>
+<p>1、游戏开发流程和制作准备</p>
+<p>2、场景构建</p>
+<p>3、角色构建</p>
+<h3>1、游戏开发流程和制作准备</h3>
+<p>游戏开发流程：  Fable 5.1 负责 PRD 的制作，梳理游戏核心场景、人物以及剧情故事线  + Image 2.5 生成场景和人物图片 + Tripo 生成核心 3D 资产 + Opus 5.5 搭建核心代码 +  Astra 迭代优化以及 bug 修复  </p>
+<p>游戏工具配置：   </p>
+<ul>
+<li><p>Blender: 下载Blender CLI，用于优化tripo生成的3D模型并完成游戏整体的3D建模；安装付费Auto-Rig pro插件，用于人物的绑骨蒙皮，方便动作交互制作  </p>
+</li>
+<li><p>Unity：安装Unity App（<a href="https://unity.com/%EF%BC%89%EF%BC%8C%E4%BD%9C%E4%B8%BA%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E%E5%B0%86%E5%9C%BA%E6%99%AF%E3%80%81%E4%BA%BA%E7%89%A9%E3%80%81%E4%BA%A4%E4%BA%92%E5%8A%A8%E6%95%88%E6%89%93%E5%8C%85%E6%88%90%E5%AE%8C%E6%95%B4%E6%B8%B8%E6%88%8F%EF%BC%9B%E5%AE%89%E8%A3%85" target="_blank" rel="noopener">https://unity.com/），作为游戏引擎将场景、人物、交互动效打包成完整游戏；安装</a> Unity CLI，并在项目中装 Pipeline 包，让 Claude 通过官方 Unity MCP 直接操作 Unity 项目</p>
+</li>
+</ul>
+<p>接下来，这篇文章将着重讲解场景构建和人物制作。</p>
+<h3>2、场景构建</h3>
+<p>简单来说：Image 2.5 生成场景图 — 拆解 3D 资产并在 Tripo 中生成 — Opus 5.5 操作 Blender+Unity 进行场景建模 </p>
+<p>详细步骤如下👇：</p>
+<p>(1) 使用 GPT Image 2.5 生成场景参考图，把想法变成明确的画面</p>
+<p>根据前面整理的游戏需求，使用 Image 2.5 生成场景参考图，确定整体画风、配色，以及主要物体的位置。</p>
+<p>建议先确定一张满意的场景效果图，再围绕它补充其他角度（特别是对于有室内和室外的场景）。其中，俯视图主要用来说明场景布局，斜侧视图用来补充物体的高度、造型和层次关系，当然也可以直接生成一张如下的整体视图：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpgX9Jb0AAZWIv.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>可复用参考提示词：</p>
+<blockquote>
+<p>基于上传的场景参考图，帮我生成一张该场景的全面貌参考图片，包括整体环境的多视角视图以及局部细节的展示。</p>
+</blockquote>
+<p>(2) 让 AI 拆解场景资产，筛选出需要在 Tripo 中单独生成的模型  </p>
+<p>有了参考图之后，可以直接使用 AI 判断场景中哪些资产需要在 Tripo 中单独生成，哪些可以交给 Opus 5.5 在 Blender/Unity 中搭建。</p>
+<p>参考提示词</p>
+<blockquote>
+<p>我现在要进行游戏开发，我的技术栈是 Tripo + Blender + Unity。你根据我们上述生成的场景参考图，帮我去深入分析哪些资产适合用Tripo 生成，而哪些资产适合用 Blender 直接进行搭建。
+将需要Tripo生成的资产在图片中标注出来，方便我来确认。</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpi6bPboAAW7av.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>而对于Tripo里场景道具3D资产的制作，建议使用H3.1模型，其能保证资产的高精度细节。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpj0-mbIAAQUr-.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>(3) 通过专业的提示词让 Opus 5.5 操控 Blender、Unity 开始建模，建模的关键是给予详细的参考图以及多机位的进行迭代</p>
+<p>在 Tripo 中生成并导出需要单独制作的 3D 道具后，将这些资产和第一步的场景参考图交给 Opus 5.5，让它操控 Blender + Unity 搭建整体环境，并按参考图摆放道具、调整比例和位置。</p>
+<p>参考提示词如下：</p>
+<blockquote>
+<p>根据上传的场景内外景多视角参考图以及生成好的Tripo 3D资产，你来对照参考图进行完美级的复刻。要求实现和参考图一样的惊艳质感和细节还原。</p>
+</blockquote>
+<h3>3、人物建模</h3>
+<p>Image 2.5生成人物图 — Tripo 中生成人物 3D 模型 — Blender的Auto-Rig pro插件进行绑骨蒙皮 — mixamo 动作接入 — 复杂交互在blender里进行二次调整（可选）</p>
+<p>这里我们以小王子的设计为例来做具体讲解 </p>
+<p>(1) 使用Image 2.5生成人物的多视角参考图</p>
+<p>根据人物形象和设定，首先使用Image 2.5生成小王子的 T-pose 四视图，并确保各视角的人物细节统一。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpkpDca4AActDR.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>(2) 使用 Tripo 的 Smart Mesh P2.0 模型生成 3D 人物资产</p>
+<p>Smart Mesh P2.0 是一个专门面向游戏和交互内容的 3D 生成模型，其特点是能生成面数可控、便于编辑的人物结构，方便后期的绑骨和动画制作</p>
+<p>我们在Tripo当中选择「多视图生成3D」并依次上传四视图，拓扑默认四边形，精度可拉到最高，选择P2.0模型并开始生成</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpkyEwakAEzlkG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>之后若发现初步生成的白模网格整齐无误，就可以点击「Texture（纹理）」生成模型贴图；若网格形状不合理，则可以选择「edit mesh」进行局部再生成</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUpk4llbAAAQGLP.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>(3) 在Blender里利用Auto-Rig pro插件对人物进行自动绑骨和蒙皮</p>
+<p>配置好该插件后，直接在Claude上传人物模型，并输入下面这个经过我反复调试总结出的提示词进行高效绑骨与蒙皮👇：</p>
+<blockquote>
+<p>使用 Auto-Rig Pro 为人物完成绑骨和蒙皮，确保骨骼位置与人物关节对齐。完成后测试抬手、弯腿、转身等基础动作，检查并修正明显的变形、拉扯和穿模问题。</p>
+</blockquote>
+<p>(4) 去mixamo下载人物需要的动作文件，并让Opus 5.5适配到对应的人物骨骼</p>
+<p>根据游戏设定，去mixamo（<a href="https://www.mixamo.com/%EF%BC%89%E6%8C%89%E7%85%A7%E5%85%B3%E9%94%AE%E8%AF%8D%E6%90%9C%E7%B4%A2%E5%B0%8F%E7%8E%8B%E5%AD%90%E9%9C%80%E8%A6%81%E7%9A%84%E5%8A%A8%E4%BD%9C%EF%BC%8C%E5%B9%B6%E4%B8%8B%E8%BD%BD%E5%AF%B9%E5%BA%94%E7%9A%84FBX%E5%8A%A8%E4%BD%9C%E6%96%87%E4%BB%B6" target="_blank" rel="noopener">https://www.mixamo.com/）按照关键词搜索小王子需要的动作，并下载对应的FBX动作文件</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HUplDeeagAA8Qq5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>之后我们便可以让Opus检查相关动作是否匹配小王子的真实骨骼，并完成接入</p>
+<p>ps. 大家如果也想要尝试用Tripo进行自己的3D创作，可以走我的链接注册，可以免费获得500 credits：<a href="https://t.co/hoJWBHyMLZ" target="_blank" rel="noopener">
+https://studio.tripo3d.ai/home?invite_code=H2DB1X&amp;utm_source=X&amp;utm_medium=kol&amp;utm_campaign=kol_Saccc</a></p>
+</article>
+</div><script>
+const T={vi:"Cầm tay chỉ việc: dùng Opus 5.5 / Astra + Tripo làm game 3D",en:"手把手教你用 Opus 5.5 / Astra + Tripo 制作 3D 游戏"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

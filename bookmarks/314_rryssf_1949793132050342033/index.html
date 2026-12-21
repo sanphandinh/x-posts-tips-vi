@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bạn có thể dùng bất kỳ LLM nào như ChatGPT, Gemini hoặc Claude để tạo một khóa học tùy chỉnh về bất kỳ chủ đề nào — X Posts Tips</title>
+<meta name="description" content="Tác giả chia sẻ một mega prompt biến ChatGPT, Gemini hoặc Claude thành gia sư AI cá nhân, tạo khóa học tùy chỉnh gồm 4–6 module với bài học nhỏ, điểm kiểm tra và tài liệu đọc. Bài viết gợi ý model phù">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/314_rryssf_1949793132050342033/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Bạn có thể dùng bất kỳ LLM nào như ChatGPT, Gemini hoặc Claude để tạo một khóa học tùy chỉnh về bất kỳ chủ đề nào</h1>
+<p class="meta">Robert Youssef (@rryssf) · 2025-07-28 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/rryssf/status/1949793132050342033" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/13</h2>
+<p>Bạn có thể dùng bất kỳ LLM nào như ChatGPT, Gemini hoặc Claude để tạo một khóa học tùy chỉnh về bất kỳ chủ đề hay môn học nào.</p>
+<p>Đây là mega prompt mà chúng tôi dùng để có được nền giáo dục đẳng cấp thế giới miễn phí:</p>
+<h2>Bài 2/13</h2>
+<p>Các khóa học online đang trở nên quá đà.</p>
+<p>Hầu hết hiện nay thu $500–$2,000 cho những thứ mà AI có thể dạy bạn tốt hơn và miễn phí.</p>
+<p>Đây là những gì bạn giờ có thể nhận được từ LLM thay vì một guru:</p>
+<p>• Một chương trình học từng bước, phù hợp với trình độ của bạn
+• Các bài học nhỏ, dựa trên lượng thời gian bạn có
+• Các buổi hỏi đáp tương tác (cứ hỏi thôi)
+• Giải thích ngay lập tức những chủ đề khó hiểu
+• Các prompt nhắc nhở liên tục để giữ kỷ luật và theo dõi thói quen</p>
+<h2>Bài 3/13</h2>
+<p>Đây là mega prompt chính xác mà chúng tôi dùng:</p>
+<p>&quot;You are now my personal AI tutor.</p>
+<p>I want you to create a complete, personalized learning course for me based on the topic I give you.</p>
+<p>Here’s what I need you to build:</p>
+<ol>
+<li>A custom curriculum with 4–6 modules that progress logically.</li>
+<li>Each module should include bite-sized lessons, simplified explanations, and real-world examples.</li>
+<li>Add checkpoints: quizzes, reflection prompts, or short exercises to test what I’ve learned.</li>
+<li>Include reading lists, relevant tools/resources, and optional challenges for deeper learning.</li>
+<li>Adapt the depth and speed of the course to match the time I tell you I have per day and my current knowledge level.</li>
+<li>Stay friendly, clear, and focused like a world-class coach.</li>
+</ol>
+<p>Here’s what I want to learn: [PASTE YOUR TOPIC HERE]
+Here’s how much time I can spend per day: [XX minutes per day]
+Here’s my current experience level: [beginner / intermediate / advanced]</p>
+<p>Once you’re ready, break down the course and guide me step by step — starting with Module 1.
+&quot;</p>
+<p>Bản dịch tiếng Việt:</p>
+<p>&quot;Giờ bạn là gia sư AI cá nhân của tôi.</p>
+<p>Tôi muốn bạn tạo cho tôi một khóa học hoàn chỉnh, được cá nhân hóa, dựa trên chủ đề tôi đưa cho bạn.</p>
+<p>Đây là những gì tôi cần bạn xây dựng:</p>
+<ol>
+<li>Một chương trình học tùy chỉnh với 4–6 module, tiến triển hợp lý.</li>
+<li>Mỗi module nên gồm các bài học nhỏ, phần giải thích đơn giản và ví dụ thực tế.</li>
+<li>Thêm các điểm kiểm tra: bài kiểm tra, prompt suy ngẫm hoặc bài tập ngắn để kiểm tra những gì tôi đã học.</li>
+<li>Bao gồm danh sách tài liệu đọc, các công cụ/tài nguyên liên quan và các thử thách tùy chọn để học sâu hơn.</li>
+<li>Điều chỉnh độ sâu và tốc độ của khóa học cho phù hợp với thời gian tôi nói tôi có mỗi ngày và trình độ kiến thức hiện tại của tôi.</li>
+<li>Hãy thân thiện, rõ ràng và tập trung như một huấn luyện viên đẳng cấp thế giới.</li>
+</ol>
+<p>Đây là điều tôi muốn học: [DÁN CHỦ ĐỀ CỦA BẠN VÀO ĐÂY]
+Đây là lượng thời gian tôi có thể dành mỗi ngày: [XX phút mỗi ngày]
+Đây là trình độ kinh nghiệm hiện tại của tôi: [người mới / trung cấp / nâng cao]</p>
+<p>Khi bạn đã sẵn sàng, hãy chia nhỏ khóa học và hướng dẫn tôi từng bước — bắt đầu với Module 1.
+&quot;</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gw8OjBkb0AAQeNN.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/13</h2>
+<p>Thế hệ người học tiếp theo sẽ không phải là người mua khóa học.</p>
+<p>Họ sẽ là người tạo khóa học.</p>
+<p>Đây là cách bạn bắt đầu:</p>
+<p>Dán prompt.
+Chia sẻ mục tiêu + thời gian của bạn.
+Nhận chương trình học tùy chỉnh của bạn.
+Bắt đầu học ngay lập tức.</p>
+<p>Không cần đăng nhập. Không có tường phí. Chỉ có sự tiến bộ.</p>
+<h2>Bài 5/13</h2>
+<p>Chúng tôi đã thử điều này với hơn 10 chủ đề thực tế:</p>
+<p>• Học Python từ đầu
+• Nắm vững kể chuyện cho kinh doanh
+• Hiểu kinh tế vĩ mô
+• Nghiên cứu lịch sử của AI
+• Xây dựng thói quen thiền hằng ngày
+• Đi sâu vào khoa học về healthspan
+• Học cách ra mắt một SaaS MVP
+• Thành thạo các mô hình tư duy</p>
+<h2>Bài 6/13</h2>
+<p>Để có kết quả tốt nhất từ ChatGPT... hãy dùng model o3 hoặc 4o. <a href="https://x.com/rryssf_/status/1949793263965331963/video/1" target="_blank" rel="noopener">https://x.com/rryssf_/status/1949793263965331963/video/1</a></p>
+<p><a href="https://x.com/rryssf/status/1949793263965331963" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1949793198425194496/img/g_q99VWz4FEFCGJA.jpg" alt="Video"></a></p>
+<p><em>Video (55s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 7/13</h2>
+<p>Và trên Gemini hãy dùng model 2.5 Pro..</p>
+<p>(Gemini là gia sư tốt nhất... tất nhiên, sau giáo viên tiếng Anh của bạn... tôi thích nó) <a href="https://x.com/rryssf_/status/1949793333913731560/video/1" target="_blank" rel="noopener">https://x.com/rryssf_/status/1949793333913731560/video/1</a></p>
+<p><a href="https://x.com/rryssf/status/1949793333913731560" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1949793276921573376/img/Q7Fd34KFnsWgcT8K.jpg" alt="Video"></a></p>
+<p><em>Video (37s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/13</h2>
+<p>Với Claude, tôi khuyên bạn dùng Claude 4 Sonnet. Opus không được làm cho loại nhiệm vụ này. <a href="https://x.com/rryssf_/status/1949793446547579088/video/1" target="_blank" rel="noopener">https://x.com/rryssf_/status/1949793446547579088/video/1</a></p>
+<p><a href="https://x.com/rryssf/status/1949793446547579088" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1949793346794450944/img/7itmkp-HEqcuUxPV.jpg" alt="Video"></a></p>
+<p><em>Video (125s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/13</h2>
+<p>Kết quả đầu ra thật 🔥</p>
+<p>Mỗi LLM đều cho chúng tôi:</p>
+<ul>
+<li>Một hành trình học tập đầy đủ (module, bài học, điểm kiểm tra)</li>
+<li>Thời gian ước tính cho mỗi phần</li>
+<li>Các câu hỏi gợi nhớ chủ động để ghi nhớ kiến thức</li>
+<li>Danh sách tài liệu đọc, công cụ và các bước tiếp theo</li>
+<li>Thậm chí cả những lời động viên để tiếp tục</li>
+</ul>
+<h2>Bài 10/13</h2>
+<p>Các nền tảng khóa học online không muốn bạn biết điều này.</p>
+<p>Bạn không cần các gói bán thêm.
+Bạn không cần các module bị khóa sau mức giá $997.
+Bạn không cần chờ 6 tuần để có cùng thông tin mà AI đưa ra trong 30 giây.</p>
+<p>Bạn chỉ cần một prompt tốt hơn.</p>
+<h2>Bài 11/13</h2>
+<p>Thế hệ người học tiếp theo sẽ không phải là người mua khóa học.</p>
+<p>Họ sẽ là người tạo khóa học.</p>
+<p>Đây là cách bạn bắt đầu:</p>
+<p>Dán prompt.
+Chia sẻ mục tiêu + thời gian của bạn.
+Nhận chương trình học tùy chỉnh của bạn.
+Bắt đầu học ngay lập tức.</p>
+<p>Không cần đăng nhập. Không có tường phí. Chỉ có sự tiến bộ.</p>
+<p>LƯU Ý: Có một số khóa học online xứng đáng với số tiền bỏ ra.</p>
+<h2>Bài 12/13</h2>
+<p>Thư viện prompt AI mà đối thủ của bạn không muốn bạn tìm thấy</p>
+<p>→ Prompt không giới hạn: $15/tháng
+→ Gói khởi đầu: $3.99/tháng
+→ Gói Pro: $9.99/tháng</p>
+<p>Hãy lấy nó trước khi nó biến mất ↓
+<a href="https://godofprompt.ai/pricing" target="_blank" rel="noopener">https://godofprompt.ai/pricing</a></p>
+<p>🔗 <a href="https://t.co/pbWRHYKThF" target="_blank" rel="noopener">Your AI Head Start | God of Prompt</a></p>
+<blockquote>
+<p>Công việc khó khăn đã xong. Lợi thế đi trước là của bạn. Mở khóa mọi sản phẩm. Một lần thanh toán, truy cập trọn đời.</p>
+</blockquote>
+<h2>Bài 13/13</h2>
+<p>Tôi hy vọng bạn thấy thread này hữu ích.</p>
+<p>Hãy theo dõi tôi @rryssf để xem thêm.</p>
+<p>Hãy Like/Repost bài trích dẫn bên dưới nếu bạn có thể:</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/13</h2>
+<p>You can use any LLM like ChatGPT, Gemini, or Claude to build a custom course on any topic or subject.</p>
+<p>Here’s the mega prompt that we use to get world-class education for free:</p>
+<h2>Bài 2/13</h2>
+<p>Online courses are getting out of hand.</p>
+<p>Most now charge $500–$2,000 for things that AI can teach you better and for free.</p>
+<p>Here’s what you can now get from LLMs instead of a guru:</p>
+<p>• A step-by-step curriculum tailored to your level
+• Bite-sized lessons based on how much time you have
+• Interactive Q&amp;A sessions (just ask)
+• Instant clarification on confusing topics
+• Ongoing accountability and habit tracking prompts</p>
+<h2>Bài 3/13</h2>
+<p>Here’s the exact mega prompt we use:</p>
+<p>&quot;You are now my personal AI tutor.</p>
+<p>I want you to create a complete, personalized learning course for me based on the topic I give you.</p>
+<p>Here’s what I need you to build:</p>
+<ol>
+<li>A custom curriculum with 4–6 modules that progress logically.</li>
+<li>Each module should include bite-sized lessons, simplified explanations, and real-world examples.</li>
+<li>Add checkpoints: quizzes, reflection prompts, or short exercises to test what I’ve learned.</li>
+<li>Include reading lists, relevant tools/resources, and optional challenges for deeper learning.</li>
+<li>Adapt the depth and speed of the course to match the time I tell you I have per day and my current knowledge level.</li>
+<li>Stay friendly, clear, and focused like a world-class coach.</li>
+</ol>
+<p>Here’s what I want to learn: [PASTE YOUR TOPIC HERE]
+Here’s how much time I can spend per day: [XX minutes per day]
+Here’s my current experience level: [beginner / intermediate / advanced]</p>
+<p>Once you’re ready, break down the course and guide me step by step — starting with Module 1.
+&quot;</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/Gw8OjBkb0AAQeNN.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/13</h2>
+<p>The next generation of learners won’t be course buyers.</p>
+<p>They’ll be course generators.</p>
+<p>This is how you start:</p>
+<p>Paste the prompt.
+Share your goal + time.
+Get your custom curriculum.
+Start learning instantly.</p>
+<p>No logins. No paywalls. Just progress.</p>
+<h2>Bài 5/13</h2>
+<p>We tested this on 10+ real-world topics:</p>
+<p>• Learning Python from scratch
+• Mastering storytelling for business
+• Understanding macroeconomics
+• Studying the history of AI
+• Building a daily meditation habit
+• Deep-diving into healthspan science
+• Learning how to launch a SaaS MVP
+• Becoming fluent in mental models</p>
+<h2>Bài 6/13</h2>
+<p>To get best results from ChatGPT... use o3 model or 4o. <a href="https://x.com/rryssf_/status/1949793263965331963/video/1" target="_blank" rel="noopener">https://x.com/rryssf_/status/1949793263965331963/video/1</a></p>
+<p><a href="https://x.com/rryssf/status/1949793263965331963" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1949793198425194496/img/g_q99VWz4FEFCGJA.jpg" alt="Video"></a></p>
+<p><em>Video (55s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 7/13</h2>
+<p>And on Gemini use 2.5 Pro model..</p>
+<p>(Gemini is the best tutor...of course, after your English teacher... I like it) <a href="https://x.com/rryssf_/status/1949793333913731560/video/1" target="_blank" rel="noopener">https://x.com/rryssf_/status/1949793333913731560/video/1</a></p>
+<p><a href="https://x.com/rryssf/status/1949793333913731560" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1949793276921573376/img/Q7Fd34KFnsWgcT8K.jpg" alt="Video"></a></p>
+<p><em>Video (37s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 8/13</h2>
+<p>For Claude, I suggest you use Claude 4 Sonnet. Opus is not made for this type of tasks. <a href="https://x.com/rryssf_/status/1949793446547579088/video/1" target="_blank" rel="noopener">https://x.com/rryssf_/status/1949793446547579088/video/1</a></p>
+<p><a href="https://x.com/rryssf/status/1949793446547579088" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1949793346794450944/img/7itmkp-HEqcuUxPV.jpg" alt="Video"></a></p>
+<p><em>Video (125s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 9/13</h2>
+<p>The outputs were 🔥</p>
+<p>Each LLM gave us:</p>
+<ul>
+<li>A full learning journey (modules, lessons, checkpoints)</li>
+<li>Estimated timelines per section</li>
+<li>Active recall questions to retain knowledge</li>
+<li>Reading lists, tools, and next steps</li>
+<li>Even motivational check-ins to keep going</li>
+</ul>
+<h2>Bài 10/13</h2>
+<p>Online course platforms don’t want you to know this.</p>
+<p>You don’t need upsells.
+You don’t need modules locked behind a $997 price tag.
+You don’t need to wait 6 weeks to get the same info AI gives in 30 seconds.</p>
+<p>You just need a better prompt.</p>
+<h2>Bài 11/13</h2>
+<p>The next generation of learners won’t be course buyers.</p>
+<p>They’ll be course generators.</p>
+<p>This is how you start:</p>
+<p>Paste the prompt.
+Share your goal + time.
+Get your custom curriculum.
+Start learning instantly.</p>
+<p>No logins. No paywalls. Just progress.</p>
+<p>NOTE: There are some courses online that are worth the money.</p>
+<h2>Bài 12/13</h2>
+<p>The AI prompt library your competitors don&#39;t want you to find</p>
+<p>→ Unlimited prompts: $15/month
+→ Starter pack: $3.99/month
+→ Pro bundle: $9.99/month</p>
+<p>Grab it before it&#39;s gone ↓
+<a href="https://godofprompt.ai/pricing" target="_blank" rel="noopener">https://godofprompt.ai/pricing</a></p>
+<p>🔗 <a href="https://t.co/pbWRHYKThF" target="_blank" rel="noopener">Your AI Head Start | God of Prompt</a></p>
+<blockquote>
+<p>The hard work is done. The head start is yours. Unlock all products. One payment, lifetime access.</p>
+</blockquote>
+<h2>Bài 13/13</h2>
+<p>I hope you&#39;ve found this thread helpful.</p>
+<p>Follow me @rryssf for more.</p>
+<p>Like/Repost the quote below if you can:</p>
+</article>
+</div><script>
+const T={vi:"Bạn có thể dùng bất kỳ LLM nào như ChatGPT, Gemini hoặc Claude để tạo một khóa học tùy chỉnh về bất kỳ chủ đề nào",en:"You can use any LLM like ChatGPT, Gemini, or Claude to build a custom course on any topic "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

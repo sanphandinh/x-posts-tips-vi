@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi vừa xây dựng một RAG Agent có tìm kiếm web bằng mô hình ⌘R 7B của Cohere. — X Posts Tips</title>
+<meta name="description" content="Tác giả giới thiệu một RAG Agent có tìm kiếm web dùng mô hình Command R7B của Cohere, kèm code mã nguồn mở và hướng dẫn từng bước. Bài viết cũng dẫn link tải trọng số mô hình trên Hugging Face và repo">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/397_Saboo_Shubham__1868860574563783102/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi vừa xây dựng một RAG Agent có tìm kiếm web bằng mô hình ⌘R 7B của Cohere.</h1>
+<p class="meta">Shubham Saboo (@Saboo_Shubham_) · 2024-12-17 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/Saboo_Shubham_/status/1868860574563783102" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/5</h2>
+<p>Tôi vừa xây dựng một RAG Agent có tìm kiếm web bằng mô hình ⌘R 7B của Cohere.</p>
+<p>Code mã nguồn mở 100% kèm hướng dẫn từng bước. <a href="https://x.com/Saboo_Shubham_/status/1868860574563783102/video/1" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/1868860574563783102/video/1</a></p>
+<p><a href="https://x.com/Saboo_Shubham_/status/1868860574563783102" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1868860422130196480/img/2eUOFPdAsrAuxlAs.jpg" alt="Video"></a></p>
+<p><em>Video (95s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/5</h2>
+<p>Hướng dẫn từng bước kèm Code:
+<a href="https://www.theunwindai.com/p/build-a-rag-agent-with-cohere-r" target="_blank" rel="noopener">https://www.theunwindai.com/p/build-a-rag-agent-with-cohere-r</a></p>
+<p>🔗 <a href="https://t.co/6Jn8g3nwrQ" target="_blank" rel="noopener">Xây dựng một RAG Agent với Cohere ⌘R</a></p>
+<blockquote>
+<p>Hệ thống RAG Agentic hoạt động đầy đủ bằng Command R7B (hướng dẫn từng bước)</p>
+</blockquote>
+<h2>Bài 3/5</h2>
+<p>Tải trọng số mô hình từ HuggingFace: <a href="https://huggingface.co/CohereForAI/c4ai-command-r7b-12-2024" target="_blank" rel="noopener">https://huggingface.co/CohereForAI/c4ai-command-r7b-12-2024</a></p>
+<p>Hoặc tìm nó trên Cohere Platform: command-r7b-12-2024</p>
+<p>🔗 <a href="https://t.co/oBxI8x6CVn" target="_blank" rel="noopener">CohereLabs/c4ai-command-r7b-12-2024 · Hugging Face</a></p>
+<blockquote>
+<p>Mô hình tạo văn bản với 8B tham số. Tải xuống, khám phá các file và chạy nó trên Hugging Face.</p>
+</blockquote>
+<h2>Bài 4/5</h2>
+<p>Tìm tất cả các bản demo ứng dụng LLM tuyệt vời có RAG trong Github Repo sau.</p>
+<p>P.S: Đừng quên star repo để thể hiện sự ủng hộ của bạn 🌟
+<a href="https://github.com/Shubhamsaboo/awesome-llm-apps" target="_blank" rel="noopener">https://github.com/Shubhamsaboo/awesome-llm-apps</a></p>
+<p>🔗 <a href="https://t.co/Sce88yQpi6" target="_blank" rel="noopener">GitHub - Shubhamsaboo/awesome-llm-apps: Hơn 100 AI Agent, Agent Skill và ứng dụng RAG - Miễn phí và mã nguồn mở...</a></p>
+<blockquote>
+<p>Hơn 100 AI Agent, Agent Skill và ứng dụng RAG - Miễn phí và mã nguồn mở. - Shubhamsaboo/awesome-llm-apps</p>
+</blockquote>
+<h2>Bài 5/5</h2>
+<p>Nếu bạn thấy việc này hữu ích, hãy RT để chia sẻ với bạn bè của bạn.</p>
+<p>Đừng quên theo dõi tôi @Saboo_Shubham_ để nhận các mẹo và hướng dẫn hằng ngày về LLM, RAG và AI Agent.</p>
+<p><a href="https://x.com/Saboo_Shubham_/status/1868860574563783102" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/1868860574563783102</a></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/5</h2>
+<p>I just built a RAG Agent with web search using Cohere&#39;s ⌘R 7B model.</p>
+<p>100% Opensource Code with step-by-step tutorial. <a href="https://x.com/Saboo_Shubham_/status/1868860574563783102/video/1" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/1868860574563783102/video/1</a></p>
+<p><a href="https://x.com/Saboo_Shubham_/status/1868860574563783102" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/1868860422130196480/img/2eUOFPdAsrAuxlAs.jpg" alt="Video"></a></p>
+<p><em>Video (95s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/5</h2>
+<p>Step-by-step tutorial with Code:
+<a href="https://www.theunwindai.com/p/build-a-rag-agent-with-cohere-r" target="_blank" rel="noopener">https://www.theunwindai.com/p/build-a-rag-agent-with-cohere-r</a></p>
+<p>🔗 <a href="https://t.co/6Jn8g3nwrQ" target="_blank" rel="noopener">Build a RAG Agent with Cohere ⌘R</a></p>
+<blockquote>
+<p>Fully functional RAG Agentic system using Command R7B (step-by-step instructions)</p>
+</blockquote>
+<h2>Bài 3/5</h2>
+<p>Download model weights from HuggingFace: <a href="https://huggingface.co/CohereForAI/c4ai-command-r7b-12-2024" target="_blank" rel="noopener">https://huggingface.co/CohereForAI/c4ai-command-r7b-12-2024</a></p>
+<p>Or find it on the Cohere Platform: command-r7b-12-2024</p>
+<p>🔗 <a href="https://t.co/oBxI8x6CVn" target="_blank" rel="noopener">CohereLabs/c4ai-command-r7b-12-2024 · Hugging Face</a></p>
+<blockquote>
+<p>Text Generation model with 8B parameters. Download, explore files and run it on Hugging Face.</p>
+</blockquote>
+<h2>Bài 4/5</h2>
+<p>Find all the awesome LLM Apps demo with RAG in the following Github Repo.</p>
+<p>P.S: Don&#39;t forget to star the repo to show your support 🌟
+<a href="https://github.com/Shubhamsaboo/awesome-llm-apps" target="_blank" rel="noopener">https://github.com/Shubhamsaboo/awesome-llm-apps</a></p>
+<p>🔗 <a href="https://t.co/Sce88yQpi6" target="_blank" rel="noopener">GitHub - Shubhamsaboo/awesome-llm-apps: 100+ AI Agents, Agent Skills and RAG Apps - Free and Open...</a></p>
+<blockquote>
+<p>100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source. - Shubhamsaboo/awesome-llm-apps</p>
+</blockquote>
+<h2>Bài 5/5</h2>
+<p>If you find this useful, RT to share it with your friends.</p>
+<p>Don&#39;t forget to follow me @Saboo_Shubham_ for daily tips and tutorials on LLMs, RAG and AI Agents.</p>
+<p><a href="https://x.com/Saboo_Shubham_/status/1868860574563783102" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/1868860574563783102</a></p>
+</article>
+</div><script>
+const T={vi:"Tôi vừa xây dựng một RAG Agent có tìm kiếm web bằng mô hình ⌘R 7B của Cohere.",en:"I just built a RAG Agent with web search using Cohere's ⌘R 7B model."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>
