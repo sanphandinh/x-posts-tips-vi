@@ -1,16 +1,9 @@
-# Bài đăng của @Fred834567
+# 外网最近很火的一个学习方法：MIT 学霸用 AI，在48小时内快速吃透一门陌生学科。
 
 - **Tác giả:** Fred-New (@Fred834567)
 - **Thời gian:** 2026-11-15 12:01:00 (Asia/Saigon, UTC+7)
-- **URL:** https://x.com/Fred834567/status/2121830806133850267
-- **ID:** 2121830806133850267
-- **Tương tác (lúc tải):** likes: 11,957, reposts: 1,336, replies: 114, quotes: 86, bookmarks: 19,323, impressions: 891,657
-- **Loại:** Bài viết thường
-- **Bookmark #:** 26/99
-- **Ngôn ngữ gốc:** zh
-- **Văn bản dài:** có `note_tweet.text` (dùng bản đầy đủ, không cắt 280 ký tự)
-
-## Nội dung bài
+- **Bài gốc:** https://x.com/Fred834567/status/2121830806133850267
+- **Loại:** post
 
 外网最近很火的一个学习方法：MIT 学霸用 AI，在48小时内快速吃透一门陌生学科。
 
@@ -46,4 +39,8 @@
 
 但它确实能让你快速搭起知识框架，找到最重要的问题，避免在陌生领域里漫无目的地看资料。AI负责整理地图，你负责真正走一遍。 
 
-https://t.co/RNNaXsEIkk
+https://ocw.mit.edu/
+
+🔗 [MIT OpenCourseWare | Free Online Course Materials](https://t.co/RNNaXsEIkk)
+
+> MIT OpenCourseWare is a web based publication of virtually all MIT course content. OCW is open and available to the world and is a permanent MIT activity
