@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ thuật đồ thị (Graph Engineering) với Claude: Lộ trình 14 bước từ số 0 đến kiến trúc sư đồ thị (Khóa học đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Bài viết trình bày lộ trình 14 bước biến agent tuyến tính thành đồ thị gồm các nút (công việc) và cạnh (dữ liệu chảy qua), dùng dynamic workflows của Claude Code để tỏa ra nhiều subagent song song, hộ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/147_0xCodez_2079234800766816633/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Kỹ thuật đồ thị (Graph Engineering) với Claude: Lộ trình 14 bước từ số 0 đến kiến trúc sư đồ thị (Khóa học đầy đủ)</h1>
+<p class="meta">Codez (@0xCodez) · 2026-07-20 · quote-article · Bookmark @SanFiveAM
+ · <a href="https://x.com/0xCodez/status/2079234800766816633" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @0xCodez chia sẻ lại (quote) ngày 2026-07-20 22:59:41 (Asia/Saigon): <a href="https://x.com/0xCodez/status/2079234800766816633" target="_blank" rel="noopener">https://x.com/0xCodez/status/2079234800766816633</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqZMWeWYAAqsw-.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hầu hết những người thử xây một agent nhiều bước cuối cùng đều có một đường thẳng. Bước một, bước hai, bước ba — mỗi bước lịch sự chờ bước trước xong rồi mới bắt đầu.</p>
+<p>9/10 người nhận ra rằng một nửa số bước đó chẳng cần phải chờ gì cả. [Người dịch: câu gốc có lẽ thiếu chữ &quot;don&#39;t&quot; — ý muốn nói 9/10 người không nhận ra điều này.]</p>
+<p>Họ không định tuyến (route). Họ không rẽ nhánh. Họ không chạy song song. Họ chỉ xếp hàng — một cái đầu, một ngữ cảnh, một việc tại một thời điểm, cho đến khi cửa sổ ngữ cảnh đầy lên và agent quên mất mình đang làm gì.</p>
+<blockquote>
+<p>Theo dõi Substack của tôi để nhận thông tin AI mới nhất (alpha): movez.substack.com</p>
+</blockquote>
+<p>Đây là lộ trình 14 bước biến đường thẳng một hàng đó thành một đồ thị: một đồ thị tỏa ra khắp một đội agent, tự kiểm chứng các phát hiện của chính nó, và hội tụ về một kết quả mà một agent đơn lẻ không bao giờ nắm giữ nổi.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqdriNXYAAJlBB.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Đây là sự chuyển dịch mà không ai nói rõ. Một prompt là một câu. Một vòng lặp (loop) là một chu trình. Một harness là nền sàn mà agent đứng trên đó.</p>
+<p>Nhưng hình dạng của chính công việc — cái gì chạy trước cái gì, cái gì có thể chạy cùng lúc, cái gì phải chờ mọi thứ khác — hình dạng đó là một đồ thị. Các nút (node) làm phần suy nghĩ. Các cạnh (edge) mang theo kết quả.</p>
+<p>Claude Code đã ra mắt công cụ để xây trực tiếp những đồ thị này: dynamic workflows (quy trình động).</p>
+<p>Claude viết một đoạn script điều phối JavaScript thuần, rồi sinh ra một đội subagent phối hợp với nhau để thực thi nó — và bản thân việc phối hợp tốn đúng 0 token của mô hình, vì nó là code, không phải một cuộc hội thoại.</p>
+<hr>
+<h3>01. Nút là công việc. Cạnh là thứ chảy qua.</h3>
+<p>Một đồ thị có đúng hai thứ, và phân biệt rõ chúng sẽ gỡ được phần lớn sự rối rắm. Một nút là một đơn vị công việc — một agent, một việc có giới hạn rõ ràng, một đầu vào và một đầu ra.</p>
+<p>Một cạnh là một sự phụ thuộc: nó nói rằng đầu ra của nút này cấp cho đầu vào của nút kia. Không hơn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqlJ68XUAAe-PB.png?format=jpg&amp;name=large" alt=""></p>
+<p>Sai lầm là coi &quot;rồi sau đó&quot; (and then) như một cạnh. &quot;Tóm tắt file rồi sau đó cho tôi biết thời tiết&quot; không có cạnh nào giữa hai việc — thời tiết không tiêu thụ bản tóm tắt.</p>
+<p>Đó là hai nút rời nhau mà một script tuyến tính nối chuỗi lại một cách không cần thiết. Cạnh chỉ tồn tại khi dữ liệu thật sự di chuyển qua nó.</p>
+<p>Hãy học cách hỏi, với mỗi &quot;rồi sau đó&quot; trong agent của bạn: bước tiếp theo có đọc đầu ra của bước trước không? Nếu không, thì không có cạnh, và việc chờ đợi là lãng phí.</p>
+<pre><code class="language-python">Draw it as boxes and arrows. A box is an agent() call. 
+An arrow is a variable passed from one call’s return into another’s 
+prompt. If you can’t draw the arrow - if no variable crosses - the two 
+boxes are independent, and independence is the thing you’ll exploit 
+for the rest of this course.
+
+</code></pre>
+<p>Bản dịch: Hãy vẽ nó thành các hộp và mũi tên. Một hộp là một lần gọi agent(). Một mũi tên là một biến được truyền từ giá trị trả về của lần gọi này vào prompt của lần gọi kia. Nếu bạn không vẽ được mũi tên — nếu không có biến nào đi qua — thì hai hộp độc lập với nhau, và sự độc lập chính là thứ bạn sẽ khai thác trong phần còn lại của khóa học này.</p>
+<hr>
+<h3>02. Script tuyến tính của bạn là một đồ thị suy biến</h3>
+<p>Khi bạn viết một agent theo kiểu &quot;làm A, rồi B, rồi C, rồi D&quot;, bạn đã vẽ một đồ thị — một chuỗi duy nhất không rẽ nhánh. Mỗi nút có đúng một cạnh đi vào và một cạnh đi ra.</p>
+<p>Nó chạy đúng. Nó cũng chạy chậm và mong manh, vì một chuỗi không có dự phòng: nếu C bị kẹt, D sẽ không bao giờ xảy ra, và công việc của A bị mắc kẹt ở thượng nguồn, không có đường đi đâu cả.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNql8XpXcAA5-2h.png?format=jpg&amp;name=large" alt=""></p>
+<p>Kỹ năng thật sự đầu tiên của kỹ thuật đồ thị là vẽ lại chuỗi đó. Lấy agent tuyến tính của bạn và, với mỗi mũi tên, hãy hỏi câu hỏi ở Bước 1.</p>
+<p>Hầu hết các chuỗi có hai hoặc ba mũi tên không mang dữ liệu — chúng chỉ là thứ tự bạn tình cờ gõ ra. </p>
+<p>Cắt những mũi tên đó đi và chuỗi sụp xuống thành thứ gì đó rộng hơn: vài nút độc lập có thể chạy cùng lúc, cùng cấp dữ liệu cho một nút duy nhất cần tất cả chúng.</p>
+<hr>
+<h3>03. Cho mỗi nút một hợp đồng</h3>
+<p>Một nút mà bạn không suy luận được là một nút bạn không thể chạy song song. Cách sửa là một hợp đồng: đầu vào có giới hạn, đầu ra có giới hạn, đúng một công việc.</p>
+<p>Đầu vào là bất cứ thứ gì nút đó đọc — được truyền vào tường minh, không bao giờ giả định từ một cửa sổ dùng chung. Đầu ra là một hình dạng đã định nghĩa, lý tưởng nhất là được kiểm chứng (validate), để nút tiếp theo có thể tiêu thụ nó mà không phải đoán.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqmfUhXIAA_Y70.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Trong một workflow, hợp đồng này được thực thi bằng một schema. Khi bạn đưa cho Claude một lần gọi agent() kèm JSON schema, subagent mà Claude sinh ra buộc phải trả về dữ liệu có cấu trúc đã được kiểm chứng — việc kiểm chứng diễn ra ở tầng gọi công cụ (tool-call layer), nên Claude sẽ thử lại khi không khớp, thay vì đưa cho bạn văn bản tự do mà bạn phải tự phân tích và cầu nguyện.</p>
+<p>Đây là khác biệt giữa một nút mà Claude có thể nối vào đồ thị và một nút chỉ hoạt động khi có con người đọc đầu ra của nó.</p>
+<pre><code class="language-python">// A node with a real contract: bounded in, validated out, one job.
+const ITEM = {
+  type: &#39;object&#39;, additionalProperties: false,
+  properties: {
+    title:   { type: &#39;string&#39; },
+    url:     { type: &#39;string&#39; },
+    impact:  { type: &#39;string&#39;, enum: [&#39;high&#39;, &#39;medium&#39;, &#39;low&#39;] },
+  },
+  required: [&#39;title&#39;, &#39;url&#39;, &#39;impact&#39;],
+};
+
+const result = await agent(source.prompt, {
+  label:  `research:${source.key}`,
+  schema: ITEM,           // forces validated structured output
+  agentType: &#39;general-purpose&#39;,
+});
+// result is now a shape the next node can trust — not free text.
+</code></pre>
+<p>Bản dịch các chú thích trong code: &quot;Một nút có hợp đồng thật: đầu vào có giới hạn, đầu ra được kiểm chứng, một công việc duy nhất.&quot; / &quot;buộc đầu ra có cấu trúc đã được kiểm chứng&quot; / &quot;result giờ là một hình dạng mà nút tiếp theo có thể tin tưởng — không phải văn bản tự do.&quot;</p>
+<hr>
+<h3>04. Coi cạnh như một hợp đồng dữ liệu</h3>
+<p>Một cạnh không chỉ là &quot;B đến sau A&quot;. Nó là một lời hứa về thứ đi qua: A tạo ra hình dạng này, và B được xây để tiêu thụ hình dạng này. Khi bạn đặt tên cạnh theo dữ liệu của nó — chứ không theo thứ tự của nó — hai việc trở nên dễ hơn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqnSStWIAAPvab.png?format=jpg&amp;name=large" alt=""></p>
+<p>Bạn thấy ngay cạnh đó có thật hay không (dữ liệu có thật sự di chuyển không?), và bạn có thể thay nút ở bất kỳ đầu nào mà không phá vỡ đồ thị, miễn là hình dạng vẫn giữ nguyên.</p>
+<p>Trong thực tế, cạnh sống trong JavaScript thuần. Bước reduce giữa fan-out (tỏa ra) và synthesis (tổng hợp) — làm phẳng (flatten), khử trùng lặp (dedupe), lọc (filter) — chỉ là code thao tác trên các hình dạng mà các nút của bạn trả về.</p>
+<p>Không cần agent. Một trong những thắng lợi thầm lặng của tư duy đồ thị: một lượng lớn thứ mà mọi người đốt token mô hình vào thực ra là một cạnh, và các cạnh thì miễn phí.</p>
+<pre><code class="language-python">The temptation is to spawn an agent to “combine the results.” Resist 
+it. If combining means flatten-and-dedupe, that’s results.flatMap(...) 
+and a Set — deterministic, instant, zero tokens. Save agents for 
+judgment, not for plumbing. A graph where every edge is an agent is a 
+graph paying rent on its own wiring.
+
+</code></pre>
+<p>Bản dịch: Cám dỗ là sinh ra một agent để &quot;kết hợp các kết quả&quot;. Hãy cưỡng lại. Nếu kết hợp nghĩa là làm phẳng-và-khử-trùng-lặp, thì đó là results.flatMap(...) và một Set — tất định, tức thì, 0 token. Hãy để dành agent cho việc phán đoán, không phải cho việc nối ống. Một đồ thị mà mỗi cạnh là một agent là một đồ thị đang trả tiền thuê cho chính hệ thống dây của mình.</p>
+<hr>
+<h3>05. Tỏa ra (fan out) với parallel()</h3>
+<p>Đây là nước đi chi trả cho mọi thứ. Khi bạn có N nút độc lập — N nguồn cần kiểm tra, N file cần rà soát, N tuyến đường (route) cần kiểm toán — bạn không nối chuỗi chúng.</p>
+<p>Bạn bảo Claude tỏa chúng ra và chạy tất cả cùng lúc. Trong một workflow, đó là parallel(): Claude nhận một mảng các thunk và sinh một subagent cho mỗi thunk, tất cả thực thi đồng thời, rồi trả lại cho bạn mảng kết quả.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqn3q8XoAAXCdJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Hai chi tiết làm cho nó vững chắc. Thứ nhất, parallel() là một rào chắn (barrier) — nó chờ mọi thunk trước khi trả về, nên giai đoạn tiếp theo thấy toàn bộ tập hợp. Thứ hai, một thunk ném lỗi sẽ giải quyết thành null thay vì từ chối (reject) toàn bộ lô, nên một agent chập chờn không thể đánh chìm cả lần chạy.</p>
+<p>Luôn .filter(Boolean) các kết quả. Mức đồng thời được giới hạn quanh số lõi của bạn và phần thừa sẽ xếp hàng, nên bạn có thể truyền vào một trăm thunk và tất cả sẽ hoàn thành — chỉ là vài cái một lúc.</p>
+<pre><code class="language-python">phase(&#39;Research&#39;);
+
+// Nine sources, nine agents, all at once.
+const raw = await parallel(
+  SOURCES.map((s) =&gt; () =&gt;
+    agent(s.prompt, {
+      label: `research:${s.key}`,
+      phase: &#39;Research&#39;,
+      schema: ITEM_SCHEMA,     // each node returns validated JSON
+      agentType: &#39;general-purpose&#39;,
+    }),
+  ),
+);
+
+const collected = raw.filter(Boolean);  // drop the nulls from failed agents
+</code></pre>
+<p>Bản dịch các chú thích trong code: &quot;Chín nguồn, chín agent, tất cả cùng lúc.&quot; / &quot;mỗi nút trả về JSON đã được kiểm chứng&quot; / &quot;loại bỏ các giá trị null từ những agent thất bại&quot;.</p>
+<p>Việc tỏa ra sống trong code Claude đã viết, không phải trong một cuộc hội thoại của mô hình. Ngữ cảnh của chính Claude không bao giờ chứa chín nguồn cùng lúc — mỗi subagent mang ngữ cảnh của riêng nó, và chỉ câu trả lời cuối cùng quay trở lại.</p>
+<p>Đó là điều cho phép Claude mở rộng một workflow lên hàng chục hay hàng trăm subagent mà không làm ngập phiên làm việc. Tầng điều phối tốn 0 token vì nó không phải là một lượt suy nghĩ nữa của Claude.</p>
+<hr>
+<h3>06. Hội tụ (fan in) tại một rào chắn</h3>
+<p>Một lần tỏa ra chỉ hữu ích nếu có thứ gì đó gom nó lại. Điểm hội tụ là nút nơi các cạnh hợp lại — nơi một agent (hoặc một đoạn code) nhìn thấy mọi kết quả ở thượng nguồn cùng lúc và làm điều gì đó đòi hỏi toàn bộ tập hợp: khử trùng lặp giữa các nguồn, xếp hạng theo tác động, thoát sớm nếu tổng số trả về trống rỗng. Đây là nơi duy nhất một rào chắn xứng đáng với chi phí thời gian thực (wall-clock) của nó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqoqYPWcAEYbIc.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Quy tắc giữ cho đồ thị nhanh: chỉ dùng rào chắn khi một giai đoạn thật sự cần mọi kết quả trước đó cùng nhau. Khử trùng lặp giữa mọi nguồn? Rào chắn — đúng.</p>
+<pre><code class="language-python">// The edge: plain JS, no agent, zero tokens.
+const flat = collected.flatMap((c) =&gt; c.items);
+log(`Collected ${flat.length} items`);
+
+phase(&#39;Curate&#39;);
+// The barrier node: needs the WHOLE set to dedupe + rank.
+const curated = await agent(
+  `Dedupe and rank these by impact:\n${JSON.stringify(flat)}`,
+  { phase: &#39;Curate&#39;, schema: CURATED_SCHEMA },
+);
+</code></pre>
+<p>Bản dịch các chú thích và prompt trong code: &quot;Cạnh: JS thuần, không agent, 0 token.&quot; / &quot;Đã thu thập ${flat.length} mục&quot; / &quot;Nút rào chắn: cần TOÀN BỘ tập hợp để khử trùng lặp + xếp hạng.&quot; / Prompt: &quot;Khử trùng lặp và xếp hạng những mục này theo tác động:\n${JSON.stringify(flat)}&quot;.</p>
+<p>Chỉ làm phẳng một danh sách thôi? Đó là một cạnh, làm ngay tại chỗ (inline). Bài kiểm tra &quot;ngửi mùi&quot; vừa tàn nhẫn vừa đơn giản: nếu bạn viết parallel → transform → parallel, và phép biến đổi ở giữa đó không có sự phụ thuộc chéo giữa các mục, bạn lẽ ra nên dùng pipeline và bỏ qua rào chắn hoàn toàn.</p>
+<hr>
+<h3>07. Hình kim cương: tách ra → làm việc → hợp nhất</h3>
+<p>Ghép tỏa ra và hội tụ lại với nhau, bạn có cấu trúc liên kết (topology) chủ lực của mọi đồ thị agent nghiêm túc: hình kim cương.</p>
+<p>Một nút tách công việc ra, nhiều nút làm việc song song, một nút hợp nhất. Đó là hình dạng đằng sau một lần quét thị trường, một cuộc kiểm toán phụ thuộc (dependency audit), một lần rà soát code, một báo cáo nghiên cứu — thay các nguồn và prompt đi, cùng một bộ khung đó vẫn thích ứng được.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqpB0FWgAAM74x.png?format=jpg&amp;name=large" alt=""></p>
+<p>Dạng chuẩn tắc có một cái tên đáng ghi nhớ: fan out → reduce → synthesize (tỏa ra → rút gọn → tổng hợp). Tỏa ra để gom chiều rộng, rút gọn bằng code thuần để nén nó lại, tổng hợp bằng một agent cuối để viết câu trả lời.</p>
+<p>Một khi đã thấy hình kim cương, bạn ngừng hỏi &quot;làm sao để agent của tôi làm thêm nhiều bước&quot; và bắt đầu hỏi &quot;điểm tách ở đâu, điểm hợp nhất ở đâu&quot; — đó mới là câu hỏi thật sự mở rộng được quy mô.</p>
+<hr>
+<h3>08. Định tuyến cạnh lúc chạy bằng một điều kiện</h3>
+<p>Không phải đồ thị nào cũng cố định. Đôi khi cạnh cần đi phụ thuộc vào thứ một nút tìm thấy. Một nút định tuyến kiểm tra một kết quả và quyết định đường hạ nguồn nào sẽ kích hoạt — phân loại ticket, rồi rẽ nhánh tới trình xử lý đúng; kiểm tra kích thước diff, rồi hoặc rà soát nhanh hoặc dựng lên một cuộc kiểm toán đầy đủ.</p>
+<p>Trong một workflow, đây chỉ là một câu if hoặc switch của JavaScript trên đầu ra đã được kiểm chứng của một nút, vì luồng điều khiển sống trong code.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqpYomX0AAPw7z.png?format=jpg&amp;name=large" alt=""></p>
+<p>Đây là nơi tính tất định trở thành tính năng, không phải giới hạn. Quyết định của bộ định tuyến có thể do Claude đảm nhiệm (một subagent phân loại), nhưng việc định tuyến là code Claude đã viết — nên nó chạy theo cùng một cách mỗi lần với cùng một phân loại.</p>
+<p>Bạn có được phán đoán của Claude ở nút và độ tin cậy của script ở cạnh. Không có bất ngờ kiểu &quot;Claude tự quyết định bỏ qua cuộc kiểm toán&quot; nảy sinh — vì việc bỏ qua đó sẽ phải được viết vào đồ thị, mà nó thì không có ở đó.</p>
+<pre><code class="language-python">// Router node: an agent classifies, code picks the edge.
+const { severity } = await agent(
+  `Classify this diff&#39;s risk:\n${diff}`,
+  { schema: { type: &#39;object&#39;,
+      properties: { severity: { enum: [&#39;low&#39;, &#39;high&#39;] } },
+      required: [&#39;severity&#39;] } },
+);
+
+let review;
+if (severity === &#39;high&#39;) {
+  // heavy path: full parallel audit
+  review = await parallel(FILES.map((f) =&gt; () =&gt; agent(`Audit ${f}`)));
+} else {
+  // light path: one quick pass
+  review = await agent(`Quick review of ${diff}`);
+}
+</code></pre>
+<p>Bản dịch các chú thích và prompt trong code: &quot;Nút định tuyến: một agent phân loại, code chọn cạnh.&quot; / Prompt: &quot;Phân loại rủi ro của diff này:\n${diff}&quot; / &quot;đường nặng: kiểm toán song song đầy đủ&quot; / Prompt: &quot;Kiểm toán ${f}&quot; / &quot;đường nhẹ: một lượt nhanh&quot; / Prompt: &quot;Rà soát nhanh ${diff}&quot;.</p>
+<hr>
+<h3>09. Đặt một bộ kiểm chứng trên cạnh</h3>
+<p>Đòn bẩy thật sự của một đồ thị không phải là thêm nhiều agent — mà là cấu trúc bạn có thể bọc quanh chúng để tạo ra sự tin cậy.</p>
+<p>Một nút kiểm chứng (verifier) ngồi trên cạnh trước khi một kết quả được phép đi xuống hạ nguồn, và công việc duy nhất của nó là cố giết chết phát hiện đó. Nếu nó sống sót, nó đi qua. Nếu không, nó không bao giờ chạm tới câu trả lời.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqp1zkW8AA4fhg.png?format=jpg&amp;name=large" alt=""></p>
+<p>Ba mẫu đáng có trong tay.</p>
+<ul>
+<li><p>Kiểm chứng đối kháng (adversarial verify): với mỗi phát hiện, sinh ra N kẻ hoài nghi độc lập được prompt để bác bỏ nó; chỉ giữ lại nếu đa số sống sót.</p>
+</li>
+<li><p>Kiểm chứng đa góc nhìn (perspective-diverse verify): cho mỗi bộ kiểm chứng một lăng kính riêng — tính đúng đắn, bảo mật, có tái hiện được không — vì sự đa dạng bắt được những kiểu thất bại mà N lần kiểm tra giống hệt nhau không bao giờ bắt được.</p>
+</li>
+<li><p>Hội đồng giám khảo (judge panel): tạo ra N nỗ lực từ các góc khác nhau, chấm điểm chúng bằng các giám khảo song song, tổng hợp từ người thắng đồng thời ghép phần tốt nhất của những người về nhì vào.</p>
+</li>
+</ul>
+<p>Đây chính xác là mẫu đã cho phép một đội thật chuyển đổi (port) runtime Bun với việc rà soát code đối kháng được nướng sẵn vào vòng lặp.</p>
+<hr>
+<h3>10. Cô lập các nút để một thất bại không thể đầu độc đồ thị</h3>
+<p>Trong một chuỗi, một thất bại lan truyền — C chết, D không bao giờ chạy, toàn bộ mọi thứ dừng lại. Trong một đồ thị, thất bại nên bị giam trong nút của nó.</p>
+<p>Điều đó đã đúng một phần: một thunk ném lỗi bên trong parallel() sẽ giải quyết thành null, nên tám agent tốt vẫn trả về trong khi một agent xấu bị loại ra. Câu .filter(Boolean) của bạn chính là sự giam giữ đó.</p>
+<p>Hãy thiết kế mọi điểm hội tụ để chịu được đầu vào bị thiếu thay vì giả định một tập hợp đầy đủ.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqqdlGXcAAYFV3.png?format=jpg&amp;name=large" alt=""></p>
+<p>Thất bại tinh vi hơn là các nút giẫm chân lên nhau. Khi các agent ghi file song song, chúng có thể va chạm.</p>
+<p>Cách sửa là cô lập: &quot;worktree&quot; — mỗi agent chạy trong git worktree của riêng nó, làm việc trong một sandbox, và hợp nhất sạch sẽ.</p>
+<p>Chỉ dùng tới nó khi các nút thật sự ghi song song. Nó là dây an toàn cho cấu trúc liên kết duy nhất cần đến nó, không phải một khoản thuế mặc định trên mọi lần chạy.</p>
+<hr>
+<h3>11. Thêm một chu trình — nhưng làm cho nó hội tụ</h3>
+<p>Đôi khi bạn không biết công việc lớn cỡ nào cho đến khi bạn ở trong nó: khám phá với kích thước chưa biết, một đợt quét bug mà việc tìm thấy một bug làm lộ ra ba bug nữa. Điều đó cần một chu trình — một cạnh có kiểm soát quay lại một nút trước đó.</p>
+<p>Nguy hiểm thì rõ ràng: một chu trình không hội tụ là một vòng lặp vô hạn sinh ra agent cho đến khi ngân sách của bạn cạn sạch.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqrFflXAAEGQxk.png?format=jpg&amp;name=large" alt=""></p>
+<p>Mẫu hội tụ được là loop-until-dry (lặp cho đến khi cạn): cứ sinh ra các agent tìm kiếm cho đến khi K vòng liên tiếp không làm lộ ra gì mới, rồi dừng. Chi tiết duy nhất quyết định thành bại — và sai lầm gần như ai cũng mắc lần đầu — là bạn khử trùng lặp dựa trên cái gì.</p>
+<p>Hãy khử trùng lặp dựa trên mọi thứ đã thấy, không chỉ dựa trên các kết quả đã xác nhận. Nếu không, các phát hiện bị từ chối sẽ xuất hiện lại mỗi vòng, vòng lặp không bao giờ cạn, và bạn đã xây một cỗ máy trả tiền để khám phá lại cùng những ngõ cụt đó mãi mãi.</p>
+<pre><code>const seen = new Set(); const confirmed = []; let dry = 0;
+
+while (dry &lt; 2) {                       // stop after 2 empty rounds
+  const found = (await parallel(
+    FINDERS.map((f) =&gt; () =&gt; agent(f.prompt, { schema: BUGS }))
+  )).filter(Boolean).flatMap((r) =&gt; r.bugs);
+
+  const fresh = found.filter((b) =&gt; !seen.has(key(b)));
+  if (!fresh.length) { dry++; continue; } // nothing new → toward dry
+  dry = 0;
+  fresh.forEach((b) =&gt; seen.add(key(b))); // dedupe vs SEEN, not confirmed
+
+  // diverse-lens verify each fresh finding before it counts
+  const judged = await parallel(fresh.map((b) =&gt; () =&gt;
+    parallel([&#39;correctness&#39;, &#39;security&#39;, &#39;repro&#39;].map((lens) =&gt; () =&gt;
+      agent(`Judge &quot;${b.desc}&quot; via ${lens} — real?`, { schema: VERDICT })))
+    .then((v) =&gt; ({ b, real: v.filter(Boolean).filter((x) =&gt; x.real).length &gt;= 2 }))));
+
+  confirmed.push(...judged.filter((v) =&gt; v.real).map((v) =&gt; v.b));
+}
+</code></pre>
+<p>Bản dịch các chú thích và prompt trong code: &quot;dừng sau 2 vòng trống&quot; / &quot;không có gì mới → tiến tới cạn&quot; / &quot;khử trùng lặp dựa trên ĐÃ THẤY, không phải đã xác nhận&quot; / &quot;kiểm chứng mỗi phát hiện mới bằng nhiều lăng kính trước khi nó được tính&quot; / Prompt: &quot;Đánh giá &quot;${b.desc}&quot; qua ${lens} — có thật không?&quot;.</p>
+<hr>
+<h3>12. Phân tầng mô hình trên các nút</h3>
+<p>Không phải nút nào cũng cần mô hình tốt nhất của bạn. Một đồ thị làm điều này rõ ràng theo cách một agent đơn lẻ không bao giờ làm được: một số nút bị giới hạn và lặp đi lặp lại (trích xuất trường này, phân loại ticket này), và một số mang phán đoán thật sự (tổng hợp báo cáo, phân xử phát hiện).</p>
+<p>Hãy chạy các nút nhàm chán trên một mô hình rẻ hơn và tiêu token đắt đỏ của bạn ở nơi phán đoán thật sự tồn tại.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqrj4UWYAAvHC0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Trong một workflow, mọi subagent Claude sinh ra đều thừa hưởng mô hình của phiên làm việc của bạn trừ khi script ghi đè nó — nên theo mặc định, một lần chạy lớn sẽ tính tiền hoàn toàn ở tầng phiên của bạn. Tùy chọn model trên một lần gọi agent() duy nhất bảo Claude định tuyến chỉ nút đó đi nơi khác.</p>
+<p>Hãy kiểm tra /model trước một lần chạy lớn, rồi để Claude định tuyến các nút lặp lại của phần tỏa ra xuống một mô hình rẻ hơn và giữ nút hợp nhất ở trên cao. Đây là đòn bẩy biến một đồ thị ngốn token từ đắt đỏ thành kinh tế mà không chạm vào hình dạng của nó.</p>
+<hr>
+<h3>13. Cấu trúc liên kết là chi phí và độ trễ của bạn</h3>
+<p>Hình dạng của đồ thị không phải là đồ trang trí — nó là đòn bẩy lớn nhất đối với thời gian thực (wall-clock time). Lựa chọn làm mọi người vấp ngã: parallel() so với pipeline(). Một rào chắn parallel() khiến mọi thứ chờ nút chậm nhất trước khi giai đoạn tiếp theo bắt đầu.</p>
+<p>Một pipeline() cho mỗi mục chảy qua mọi giai đoạn một cách độc lập, không có rào chắn — mục A có thể ở giai đoạn 3 trong khi mục B vẫn ở giai đoạn 1. Các mục nhanh kết thúc sớm thay vì ngồi không sau các mục chậm.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqr10sW0AAFINc.png?format=jpg&amp;name=large" alt=""></p>
+<p>Mặc định hãy dùng pipeline(). Chỉ dùng tới rào chắn khi một giai đoạn thật sự cần mọi kết quả trước đó cùng lúc — một lần khử trùng lặp chéo tập hợp, một lần thoát sớm dựa trên tổng số, một prompt so sánh với &quot;các phát hiện còn lại&quot;. &quot;Code sạch hơn&quot; và &quot;các giai đoạn cảm thấy tách biệt&quot; không phải là lý do; độ trễ của rào chắn là thời gian thật, đo được, bị lãng phí. Tách biệt không giống với đồng bộ hóa.</p>
+<hr>
+<h3>14. Để Claude vẽ đồ thị — tự định tuyến</h3>
+<p>Nước đi cuối cùng là ngừng vẽ đồ thị bằng tay cho những công việc bạn không thể lên kế hoạch trước.</p>
+<p>Với dynamic workflows, bạn mô tả mục tiêu và Claude tự viết script điều phối — phân rã nhiệm vụ, chọn cách tỏa ra, sinh ra một đội subagent phối hợp, và tổng hợp kết quả. Bạn có một đồ thị được may đo cho lần chạy này thay vì một đồ thị cố định mà bạn hy vọng sẽ vừa.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqsMKpXMAAB09_.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Có ba cách để vào. Nói từ &quot;workflow&quot; trong prompt của bạn và Claude sẽ viết một workflow cho nhiệm vụ. Chạy một workflow đã lưu hoặc đi kèm — /deep-research là một đồ thị thật đang chạy trong production: xác định phạm vi → tìm kiếm song song → lấy dữ liệu → kiểm chứng đối kháng → tổng hợp, đúng bộ khung từ khóa học này.</p>
+<p>Hoặc bật ultracode và Claude sẽ lên kế hoạch một workflow cho mọi nhiệm vụ đáng kể trong phiên. Khi một lần chạy tốt, nhấn s để lưu script của nó vào .claude/workflows/ — được quản lý phiên bản, chạy lại được theo tên, một đồ thị mà bất kỳ ai clone repo cũng có thể khởi chạy.</p>
+<pre><code class="language-python">› Run a workflow to audit every route under src/routes/ for missing 
+auth. Spawn one agent per route file, then verify each finding before 
+reporting. ● Claude wrote an orchestration script · launching in 
+background… /workflows — auth-audit · running ✓ Scope 1/1 2.1k tok · 
+4s ✓ Fan-out 18/18 one agent per route file ◯ Verify 11/18 3-vote 
+skeptics per finding… ○ Synthesize 0/1 waiting on verify session stays 
+responsive — keep working while the fleet runs
+</code></pre>
+<p>Bản dịch: › Chạy một workflow để kiểm toán mọi route dưới src/routes/ xem có thiếu xác thực (auth) không. Sinh một agent cho mỗi file route, rồi kiểm chứng mỗi phát hiện trước khi báo cáo. ● Claude đã viết một script điều phối · đang khởi chạy ở nền… /workflows — auth-audit · đang chạy ✓ Xác định phạm vi 1/1 2.1k tok · 4s ✓ Tỏa ra 18/18 một agent cho mỗi file route ◯ Kiểm chứng 11/18 các kẻ hoài nghi bỏ 3 phiếu cho mỗi phát hiện… ○ Tổng hợp 0/1 đang chờ kiểm chứng, phiên vẫn phản hồi — cứ tiếp tục làm việc trong khi đội agent chạy.</p>
+<hr>
+<h3>Sáu đồ thị để xây với Claude trong tuần này</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqtS-UXkAAAKzv.png?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li><p>Quét bảo mật trên mọi route. Claude sinh một subagent cho mỗi file route, mỗi agent săn tìm các kiểm tra xác thực bị thiếu, rồi một lượt kiểm chứng xác nhận mọi phát hiện trước khi nó đến báo cáo. Chiều rộng mà không một ngữ cảnh đơn lẻ nào nắm giữ nổi.</p>
+</li>
+<li><p>Báo cáo có trích dẫn với /deep-research. Một đồ thị đã đi kèm sẵn trong Claude Code. Claude phân rã câu hỏi của bạn thành các góc riêng biệt, chạy tìm kiếm song song, khử trùng lặp các nguồn, rồi kiểm chứng đối kháng mọi tuyên bố bằng các kẻ hoài nghi bỏ ba phiếu trước khi viết.</p>
+</li>
+<li><p>Chuyển đổi (port) một module, từng file một. Trần nhà Bun, thu nhỏ theo repo của bạn. Claude tỏa việc dịch thuật ra khắp các file, chạy bộ kiểm thử làm cổng kiểm soát trên mỗi file, và đưa các thất bại quay lại vòng lặp — rà soát đối kháng bắt được thứ mà một lượt duy nhất sẽ cho ra sản phẩm hỏng.</p>
+</li>
+<li><p>Rà soát đối kháng một diff. Claude định tuyến theo kích thước diff: một thay đổi nhỏ nhận một lượt nhanh, một thay đổi lớn kích hoạt một cuộc kiểm toán song song đầy đủ với các người rà soát trên các lăng kính riêng — tính đúng đắn, bảo mật, hiệu năng — rồi một hội đồng giám khảo tổng hợp.</p>
+</li>
+<li><p>Quét hệ sinh thái theo lịch. Lưu nó một lần, chạy lại mãi mãi. Claude kiểm tra nhiều nguồn song song — các bản phát hành [bản gốc viết &quot;eleases&quot;, có lẽ là &quot;releases&quot;], blog, thảo luận — xếp hạng theo tác động tại một rào chắn, và viết bản tóm tắt. Được quản lý phiên bản trong .claude/workflows/, khởi chạy được theo tên.</p>
+</li>
+<li><p>Khám phá với kích thước chưa biết. Bạn không biết có bao nhiêu bug ở đó. Claude chạy các agent tìm kiếm song song, khử trùng lặp mỗi phát hiện mới dựa trên mọi thứ đã thấy, kiểm chứng những kẻ sống sót, và cứ lặp cho đến khi hai vòng không cho ra gì mới — rồi dừng.</p>
+</li>
+</ul>
+<hr>
+<h3>Kết luận:</h3>
+<p>Một người viết prompt đặt một câu hỏi. Một kiến trúc sư vẽ một đồ thị.</p>
+<p>Agent tuyến tính chưa bao giờ là trần nhà — nó chỉ là hình dạng đầu tiên, hình dạng mọi người với tới vì nó khớp với cách chúng ta gõ phím. Một hàng, một cái đầu, một việc tại một thời điểm.</p>
+<p>Một khi bạn có thể nhìn thấy các nút và các cạnh, bạn ngừng bảo agent làm nhiều hơn và bắt đầu bảo đồ thị làm rộng hơn: tỏa ra ở nơi công việc độc lập, đặt cổng ở các cạnh nơi sự tin cậy quan trọng, phân tầng mô hình ở nơi phán đoán không quan trọng.</p>
+<p>Hầu hết mọi người sẽ tiếp tục xếp các bước thành một hàng. Những người học cách vẽ đồ thị sẽ điều hành một đội — và không bao giờ nhận ra trần nhà mà phần còn lại đang mắc kẹt bên dưới.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @0xCodez chia sẻ (quote) ngày 2026-07-20 22:59:41 (Asia/Saigon): <a href="https://x.com/0xCodez/status/2079234800766816633" target="_blank" rel="noopener">https://x.com/0xCodez/status/2079234800766816633</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqZMWeWYAAqsw-.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Most people who try to build a multi-step agent end up with a straight line. Step one, step two, step three - each waiting politely for the last to finish before it starts.</p>
+<p>9/10 notice that half those steps never needed to wait at all.</p>
+<p>They don’t route. They don’t branch. They don’t parallelize. They just queue - one head, one context, one thing at a time, until the window fills up and the agent forgets what it was doing.</p>
+<blockquote>
+<p>Follow my Substack to get fresh AI alpha: movez.substack.com</p>
+</blockquote>
+<p>This is the 14-step roadmap that turns that single-file line into a graph: one that fans out across a fleet, verifies its own findings, and converges on a result a lone agent could never hold.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqdriNXYAAJlBB.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Here’s the shift nobody spells out. A prompt is a sentence. A loop is a cycle. A harness is the floor the agent stands on. </p>
+<p>But the shape of the work itself - what runs before what, what can run at the same time, what has to wait for everything else - that shape is a graph. Nodes do the thinking. Edges carry the results. </p>
+<p>Claude Code shipped the tooling to build these graphs directly: dynamic workflows. </p>
+<p>Claude writes a plain JavaScript orchestration script, then spawns a coordinated fleet of subagents to execute it - and the coordination itself costs zero model tokens, because it’s code, not a conversation.</p>
+<hr>
+<h3>01. Nodes are jobs. Edges are what flows.</h3>
+<p>A graph has exactly two things, and getting them straight fixes most of the confusion. A node is a unit of work - one agent, one bounded job, one input in and one output out. </p>
+<p>An edge is a dependency: it says this node’s output feeds that node’s input. Nothing more.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqlJ68XUAAe-PB.png?format=jpg&amp;name=large" alt=""></p>
+<p>The mistake is treating “and then” as an edge. “Summarize the file and then tell me the weather” has no edge between the two - the weather doesn’t consume the summary. </p>
+<p>That’s two disconnected nodes that a linear script needlessly chains. The edge only exists when data actually moves across it. </p>
+<p>Learn to ask, for every “and then” in your agent: does the next step read the last step’s output? If not, there is no edge, and the wait is wasted.</p>
+<pre><code class="language-python">Draw it as boxes and arrows. A box is an agent() call. 
+An arrow is a variable passed from one call’s return into another’s 
+prompt. If you can’t draw the arrow - if no variable crosses - the two 
+boxes are independent, and independence is the thing you’ll exploit 
+for the rest of this course.
+
+</code></pre>
+<hr>
+<h3>02. Your linear script is a degenerate graph</h3>
+<p>When you write an agent as “do A, then B, then C, then D,” you’ve drawn a graph - a single unbranching chain. Every node has exactly one edge in and one edge out.</p>
+<p>It runs correctly. It also runs slowly and fragile, because a chain has no redundancy: if C stalls, D never happens, and A’s work is trapped upstream with nowhere to go.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNql8XpXcAA5-2h.png?format=jpg&amp;name=large" alt=""></p>
+<p>The first real skill of graph engineering is redrawing the chain. Take your linear agent and, for each arrow, ask the Step 1 question. </p>
+<p>Most chains have two or three arrows that don’t carry data - they’re just the order you happened to type things in. </p>
+<p>Cut those arrows and the chain collapses into something wider: a few independent nodes that could all run at once, feeding a single node that needs them all.</p>
+<hr>
+<h3>03. Give every node a contract</h3>
+<p>A node you can’t reason about is a node you can’t parallelize. The fix is a contract: bounded input, bounded output, exactly one job. </p>
+<p>The input is whatever the node reads - passed in explicitly, never assumed from a shared window. The output is a defined shape, ideally validated, so the next node can consume it without guessing.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqmfUhXIAA_Y70.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>In a workflow this contract is enforced with a schema. When you hand Claude an agent() call with a JSON schema, the subagent Claude spawns is forced to return validated structured data - validation happens at the tool-call layer, so Claude retries on mismatch instead of handing you free text you have to parse and pray over. </p>
+<p>This is the difference between a node Claude can wire into a graph and a node that only works when a human reads its output.</p>
+<pre><code class="language-python">// A node with a real contract: bounded in, validated out, one job.
+const ITEM = {
+  type: &#39;object&#39;, additionalProperties: false,
+  properties: {
+    title:   { type: &#39;string&#39; },
+    url:     { type: &#39;string&#39; },
+    impact:  { type: &#39;string&#39;, enum: [&#39;high&#39;, &#39;medium&#39;, &#39;low&#39;] },
+  },
+  required: [&#39;title&#39;, &#39;url&#39;, &#39;impact&#39;],
+};
+
+const result = await agent(source.prompt, {
+  label:  `research:${source.key}`,
+  schema: ITEM,           // forces validated structured output
+  agentType: &#39;general-purpose&#39;,
+});
+// result is now a shape the next node can trust — not free text.
+</code></pre>
+<hr>
+<h3>04. Treat the edge as a data contract</h3>
+<p>An edge isn’t just “B comes after A.” It’s a promise about what crosses: A produces this shape, and B is built to consume this shape. When you name the edge by its data - not its order - two things get easier. </p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqnSStWIAAPvab.png?format=jpg&amp;name=large" alt=""></p>
+<p>You can see instantly whether the edge is real (does data actually move?), and you can swap the node on either end without breaking the graph, as long as the shape holds.</p>
+<p>In practice, the edge lives in plain JavaScript. The reduce step between fan-out and synthesis - flatten, dedupe, filter - is just code operating on the shapes your nodes returned. </p>
+<p>No agent needed. One of the quiet wins of graph thinking: a huge amount of what people burn model tokens on is really an edge, and edges are free.</p>
+<pre><code class="language-python">The temptation is to spawn an agent to “combine the results.” Resist 
+it. If combining means flatten-and-dedupe, that’s results.flatMap(...) 
+and a Set — deterministic, instant, zero tokens. Save agents for 
+judgment, not for plumbing. A graph where every edge is an agent is a 
+graph paying rent on its own wiring.
+
+</code></pre>
+<hr>
+<h3>05. Fan out with parallel()</h3>
+<p>This is the move that pays for everything. When you have N independent nodes - N sources to check, N files to review, N routes to audit - you don’t chain them. </p>
+<p>You tell Claude to fan them out and run them at once. In a workflow that’s parallel(): Claude takes an array of thunks and spawns one subagent per thunk, all executing concurrently, then hands you back the array of results.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqn3q8XoAAXCdJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Two details make it robust. First, parallel() is a barrier - it waits for every thunk before it returns, so the next stage sees the complete set. Second, a thunk that throws resolves to null instead of rejecting the whole batch, so one flaky agent can’t sink the run. </p>
+<p>Always .filter(Boolean) the results. Concurrency is capped around your core count and the excess queues, so you can pass a hundred thunks and they’ll all finish - just a handful at a time.</p>
+<pre><code class="language-python">phase(&#39;Research&#39;);
+
+// Nine sources, nine agents, all at once.
+const raw = await parallel(
+  SOURCES.map((s) =&gt; () =&gt;
+    agent(s.prompt, {
+      label: `research:${s.key}`,
+      phase: &#39;Research&#39;,
+      schema: ITEM_SCHEMA,     // each node returns validated JSON
+      agentType: &#39;general-purpose&#39;,
+    }),
+  ),
+);
+
+const collected = raw.filter(Boolean);  // drop the nulls from failed agents
+</code></pre>
+<p>The fan-out lives in code Claude wrote, not in a model conversation. Claude’s own context never holds nine sources at once - each subagent carries its own, and only the final answer comes back. </p>
+<p>That’s what lets Claude scale a workflow to dozens or hundreds of subagents without drowning the session. The orchestration layer costs zero tokens because it isn’t another turn of Claude thinking.</p>
+<hr>
+<h3>06. Fan in at a barrier</h3>
+<p>A fan-out is only useful if something gathers it. The fan-in is the node where edges converge - where one agent (or one piece of code) sees all the upstream results at once and does something that requires the whole set: dedupe across sources, rank by impact, early-exit if the total came back empty. This is the one place a barrier earns its wall-clock cost.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqoqYPWcAEYbIc.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The rule that keeps graphs fast: use a barrier only when a stage genuinely needs every prior result together. Deduping across all sources? Barrier - correct. </p>
+<pre><code class="language-python">// The edge: plain JS, no agent, zero tokens.
+const flat = collected.flatMap((c) =&gt; c.items);
+log(`Collected ${flat.length} items`);
+
+phase(&#39;Curate&#39;);
+// The barrier node: needs the WHOLE set to dedupe + rank.
+const curated = await agent(
+  `Dedupe and rank these by impact:\n${JSON.stringify(flat)}`,
+  { phase: &#39;Curate&#39;, schema: CURATED_SCHEMA },
+);
+</code></pre>
+<p>Just flattening a list? That’s an edge, do it inline. The smell test is brutal and simple: if you wrote parallel → transform → parallel, and that middle transform has no cross-item dependency, you should have used a pipeline and skipped the barrier entirely.</p>
+<hr>
+<h3>07. The diamond: split → work → merge</h3>
+<p>Put fan-out and fan-in together and you get the workhorse topology of every serious agent graph: the diamond.</p>
+<p>One node splits the job, many nodes do the work in parallel, one node merges. It’s the shape behind a market scan, a dependency audit, a code review, a research report - swap the sources and prompts and the same skeleton adapts.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqpB0FWgAAM74x.png?format=jpg&amp;name=large" alt=""></p>
+<p>The canonical form has a name worth memorizing: fan out → reduce → synthesize. Fan out to gather breadth, reduce with plain code to compress it, synthesize with a final agent to write the answer. </p>
+<p>Once you see the diamond, you stop asking “how do I make my agent do more steps” and start asking “where’s the split, where’s the merge” - which is the question that actually scales.</p>
+<hr>
+<h3>08. Route the edge at runtime with a conditional</h3>
+<p>Not every graph is fixed. Sometimes the edge to take depends on what a node found. A router node inspects a result and decides which downstream path fires - classify the ticket, then branch to the right handler; check the diff size, then either do a quick review or spin up a full audit. </p>
+<p>In a workflow this is just a JavaScript if or switch on a node’s validated output, because control flow lives in code.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqpYomX0AAPw7z.png?format=jpg&amp;name=large" alt=""></p>
+<p>This is where determinism becomes a feature, not a limitation. The router’s decision can be Claude-powered (a subagent classifies), but the routing is code Claude wrote - so it runs the same way every time for the same classification. </p>
+<p>You get Claude’s judgment at the node and the script’s reliability at the edge. No emergent “Claude decided to skip the audit” surprises  - because the skip would have to be written into the graph, and it isn’t.</p>
+<pre><code class="language-python">// Router node: an agent classifies, code picks the edge.
+const { severity } = await agent(
+  `Classify this diff&#39;s risk:\n${diff}`,
+  { schema: { type: &#39;object&#39;,
+      properties: { severity: { enum: [&#39;low&#39;, &#39;high&#39;] } },
+      required: [&#39;severity&#39;] } },
+);
+
+let review;
+if (severity === &#39;high&#39;) {
+  // heavy path: full parallel audit
+  review = await parallel(FILES.map((f) =&gt; () =&gt; agent(`Audit ${f}`)));
+} else {
+  // light path: one quick pass
+  review = await agent(`Quick review of ${diff}`);
+}
+</code></pre>
+<hr>
+<h3>09. Put a verifier on the edge</h3>
+<p>The real leverage of a graph isn’t more agents - it’s the structure you can wrap around them to produce confidence. </p>
+<p>A verifier node sits on the edge before a result is allowed downstream, and its only job is to try to kill the finding. If it survives, it passes. If not, it never reaches the answer.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqp1zkW8AA4fhg.png?format=jpg&amp;name=large" alt=""></p>
+<p>Three patterns are worth having in your hands. </p>
+<ul>
+<li><p>Adversarial verify: for each finding, spawn N independent skeptics prompted to refute it; keep it only if a majority survive. </p>
+</li>
+<li><p>Perspective-diverse verify: give each verifier a distinct lens - correctness, security, does-it-reproduce - because diversity catches failure modes that N identical checks never will. </p>
+</li>
+<li><p>Judge panel: generate N attempts from different angles, score them with parallel judges, synthesize from the winner while grafting the best of the runners-up.</p>
+</li>
+</ul>
+<p>This is exactly the pattern that let a real team port the Bun runtime with adversarial code review baked into the loop.</p>
+<hr>
+<h3>10. Isolate nodes so one failure can’t poison the graph</h3>
+<p>In a chain, a failure cascades - C dies, D never runs, the whole thing halts. In a graph, failure should be contained to its node. </p>
+<p>That’s already partly true: a thunk that throws inside parallel() resolves to null, so eight good agents still return while one bad one drops out. Your .filter(Boolean) is the containment. </p>
+<p>Design every fan-in to tolerate missing inputs rather than assume a full set.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqqdlGXcAAYFV3.png?format=jpg&amp;name=large" alt=""></p>
+<p>The subtler failure is nodes stepping on each other. When agents write files in parallel, they can collide. </p>
+<p>The fix is isolation: &quot;worktree&quot; - each agent runs in its own git worktree, does its work in a sandbox, and merges cleanly. </p>
+<p>Reach for it only when nodes actually write in parallel. it’s the seatbelt for the one topology that needs it, not a default tax on every run.</p>
+<hr>
+<h3>11. Add a cycle - but make it converge</h3>
+<p>Sometimes you don’t know how big the job is until you’re in it: unknown-size discovery, a bug sweep where finding one bug reveals three more. That needs a cycle - a controlled edge back to an earlier node. </p>
+<p>The danger is obvious: a cycle that doesn’t converge is an infinite loop that spawns agents until your budget is gone.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqrFflXAAEGQxk.png?format=jpg&amp;name=large" alt=""></p>
+<p>The pattern that converges is loop-until-dry: keep spawning finders until K consecutive rounds surface nothing new, then stop. The one detail that makes or breaks it - and the mistake almost everyone makes the first time - is what you dedupe against. </p>
+<p>Dedupe against everything seen, not just against confirmed results. Otherwise rejected findings reappear every round, the loop never runs dry, and you’ve built a machine that pays to rediscover the same dead ends forever.</p>
+<pre><code>const seen = new Set(); const confirmed = []; let dry = 0;
+
+while (dry &lt; 2) {                       // stop after 2 empty rounds
+  const found = (await parallel(
+    FINDERS.map((f) =&gt; () =&gt; agent(f.prompt, { schema: BUGS }))
+  )).filter(Boolean).flatMap((r) =&gt; r.bugs);
+
+  const fresh = found.filter((b) =&gt; !seen.has(key(b)));
+  if (!fresh.length) { dry++; continue; } // nothing new → toward dry
+  dry = 0;
+  fresh.forEach((b) =&gt; seen.add(key(b))); // dedupe vs SEEN, not confirmed
+
+  // diverse-lens verify each fresh finding before it counts
+  const judged = await parallel(fresh.map((b) =&gt; () =&gt;
+    parallel([&#39;correctness&#39;, &#39;security&#39;, &#39;repro&#39;].map((lens) =&gt; () =&gt;
+      agent(`Judge &quot;${b.desc}&quot; via ${lens} — real?`, { schema: VERDICT })))
+    .then((v) =&gt; ({ b, real: v.filter(Boolean).filter((x) =&gt; x.real).length &gt;= 2 }))));
+
+  confirmed.push(...judged.filter((v) =&gt; v.real).map((v) =&gt; v.b));
+}
+</code></pre>
+<hr>
+<h3>12. Tier the models across the nodes</h3>
+<p>Not every node needs your best model. A graph makes this obvious in a way a single agent never does: some nodes are bounded and repetitive (extract this field, classify this ticket), and some carry the real judgment (synthesize the report, adjudicate the finding). </p>
+<p>Run the boring nodes on a cheaper model and spend your expensive tokens where judgment actually lives.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqrj4UWYAAvHC0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>In a workflow every subagent Claude spawns inherits your session model unless the script overrides it - so by default a big run bills entirely at your session tier. The model option on a single agent() call tells Claude to route just that node elsewhere. </p>
+<p>Check /model before a large run, then have Claude route the fan-out’s repetitive nodes down to a cheaper model and keep the merge node up. This is the lever that turns a token-hungry graph from expensive into economical without touching its shape.</p>
+<hr>
+<h3>13. Topology is your cost and latency</h3>
+<p>The shape of the graph isn’t cosmetic - it’s the single biggest lever on wall-clock time. The choice that trips everyone up: parallel() versus pipeline(). A parallel() barrier makes everything wait for the slowest node before the next stage starts.</p>
+<p>A pipeline() streams each item through all stages independently, with no barrier - item A can be in stage 3 while item B is still in stage 1. Fast items finish early instead of idling behind slow ones.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqr10sW0AAFINc.png?format=jpg&amp;name=large" alt=""></p>
+<p>Default to pipeline(). Reach for a barrier only when a stage truly needs every prior result at once - a cross-set dedupe, an early-exit on the total, a prompt that compares against “the other findings.” “It’s cleaner code” and “the stages feel separate” are not reasons; barrier latency is real, measurable, wasted time. Separate is not the same as synchronized.</p>
+<hr>
+<h3>14. Let Claude draw the graph - self-routing</h3>
+<p>The final move is to stop drawing the graph by hand for jobs you can’t plan in advance. </p>
+<p>With dynamic workflows, you describe the objective and Claude writes the orchestration script itself- decomposing the task, choosing the fan-out, spawning a coordinated fleet of subagents, and synthesizing the result. You get a graph tailored to this run instead of a fixed one you hoped would fit.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqsMKpXMAAB09_.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>There are three ways in. Say the word “workflow” in your prompt and Claude writes one for the task. Run a saved or bundled one - /deep-research is a real graph shipping in production: scope → parallel search → fetch → adversarial verify → synthesize, the exact skeleton from this course. </p>
+<p>Or turn on ultracode and Claude plans a workflow for every substantial task in the session. When a run is good, press s to save its script into .claude/workflows/ - version-controlled, re-runnable by name, a graph anyone who clones the repo can launch.</p>
+<pre><code class="language-python">› Run a workflow to audit every route under src/routes/ for missing 
+auth. Spawn one agent per route file, then verify each finding before 
+reporting. ● Claude wrote an orchestration script · launching in 
+background… /workflows — auth-audit · running ✓ Scope 1/1 2.1k tok · 
+4s ✓ Fan-out 18/18 one agent per route file ◯ Verify 11/18 3-vote 
+skeptics per finding… ○ Synthesize 0/1 waiting on verify session stays 
+responsive — keep working while the fleet runs
+</code></pre>
+<hr>
+<h3>Six graphs to build with Claude this week</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HNqtS-UXkAAAKzv.png?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li><p>Security sweep across every route. Claude spawns one subagent per route file, each hunting for missing auth checks, then a verifier pass confirms every finding before it reaches the report. Breadth no single context could hold.</p>
+</li>
+<li><p>Cited report with /deep-research. A graph that ships in Claude Code already. Claude decomposes your question into distinct angles, runs parallel searches, dedupes sources, then adversarially verifies every claim with three-vote skeptics before writing.</p>
+</li>
+<li><p>Port a module, file by file. The Bun ceiling, scaled to your repo. Claude fans out translation across files, runs the test suite as a gate on each, and loops the failures back - adversarial review catching what a single pass would ship broken.</p>
+</li>
+<li><p>Adversarial review of a diff. Claude routes on diff size: a small change gets one quick pass, a large one triggers a full parallel audit with reviewers on distinct lenses - correctness, security, performance - then a judge panel synthesizes.</p>
+</li>
+<li><p>Ecosystem scan on a schedule. Save it once, re-run it forever. Claude checks many sources in parallel - eleases, blogs, discussion - ranks by impact at a barrier, and writes the digest. Version-controlled in .claude/workflows/, launchable by name.</p>
+</li>
+<li><p>Discovery of unknown size. You don’t know how many bugs are there. Claude runs finders in parallel, dedupes each new find against everything seen, verifies survivors, and keeps looping until two rounds turn up nothing new - then stops.</p>
+</li>
+</ul>
+<hr>
+<h3>Conclusion:</h3>
+<p>A prompter asks a question. An architect draws a graph.</p>
+<p>The linear agent was never the ceiling - it was just the first shape, the one everyone reaches for because it matches how we type. One line, one head, one thing at a time.</p>
+<p>Once you can see the nodes and the edges, you stop asking the agent to do more and start asking the graph to do it wider: fan out where the work is independent, gate the edges where confidence matters, tier the models where judgment doesn’t.</p>
+<p>Most people will keep queueing steps in a line. The ones who learn to draw the graph will run a fleet - and never notice the ceiling the rest are stuck under.</p>
+</article>
+</div><script>
+const T={vi:"Kỹ thuật đồ thị (Graph Engineering) với Claude: Lộ trình 14 bước từ số 0 đến kiến trúc sư đồ thị (Khóa học đầy đủ)",en:"Graph Engineering with Claude: 14-Step roadmap from 0 to graph architect (Full Course)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

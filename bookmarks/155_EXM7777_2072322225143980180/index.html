@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách xây dựng một Frontier Agent OS: — X Posts Tips</title>
+<meta name="description" content="Bài viết lập luận rằng thay vì đặt cược vào một model frontier duy nhất dễ bị khóa quyền truy cập, nên dùng một hội đồng nhiều model với các vai thinker, worker và verifier do một coordinator điều phố">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/155_EXM7777_2072322225143980180/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách xây dựng một Frontier Agent OS:</h1>
+<p class="meta">Machina (@EXM7777) · 2026-07-01 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/EXM7777/status/2072322225143980180" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMI3-2LbQAE4LdX.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi sẽ chỉ cho bạn từng bước cách luôn nhận được kết quả tốt nhất với Claude Code, Codex, OpenCode hoặc bất kỳ harness nào bạn đang dùng...</p>
+<p>vì harness chỉ là ứng dụng bạn gõ chỉ dẫn cho agent vào, là buồng lái bạn ngồi trong đó</p>
+<p>bản năng là chạy theo một model tốt hơn để đặt vào trong nó (DÙNG FABLE 5 LOL)</p>
+<p>lợi thế thật sự bạn có thể có lại nằm ở chỗ khác, ở việc bạn đã dừng lại ở chỉ một model</p>
+<p>và thời điểm khiến sai lầm đó đắt giá hơn trước... vì model tốt nhất duy nhất đã trở thành một mục tiêu di động mà bạn không thể trông cậy vào:</p>
+<ul>
+<li><p>Fable 5 sẽ quay lại khoảng một tuần rồi sẽ quá đắt để dùng nổi</p>
+</li>
+<li><p>Mythos 5 bị khóa chỉ cho một danh sách ngắn các công ty được chính phủ thẩm định</p>
+</li>
+<li><p>GPT-5.6 Sol đã được đưa cho khoảng 20 công ty được phê duyệt và không ai khác nữa</p>
+</li>
+</ul>
+<p>nên đặt cược toàn bộ công việc của bạn vào bất kỳ model nào &quot;tốt nhất&quot; trong tháng này sẽ cứ thua ngay khi nó bị khóa quyền truy cập</p>
+<p>nên cách làm là kết hợp các LLM frontier, một vài model cùng nhau gánh công việc thay vì một model gánh tất cả</p>
+<p>đó là điều phân biệt kết quả trung bình với kết quả tốt nhất, và đó là điều đầu tiên tôi thiết lập cho mọi dự án bây giờ</p>
+<p>nếu bạn muốn học cách khai thác tối đa các công cụ này và kiếm tiền thật bằng chúng, đó là mục đích cộng đồng AI ops thời gian thực được xây dựng: weeklyaiops.com</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJOWkbbwAAujw8.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>việc qua lại chậm chạp, khổ sở</h3>
+<p>hãy xem một dự án bình thường diễn ra thế nào, nút thắt nằm ngay ở giữa nó:</p>
+<blockquote>
+<p>bạn mở một harness và giao nhiệm vụ cho nó</p>
+</blockquote>
+<blockquote>
+<p>rồi bạn lấy kế hoạch của nó, dán vào một model thứ hai, và hỏi &quot;cái này đúng không&quot;</p>
+</blockquote>
+<blockquote>
+<p>model thứ hai tìm ra các lỗ hổng, nên bạn mang những ghi chú đó quay lại model đầu tiên</p>
+</blockquote>
+<blockquote>
+<p>bạn dành cả buổi chiều làm người đưa tin, chạy ngữ cảnh qua lại giữa hai model không thể nói chuyện với nhau</p>
+</blockquote>
+<p>thành thật mà nói, việc qua lại đó thật là phiền phức...</p>
+<p>tôi biết vòng lặp này quá rõ, bạn để Claude kiểm tra kế hoạch của Codex, rồi mang các lỗ hổng quay lại theo chiều ngược lại, và cả ngày biến mất vào việc chuyển ghi chú qua lại giữa hai model</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJLAaAa0AAgW2b.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>vì sao một sự kết hợp các AI đánh bại model yêu thích của bạn</h3>
+<p>có một lý do khiến model thứ hai cứ bắt được những thứ model đầu tiên bỏ sót...</p>
+<p>model rà soát công việc có chung điểm mù với model đã làm ra nó, vì chúng thất bại ở cùng những chỗ</p>
+<p>nên yêu cầu một model tự kiểm tra chính nó sẽ cho bạn một câu &quot;trông ổn với tôi&quot; đầy tự tin về đúng cái bug mà nó lẽ ra đã viết ra</p>
+<p>một hội đồng (council) sửa điều đó về mặt cấu trúc, không phải bằng một prompt tốt hơn - vì các model khác nhau bao phủ điểm yếu của nhau</p>
+<p>và bằng chứng cho điều này được hậu thuẫn bởi các bài báo thật:</p>
+<p>một nhóm nghiên cứu tại Sakana đã xây dựng một coordinator nhỏ đủ để chạy trên laptop, một model không bao giờ tự trả lời câu hỏi của bạn</p>
+<blockquote>
+<p>nó đọc câu hỏi</p>
+</blockquote>
+<blockquote>
+<p>quyết định model lớn nào nên xử lý từng phần</p>
+</blockquote>
+<blockquote>
+<p>và giao công việc ra</p>
+</blockquote>
+<p>họ hướng nó vào GPT-5, Gemini và Claude, và nó đánh bại cả ba model đó khi đứng một mình...</p>
+<p>rồi họ thử thay một model hàng đầu vào để làm việc điều phối thay thế, và nó làm tệ hơn lol</p>
+<p>nên người chỉ huy không cần phải là model mạnh nhất bạn có nhưng nó cần đọc vấn đề và định tuyến nó tới bất kỳ model nào tốt nhất cho phần đó</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJLv-hbsAALSK_.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>ba vai trò, và vai trò bị bỏ qua</h3>
+<p>coordinator giao cho mỗi model một công việc tại một thời điểm: </p>
+<blockquote>
+<p>thinker: chia nhỏ nhiệm vụ, xây dựng kế hoạch, chọc thủng nó</p>
+</blockquote>
+<blockquote>
+<p>worker: làm công việc, bản nháp, code, các con số, bất kể sản phẩm bàn giao là gì</p>
+</blockquote>
+<blockquote>
+<p>verifier: đánh giá kết quả và nói &quot;ship đi&quot; hoặc &quot;sửa cái này&quot;</p>
+</blockquote>
+<p>verifier bị bỏ qua, và đó là vai trò quan trọng nhất</p>
+<p>công việc không kết thúc khi một model tạo ra thứ gì đó... nó kết thúc khi một verifier ký duyệt nó</p>
+<p>quy tắc duy nhất đó, một điều kiện &quot;xong&quot; rõ ràng, là toàn bộ sự khác biệt giữa một vòng lặp kết thúc và một vòng lặp quay vòng mãi mãi</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJL4u0boAAGkFv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>giao việc qua lại cho một hội đồng</h3>
+<p>giờ thêm một coordinator có thể nghe như thêm một lớp nữa phải quản lý</p>
+<p>nhưng thực ra ngược lại, lớp bạn loại bỏ là lớp từng là chính bạn</p>
+<p>nên cách làm rất đơn giản, bạn ủy quyền chính việc điều phối: bạn ngừng làm người đưa tin và để một coordinator chạy vòng lặp thinker, worker và verifier cho bạn</p>
+<p>tôi dùng Fugu cho việc này bây giờ (sakana.ai/fugu), và nói rõ, đây không phải tài trợ, tôi chỉ yêu thích nó</p>
+<p>đó là phiên bản sản phẩm hóa của nghiên cứu đó, bạn hướng harness của mình vào nó giống hệt cách bạn hướng vào bất kỳ model nào khác, và nó chạy hội đồng đằng sau một yêu cầu duy nhất</p>
+<p>tôi sẽ thành thật về nó là gì, vì điều này quan trọng</p>
+<p>nó mới vài ngày tuổi, nó mất thời gian vì nó thật sự đang chạy một hội đồng thay vì giả vờ chạy một hội đồng, và nó mạnh nhất ở vai verifier, vai trò &quot;nướng&quot; [chỉ trích thẳng thắn] công việc trước khi bạn ship</p>
+<p>20 đô la là bạn vào được, với tháng thứ hai miễn phí nếu bạn bắt đầu trước cuối tháng bảy</p>
+<p>tôi không tin nó mù quáng, tôi tin mẫu hình hội đồng, và đây là cách dễ nhất tôi tìm thấy để chạy mẫu hình đó mà không phải trông nom nó</p>
+<p>giờ hãy đi vào quy trình từng bước để luôn nhận được kết quả tốt nhất với BẤT KỲ harness agent nào:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJML84bYAAdKTx.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>chạy hội đồng ở lúc bắt đầu và lúc kết thúc</h3>
+<p>tôi đưa hội đồng vào ở hai thời điểm trong mọi dự án, ngay lúc bắt đầu và lúc bàn giao</p>
+<p>hãy hình dung một công việc thật, ra mắt một bản tin, xây dựng một danh sách khách hàng tiềm năng, ship một landing page</p>
+<blockquote>
+<ol>
+<li>phỏng vấn trước - trước khi bất kỳ công việc nào diễn ra, hãy để agent phỏng vấn bạn sâu (grill-me của matt là một skill khiến agent chất vấn bạn về mọi thứ), độ sâu của cuộc phỏng vấn đó đặt trần cho mọi thứ sau nó</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li>triệu tập hội đồng - để xây dựng kế hoạch, coordinator xử lý phần đa model nên bạn không còn dán qua lại giữa các công cụ nữa</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li>định nghĩa các vòng lặp - đặt mục tiêu và điều kiện dừng từ đầu để nó có thể chạy mà không cần bạn theo dõi từng bước</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="4">
+<li>ủy quyền theo vai trò - gửi nhiệm vụ đúng tới đúng nơi và dựa vào các subagent (một subagent chỉ là một agent trợ giúp mà agent chính giao việc cho)</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="5">
+<li>nướng khi bàn giao - khi công việc trông như đã xong, gửi nó lại qua hội đồng để xé nát nó trước khi nó được đưa ra ngoài</li>
+</ol>
+</blockquote>
+<p>cùng một vòng lặp, hai đầu, lập kế hoạch ở lúc bắt đầu và nướng ở lúc kết thúc - đó là toàn bộ động cơ, và nó đã thay đổi sâu sắc tốc độ tôi có thể ship một thứ tôi tin tưởng</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJMtS3aAAE_p7x.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>hội đồng là động cơ, cách thiết lập giữ nó sắc bén</h3>
+<p>một động cơ chỉ tốt bằng cỗ máy xung quanh nó...</p>
+<p>nên đây là sáu cách làm giữ mỗi agent trong hội đồng tạo ra kết quả tốt nhất của nó, không cách nào phức tạp</p>
+<h3>1. tự xây dựng skill của riêng bạn, đừng tải một thư viện</h3>
+<p>một skill là một bộ chỉ dẫn đã lưu mà agent của bạn có thể tái sử dụng, giống một công thức nó làm theo (không hơn gì một file markdown với các ví dụ...)</p>
+<p>cám dỗ là lấy một thư viện skill lớn mà người khác đã công bố và cứ chạy nó</p>
+<p>tôi sẽ bỏ qua điều đó, khoảng một phần ba số skill công khai mang một lỗ hổng bảo mật... nếu không muốn nói tệ hơn lol</p>
+<p>và ngay cả những skill sạch cũng là ngữ cảnh của người khác, không phải của bạn, một skill chỉ giúp ích khi bạn đã đích thân đâm vào bức tường mà nó giải quyết</p>
+<p>trước đó, nó chỉ là tiếng ồn lấp đầy bộ nhớ của agent</p>
+<p>nên đây là quyết định của tôi: xây dựng vài skill bạn thật sự cần, rút ra từ chính những lần chạy thất bại của bạn, đó là nơi lợi thế thật sự nằm</p>
+<h3>2. mặc định dùng các CLI nhỏ, không phải MCP server</h3>
+<p>hai từ nhanh trước đã, một MCP là cách gắn thêm công cụ vào agent của bạn, và một CLI là một lệnh nhỏ bạn chạy trong cửa sổ văn bản</p>
+<p>phản xạ là gắn một MCP cho mọi thứ, và mỗi MCP tải toàn bộ tờ chỉ dẫn của nó vào bộ nhớ của agent trước khi bạn kịp hỏi câu hỏi đầu tiên</p>
+<p>những mô tả công cụ đó có thể ăn hơn 100.000 từ bộ nhớ ngay từ đầu, chèn ép công việc thật</p>
+<p>nên đối với các nhiệm vụ hằng ngày, hãy dùng một CLI nhỏ thay thế, nó nhẹ hơn, agent đã biết cách chạy một lệnh, và đầu ra của nó nằm trong một file thay vì làm tắc bộ nhớ</p>
+<p>một công cụ tên là printing-press (printingpress.dev) sẽ viết một CLI như vậy cho bất kỳ dịch vụ nào từ một prompt duy nhất... hãy lạm dụng nó</p>
+<p>giữ MCP cho những công việc thật sự cần chúng, đăng nhập dùng chung, nhiều người dùng, một kết nối trực tiếp phải luôn mở</p>
+<p>quy tắc là CLI-first, không phải chỉ CLI</p>
+<h3>3. giữ file chỉ dẫn nhẹ</h3>
+<p>agent của bạn đọc một file chỉ dẫn trước mỗi nhiệm vụ, thường là AGENTS.md hoặc CLAUDE.md</p>
+<p>mong muốn là nhồi vào nó mọi thứ bạn nghĩ ra, và agent cuối cùng làm theo ít hơn, không phải nhiều hơn</p>
+<p>một model làm theo một cách đáng tin cậy khoảng 150 đến 200 chỉ dẫn, rồi nó bắt đầu làm rơi chúng</p>
+<p>giữ file của bạn dưới 100 dòng - nó chỉ hoạt động tốt hơn như vậy</p>
+<h3>4. dọn sạch ngữ cảnh, giữ bộ nhớ trong các file</h3>
+<p>cửa sổ ngữ cảnh là bộ nhớ ngắn hạn của agent, và nó đầy lên và trở nên ngu hơn khi đầy</p>
+<p>Claude Opus 4.8 là một ví dụ tuyệt vời... đây là một model xuất sắc, nhưng ngay khi bạn đạt 300-400k token, bạn nên 100% xóa ngữ cảnh - ĐỪNG DÙNG COMPACTING</p>
+<p>nên hãy xóa nó thường xuyên, và giữ bộ nhớ quan trọng trong các file thay thế</p>
+<p>một file learnings.md mà agent đọc ở đầu một phiên và cập nhật ở cuối phiên, mỗi lần, ngay cả khi nó nghĩ không có gì thay đổi</p>
+<p>hãy để nó cập nhật những ghi chú đó sau mỗi commit, một commit là một điểm kiểm tra đã lưu của công việc</p>
+<p>các quy tắc bền vững nằm trong file chỉ dẫn, những thứ nó học dọc đường nằm trong learnings, và nếu bạn đang sửa file quy tắc sau mỗi lần chạy, bạn đã đặt sai thứ vào đó</p>
+<p>tôi tự xây dựng một skill tên là /before-clear, nó đơn giản tạo một điểm kiểm tra trong dự án, một file tạm mà agent đọc trước... nó có một todo rất đơn giản, tóm tắt ngắn gọn chuyện gì đã xảy ra trong phiên trước và nhiệm vụ cấp bách tiếp theo là gì</p>
+<p>tôi hiếm khi mất bất kỳ ngữ cảnh quan trọng nào từ phiên này sang phiên khác</p>
+<h3>5. viết ít quy tắc, mỗi quy tắc rõ ràng</h3>
+<p>một danh sách ngắn các quy tắc rõ ràng TỐT HƠN NHIỀU một đống dài các quy tắc khôn khéo</p>
+<p>khi một file quy tắc trở nên dài, các quy tắc bắt đầu cạnh tranh với nhau, và agent phải đoán quy tắc nào thắng</p>
+<p>viết mỗi quy tắc theo cách bạn nói với một nhân viên mới, một dòng, một ý nghĩa, không có chỗ để diễn giải</p>
+<p>khi quy tắc rõ ràng agent làm theo nó, khi nó mơ hồ agent ứng biến, và ứng biến chính là nơi kết quả của bạn trôi lệch sang một bên</p>
+<h3>6. ủy quyền công việc nặng cho các subagent</h3>
+<p>đẩy công việc lộn xộn, đắt đỏ xuống các subagent, đặc biệt bất cứ thứ gì chạm vào trình duyệt</p>
+<p>điều khiển trình duyệt từ agent chính có thể đốt RẤT NHIỀU ngữ cảnh chỉ cho ảnh chụp màn hình</p>
+<p>giao cùng công việc đó cho một subagent và nó quay lại với &quot;xong, đây là tóm tắt&quot; trong một hai dòng</p>
+<p>agent chính vẫn là người chỉ huy, các trợ giúp làm việc vươn tới [thao tác bên ngoài], và bộ nhớ chính của bạn vẫn sạch</p>
+<p>đó lại là ý tưởng hội đồng, thấp hơn một cấp, bạn điều phối công việc thay vì tự làm tất cả</p>
+<h3>toàn bộ hệ điều hành, trong một khối</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJNz4yawAAheIV.jpg?format=jpg&amp;name=large" alt=""></p>
+<blockquote>
+<p>model tốt nhất cứ bị khóa quyền truy cập, nên một model không thể là nền tảng của bạn</p>
+</blockquote>
+<blockquote>
+<p>giao việc điều phối cho một hội đồng: thinker lập kế hoạch, worker xây dựng, verifier ký duyệt</p>
+</blockquote>
+<blockquote>
+<p>verifier là điều kiện dừng, công việc xong khi nó nói vậy, không phải trước đó</p>
+</blockquote>
+<blockquote>
+<p>chạy hội đồng hai lần, ở lúc bắt đầu để lập kế hoạch và lúc bàn giao để nướng</p>
+</blockquote>
+<blockquote>
+<p>tôi dùng Fugu để chạy nó, 20 đô la để thử, không tài trợ, thành thật về việc nó còn sớm</p>
+</blockquote>
+<p>rồi giữ mỗi agent sắc bén:</p>
+<blockquote>
+<p>tự xây dựng skill của riêng bạn, đừng tải một thư viện</p>
+</blockquote>
+<blockquote>
+<p>CLI-first, MCP chỉ khi bạn thật sự cần chúng</p>
+</blockquote>
+<blockquote>
+<p>file chỉ dẫn dưới 100 dòng</p>
+</blockquote>
+<blockquote>
+<p>xóa ngữ cảnh thường xuyên, giữ bộ nhớ trong các file</p>
+</blockquote>
+<blockquote>
+<p>ít quy tắc, mỗi quy tắc rõ ràng</p>
+</blockquote>
+<blockquote>
+<p>ủy quyền công việc nặng cho các subagent</p>
+</blockquote>
+<p>mọi thứ khác ở trên đó là tối ưu hóa thuần túy mà có lẽ bạn sẽ không nhận ra trừ khi bạn là một kỹ sư phần mềm</p>
+<p>đây là cách bạn xây dựng cho mình một hệ điều hành hoạt động hiệu quả, có hay không có Fable 5...</p>
+<p>dù sao, tôi đang xây dựng cộng đồng AI tốt nhất thế giới, bạn tham gia cùng tôi nhé?</p>
+<p>weeklyaiops.com</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMI3-2LbQAE4LdX.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I&#39;m going to show you step-by-step how to consistently get the best outputs with Claude Code, Codex, OpenCode or whatever harness you&#39;re using...</p>
+<p>because a harness is just the app you type your agent instructions into, the cockpit you sit in</p>
+<p>the instinct is to chase a better model to drop inside it (USING FABLE 5 LOL)</p>
+<p>the real edge you can get is somewhere else, in the fact that you stopped at one model at all</p>
+<p>and the timing makes that mistake more expensive than it used to be... because the single best model has become a moving target you can&#39;t count on:</p>
+<ul>
+<li><p>Fable 5 is coming back for like a week and then it will be to expensive to afford</p>
+</li>
+<li><p>Mythos 5 is locked to a short list of government-vetted companies</p>
+</li>
+<li><p>GPT-5.6 Sol went out to about 20 approved firms and nobody else</p>
+</li>
+</ul>
+<p>so betting your whole operation on whichever model is &quot;best&quot; this month keeps losing the moment it gets gated</p>
+<p>so the move is a merge of frontier LLMs, a handful of models carrying the work together instead of one model carrying all of it</p>
+<p>that&#39;s what separates average outputs from the best ones, and it&#39;s the first thing i set up on every project now</p>
+<p>if you want to learn how to get the most out of these tools and make real money with them, that&#39;s what the real time AI ops community is built for: weeklyaiops.com</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJOWkbbwAAujw8.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>the slow, miserable back-and-forth</h3>
+<p>watch how a normal project goes, the bottleneck is sitting right in the middle of it:</p>
+<blockquote>
+<p>you open one harness and hand it the task</p>
+</blockquote>
+<blockquote>
+<p>then you take its plan, paste it into a second model, and ask &quot;is this right&quot;</p>
+</blockquote>
+<blockquote>
+<p>the second one finds the holes, so you carry those notes back to the first</p>
+</blockquote>
+<blockquote>
+<p>you spend the afternoon as a messenger, running context between two models that can&#39;t talk to each other</p>
+</blockquote>
+<p>let&#39;s be honest, that back-and-forth is a pain in the ass...</p>
+<p>i know this loop too well, you have Claude check Codex&#39;s plan, then carry the holes back the other way, and the day disappears into ferrying notes between two models</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJLAaAa0AAgW2b.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>why a merge of AIs beat your favorite model</h3>
+<p>there&#39;s a reason the second model keeps catching things the first one missed...</p>
+<p>the model that reviews the work shares the blind spots of the model that made it, because they fail in the same places</p>
+<p>so asking one model to check itself gets you a confident &quot;looks good to me&quot; on the exact bug it would have written</p>
+<p>a council fixes that structurally, not with a better prompt - because different models cover each other&#39;s weak spots</p>
+<p>and the proof for this is backed by real papers:</p>
+<p>a research team at Sakana built a coordinator small enough to run on a laptop, a model that never answers your question at all</p>
+<blockquote>
+<p>it reads the question</p>
+</blockquote>
+<blockquote>
+<p>decides which big model should handle each piece</p>
+</blockquote>
+<blockquote>
+<p>and hands the work out</p>
+</blockquote>
+<p>they pointed it at GPT-5, Gemini and Claude, and it beat all three of them on its own...</p>
+<p>then they tried swapping a top-tier model in to do the coordinating instead, and it did worse lol</p>
+<p>so the conductor doesn&#39;t have to be the strongest model you&#39;ve got but it needs to read the problem and route it to whoever&#39;s best for that part</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJLv-hbsAALSK_.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>the three roles, and the one that gets skipped</h3>
+<p>the coordinator gives each model one job at a time: </p>
+<blockquote>
+<p>thinker: break the task down, build the plan, poke holes in it</p>
+</blockquote>
+<blockquote>
+<p>worker: do the work, the draft, the code, the numbers, whatever the deliverable is</p>
+</blockquote>
+<blockquote>
+<p>verifier: judge the result and say &quot;ship it&quot; or &quot;fix this&quot;</p>
+</blockquote>
+<p>the verifier gets skipped, and it&#39;s the one that matters most</p>
+<p>the work isn&#39;t finished when a model produces something... it&#39;s finished when a verifier signs off on it</p>
+<p>that single rule, a clear &quot;done&quot; condition, is the whole difference between a loop that ends and one that spins in circles forever</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJL4u0boAAGkFv.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>hand the back-and-forth to a council</h3>
+<p>now adding a coordinator might sound like one more layer to manage</p>
+<p>but it&#39;s actually the reverse, the layer you take out is the one that was you</p>
+<p>so the move is simple, you delegate the coordination itself: you stop being the messenger and let a coordinator run the thinker, worker and verifier loop for you</p>
+<p>i use Fugu for this now (sakana.ai/fugu), and to be clear, this isn&#39;t sponsored, i just love it</p>
+<p>it&#39;s the productized version of that research, you point your harness at it the same way you&#39;d point at any other model, and it runs the council behind a single request</p>
+<p>i&#39;ll be honest about what it is, because this is important</p>
+<p>it&#39;s days old, it takes its time because it&#39;s genuinely running a council instead of faking one, and it&#39;s at its strongest as the verifier, the one that roasts the work before you ship</p>
+<p>$20 gets you in, with a free second month if you start before the end of july</p>
+<p>i don&#39;t trust it blindly, i trust the council pattern, and this is the easiest way i&#39;ve found to run that pattern without babysitting it</p>
+<p>now let&#39;s get into the step-by-step workflow to consistently get the best outputs with ANY agent harness:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJML84bYAAdKTx.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>run the council at the start and the finish</h3>
+<p>i bring the council in at two moments on every project, the very start and the delivery</p>
+<p>picture a real job, launching a newsletter, building a lead list, shipping a landing page</p>
+<blockquote>
+<ol>
+<li>interview first - before any work happens, have your agent interview you in depth (grill-me from matt is a skill that makes the agent question you about everything), the depth of that interview sets the ceiling for everything after it</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li>convene the council - to build the plan, the coordinator handles the multi-model part so you&#39;re not pasting between tools anymore</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li>define the loops - set the goal and the stop condition up front so it can run without you watching every step</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="4">
+<li>delegate by role - send the right task to the right place and lean on subagents (a subagent is just a helper agent the main one hands work to)</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="5">
+<li>roast at delivery - when the work looks done, send it back through the council to tear it apart before it goes out</li>
+</ol>
+</blockquote>
+<p>same loop, two ends, planning at the start and roasting at the finish - that&#39;s the whole engine, and it deeply changed how fast i can ship something i trust</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJMtS3aAAE_p7x.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>the council is the engine, the setup keeps it sharp</h3>
+<p>an engine is only as good as the machine around it...</p>
+<p>so here are the six moves that keep each agent in the council producing its best, none of them complicated</p>
+<h3>1. build your own skills, don&#39;t download a library</h3>
+<p>a skill is a saved set of instructions your agent can reuse, like a recipe it follows (nothing more than a markdown file with examples...)</p>
+<p>the temptation is to grab a big library of skills someone else published and just run it</p>
+<p>i&#39;d pass on that, roughly a third of the public ones carry a security flaw... if not worse lol</p>
+<p>and even the clean ones are someone else&#39;s context, not yours, a skill only helps once you&#39;ve personally hit the wall it solves</p>
+<p>before that, it&#39;s just noise filling up the agent&#39;s memory</p>
+<p>so this is my call: build the few you actually need, pulled from your own failed runs, that&#39;s where the real edge lives</p>
+<h3>2. default to small CLIs, not MCP servers</h3>
+<p>two quick words first, an MCP is a way to bolt extra tools onto your agent, and a CLI is a small command you run in the text window</p>
+<p>the reflex is to bolt on an MCP for everything, and each one loads its full instruction sheet into the agent&#39;s memory before you&#39;ve even asked your first question</p>
+<p>those tool descriptions can eat over 100,000 words of memory up front, crowding out the real work</p>
+<p>so for everyday tasks, reach for a small CLI instead, it&#39;s lighter, the agent already knows how to run a command, and its output lands in a file instead of clogging the memory</p>
+<p>a tool called printing-press (printingpress.dev) will write one of these for any service from a single prompt... abuse it</p>
+<p>keep MCPs for the jobs that genuinely need them, shared logins, lots of users, a live connection that has to stay open</p>
+<p>the rule is CLI-first, not CLI-only</p>
+<h3>3. keep the instructions file light</h3>
+<p>your agent reads an instructions file before every single task, usually AGENTS.md or CLAUDE.md</p>
+<p>the urge is to stuff it with everything you can think of, and the agent ends up following less, not more</p>
+<p>a model reliably follows somewhere around 150 to 200 instructions, then it starts dropping them on the floor</p>
+<p>keep yours under 100 lines - it just works better like that</p>
+<h3>4. clean the context, keep the memory in files</h3>
+<p>the context window is your agent&#39;s short-term memory, and it fills up and gets dumber as it does</p>
+<p>Claude Opus 4.8 is a great example... this is an exceptional model, but as soon as you reach 300-400k tokens, you should 100% clear the context - DON&#39;T USE COMPACTING</p>
+<p>so clear it often, and keep the memory that matters in files instead</p>
+<p>a learnings.md the agent reads at the start of a session and updates at the end, every time, even when it thinks nothing changed</p>
+<p>have it update those notes after each commit, a commit being a saved checkpoint of the work</p>
+<p>the durable rules live in the instructions file, the things it learns along the way live in learnings, and if you&#39;re editing your rules file after every run, you&#39;ve put the wrong things in it</p>
+<p>i built myself a skill called /before-clear, it simply creates a checkpoint in the project, a temporary file that the agent reads first... it has a very simple todo, brief summary of what happened in last session and what&#39;s next most urgent task</p>
+<p>i rarely lose any important context from one session to another</p>
+<h3>5. write few rules, each one plain</h3>
+<p>a short list of clear rules is MUCH better than a long pile of clever ones</p>
+<p>once a rules file gets long, the rules start competing with each other, and the agent has to guess which one wins</p>
+<p>write each rule the way you&#39;d tell a new hire, one line, one meaning, no room to interpret</p>
+<p>when the rule is clear the agent follows it, when it&#39;s vague the agent improvises, and improvising is exactly where your outputs drift sideways</p>
+<h3>6. delegate the heavy work to subagents</h3>
+<p>push the messy, expensive work down to subagents, especially anything that touches the browser</p>
+<p>driving the browser from the main agent can burn through A LOT of context just on screenshots</p>
+<p>hand that same job to a subagent and it comes back with &quot;done, here&#39;s the summary&quot; in a line or two</p>
+<p>the main agent stays the conductor, the helpers do the reaching, and your main memory stays clean</p>
+<p>it&#39;s the council idea again, one level down, you coordinate the work instead of doing all of it yourself</p>
+<h3>the whole operating system, in one block</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HMJNz4yawAAheIV.jpg?format=jpg&amp;name=large" alt=""></p>
+<blockquote>
+<p>the best model keeps getting gated, so one model can&#39;t be your foundation</p>
+</blockquote>
+<blockquote>
+<p>hand the coordination to a council: thinker plans, worker builds, verifier signs off</p>
+</blockquote>
+<blockquote>
+<p>the verifier is the stop condition, the work is done when it says so, not before</p>
+</blockquote>
+<blockquote>
+<p>run the council twice, at the start to plan and at delivery to roast</p>
+</blockquote>
+<blockquote>
+<p>i use Fugu to run it, $20 to try, not sponsored, honest about being early</p>
+</blockquote>
+<p>then keep each agent sharp:</p>
+<blockquote>
+<p>build your own skills, don&#39;t download a library</p>
+</blockquote>
+<blockquote>
+<p>CLI-first, MCPs only when you truly need them</p>
+</blockquote>
+<blockquote>
+<p>instructions file under 100 lines</p>
+</blockquote>
+<blockquote>
+<p>clear context often, keep memory in files</p>
+</blockquote>
+<blockquote>
+<p>few rules, each one plain</p>
+</blockquote>
+<blockquote>
+<p>delegate the heavy work to subagents</p>
+</blockquote>
+<p>everything else on top of that is pure optimization that you probably won&#39;t even notice unless you&#39;re a software engineer</p>
+<p>this is how you build yourself an operating systems that performs, with or without Fable 5...</p>
+<p>anyway, i&#39;m building the best AI community in the world, how about you join me ?</p>
+<p>weeklyaiops.com</p>
+</article>
+</div><script>
+const T={vi:"Cách xây dựng một Frontier Agent OS:",en:"How to Build a Frontier Agent OS:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

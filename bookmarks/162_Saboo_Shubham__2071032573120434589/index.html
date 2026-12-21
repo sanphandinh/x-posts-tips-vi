@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng tới các harness agent cấp tổ chức — X Posts Tips</title>
+<meta name="description" content="Lance Martin chia sẻ lý do Claude Tag phát triển nhanh tại Anthropic, từ harness cá nhân sang harness cấp tổ chức trong Slack với danh tính và ngữ cảnh dùng chung. Bài viết mô tả ba chuyển dịch: từ mộ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/162_Saboo_Shubham__2071032573120434589/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Hướng tới các harness agent cấp tổ chức</h1>
+<p class="meta">Shubham Saboo (@Saboo_Shubham_) · 2026-06-28 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/Saboo_Shubham_/status/2071032573120434589" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @Saboo_Shubham_ chia sẻ (quote) ngày 2026-06-28 07:46:58 (Asia/Saigon): <a href="https://x.com/Saboo_Shubham_/status/2071032573120434589" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/2071032573120434589</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwYpJIaIAARvYl.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Claude Tag đã tăng trưởng <a href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank" rel="noopener">nhanh chóng</a> tại Anthropic. Tôi muốn chia sẻ một số lý do cho điều này và những thay đổi về hành vi mà tôi đã thấy với trải nghiệm người dùng (UX) agent này.</p>
+<hr>
+<p>Từ một người chơi sang nhiều người chơi</p>
+<p>Khi tôi gia nhập Anthropic, gần như mọi người đều có harness Claude Code riêng của mình với các connector cá nhân. Danh tính của agent gắn liền với từng cá nhân.</p>
+<p>Trong vài tháng qua, Claude Tag đã giới thiệu một <a href="https://x.com/karpath%5By/status%5D(https://claude.com/blog/agent-identity-access-model)/2069822834160124091" target="_blank" rel="noopener">harness agent cấp tổ chức</a>, mang lại cho Claude danh tính, các connector và kỹ năng riêng của nó trong Slack.</p>
+<p>Tôi thấy điều này mang lại một số lợi ích.</p>
+<p>Đầu tiên, tôi nghĩ nó giúp san bằng sân chơi đóng góp. Ví dụ, nhân viên mới có quyền truy cập ngay lập tức vào cùng một harness như mọi người khác, điều này giúp mọi người hòa nhập nhanh hơn.</p>
+<p>Thứ hai, một harness có quyền truy cập vào ngữ cảnh dùng chung, chẳng hạn như các kênh công khai trong các ranh giới bảo mật đã xác định, có những <a href="https://claude.com/blog/building-effective-human-agent-teams" target="_blank" rel="noopener">lợi ích</a> như giảm trùng lặp công việc và phổ biến các thực hành tốt nhất.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwZEwra0AAhxGG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Cuối cùng, các harness cấp tổ chức mở ra các loại phối hợp công việc <a href="https://claude.com/blog/building-effective-human-agent-teams" target="_blank" rel="noopener">nhiều người chơi</a> khác nhau. Claude làm việc “ngay trong luồng” cùng các nhóm về những vấn đề như:</p>
+<ul>
+<li><p>Các sự cố được đăng lên một kênh Slack và @Claude giúp điều tra nguyên nhân gốc rễ cùng nhiều kỹ sư trong một thread dùng chung</p>
+</li>
+<li><p>@Claude được gắn thẻ trong một thread thảo luận dài để viết bản phân tích sau sự cố (postmortem) kèm dòng thời gian và các hành động.</p>
+</li>
+</ul>
+<p>Từ đồng bộ sang bất đồng bộ</p>
+<p>Giống như nhiều người, tôi đã từng xây dựng các Slackbot trước đây. Khi Claude chỉ có thể xử lý một lượng công việc tự chủ hạn chế, tôi cần điều hướng bot bằng các lần kiểm tra, nhắc nhở và phê duyệt thường xuyên.</p>
+<p>Trước đây, năng lực của mô hình không hỗ trợ một UX agent bất đồng bộ mượt mà và tôi thường thấy mình quay lại với Claude Code trong CLI.</p>
+<p>Một cách để nghĩ về các bề mặt sản phẩm theo thời gian: <a href="https://cheekypint.substack.com/p/a-cheeky-pint-with-anthropic-ceo" target="_blank" rel="noopener">Claude là một nguồn sáng</a> và sản phẩm là ống kính tập trung nó. Khi Claude trở nên có năng lực hơn, ống kính sản phẩm phù hợp sẽ thay đổi.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwaoh7aMAAOKYs.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Với độ dài nhiệm vụ của Claude tăng gấp đôi mỗi <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">bốn tháng</a>, Claude Tag đã trở thành một bề mặt sản phẩm ngày càng hấp dẫn.</p>
+<p>Tất nhiên, điều này là do năng lực của mô hình. Nhưng những cải tiến về bảo mật cũng giúp có thể tin tưởng việc giao việc bất đồng bộ.</p>
+<p>Claude trở nên <a href="https://www-%5Bcdn.anthr%5D(https://www.anthropic.com/engineering/claude-code-auto-%5Bmode)opic.com/%5D(https://claude.com/blog/agent-identity-access-model)0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude%20Opus%204.8%20System%20Card.pdf" target="_blank" rel="noopener">chống chịu tốt hơn với prompt injection</a>), các bộ phân loại (auto-mode) có thể xem xét các hành động, và Claude Tag đã phát triển một mô hình bảo mật mạnh.</p>
+<p>Công việc bất đồng bộ trong Claude Tag cũng kết hợp tốt với các nguyên thủy (primitive) mới, như goal, cho phép Claude chạy, đo lường so với mục tiêu, và tự sửa sai:</p>
+<ul>
+<li><p>&quot;Find opportunities to improve latency, check results, and profile.&quot;
+[Dịch: &quot;Tìm các cơ hội để cải thiện độ trễ, kiểm tra kết quả, và phân tích hiệu năng (profile).&quot;]</p>
+</li>
+<li><p>&quot;Migrate framework X→Y across the code. Verify each migration e2e.&quot;
+[Dịch: &quot;Chuyển framework X→Y trong toàn bộ mã nguồn. Xác minh từng lần chuyển đổi từ đầu đến cuối (e2e).&quot;]</p>
+</li>
+</ul>
+<p>Công việc dài hạn cũng kết hợp tốt với sự chuyển dịch sang HTML như một bề mặt giao tiếp cho Claude, điều mà @trq212 đã viết về <a href="https://x.com/trq212/status/2052809885763747935?s=20" target="_blank" rel="noopener">ở đây</a>.</p>
+<p>Tôi thường để Claude truyền đạt một khối lượng lớn công việc thực nghiệm hoặc khoa học dữ liệu bằng một dashboard HTML tùy chỉnh và các hình trực quan hóa.</p>
+<p>Từ phản ứng sang chủ động</p>
+<p>Một UX bất đồng bộ thường cần Claude tìm đến bạn: nếu Claude chạy trong sáu giờ và bị kẹt, tôi muốn một cảnh báo chủ động.</p>
+<p>Nhưng sở thích về tính chủ động phụ thuộc vào từng nhiệm vụ hoặc từng người dùng. Claude Tag làm cho điều này có thể điều hướng cao độ với bộ nhớ theo kênh.</p>
+<p>Bộ nhớ là một yếu tố mở khóa quan trọng cho UX này, vì nó cho phép Claude ghi lại và ghi nhớ sở thích của bạn về tính chủ động.</p>
+<p>@trq212 nhắc đến một số ví dụ <a href="https://x.com/ClaudeDevs/status/2070235730295865661?s=20" target="_blank" rel="noopener">ở đây</a>: hãy cho Claude Tag các sở thích phản hồi riêng theo kênh (ví dụ: luôn phản hồi, phản hồi với một loại yêu cầu cụ thể) hoặc chỉ cần cho nó biết các yếu tố kích hoạt cụ thể (ví dụ: một lịch trình hoặc theo sự kiện).</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwfI1ZaUAAAL_s.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Có một vài nơi tôi sử dụng điều này:</p>
+<ul>
+<li><p>Giám sát thực nghiệm: @Claude giám sát một thực nghiệm chạy dài và chủ động giúp giữ cho nó tiếp tục chạy.</p>
+</li>
+<li><p>Tìm kiếm chủ động: @claude chủ động tìm kiếm các kênh để tôi hiểu công việc trước đó và các thực hành tốt nhất trước khi bắt đầu một nhiệm vụ.</p>
+</li>
+<li><p>Người theo dõi kênh: Tôi sẽ bảo @Claude &quot;ping me if &lt; some condition is met &gt;”. Claude sẽ @-mention tôi trong những điều kiện này.
+[Dịch: &quot;nhắn cho tôi nếu &lt; một điều kiện nào đó được thỏa mãn &gt;&quot;.]</p>
+</li>
+</ul>
+<hr>
+<p>Claude Tag nên được coi là một harness agent cấp tổ chức, với Slack chỉ là bề mặt đầu tiên trong số một vài bề mặt.</p>
+<p>Nó được tạo điều kiện bởi sự kết hợp của các yếu tố, bao gồm năng lực của Claude đối với các nhiệm vụ dài hạn và nhiều cải tiến liên quan đến bảo mật khác nhau.</p>
+<p>Nó cũng mở khóa một số mẫu tương tác mới như việc sử dụng Claude theo kiểu nhiều người chơi, bất đồng bộ và chủ động.</p>
+<p>Cuối cùng, nó bổ trợ cho các bề mặt khác của Claude Code, chẳng hạn như CLI. Tôi thường dùng Claude Tag để khởi đầu công việc, nhưng theo dõi tiếp trong CLI đối với một số nhiệm vụ nhất định đòi hỏi UX thực hành trực tiếp hơn.</p>
+<p>Để tìm hiểu thêm, hãy xem các tài nguyên này:</p>
+<ul>
+<li><p>Xem <a href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank" rel="noopener">bài viết</a> này để có cái nhìn tổng quan về các khả năng của Claude Tag</p>
+</li>
+<li><p>Xem <a href="https://claude.com/blog/agent-identity-access-model" target="_blank" rel="noopener">bài viết</a> này về danh tính agent trong Claude Tag</p>
+</li>
+<li><p>Xem <a href="https://claude.com/blog/building-effective-human-agent-teams" target="_blank" rel="noopener">bài viết</a> này về phối hợp nhiều người chơi với Claude Tag</p>
+</li>
+<li><p>Xem các video với @trq212 <a href="https://x.com/ClaudeDevs/status/2070235730295865661?s=20" target="_blank" rel="noopener">ở đây</a> và @lydiahallie ở đây</p>
+</li>
+</ul>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @Saboo_Shubham_ chia sẻ (quote) ngày 2026-06-28 07:46:58 (Asia/Saigon): <a href="https://x.com/Saboo_Shubham_/status/2071032573120434589" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/2071032573120434589</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwYpJIaIAARvYl.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Claude Tag has grown <a href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank" rel="noopener">rapidly</a> in Anthropic. I want to share some of the reasons for this and the behavioral shifts I’ve seen with this agent UX.</p>
+<hr>
+<p>Single to multi-player</p>
+<p>When I joined Anthropic, nearly everyone had their own Claude Code harness with personal connectors. Agent identity was tied to the individual.</p>
+<p>Over the past few months, Claude Tag introduced an <a href="https://x.com/karpath%5By/status%5D(https://claude.com/blog/agent-identity-access-model)/2069822834160124091" target="_blank" rel="noopener">org-level agent harness</a>, giving Claude its own identity, connectors, and skills within Slack.</p>
+<p>I saw this give rise to a number of benefits. </p>
+<p>First, I think it helped to level the playing field of contributions. For example, new employees have immediate access to the same harness as everyone else, which helps people onboard more quickly.</p>
+<p>Second, a harness with access to shared context, such as public channels in defined security boundaries, has <a href="https://claude.com/blog/building-effective-human-agent-teams" target="_blank" rel="noopener">benefits</a> like reducing work duplication and disseminating best practices.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwZEwra0AAhxGG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Finally, org-level harnesses open up different types of <a href="https://claude.com/blog/building-effective-human-agent-teams" target="_blank" rel="noopener">multi-player</a> work coordination. Claude works “inline” with teams on problems such as:</p>
+<ul>
+<li><p>Incidents are posted to a Slack channel and @Claude helps investigate the root cause with multiple engineers in a shared thread</p>
+</li>
+<li><p>@Claude is tagged in a long discussion thread to write a postmortem with timeline and actions.</p>
+</li>
+</ul>
+<p>Synchronous to asynchronous</p>
+<p>Like many, I&#39;ve built Slackbots before. When Claude could only manage a limited amount of autonomous work, I needed to steer the bot with regular check-ins, nudges, and approvals.</p>
+<p>In the past, the model capability didn&#39;t support a smooth asynchronous agent UX and I often found myself just returning to Claude Code in the CLI.</p>
+<p>One way to think about product surfaces over time: <a href="https://cheekypint.substack.com/p/a-cheeky-pint-with-anthropic-ceo" target="_blank" rel="noopener">Claude is a light source</a> and the product is the lens that focuses it. As Claude gets more capable, the right product lens changes.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwaoh7aMAAOKYs.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>With Claude&#39;s task length doubling every <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">four months</a>, Claude Tag became an increasingly appealing product surface.</p>
+<p>Of course, this was due to model capability. But, security improvements also made it possible to trust asynchronous work delegation.</p>
+<p>Claude got more <a href="https://www-%5Bcdn.anthr%5D(https://www.anthropic.com/engineering/claude-code-auto-%5Bmode)opic.com/%5D(https://claude.com/blog/agent-identity-access-model)0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude%20Opus%204.8%20System%20Card.pdf" target="_blank" rel="noopener">resistant to prompt injection</a>), classifiers (auto-mode) could review actions, and Claude Tag developed a strong security model.</p>
+<p>Asynchronous work in Claude Tag also paired well with new primitives, like goal, that let Claude run, measure against the goal, and self-correct:</p>
+<ul>
+<li><p>&quot;Find opportunities to improve latency, check results, and profile.&quot;</p>
+</li>
+<li><p>&quot;Migrate framework X→Y across the code. Verify each migration e2e.&quot;</p>
+</li>
+</ul>
+<p>Long-horizon work also pairs well with the shift towards HTML as a communication surface for Claude, which @trq212 wrote about <a href="https://x.com/trq212/status/2052809885763747935?s=20" target="_blank" rel="noopener">here</a>. </p>
+<p>I’ll often have Claude communicate a large body of experimental or data science work with a custom HTML dashboard and visualizations.</p>
+<p>Reactive to proactive</p>
+<p>An asynchronous UX often needs Claude to come to you:  if Claude runs for six hours and gets stuck, I want a proactive alert.</p>
+<p>But proactivity preferences are task- or user-specific. Claude Tag makes this highly steerable with channel-based memory.</p>
+<p>Memory is an important unlock for this UX, because it allows Claude to capture and remember your preferences for proactivity.</p>
+<p>@trq212 mentions some examples <a href="https://x.com/ClaudeDevs/status/2070235730295865661?s=20" target="_blank" rel="noopener">here</a>: give Claude Tag channel-specific response preferences (e.g., always respond, respond to specific request type) or just tell it specific triggers (e.g., a schedule or event-driven).</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HLwfI1ZaUAAAL_s.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>There are a few places where I use this:</p>
+<ul>
+<li><p>Experiment monitoring: @Claude monitors a long running experiment and proactively helps to keep it running.</p>
+</li>
+<li><p>Proactive search: @claude proactively searches channels so that I understand prior work and best practices before starting on a task.</p>
+</li>
+<li><p>Channel watcher: I’ll tell @Claude to &quot;ping me if &lt; some condition is met &gt;”. Claude will @-mention me under these conditions.</p>
+</li>
+</ul>
+<hr>
+<p>Claude Tag should be thought of as an org-level agent harness, with Slack being just the first of several surfaces.</p>
+<p>It is enabled by a combination of factors, including Claude&#39;s capacity for long-horizon tasks and various security-related improvements.</p>
+<p>It also unlocked a number of new interaction patterns such as multi-player, asynchronous, and proactive use of Claude.</p>
+<p>Finally, it’s complementary with other surfaces for Claude Code, such as the CLI. I often use Claude Tag to initiate work, but follow-up in the CLI for certain tasks that require a more hands-on UX.</p>
+<p>To learn more, check out these resources:</p>
+<ul>
+<li><p>See this <a href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank" rel="noopener">article</a> for an overview of Claude Tag capabilities</p>
+</li>
+<li><p>See this <a href="https://claude.com/blog/agent-identity-access-model" target="_blank" rel="noopener">article</a> on agent identity in Claude Tag</p>
+</li>
+<li><p>See this <a href="https://claude.com/blog/building-effective-human-agent-teams" target="_blank" rel="noopener">article</a> on multi-player coordination with Claude Tag</p>
+</li>
+<li><p>See videos with @trq212 <a href="https://x.com/ClaudeDevs/status/2070235730295865661?s=20" target="_blank" rel="noopener">here</a> and @lydiahallie here</p>
+</li>
+</ul>
+</article>
+</div><script>
+const T={vi:"Hướng tới các harness agent cấp tổ chức",en:"Towards org-level agent harnesses "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách xây dựng một trang clipping tạo ra 4 triệu lượt xem mỗi tháng với Hermes Agent (Hướng dẫn từng bước) — X Posts Tips</title>
+<meta name="description" content="Bài viết mổ xẻ trang Instagram tjrmindset, một trang clip lại nội dung của nhà sáng tạo TJR với khoảng 9 bài mỗi ngày, và giải thích vì sao mô hình phân phối này hiệu quả nhưng bị giới hạn bởi lao độn">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/183_VadimStrizheus_2058945673232294313/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách xây dựng một trang clipping tạo ra 4 triệu lượt xem mỗi tháng với Hermes Agent (Hướng dẫn từng bước)</h1>
+<p class="meta">Vadim (@VadimStrizheus) · 2026-05-25 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/VadimStrizheus/status/2058945673232294313" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1ETZWIAAnPbp.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Có một trang Instagram tên là tjrmindset. 43.000 người theo dõi. Nó đăng khoảng chín lần một ngày, và mỗi bài đăng là một clip của một người đàn ông đang nói.</p>
+<p>Trang này không quay gì hay viết gì. Nó lấy các video dài của một nhà sáng tạo, cắt ra 30 giây hay nhất, và đăng lại. Đó là toàn bộ mô hình kinh doanh, và nó hiệu quả.</p>
+<p>Tôi đã mổ xẻ trang này. Nó là gì, vì sao nó phát triển, và bộ công cụ chính xác để vận hành phiên bản của riêng bạn mà không phải ngồi trong trình chỉnh sửa cả ngày. Đến cuối, bạn sẽ có một trang clipping tự đăng bài.</p>
+<h3>Trang được đưa lên bàn mổ xẻ</h3>
+<p>tjrmindset là một trang clip cho TJR, một nhà sáng tạo giao dịch trong ngày có một chương trình trả phí.</p>
+<p>Phần tiểu sử không giấu mô hình: &quot;@tjr Clips. DMs open for clipping inquiries. Learn directly from TJR.&quot; [Ghi chú dịch: &quot;Clip của @tjr. Mở DM cho các yêu cầu clipping. Học trực tiếp từ TJR.&quot;] Liên kết trong tiểu sử dẫn tới phễu trả phí của TJR.</p>
+<p>Trang này đã có 1.590 bài đăng và đăng khoảng chín lần một ngày. Các clip gần đây đạt từ 500 đến 12.000 lượt xem, hầu hết ở mức vài nghìn thấp. Không phải clip nào cũng thành công, và trang này không cần chúng phải thành công.</p>
+<p>Phần cuối đó quan trọng hơn vẻ ngoài của nó. tjrmindset không phải là một trang nội dung. Nó là một trang phân phối. Nó sở hữu sự chú ý cho một nhà sáng tạo mà không cần phải là nhà sáng tạo đó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1AOWXUAAa1jD.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Vì sao mô hình thực sự hiệu quả</h3>
+<p>Hãy bắt đầu với vấn đề trang trắng, vì mô hình này không có vấn đề đó. TJR đã làm phần khó, đó là đáng xem trong hai giờ liên tục. Trang này chỉ tìm 30 giây bùng nổ.</p>
+<p>Khán giả là đi mượn, nhưng vẫn là thật. Những người xem clip TJR theo dõi trang, và những người theo dõi trang nhấp vào liên kết trong tiểu sử.</p>
+<p>Nguồn cung là phần các nhà sáng lập đánh giá thấp. Một nhà sáng tạo đăng video dài là nhiều tháng chất liệu clip nằm đó miễn phí. Bạn sẽ hết giờ trong ngày từ lâu trước khi hết footage nguồn.</p>
+<p>Rồi đến tiền, và có hai cánh cửa. Liên kết trong tiểu sử nuôi một chương trình trả phí, nơi bạn nhận một phần chia hoặc một khoản phí cố định. Các DM mở bán công việc clipping cho các nhà sáng tạo khác, những người đã thấy trang của bạn và muốn có một trang của riêng họ. Cùng một khán giả, hai cách tính tiền.</p>
+<p>Không cần quay phim, không cần lộ mặt, không cần thương hiệu cá nhân. Đó là toàn bộ sức hấp dẫn.</p>
+<p>Điều thực sự được clip</p>
+<p>Lướt trang và khoảng cách giữa một clip 12.000 lượt xem và một clip 500 lượt xem không phải ngẫu nhiên.</p>
+<p>Những clip bùng nổ không phải là những clip mang tính giáo dục. Chúng là những đỉnh cảm xúc. Một khoảnh khắc điên rồ, một quan điểm nóng, một phản ứng lớn. Chú thích trên những clip chiến thắng nói những điều như &quot;Wild&quot; và &quot;Bros tripping.&quot; Những clip chết yểu là những clip bình tĩnh, hữu ích, giàu thông tin.</p>
+<p>Trang này không clip thông tin. Nó clip cảm xúc.</p>
+<p>Đó là kỹ năng thực sự trong công việc này, và đó là phần duy nhất bạn không thể tự động hóa. Bộ công cụ bên dưới loại bỏ lao động. Nó không thể chọn khoảnh khắc thay bạn, vì vậy phán đoán đó vẫn là việc của bạn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1XwNW0AABj-R.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Vì sao hầu hết các trang clip không bao giờ lớn mạnh</h3>
+<p>Điều giới hạn một trang clip không phải là ý tưởng. Đó là đôi tay.</p>
+<p>Vận hành một trang như tjrmindset bằng tay và đây là ngày của bạn: xem một video dài, tua tìm các khoảnh khắc, cắt từng đoạn, thêm chú thích, xuất ra, đăng lên. Rồi làm lại toàn bộ cho nền tảng tiếp theo.</p>
+<p>Một người làm việc đó tối đa khoảng ba đến năm clip một ngày trước khi hết ngày. tjrmindset đăng chín clip. Trên một nền tảng duy nhất, đó đã là một công việc toàn thời gian. Trên bốn nền tảng, việc đó đơn giản là không thể làm bằng tay, không phải với một người.</p>
+<p>Tôi đã phát hiện điều này theo cách ngớ ngẩn. Tôi đã phát triển một kênh lên 168.000 lượt xem trong bốn tuần và trở nên tự mãn. Rồi tôi cố giữ nhịp độ đó bằng ý chí, đăng quá nhiều shorts quá nhanh, bị kênh shadowban, xem lượt xem chết dần, và xóa nó.</p>
+<p>Bài học không phải là &quot;đăng ít hơn&quot;. Đó là tôi là nút thắt, và nút thắt thì sẽ vỡ. Bất kỳ trang nào phụ thuộc vào việc bạn cày cuốc sẽ bị giới hạn đúng bằng mức bạn có thể cày.</p>
+<p>Vì vậy, giải pháp không phải là kỷ luật hơn. Đó là một hệ thống cày cuốc thay bạn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJLX6L6XIAAwEiJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Bộ công cụ loại bỏ giới hạn</h3>
+<p>Một trang clipping thực sự chỉ là một pipeline. Video dài đi vào. Các clip có chú thích đi ra, được lên lịch, được đăng khắp nơi, mỗi ngày.</p>
+<p>Mỗi bước trong pipeline đó có thể chạy mà không cần bạn. Ba công cụ, mỗi công cụ một việc.</p>
+<p>Vugola làm việc clipping. Thả vào một video dài, nó tìm các khoảnh khắc, cắt chúng, và ghi chú thích vào. Đây là phần thay thế người chỉnh sửa.</p>
+<p>→ <a href="https://www.vugolaai.com/" target="_blank" rel="noopener">vugolaai.com</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1yyQXYAAfZPN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Postiz làm việc lên lịch. Một bảng điều khiển cho mọi nền tảng. Nó là mã nguồn mở, nó có API thực sự, và nó có một agent skill, đó là phần quan trọng trong giây lát nữa.</p>
+<p>→ <a href="https://postiz.com/" target="_blank" rel="noopener">postiz.com</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK14rAWkAA5311.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Hermes Agent là bộ não. Miễn phí, mã nguồn mở, từ Nous Research. Tự nó, nó chỉ là một agent. Lý do nó ở đây là nó có thể nắm giữ hai công cụ còn lại và chạy chúng theo thứ tự, để toàn bộ pipeline khởi động từ một chỉ dẫn duy nhất thay vì bạn nhấp qua ba ứng dụng.</p>
+<p>→ <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">hermes-agent.nousresearch.com</a></p>
+<p>Vugola cắt, Postiz đăng, và Hermes vận hành dây chuyền giữa chúng.</p>
+<h3>Việc xây dựng, từng bước một</h3>
+<p>Tám bước. Bạn kết nối nó một lần, rồi vận hành nó từ điện thoại của bạn.</p>
+<ol>
+<li>Chọn một nhà sáng tạo, không phải một ngách.</li>
+</ol>
+<p>Bạn muốn một người đã liên tục đưa ra nội dung dài. Podcast, stream, video dài, bất cứ thứ gì. Họ cần một khán giả thực sự muốn các clip. TJR cho giao dịch. Hãy tìm người của bạn. Nhà sáng tạo là động cơ ở đây, và nếu bạn chọn một người yếu, không gì ở phía sau sẽ cứu được bạn.</p>
+<ol start="2">
+<li>Lấy kho lưu trữ cũ.</li>
+</ol>
+<p>Nhiều tháng video dài của họ đã tồn tại. Đó là đường băng của bạn, và nó có nghĩa là bạn không ngồi chờ các video tải lên mới để bắt đầu đăng.</p>
+<ol start="3">
+<li>Lấy ba khóa của bạn.</li>
+</ol>
+<p>Một tài khoản Vugola và khóa API. Một tài khoản Postiz và khóa API. Hermes được cài đặt cục bộ.</p>
+<ol start="4">
+<li>Cài đặt Hermes Agent.</li>
+</ol>
+<p>Đây là khung mà mọi thứ khác chạy bên trong. Mã nguồn mở và nhanh chóng để thiết lập. Làm theo các bước cài đặt trong tài liệu Hermes.</p>
+<ol start="5">
+<li>Kết nối Vugola vào Hermes.</li>
+</ol>
+<p>Thêm Vugola như một công cụ agent có thể gọi, để nó có thể giao cho Vugola một video dài và nhận lại các clip có chú thích mà bạn không cần chạm vào ứng dụng.</p>
+<ol start="6">
+<li>Kết nối Postiz vào Hermes. Thêm agent skill của Postiz để agent có thể lên lịch và xuất bản:</li>
+</ol>
+<p>npx skills add gitroomhq/postiz-agent</p>
+<p>Bản dịch: lệnh trên cài đặt agent skill của Postiz (gitroomhq/postiz-agent) bằng npx.</p>
+<ol start="7">
+<li><p>Kết nối Hermes với Telegram. Giờ bạn điều khiển mọi thứ từ một tin nhắn văn bản. Không cần terminal khi nó đang chạy.</p>
+</li>
+<li><p>Gửi tin nhắn duy nhất đó. Bạn nhắn cho agent một liên kết video, và nó xử lý phần còn lại:</p>
+</li>
+</ol>
+<p>You:  here&#39;s today&#39;s long video [link]</p>
+<p>Hermes:</p>
+<p>-&gt; pulls the video</p>
+<p>-&gt; sends it to Vugola, gets back captioned clips</p>
+<p>-&gt; hands the clips to Postiz</p>
+<p>-&gt; schedules them across every platform for the week</p>
+<p>Bản dịch:</p>
+<p>Bạn: đây là video dài hôm nay [liên kết]</p>
+<p>Hermes:</p>
+<p>-&gt; tải video về</p>
+<p>-&gt; gửi nó cho Vugola, nhận lại các clip có chú thích</p>
+<p>-&gt; giao các clip cho Postiz</p>
+<p>-&gt; lên lịch chúng trên mọi nền tảng cho cả tuần</p>
+<p>Bạn không mở một ứng dụng nào. Đó là trang tự vận hành.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK2WZSWAAAIXvr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Những con số thực (phiên bản trung thực)</h3>
+<p>Tiêu đề nói 4 triệu lượt xem mỗi tháng. Đây là phép toán trung thực, vì một con số bạn không thể chứng minh thì không có giá trị gì.</p>
+<p>tjrmindset, làm bằng tay, trên về cơ bản là một nền tảng, đạt đâu đó khoảng 1,5 triệu lượt xem mỗi tháng. Đó là con số thực của trang đó hôm nay.</p>
+<p>Vì vậy, 4 triệu không phải là con số của tjrmindset. Đó là trần mà cùng mô hình đạt được khi bạn khắc phục hai điều đang kìm hãm trang đó: nó đăng lên về cơ bản là một nền tảng, và một con người vẫn đang làm việc cắt.</p>
+<p>Đây là phép toán cho phiên bản tự động hóa:</p>
+<pre><code>
+1 clip            -&gt; posted to 4 platforms = 4 posts
+
+7 clips a day     -&gt; 28 posts a day        = ~840 posts/month
+
+most posts        -&gt; a few thousand views
+
+some posts        -&gt; 30k to 80k
+
+a few posts       -&gt; 300k+
+
+---------------------------------------------
+
+ceiling at full volume -&gt; ~4M views/month
+</code></pre>
+<p>Bản dịch:</p>
+<pre><code>
+1 clip            -&gt; đăng lên 4 nền tảng = 4 bài đăng
+
+7 clip mỗi ngày   -&gt; 28 bài đăng mỗi ngày = ~840 bài đăng/tháng
+
+hầu hết bài đăng  -&gt; vài nghìn lượt xem
+
+một số bài đăng   -&gt; 30 nghìn đến 80 nghìn
+
+một vài bài đăng  -&gt; hơn 300 nghìn
+
+---------------------------------------------
+
+trần ở khối lượng tối đa -&gt; ~4 triệu lượt xem/tháng
+</code></pre>
+<p>Chạy việc này trong một tháng và bạn sẽ không đạt 4 triệu. Bạn sẽ đạt một phần nhỏ của nó, vì trang còn mới và thuật toán chưa tin bạn. 4 triệu là mục tiêu pipeline được xây dựng để đạt được theo thời gian, không phải lời hứa cho tuần đầu tiên. Bất kỳ ai nói với bạn tuần đầu tiên trông giống tháng thứ mười hai đều đang bán cho bạn thứ gì đó.</p>
+<p>Ngay cả khi nói vậy, đây vẫn là cơ hội tốt nhất trong nền kinh tế nhà sáng tạo hiện nay. Bạn chỉ không thể bỏ qua quá trình leo dốc.</p>
+<p>Khi điều này hiệu quả, và khi nó không hiệu quả</p>
+<p>Làm việc này khi:</p>
+<ul>
+<li><p>Nhà sáng tạo đăng nội dung dài theo lịch thực sự.</p>
+</li>
+<li><p>Bạn thực sự sẽ vận hành khối lượng đó. Hệ thống xử lý lao động, nhưng bạn vẫn chọn nhà sáng tạo và theo dõi điều gì thành công.</p>
+</li>
+<li><p>Bạn muốn đòn bẩy phân phối mà không cần xây dựng thương hiệu cá nhân.</p>
+</li>
+</ul>
+<p>Bỏ qua nó khi:</p>
+<ul>
+<li><p>Bạn muốn tiền trong tuần này. Đây là một quá trình xây dựng hơn 90 ngày.</p>
+</li>
+<li><p>Nhà sáng tạo của bạn không có kho nội dung dài. Không có nguồn, không có clip.</p>
+</li>
+<li><p>Bạn sẽ không duy trì sự nhất quán ngay cả sau khi công việc đã được loại bỏ. Agent đăng bài cho bạn. Nó không thể quan tâm thay bạn.</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK2hvsXkAAGP1d.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>TL;DR</h3>
+<p>Một trang clipping là một mô hình kinh doanh phân phối.</p>
+<p>Bạn không sáng tạo. Bạn cắt và đăng lại những khoảnh khắc hay nhất của một nhà sáng tạo.</p>
+<p>tjrmindset -&gt; 43 nghìn người theo dõi, ~9 bài đăng/ngày, tiền qua liên kết trong tiểu sử + DM clipping trả phí.</p>
+<p>Giới hạn của một trang clip là đôi tay con người, không phải ý tưởng.</p>
+<p>Bộ công cụ:</p>
+<p>Vugola  -&gt; clip và chú thích</p>
+<p>Postiz  -&gt; lên lịch trên mọi nền tảng</p>
+<p>Hermes  -&gt; vận hành toàn bộ pipeline từ một tin nhắn</p>
+<p>Kết nối nó một lần. Rồi một tin nhắn khởi động một tuần bài đăng ở khắp nơi.</p>
+<p>4 triệu lượt xem/tháng là trần ở khối lượng tối đa, không phải tuần đầu tiên.</p>
+<p>tjrmindset đạt ~1,5 triệu bằng tay. Hệ thống là cách bạn vượt qua nó.</p>
+<h3>Xây dựng bộ công cụ</h3>
+<p>Vugola → <a href="https://www.vugolaai.com/" target="_blank" rel="noopener">vugolaai.com</a>.</p>
+<p>Công cụ clip. Thả vào một video dài, nhận lại các clip có chú thích. Phần thay thế người chỉnh sửa của bạn.</p>
+<p>Postiz → <a href="https://postiz.com/" target="_blank" rel="noopener">postiz.com</a>.</p>
+<p>Công cụ lên lịch. Mã nguồn mở, API thực sự, và là công cụ duy nhất có agent skill tích hợp sẵn. Nếu bạn vận hành việc này nghiêm túc, hãy xây dựng trên công cụ này. Lấy khóa API của bạn và agent của bạn có thể đăng bài cho bạn mãi mãi.</p>
+<p>Hermes Agent→ <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">hermes-agent.nousresearch.com</a>.</p>
+<p>Bộ não. Miễn phí, mã nguồn mở, từ Nous Research. Liên kết hai công cụ còn lại với nhau để một tin nhắn vận hành dây chuyền.</p>
+<p>Không muốn tự kết nối? Vugola có bộ công cụ được xây dựng sẵn bên trong ứng dụng. Cắm khóa Postiz của bạn vào, hướng nó tới một video dài, và bạn đang đăng bài. Không có tệp cấu hình, không có terminal.</p>
+<p>Cảm ơn bạn đã đọc 🙏🏼</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1ETZWIAAnPbp.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>There’s an Instagram page called tjrmindset. 43,000 followers. It posts about nine times a day, and every post is a clip of one guy talking.</p>
+<p>The page doesn’t film anything or write anything. It takes one creator’s long videos, cuts out the best 30 seconds, and reposts them. That’s the whole business, and it works.</p>
+<p>I pulled the page apart. What it is, why it grows, and the exact stack to run your own version without sitting in an editor all day. By the end you’ll have a clipping page that posts itself.</p>
+<h3>The page on the table</h3>
+<p>tjrmindset is a clip page for TJR, a day trading creator with a paid program.</p>
+<p>The bio doesn’t hide the model: “@tjr Clips. DMs open for clipping inquiries. Learn directly from TJR.” The link in bio points at TJR’s paid funnel.</p>
+<p>The page is 1,590 posts deep and posts around nine times a day. Recent clips land anywhere between 500 and 12,000 views, most of them in the low thousands. Not every clip hits, and the page doesn’t need them to.</p>
+<p>That last part matters more than it sounds. tjrmindset isn’t a content page. It’s a distribution page. It owns attention for a creator without having to be that creator.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1AOWXUAAa1jD.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Why the model actually works</h3>
+<p>Start with the blank page problem, because this model doesn’t have one. TJR already did the hard part, being worth watching for two hours straight. The page just finds the 30 seconds that pop.</p>
+<p>The audience is borrowed, but it’s still real. People who watch TJR clips follow the page, and people who follow the page click the link in bio.</p>
+<p>Supply is the part founders underrate. One creator who posts long videos is months of clip material sitting there for free. You will run out of hours in the day long before you run out of source footage.</p>
+<p>Then there’s money, and there are two doors. The link in bio feeds a paid program, where you take a cut or a flat fee. The open DMs sell clipping work to other creators who saw your page and want one of their own. Same audience, two ways to bill it.</p>
+<p>No filming, no face, no personal brand required. That’s the whole appeal.</p>
+<p>What actually gets clipped</p>
+<p>Scroll the page and the gap between a 12,000-view clip and a 500-view clip isn’t random.</p>
+<p>The clips that pop aren’t the educational ones. They’re the emotional spikes. A wild moment, a hot take, a big reaction. The captions on the winners say things like “Wild” and “Bros tripping.” The ones that die are the calm, useful, informative clips.</p>
+<p>The page isn’t clipping information. It’s clipping feeling.</p>
+<p>That’s the real skill in this business, and it’s the one part you don’t get to automate. The stack below removes the labor. It can’t pick the moment for you, so that judgment stays your job.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1XwNW0AABj-R.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Why most clip pages never get big</h3>
+<p>The thing that caps a clip page isn’t ideas. It’s hands.</p>
+<p>Run a page like tjrmindset by hand and here’s your day: watch a long video, scrub for moments, cut each one, caption it, export it, post it. Then do the whole thing again for the next platform.</p>
+<p>One person doing that maxes out around three to five clips a day before the day is gone. tjrmindset posts nine. On a single platform that’s already a full-time job. Across four platforms it just isn’t possible by hand, not for one person.</p>
+<p>I found this out the dumb way. I grew a channel to 168,000 views in four weeks and got cocky. Then I tried to hold that pace on willpower, posted way too many shorts way too fast, got the channel shadowbanned, watched the views die, and deleted it.</p>
+<p>The lesson wasn’t “post less.” It was that I was the bottleneck, and bottlenecks break. Any page that depends on you grinding will cap out at exactly how much you can grind.</p>
+<p>So the fix isn’t more discipline. It’s a system that does the grinding for you.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJLX6L6XIAAwEiJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>The stack that removes the cap</h3>
+<p>A clipping page is really just a pipeline. Long video goes in. Captioned clips come out, get scheduled, get posted everywhere, every day.</p>
+<p>Every step in that pipeline can run without you. Three tools, one job each.</p>
+<p>Vugola does the clipping. Drop in a long video, it finds the moments, cuts them, and burns the captions in.This is the part that replaces the editor. </p>
+<p>→ <a href="https://www.vugolaai.com/" target="_blank" rel="noopener">vugolaai.com</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK1yyQXYAAfZPN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Postiz does the scheduling. One dashboard for every platform. It’s open source, it has a real API, and it has an agent skill, which is the part that matters in a second.</p>
+<p>→ <a href="https://postiz.com/" target="_blank" rel="noopener">postiz.com</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK14rAWkAA5311.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Hermes Agent  is the brain. Free, open source, from Nous Research. On its own it’s just an agent. The reason it’s here is that it can hold the other two tools and run them in order, so the whole pipeline fires from one instruction instead of you clicking through three apps. </p>
+<p>→ <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">hermes-agent.nousresearch.com</a></p>
+<p>Vugola cuts, Postiz posts, and Hermes runs the line between them.</p>
+<h3>The build, step by step</h3>
+<p>Eight steps. You wire it once, then run it from your phone.</p>
+<ol>
+<li>Pick a creator, not a niche.</li>
+</ol>
+<p>You want one person who already puts out long content constantly. Podcasts, streams, long videos, whatever. They need an audience that would actually want clips. TJR for trading. Find yours. The creator is the engine here, and if you pick a weak one nothing downstream will save you.</p>
+<ol start="2">
+<li>Grab the back catalog.</li>
+</ol>
+<p>Months of their long videos already exist. That’s your runway, and it means you’re not sitting around waiting on new uploads to start posting.</p>
+<ol start="3">
+<li>Get your three keys.</li>
+</ol>
+<p>A Vugola account and API key. A Postiz account and API key. Hermes installed locally.</p>
+<ol start="4">
+<li>Install Hermes Agent.</li>
+</ol>
+<p>This is the harness everything else runs inside. Open source and quick to set up. Follow the install steps in the Hermes docs.</p>
+<ol start="5">
+<li>Wire Vugola into Hermes.</li>
+</ol>
+<p>Add Vugola as a tool the agent can call, so it can hand Vugola a long video and get captioned clips back without you touching the app.</p>
+<ol start="6">
+<li>Wire Postiz into Hermes. Add the Postiz agent skill so the agent can schedule and publish:</li>
+</ol>
+<p>npx skills add gitroomhq/postiz-agent</p>
+<ol start="7">
+<li><p>Connect Hermes to Telegram. Now you control the whole thing from a text message. No terminal once it’s running.</p>
+</li>
+<li><p>Send the one message. You text the agent a video link, and it handles the rest:</p>
+</li>
+</ol>
+<p>You:  here&#39;s today&#39;s long video [link]</p>
+<p>Hermes:</p>
+<p>-&gt; pulls the video</p>
+<p>-&gt; sends it to Vugola, gets back captioned clips</p>
+<p>-&gt; hands the clips to Postiz</p>
+<p>-&gt; schedules them across every platform for the week</p>
+<p>You didn’t open a single app. That’s the page running itself.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJK2WZSWAAAIXvr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>The real numbers (honest version)</h3>
+<p>The title says 4 million views a month. Here’s the honest math, because a number you can’t back up is worth nothing.</p>
+<p>tjrmindset, by hand, on basically one platform, clears somewhere around 1.5 million views a month. That’s the real number for that page today.</p>
+<p>So 4M isn’t tjrmindset’s number. It’s the ceiling the same model reaches once you fix the two things holding that page back: it posts to basically one platform, and a human is still doing the cutting.</p>
+<p>Here’s the math on the automated version:</p>
+<pre><code>
+1 clip            -&gt; posted to 4 platforms = 4 posts
+
+7 clips a day     -&gt; 28 posts a day        = ~840 posts/month
+
+most posts        -&gt; a few thousand views
+
+some posts        -&gt; 30k to 80k
+
+a few posts       -&gt; 300k+
+
+---------------------------------------------
+
+ceiling at full volume -&gt; ~4M views/month
+
+Run this for one month and you won’t hit 4M. You’ll hit a fraction of it, because the page is new and the algorithm doesn’t trust you yet. 4M is the target the pipeline is built to reach over time, not a week-one promise. Anyone telling you week one looks like month twelve is selling you something.
+
+Even with that said, this is still the best opportunity in the creator economy right now. You just don’t get to skip the climb.
+
+When this works, and when it doesn’t
+
+Do this when:
+
+- The creator posts long content on a real schedule.
+
+- You’ll actually run the volume. The system handles the labor, but you still pick the creator and watch what lands.
+
+- You want distribution leverage without building a personal brand.
+
+Skip it when:
+
+- You want money this week. This is a 90-day-plus build.
+
+- Your creator has no long-form catalog. No source, no clips.
+
+- You won’t stay consistent even after the work is removed. The agent posts for you. It can’t care for you.
+
+![](https://pbs.twimg.com/media/HJK2hvsXkAAGP1d.jpg?format=jpg&amp;name=large)
+
+### TL;DR
+
+A clipping page is a distribution business.
+
+You don&#39;t create. You cut and repost one creator&#39;s best moments.
+
+tjrmindset -&gt; 43k followers, ~9 posts/day, money through link in bio + paid clipping DMs.
+
+The cap on a clip page is human hands, not ideas.
+
+The stack:
+
+  Vugola  -&gt; clips and captions
+
+ Postiz  -&gt; schedules across every platform
+
+ Hermes  -&gt; runs the whole pipeline from one message
+
+Wire it once. Then one text spins up a week of posts everywhere.
+
+4M views/month is the ceiling at full volume, not week one.
+
+tjrmindset does ~1.5M by hand. The system is how you pass it.
+
+### Build the stack
+
+Vugola → [vugolaai.com](https://www.vugolaai.com/). 
+
+The clipper. Drop in a long video, get captioned clips back. The part that replaces your editor.
+
+Postiz → [postiz.com](https://postiz.com/). 
+
+The scheduler. Open source, real API, and the only one with an agent skill built in. If you’re running this seriously, build on this one. Get your API key and your agent can post for you forever.
+
+Hermes Agent→ [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com/).
+
+ The brain. Free, open source, from Nous Research. Ties the other two together so one message runs the line.
+
+Don’t want to wire it yourself? Vugola has the stack prebuilt inside the app. Plug your Postiz key in, point it at a long video, and you’re posting. No config files, no terminal.
+
+Thanks for reading 🙏🏼
+</code></pre>
+</article>
+</div><script>
+const T={vi:"Cách xây dựng một trang clipping tạo ra 4 triệu lượt xem mỗi tháng với Hermes Agent (Hướng dẫn từng bước)",en:"How To Build A Clipping Page That Prints 4M Views A Month With Hermes Agent (Step-by-step guide)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

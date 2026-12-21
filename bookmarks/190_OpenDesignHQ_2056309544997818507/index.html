@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Design giờ đã chạy được ngay trong Codex. — X Posts Tips</title>
+<meta name="description" content="Open Design giờ chạy ngay trong Codex, cho agent làm việc trực tiếp với canvas để giữ ý đồ thiết kế qua quá trình lặp lại, xây dựng và phát hành. Bài viết hướng dẫn triển khai ở máy local bằng Codex, ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/190_OpenDesignHQ_2056309544997818507/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Open Design giờ đã chạy được ngay trong Codex.</h1>
+<p class="meta">OpenDesign (@OpenDesignHQ) · 2026-05-18 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/OpenDesignHQ/status/2056309544997818507" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/4</h2>
+<p>Open Design giờ đã chạy được ngay trong Codex.</p>
+<p>Phần khó nhất của thiết kế bằng AI không phải là tạo ra một màn hình — mà là giữ được ý đồ thiết kế trong suốt quá trình lặp lại, xây dựng và phát hành.</p>
+<p>Giờ agent của bạn có thể làm việc trực tiếp với canvas.
+Thiết kế → code → chuyển động, trong một quy trình duy nhất.</p>
+<p>Đây là một bản demo nhanh: <a href="https://x.com/nexudotio/status/2056309544997818507/video/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309544997818507/video/1</a></p>
+<p><a href="https://x.com/OpenDesignHQ/status/2056309544997818507" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2056306525631565824/img/lWL73U_ghzJB8XUH.jpg" alt="Video"></a></p>
+<p><em>Video (37s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/4</h2>
+<p>1/ Đầu tiên, hãy yêu cầu Codex chạy Open Design ở máy local:</p>
+<p>“Help me deploy locally and run Open Design inside Codex: <a href="https://github.com/nexu-io/open-design%E2%80%9D" target="_blank" rel="noopener">https://github.com/nexu-io/open-design”</a></p>
+<p>Bản dịch: “Hãy giúp tôi triển khai ở máy local và chạy Open Design ngay trong Codex: <a href="https://github.com/nexu-io/open-design%E2%80%9D" target="_blank" rel="noopener">https://github.com/nexu-io/open-design”</a></p>
+<p>Codex sẽ giúp clone, cài đặt, khởi động ứng dụng ở máy local và mở nó trong trình duyệt tích hợp sẵn. <a href="https://x.com/nexudotio/status/2056309549070508064/photo/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309549070508064/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIl5he5XwAAKcgV.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/4</h2>
+<p>2/ Sau đó, hãy mô tả thứ bạn muốn thiết kế.</p>
+<p>Bạn có thể gõ trực tiếp vào khung chat, dán ngữ cảnh sản phẩm, tải lên các tài liệu tham khảo, hoặc chọn một design system/template làm điểm khởi đầu.</p>
+<p>Open Design cho Codex một canvas trực quan để làm việc, chứ không chỉ là văn bản. <a href="https://x.com/nexudotio/status/2056309554703405512/photo/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309554703405512/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIl5qPaWkAAuJaA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/4</h2>
+<p>3/ Từ đó, cứ tiếp tục trò chuyện với agent.</p>
+<p>Hãy yêu cầu nó tạo màn hình, sửa bố cục, chỉnh sửa các component đã chọn, tạo các biến thể, hoặc chuyển thiết kế thành code / chuyển động.</p>
+<p>Quá trình thiết kế trở thành một cuộc trò chuyện ngay trong Codex. <a href="https://x.com/nexudotio/status/2056309561020059773/photo/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309561020059773/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIl5vBnWIAACnun.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/4</h2>
+<p>Open Design now works inside Codex.</p>
+<p>The hardest part of AI design isn’t generating one screen — it’s keeping design intent alive as you iterate, build, and ship.</p>
+<p>Now your agent can work with the canvas directly.
+Design → code → motion, in one workflow.</p>
+<p>Here’s a quick demo: <a href="https://x.com/nexudotio/status/2056309544997818507/video/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309544997818507/video/1</a></p>
+<p><a href="https://x.com/OpenDesignHQ/status/2056309544997818507" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2056306525631565824/img/lWL73U_ghzJB8XUH.jpg" alt="Video"></a></p>
+<p><em>Video (37s) — bấm vào ảnh để xem trên X.</em></p>
+<h2>Bài 2/4</h2>
+<p>1/ First, ask Codex to run Open Design locally:</p>
+<p>“Help me deploy locally and run Open Design inside Codex: <a href="https://github.com/nexu-io/open-design%E2%80%9D" target="_blank" rel="noopener">https://github.com/nexu-io/open-design”</a></p>
+<p>Codex will help clone, install, start the local app, and open it in the built-in browser. <a href="https://x.com/nexudotio/status/2056309549070508064/photo/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309549070508064/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIl5he5XwAAKcgV.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 3/4</h2>
+<p>2/ Then describe what you want to design.</p>
+<p>You can type directly into the chat, paste product context, upload references, or pick a design system/template as the starting point.</p>
+<p>Open Design gives Codex a visual canvas to work from, not just text. <a href="https://x.com/nexudotio/status/2056309554703405512/photo/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309554703405512/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIl5qPaWkAAuJaA.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 4/4</h2>
+<p>3/ From there, just keep talking to the agent.</p>
+<p>Ask it to create screens, revise layouts, edit selected components, generate variants, or turn the design into code / motion.</p>
+<p>The design process becomes a conversation inside Codex. <a href="https://x.com/nexudotio/status/2056309561020059773/photo/1" target="_blank" rel="noopener">https://x.com/nexudotio/status/2056309561020059773/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIl5vBnWIAACnun.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+</div><script>
+const T={vi:"Open Design giờ đã chạy được ngay trong Codex.",en:"Open Design now works inside Codex."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách tạo nội dung AI Influencer với số lượng lớn ở quy mô lớn (Hướng dẫn từng bước &amp; Case Study) — X Posts Tips</title>
+<meta name="description" content="Hướng dẫn 13 bước tạo AI influencer quảng bá ứng dụng trên TikTok, lấy case study ứng dụng Her 75 kiếm hơn 40k USD/tháng hoàn toàn organic. Quy trình gồm tạo nhân vật bằng prompt JSON, dùng Kling Moti">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/188_alexcooldev_2058540633242128653/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách tạo nội dung AI Influencer với số lượng lớn ở quy mô lớn (Hướng dẫn từng bước &amp; Case Study)</h1>
+<p class="meta">Alex Nguyen (@alexcooldev) · 2026-05-24 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/alexcooldev/status/2058540633242128653" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @alexcooldev chia sẻ (quote) ngày 2026-05-24 20:28:27 (Asia/Saigon): <a href="https://x.com/alexcooldev/status/2058540633242128653" target="_blank" rel="noopener">https://x.com/alexcooldev/status/2058540633242128653</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiXgVzakAARxrY.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hiện nay, có rất nhiều ứng dụng self-improvement (phát triển bản thân) đang dùng AI influencer để quảng bá ứng dụng của họ trên TikTok, và chúng đang viral cực mạnh. Bạn có thể xem các tài khoản AI influencer này.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiAvukbMAEEYy4.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiAxxibMAAQy80.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiA2XpaoAAqUNb.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Và đúng vậy, tất cả các tài khoản TikTok này đều đang quảng bá một ứng dụng tên là Her 75. Hoàn toàn organic (tự nhiên), không có quảng cáo trả phí, và ứng dụng đang kiếm hơn 40k USD/tháng. (Như mình đã nhắc trước đây, các nền tảng phân tích đó thường đánh giá thấp doanh thu thật khoảng 50–150%, nghĩa là doanh thu thực tế có thể gần mức 60k–70k USD/tháng với biên lợi nhuận cực kỳ cao.)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiBTxebkAEk5Zm.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Và giờ mình sẽ hướng dẫn bạn từng bước cách tạo các AI influencer như thế này bằng <a href="https://www.arcads.ai/?utm_source=chatgpt.com" target="_blank" rel="noopener">Arcads</a>. (Tại sao là Arcads? Vì Arcads đang hợp tác với mình và tài trợ credit không giới hạn để mình có thể tạo video AI influencer với số lượng lớn. Nhưng bạn hoàn toàn có thể dùng bất kỳ công cụ AI nào phù hợp với quy trình làm việc của mình.)</p>
+<p>Giờ hãy bắt đầu thôi.</p>
+<h3>Bước 1: Tạo các AI influencer cực kỳ chân thực bằng GPT Images 2 hoặc Nano Banano với prompt định dạng JSON.</h3>
+<p>Tại sao dùng định dạng JSON thay vì prompt thông thường? Vì JSON cho bạn một cấu trúc rõ ràng và giúp kết quả đầu ra nhất quán hơn nhiều. Thay vì mỗi lần viết một đoạn prompt ngẫu nhiên, bạn có thể định nghĩa khuôn mặt, kiểu tóc, trang phục, góc máy, ánh sáng, bối cảnh, biểu cảm và phong cách hình ảnh của influencer trong các trường riêng biệt. Điều này giúp tạo nhiều biến thể dễ dàng hơn trong khi vẫn giữ cùng một danh tính qua các video khác nhau. Nó cũng giúp các công cụ AI hiểu chính xác điều bạn muốn và giảm các kết quả ngẫu nhiên.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiDiOhb0AAT6gp.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Ảnh JSON (hoạt động rất tốt với GPT Image 2):</p>
+<pre><code class="language-json">{
+  &quot;scene&quot;: {
+    &quot;type&quot;: &quot;fitness_transformation_video_frame&quot;,
+    &quot;setting&quot;: &quot;bedroom&quot;,
+    &quot;lighting&quot;: &quot;warm indoor lighting&quot;,
+    &quot;camera_angle&quot;: &quot;front-facing&quot;,
+    &quot;aspect_ratio&quot;: &quot;9:16&quot;
+  },
+  &quot;subject&quot;: {
+    &quot;gender&quot;: &quot;female&quot;,
+    &quot;pose&quot;: &quot;standing with arms extended sideways&quot;,
+    &quot;expression&quot;: &quot;neutral&quot;,
+    &quot;clothing&quot;: {
+      &quot;top&quot;: &quot;black sports bra&quot;,
+      &quot;bottom&quot;: &quot;white shorts&quot;
+    },
+    &quot;appearance&quot;: {
+      &quot;wet_hair&quot;: true,
+      &quot;body_type&quot;: &quot;average/curvy&quot;
+    }
+  },
+  &quot;background&quot;: {
+    &quot;wall_color&quot;: &quot;light pink&quot;,
+    &quot;furniture&quot;: [
+      &quot;white wardrobe&quot;,
+      &quot;curtains&quot;,
+      &quot;floor vase with dried plants&quot;
+    ],
+    &quot;decor&quot;: [
+      &quot;minimal face sketch wall art&quot;,
+      &quot;stacked towels&quot;
+    ]
+  },
+  &quot;style&quot;: {
+    &quot;aesthetic&quot;: &quot;minimal cozy lifestyle&quot;,
+    &quot;platform&quot;: &quot;TikTok/Reels&quot;
+  }
+}
+</code></pre>
+<p>Bản dịch tiếng Việt:</p>
+<pre><code class="language-json">{
+  &quot;scene&quot;: {
+    &quot;type&quot;: &quot;khung hình video biến đổi thể hình&quot;,
+    &quot;setting&quot;: &quot;phòng ngủ&quot;,
+    &quot;lighting&quot;: &quot;ánh sáng trong nhà ấm áp&quot;,
+    &quot;camera_angle&quot;: &quot;hướng thẳng về phía trước&quot;,
+    &quot;aspect_ratio&quot;: &quot;9:16&quot;
+  },
+  &quot;subject&quot;: {
+    &quot;gender&quot;: &quot;nữ&quot;,
+    &quot;pose&quot;: &quot;đứng với hai tay dang sang hai bên&quot;,
+    &quot;expression&quot;: &quot;trung tính&quot;,
+    &quot;clothing&quot;: {
+      &quot;top&quot;: &quot;áo ngực thể thao màu đen&quot;,
+      &quot;bottom&quot;: &quot;quần short màu trắng&quot;
+    },
+    &quot;appearance&quot;: {
+      &quot;wet_hair&quot;: true,
+      &quot;body_type&quot;: &quot;trung bình/đầy đặn&quot;
+    }
+  },
+  &quot;background&quot;: {
+    &quot;wall_color&quot;: &quot;hồng nhạt&quot;,
+    &quot;furniture&quot;: [
+      &quot;tủ quần áo màu trắng&quot;,
+      &quot;rèm cửa&quot;,
+      &quot;bình hoa đặt trên sàn với cây khô&quot;
+    ],
+    &quot;decor&quot;: [
+      &quot;tranh treo tường phác họa khuôn mặt tối giản&quot;,
+      &quot;khăn xếp chồng&quot;
+    ]
+  },
+  &quot;style&quot;: {
+    &quot;aesthetic&quot;: &quot;phong cách sống tối giản, ấm cúng&quot;,
+    &quot;platform&quot;: &quot;TikTok/Reels&quot;
+  }
+}
+</code></pre>
+<h3>Bước 2: Xây dựng toàn bộ quy trình làm video AI bên trong Arcads</h3>
+<p>Sau khi tạo ảnh AI influencer, mình không muốn nhảy qua lại giữa 10 công cụ khác nhau.</p>
+<p>Mình muốn một quy trình duy nhất, nơi mình có thể tạo, thử nghiệm, remix và mở rộng toàn bộ định dạng quảng cáo.</p>
+<p>Đó là lý do mình dùng Arcads làm không gian làm việc sáng tạo chính.</p>
+<p>Bên trong Arcads, mình có thể dùng các công cụ như GPT Image, Nano Banana, Kling, Seedance, Swap Actor, Camera Angle, Captions, Translate Video, Transcribe, Extract Frame, Extend Videos, Talking Actors, UGC Studio và Create Workflow.</p>
+<p>Vì vậy, thay vì nghĩ:</p>
+<p>“Để mình tạo một video AI ngẫu nhiên.”</p>
+<p>Mình nghĩ:</p>
+<p>“Làm sao để xây dựng một cỗ máy nội dung có thể lặp lại?”</p>
+<p>Đối với case study này, mục tiêu là tái tạo một video biến đổi thể hình theo phong cách TikTok.</p>
+<p>Định dạng rất đơn giản:</p>
+<p>Cơ thể trước → cơ thể sau → cảm giác vẫn là cùng một người → chữ ngắn chồng lên video → ứng dụng là hệ thống đứng sau sự biến đổi.</p>
+<p>Kiểu như:</p>
+<p>“same person btw” (vẫn là cùng một người nhé)</p>
+<p>Định dạng này hiệu quả vì hook (điểm thu hút) nằm ở hình ảnh.</p>
+<p>Mọi người không cần đọc một caption dài.</p>
+<p>Họ hiểu ngay câu chuyện chỉ trong 1 giây.</p>
+<h3>Bước 3: Bắt đầu với một video tham chiếu đã được chứng minh hiệu quả</h3>
+<p>Điều tiếp theo mình cần là một video tham chiếu thật.</p>
+<p>Điều này quan trọng vì mình không yêu cầu AI tự nghĩ ra chuyển động một cách ngẫu nhiên.</p>
+<p>Mình muốn dùng một mẫu chuyển động TikTok thật và áp dụng nó cho nhân vật AI của mình.</p>
+<p>Đối với loại video này, mình tìm một video tham chiếu có:</p>
+<ul>
+<li><p>một người</p>
+</li>
+<li><p>định dạng dọc 9:16</p>
+</li>
+<li><p>cơ thể hiện rõ</p>
+</li>
+<li><p>chuyển động khoe cơ thể đơn giản</p>
+</li>
+<li><p>khung hình camera điện thoại ổn định</p>
+</li>
+<li><p>không nhảy múa</p>
+</li>
+<li><p>không cắt cảnh nhanh</p>
+</li>
+<li><p>không có chuyển động phức tạp</p>
+</li>
+</ul>
+<p>Các video tham chiếu tốt nhất thường rất đơn giản.</p>
+<p>Một cô gái đứng trong phòng ngủ, dang tay ra, xoay nhẹ người và thể hiện một góc nhìn về tiến trình tập luyện.</p>
+<p>Chỉ vậy thôi.</p>
+<p>Video tham chiếu càng tự nhiên, video AI cuối cùng càng tốt.</p>
+<h3>Bước 4: Dùng Kling Motion Control bên trong Arcads</h3>
+<p>Giờ mình tải video tham chiếu lên Kling Motion Control bên trong Arcads.</p>
+<p>Đây là phần then chốt.</p>
+<p>Video tham chiếu kiểm soát chuyển động.</p>
+<p>Nhân vật AI kiểm soát danh tính.</p>
+<p>Vì vậy quy trình trở thành:</p>
+<p>Video tham chiếu + ảnh nhân vật AI = video AI influencer chân thực</p>
+<p>Cách này tốt hơn nhiều so với image-to-video thông thường vì chuyển động đã đến từ một video thật.</p>
+<p>Đối với định dạng biến đổi thể hình này, điều đó rất quan trọng.</p>
+<p>Những chi tiết nhỏ như nhịp thở, chuyển động của tay, tư thế cơ thể và chuyển động của camera điện thoại là những thứ khiến video có cảm giác thật.</p>
+<h3>Bước 5: Làm cho nhân vật AI khớp với video tham chiếu</h3>
+<p>Đây là chỗ hầu hết mọi người thất bại.</p>
+<p>Họ tải lên một video tham chiếu với một tư thế, rồi tải lên một ảnh AI với tư thế hoàn toàn khác.</p>
+<p>Rồi kết quả trông rất kỳ lạ.</p>
+<p>Để có kết quả tốt hơn, mình cố gắng làm cho các yếu tố sau khớp nhau:</p>
+<ul>
+<li><p>cùng giới tính</p>
+</li>
+<li><p>trang phục tương tự</p>
+</li>
+<li><p>tư thế tương tự</p>
+</li>
+<li><p>góc máy tương tự</p>
+</li>
+<li><p>khung hình tương tự</p>
+</li>
+<li><p>ánh sáng tương tự</p>
+</li>
+<li><p>mức độ hiện rõ của cơ thể tương tự</p>
+</li>
+</ul>
+<p>Ví dụ, nếu video tham chiếu cho thấy một cô gái mặc đồ tập với hai tay dang ra, nhân vật AI của mình cũng nên mặc đồ tập với tư thế tương tự.</p>
+<p>Ảnh AI càng gần với video tham chiếu, việc chuyển giao chuyển động càng sạch.</p>
+<h3>Bước 6: Giữ prompt đơn giản</h3>
+<p>Vì chuyển động đã đến từ video tham chiếu, mình không cần một prompt phức tạp.</p>
+<p>Mình chỉ dùng prompt để hướng dẫn tính chân thực và tránh các lỗi AI thường gặp.</p>
+<p>Prompt ví dụ:</p>
+<p>“Create a realistic vertical TikTok fitness transformation video using the uploaded reference video as the motion guide. Replace the original person with the uploaded AI character. Keep the same body-check pose, camera framing, and casual phone-camera style. Natural blinking, subtle breathing, realistic skin texture, stable body proportions, no face distortion, no body distortion, no extra fingers, no unnatural hands.”</p>
+<p>Bản dịch tiếng Việt: “Tạo một video biến đổi thể hình TikTok dọc, chân thực, dùng video tham chiếu đã tải lên làm hướng dẫn chuyển động. Thay người gốc bằng nhân vật AI đã tải lên. Giữ nguyên tư thế khoe cơ thể, khung hình camera và phong cách camera điện thoại tự nhiên. Chớp mắt tự nhiên, thở nhẹ nhàng, kết cấu da chân thực, tỷ lệ cơ thể ổn định, không méo mặt, không méo cơ thể, không thừa ngón tay, không có bàn tay không tự nhiên.”</p>
+<p>Prompt đơn giản thường hoạt động tốt hơn ở đây.</p>
+<p>Mục tiêu không phải là sự hoàn hảo điện ảnh.</p>
+<p>Mục tiêu là tính chân thực đúng chất TikTok.</p>
+<h3>Bước 7: Tạo nhiều phiên bản, không chỉ một</h3>
+<p>Đừng bao giờ chỉ tạo một video duy nhất.</p>
+<p>Video AI là một trò chơi số lượng.</p>
+<p>Đôi khi kết quả đầu tiên có bàn tay kỳ lạ.</p>
+<p>Đôi khi kết quả thứ hai có khuôn mặt không ổn định.</p>
+<p>Đôi khi kết quả thứ ba trông giả tạo.</p>
+<p>Rồi phiên bản thứ tư đột nhiên trông gần như hoàn hảo.</p>
+<p>Đó là lý do mình tạo nhiều biến thể bên trong Arcads.</p>
+<p>Cùng một video tham chiếu.</p>
+<p>Cùng một nhân vật AI.</p>
+<p>Cùng một prompt cơ bản.</p>
+<p>Kết quả đầu ra khác nhau.</p>
+<p>Rồi mình chọn cái chân thực nhất.</p>
+<p>Đây là quy trình thật sự:</p>
+<p>Tạo với số lượng lớn → xem xét → chọn cái tốt nhất → remix → mở rộng quy mô.</p>
+<h3>Bước 8: Tạo cả phiên bản “trước” và “sau”</h3>
+<p>Đối với định dạng biến đổi này, mình cần hai tài nguyên nhân vật AI.</p>
+<p>Phiên bản đầu tiên là phiên bản “trước”.</p>
+<p>Phiên bản này nên trông giống một cơ thể tập luyện của người mới bắt đầu bình thường.</p>
+<p>Dễ đồng cảm, chân thực và không quá hoàn hảo.</p>
+<p>Phiên bản thứ hai là phiên bản “sau”.</p>
+<p>Vẫn là cùng một người, nhưng thon gọn hơn, săn chắc hơn và tự tin hơn.</p>
+<p>Điều quan trọng là tính nhất quán về danh tính.</p>
+<p>Khuôn mặt, tóc, trang phục, tư thế, góc máy và ánh sáng nên có cảm giác tương tự.</p>
+<p>Nếu phiên bản sau trông giống một người hoàn toàn khác, video sẽ mất đi sự tin tưởng.</p>
+<p>Sự biến đổi nên có cảm giác đáng tin.</p>
+<p>Không cực đoan.</p>
+<p>Đáng tin.</p>
+<p>Bước 9: Chạy cả hai phiên bản qua cùng một quy trình chuyển động</p>
+<p>Giờ mình chạy cả hai ảnh qua Kling Motion Control.</p>
+<p>Đầu tiên:</p>
+<p>Chuyển động tham chiếu + nhân vật trước = clip trước</p>
+<p>Sau đó:</p>
+<p>Chuyển động tham chiếu + nhân vật sau = clip sau</p>
+<p>Điều này cho mình hai clip có chuyển động tương tự.</p>
+<p>Đó là điều khiến sự biến đổi có cảm giác mạnh mẽ hơn.</p>
+<p>Người xem thấy cùng một tư thế, cùng một chuyển động, cùng cảm giác về một người, nhưng kết quả cơ thể khác nhau.</p>
+<p>Điều đó tạo ra hiệu ứng “same person btw” (vẫn là cùng một người nhé).</p>
+<h3>Bước 10: Dùng Arcads để tạo thêm nhiều biến thể</h3>
+<p>Một khi đã có video cốt lõi, mình có thể dùng các công cụ Arcads khác để tạo thêm nhiều biến thể.</p>
+<p>Ví dụ:</p>
+<p>Mình có thể dùng Captions để thêm phụ đề.</p>
+<p>Mình có thể dùng Translate Video để bản địa hoá nội dung quảng cáo sang các thị trường khác.</p>
+<p>Mình có thể dùng Swap Actor hoặc Replace Actor để thử một AI influencer khác.</p>
+<p>Mình có thể dùng Camera Angle để tạo một phiên bản hình ảnh khác.</p>
+<p>Mình có thể dùng Extract Frame để trích xuất các ảnh tĩnh đẹp từ video.</p>
+<p>Mình có thể dùng Extend Videos nếu mình muốn một phiên bản dài hơn.</p>
+<p>Mình có thể dùng UGC Studio hoặc Talking Actors nếu mình muốn biến cùng một ý tưởng thành một quảng cáo kiểu người sáng tạo đang nói chuyện.</p>
+<p>Đây là lý do Arcads hữu ích.</p>
+<p>Nó không chỉ là một công cụ video AI.</p>
+<p>Nó trở thành hệ thống sản xuất sáng tạo.</p>
+<p>Một ý tưởng có thể nhanh chóng trở thành nhiều biến thể quảng cáo.</p>
+<h3>Bước 11: Tạo nhiều hook từ cùng một hình ảnh</h3>
+<p>Định dạng hình ảnh có thể giữ nguyên, nhưng hook thay đổi mọi thứ.</p>
+<p>Ví dụ, mình có thể thử:</p>
+<p>“same person btw” (vẫn là cùng một người nhé)</p>
+<p>“75 days later…” (75 ngày sau…)</p>
+<p>“this is what consistency did” (đây là điều sự kiên trì đã làm được)</p>
+<p>“she didn’t need motivation, she needed a system” (cô ấy không cần động lực, cô ấy cần một hệ thống)</p>
+<p>“I stopped restarting every Monday” (mình đã ngừng bắt đầu lại vào mỗi thứ Hai)</p>
+<p>“POV: you finally stayed consistent” (POV: cuối cùng bạn đã kiên trì được)</p>
+<p>“not a diet, just a system” (không phải chế độ ăn kiêng, chỉ là một hệ thống)</p>
+<p>Cùng một phong cách video.</p>
+<p>Hook khác nhau.</p>
+<p>Tâm lý khán giả khác nhau.</p>
+<p>Đây là cách mình tìm ra góc tiếp cận chiến thắng.</p>
+<p>Hầu hết mọi người cố tạo một video hoàn toàn mới mỗi lần.</p>
+<p>Nhưng cách tiếp cận tốt hơn là tìm một định dạng đang hiệu quả, rồi remix hook, nhân vật, CTA và góc tiếp cận của ứng dụng.</p>
+<h3>Bước 12: Thêm ứng dụng như lý do đứng sau kết quả</h3>
+<p>Ứng dụng không nên có cảm giác như một quảng cáo ngẫu nhiên ở cuối.</p>
+<p>Nó nên có cảm giác như hệ thống đứng sau sự biến đổi.</p>
+<p>Ví dụ:</p>
+<p>“Cô ấy không cần thêm động lực. Cô ấy cần một hệ thống.”</p>
+<p>Rồi hiển thị ứng dụng:</p>
+<ul>
+<li><p>trình theo dõi tập luyện</p>
+</li>
+<li><p>kế hoạch hằng ngày</p>
+</li>
+<li><p>chuỗi ngày duy trì thói quen</p>
+</li>
+<li><p>lịch tiến trình</p>
+</li>
+<li><p>huấn luyện viên AI</p>
+</li>
+<li><p>nhắc nhở bữa ăn</p>
+</li>
+<li><p>thử thách 75 ngày</p>
+</li>
+</ul>
+<p>Điều này khiến ứng dụng có cảm giác tự nhiên.</p>
+<p>Cấu trúc là:</p>
+<p>Biến đổi hình ảnh → sự tò mò → ứng dụng là hệ thống → CTA</p>
+<p>Cách đó mạnh hơn nhiều so với chỉ nói:</p>
+<p>“Tải ứng dụng này ngay.”</p>
+<h3>Bước 13: Xuất các phiên bản tốt nhất và chuẩn bị để đăng</h3>
+<p>Sau khi tạo và thử nghiệm đủ số biến thể bên trong Arcads, mình chỉ xuất các phiên bản mạnh nhất.</p>
+<p>Không phải kết quả đầu ra nào cũng đáng đăng.</p>
+<p>Mình chỉ giữ những cái trông:</p>
+<ul>
+<li><p>chân thực</p>
+</li>
+<li><p>đúng chất TikTok</p>
+</li>
+<li><p>dễ hiểu</p>
+</li>
+<li><p>rõ ràng về cảm xúc</p>
+</li>
+<li><p>đáng tin như một sự biến đổi</p>
+</li>
+<li><p>đủ mạnh để khiến người xem dừng cuộn</p>
+</li>
+</ul>
+<p>Tại thời điểm này, phần sản xuất cốt lõi đã xong.</p>
+<p>Arcads đã giúp mình tạo quy trình nhân vật AI, áp dụng chuyển động thật bằng Kling Motion Control, tạo nhiều biến thể, thử nghiệm các hook khác nhau và chuẩn bị các tài nguyên sáng tạo cuối cùng.</p>
+<p>Sau đó mình có thể chuyển sang giai đoạn chỉnh sửa / đăng bài cuối cùng.</p>
+<p>Quy trình cuối cùng:</p>
+<ol>
+<li><p>Tạo ảnh AI influencer</p>
+</li>
+<li><p>Xây dựng quy trình bên trong Arcads</p>
+</li>
+<li><p>Tìm một video TikTok tham chiếu đã được chứng minh hiệu quả</p>
+</li>
+<li><p>Dùng Kling Motion Control để chuyển giao chuyển động</p>
+</li>
+<li><p>Làm cho nhân vật AI khớp với video tham chiếu</p>
+</li>
+<li><p>Tạo nhiều phiên bản</p>
+</li>
+<li><p>Tạo cả clip nhân vật trước và sau</p>
+</li>
+<li><p>Remix các hook và góc tiếp cận sáng tạo</p>
+</li>
+<li><p>Dùng các công cụ Arcads để tạo thêm nhiều biến thể</p>
+</li>
+<li><p>Xuất các phiên bản tốt nhất</p>
+</li>
+<li><p>Thêm ứng dụng một cách tự nhiên như hệ thống đứng sau sự biến đổi</p>
+</li>
+<li><p>Đăng bài và theo dõi phiên bản nào chuyển đổi tốt nhất</p>
+</li>
+</ol>
+<p>Đây là sức mạnh thật sự của nội dung AI influencer.</p>
+<p>Nó không phải là việc tạo một video AI.</p>
+<p>Nó là việc xây dựng một cỗ máy sáng tạo có thể lặp lại.</p>
+<p>Một định dạng viral có thể trở thành 10, 20 hoặc 50 biến thể khác nhau.</p>
+<p>Và khi bạn kết hợp nhân vật AI, chuyển động tham chiếu thật, Kling Motion Control và quy trình Arcads, bạn có thể tạo các video AI influencer đúng chất TikTok ở quy mô lớn mà không cần thuê người sáng tạo UGC cho mỗi lần thử nghiệm.</p>
+<p>Bài viết này được tài trợ bởi Arcads AI, vì vậy bạn vẫn có thể tìm các công cụ tương tự phù hợp với nhu cầu của mình. 💪</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @alexcooldev chia sẻ (quote) ngày 2026-05-24 20:28:27 (Asia/Saigon): <a href="https://x.com/alexcooldev/status/2058540633242128653" target="_blank" rel="noopener">https://x.com/alexcooldev/status/2058540633242128653</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiXgVzakAARxrY.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Currently, there are a lot of self-improvement apps using AI influencers to promote their apps on TikTok, and they’re going extremely viral. You can check out these AI influencer accounts.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiAvukbMAEEYy4.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiAxxibMAAQy80.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiA2XpaoAAqUNb.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>And yeah, all of these TikTok accounts are promoting one app called Her 75. It’s 100% organic with no paid ads, and the app is making over $40k/month. (Like I mentioned before, those analytics platforms usually underestimate real revenue by around 50–150%, meaning the actual revenue could be closer to $60k–$70k/month with extremely high profit margins.)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiBTxebkAEk5Zm.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>And now I’m going to guide you step by step on how to create AI influencers like this using <a href="https://www.arcads.ai/?utm_source=chatgpt.com" target="_blank" rel="noopener">Arcads</a>. (Why Arcads? Because Arcads is partnering with me and sponsoring unlimited credits so I can create bulk AI influencer videos. But you can absolutely use any AI tools that fit your workflow.)</p>
+<p>Now let&#39;s get starting.</p>
+<h3>Step 1: Create highly realistic AI influencers using GPT Images 2 or Nano Banano with JSON format prompts.</h3>
+<p>Why JSON format instead of normal prompts? Because JSON gives you a clear structure and makes the output much more consistent. Instead of writing a random paragraph prompt every time, you can define the influencer’s face, hairstyle, outfit, camera angle, lighting, background, expression, and visual style in separate fields. This makes it easier to create multiple variations while keeping the same identity across different videos. It also helps AI tools understand exactly what you want and reduces random results.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIiDiOhb0AAT6gp.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>JSON Image (worked very well with GPT Image 2):</p>
+<pre><code class="language-json">{
+  &quot;scene&quot;: {
+    &quot;type&quot;: &quot;fitness_transformation_video_frame&quot;,
+    &quot;setting&quot;: &quot;bedroom&quot;,
+    &quot;lighting&quot;: &quot;warm indoor lighting&quot;,
+    &quot;camera_angle&quot;: &quot;front-facing&quot;,
+    &quot;aspect_ratio&quot;: &quot;9:16&quot;
+  },
+  &quot;subject&quot;: {
+    &quot;gender&quot;: &quot;female&quot;,
+    &quot;pose&quot;: &quot;standing with arms extended sideways&quot;,
+    &quot;expression&quot;: &quot;neutral&quot;,
+    &quot;clothing&quot;: {
+      &quot;top&quot;: &quot;black sports bra&quot;,
+      &quot;bottom&quot;: &quot;white shorts&quot;
+    },
+    &quot;appearance&quot;: {
+      &quot;wet_hair&quot;: true,
+      &quot;body_type&quot;: &quot;average/curvy&quot;
+    }
+  },
+  &quot;background&quot;: {
+    &quot;wall_color&quot;: &quot;light pink&quot;,
+    &quot;furniture&quot;: [
+      &quot;white wardrobe&quot;,
+      &quot;curtains&quot;,
+      &quot;floor vase with dried plants&quot;
+    ],
+    &quot;decor&quot;: [
+      &quot;minimal face sketch wall art&quot;,
+      &quot;stacked towels&quot;
+    ]
+  },
+  &quot;style&quot;: {
+    &quot;aesthetic&quot;: &quot;minimal cozy lifestyle&quot;,
+    &quot;platform&quot;: &quot;TikTok/Reels&quot;
+  }
+}
+</code></pre>
+<h3>Step 2: Build the full AI video workflow inside Arcads</h3>
+<p>After creating the AI influencer image, I don’t want to jump between 10 different tools.</p>
+<p>I want one workflow where I can create, test, remix, and scale the whole ad format.</p>
+<p>That’s why I use Arcads as the main creative workspace.</p>
+<p>Inside Arcads, I can use tools like GPT Image, Nano Banana, Kling, Seedance, Swap Actor, Camera Angle, Captions, Translate Video, Transcribe, Extract Frame, Extend Videos, Talking Actors, UGC Studio, and Create Workflow.</p>
+<p>So instead of thinking:</p>
+<p>“Let me generate one random AI video.”</p>
+<p>I think:</p>
+<p>“How do I build a repeatable content engine?”</p>
+<p>For this case study, the goal is to recreate a TikTok-style fitness transformation video.</p>
+<p>The format is simple:</p>
+<p>Before body → after body → same person feeling → short text overlay → app as the system behind the transformation.</p>
+<p>Something like:</p>
+<p>“same person btw”</p>
+<p>This format works because the hook is visual.</p>
+<p>People don’t need to read a long caption.</p>
+<p>They instantly understand the story in 1 second.</p>
+<h3>Step 3: Start with a proven reference video</h3>
+<p>The next thing I need is a real reference video.</p>
+<p>This is important because I’m not asking AI to randomly invent movement.</p>
+<p>I want to use a real TikTok motion pattern and apply it to my AI character.</p>
+<p>For this type of video, I look for a reference that has:</p>
+<ul>
+<li><p>one person</p>
+</li>
+<li><p>vertical 9:16 format</p>
+</li>
+<li><p>clear body visibility</p>
+</li>
+<li><p>simple body-check movement</p>
+</li>
+<li><p>stable phone-camera framing</p>
+</li>
+<li><p>no dancing</p>
+</li>
+<li><p>no fast cuts</p>
+</li>
+<li><p>no complex motion</p>
+</li>
+</ul>
+<p>The best reference videos are usually very simple.</p>
+<p>A girl standing in a bedroom, extending her arms, turning slightly, and showing a fitness progress angle.</p>
+<p>That’s it.</p>
+<p>The more native the reference video feels, the better the final AI video feels.</p>
+<h3>Step 4: Use Kling Motion Control inside Arcads</h3>
+<p>Now I upload the reference video into Kling Motion Control inside Arcads.</p>
+<p>This is the key part.</p>
+<p>The reference video controls the motion.</p>
+<p>The AI character controls the identity.</p>
+<p>So the workflow becomes:</p>
+<p>Reference video + AI character image = realistic AI influencer video</p>
+<p>This is much better than normal image-to-video because the movement already comes from a real video.</p>
+<p>For this fitness transformation format, that matters a lot.</p>
+<p>Small details like breathing, arm movement, body posture, and phone-camera motion are what make the video feel real.</p>
+<h3>Step 5: Match the AI character to the reference video</h3>
+<p>This is where most people fail.</p>
+<p>They upload a reference video with one pose, then upload an AI image with a totally different pose.</p>
+<p>Then the output looks weird.</p>
+<p>For better results, I try to match:</p>
+<ul>
+<li><p>same gender</p>
+</li>
+<li><p>similar outfit</p>
+</li>
+<li><p>similar pose</p>
+</li>
+<li><p>similar camera angle</p>
+</li>
+<li><p>similar framing</p>
+</li>
+<li><p>similar lighting</p>
+</li>
+<li><p>similar body visibility</p>
+</li>
+</ul>
+<p>For example, if the reference video shows a girl wearing workout clothes with her arms extended, my AI character should also be wearing workout clothes with a similar pose.</p>
+<p>The closer the AI image is to the reference video, the cleaner the motion transfer becomes.</p>
+<h3>Step 6: Keep the prompt simple</h3>
+<p>Since the motion already comes from the reference video, I don’t need a complicated prompt.</p>
+<p>I only use the prompt to guide realism and avoid common AI mistakes.</p>
+<p>Example prompt:</p>
+<p>“Create a realistic vertical TikTok fitness transformation video using the uploaded reference video as the motion guide. Replace the original person with the uploaded AI character. Keep the same body-check pose, camera framing, and casual phone-camera style. Natural blinking, subtle breathing, realistic skin texture, stable body proportions, no face distortion, no body distortion, no extra fingers, no unnatural hands.”</p>
+<p>Simple prompts usually work better here.</p>
+<p>The goal is not cinematic perfection.</p>
+<p>The goal is TikTok-native realism.</p>
+<h3>Step 7: Generate multiple versions, not just one</h3>
+<p>Never generate only one video.</p>
+<p>AI video is a numbers game.</p>
+<p>Sometimes the first output has weird hands.</p>
+<p>Sometimes the second output has an unstable face.</p>
+<p>Sometimes the third output looks fake.</p>
+<p>Then version four suddenly looks almost perfect.</p>
+<p>That’s why I generate multiple variations inside Arcads.</p>
+<p>Same reference video.</p>
+<p>Same AI character.</p>
+<p>Same basic prompt.</p>
+<p>Different outputs.</p>
+<p>Then I pick the most realistic one.</p>
+<p>This is the real workflow:</p>
+<p>Generate in bulk → review → select the best → remix → scale.</p>
+<h3>Step 8: Create both “before” and “after” versions</h3>
+<p>For this transformation format, I need two AI character assets.</p>
+<p>The first one is the “before” version.</p>
+<p>This should look like a normal beginner fitness body.</p>
+<p>Relatable, realistic, and not too perfect.</p>
+<p>The second one is the “after” version.</p>
+<p>Same person, but leaner, more toned, and more confident.</p>
+<p>The important thing is identity consistency.</p>
+<p>The face, hair, outfit, pose, camera angle, and lighting should feel similar.</p>
+<p>If the after version looks like a completely different person, the video loses trust.</p>
+<p>The transformation should feel believable.</p>
+<p>Not extreme.</p>
+<p>Believable.</p>
+<p>Step 9: Run both versions through the same motion workflow</p>
+<p>Now I run both images through Kling Motion Control.</p>
+<p>First:</p>
+<p>Reference motion + before character = before clip</p>
+<p>Then:</p>
+<p>Reference motion + after character = after clip</p>
+<p>This gives me two clips with similar movement.</p>
+<p>That’s what makes the transformation feel stronger.</p>
+<p>The viewer sees the same pose, same motion, same person feeling, but a different body result.</p>
+<p>That creates the “same person btw” effect.</p>
+<h3>Step 10: Use Arcads to create more variations</h3>
+<p>Once I have the core video, I can use other Arcads tools to create more variations.</p>
+<p>For example:</p>
+<p>I can use Captions to add subtitles.</p>
+<p>I can use Translate Video to localize the creative into other markets.</p>
+<p>I can use Swap Actor or Replace Actor to test another AI influencer.</p>
+<p>I can use Camera Angle to create a different visual version.</p>
+<p>I can use Extract Frame to pull strong still images from the video.</p>
+<p>I can use Extend Videos if I want a longer version.</p>
+<p>I can use UGC Studio or Talking Actors if I want to turn the same concept into a talking-style creator ad.</p>
+<p>This is why Arcads is useful.</p>
+<p>It’s not just one AI video tool.</p>
+<p>It becomes the creative production system.</p>
+<p>One idea can quickly become many ad variations.</p>
+<h3>Step 11: Create multiple hooks from the same visual</h3>
+<p>The visual format can stay the same, but the hook changes everything.</p>
+<p>For example, I can test:</p>
+<p>“same person btw”</p>
+<p>“75 days later…”</p>
+<p>“this is what consistency did”</p>
+<p>“she didn’t need motivation, she needed a system”</p>
+<p>“I stopped restarting every Monday”</p>
+<p>“POV: you finally stayed consistent”</p>
+<p>“not a diet, just a system”</p>
+<p>Same video style.</p>
+<p>Different hook.</p>
+<p>Different audience psychology.</p>
+<p>This is how I find the winning angle.</p>
+<p>Most people try to create a completely new video every time.</p>
+<p>But the better approach is to find one working format, then remix the hook, character, CTA, and app angle.</p>
+<h3>Step 12: Add the app as the reason behind the result</h3>
+<p>The app should not feel like a random ad at the end.</p>
+<p>It should feel like the system behind the transformation.</p>
+<p>For example:</p>
+<p>“She didn’t need more motivation. She needed a system.”</p>
+<p>Then show the app:</p>
+<ul>
+<li><p>workout tracker</p>
+</li>
+<li><p>daily plan</p>
+</li>
+<li><p>habit streak</p>
+</li>
+<li><p>progress calendar</p>
+</li>
+<li><p>AI coach</p>
+</li>
+<li><p>meal reminder</p>
+</li>
+<li><p>75-day challenge</p>
+</li>
+</ul>
+<p>This makes the app feel natural.</p>
+<p>The structure is:</p>
+<p>Visual transformation → curiosity → app as the system → CTA</p>
+<p>That’s much stronger than just saying:</p>
+<p>“Download this app now.”</p>
+<h3>Step 13: Export the best versions and prepare them for posting</h3>
+<p>After generating and testing enough variations inside Arcads, I export only the strongest versions.</p>
+<p>Not every output is worth posting.</p>
+<p>I only keep the ones that look:</p>
+<ul>
+<li><p>realistic</p>
+</li>
+<li><p>native to TikTok</p>
+</li>
+<li><p>easy to understand</p>
+</li>
+<li><p>emotionally clear</p>
+</li>
+<li><p>believable as a transformation</p>
+</li>
+<li><p>strong enough to stop the scroll</p>
+</li>
+</ul>
+<p>At this point, the core production is done.</p>
+<p>Arcads helped me create the AI character workflow, apply real motion with Kling Motion Control, generate multiple variations, test different hooks, and prepare the final creative assets.</p>
+<p>Then I can move into the final editing / posting stage.</p>
+<p>Final workflow:</p>
+<ol>
+<li><p>Create the AI influencer image</p>
+</li>
+<li><p>Build the workflow inside Arcads</p>
+</li>
+<li><p>Find a proven TikTok reference video</p>
+</li>
+<li><p>Use Kling Motion Control to transfer the motion</p>
+</li>
+<li><p>Match the AI character with the reference video</p>
+</li>
+<li><p>Generate multiple versions</p>
+</li>
+<li><p>Create both before and after character clips</p>
+</li>
+<li><p>Remix hooks and creative angles</p>
+</li>
+<li><p>Use Arcads tools to create more variants</p>
+</li>
+<li><p>Export the best versions</p>
+</li>
+<li><p>Add the app naturally as the system behind the transformation</p>
+</li>
+<li><p>Post and track which version converts best</p>
+</li>
+</ol>
+<p>This is the real power of AI influencer content.</p>
+<p>It’s not about creating one AI video.</p>
+<p>It’s about building a repeatable creative engine.</p>
+<p>One viral format can become 10, 20, or 50 different variations.</p>
+<p>And when you combine AI characters, real reference motion, Kling Motion Control, and Arcads workflow, you can create TikTok-native AI influencer videos at scale without hiring UGC creators for every single test.</p>
+<p>This post is sponsored by Arcads AI, so you can still look for similar tools that fit your needs. 💪</p>
+</article>
+</div><script>
+const T={vi:"Cách tạo nội dung AI Influencer với số lượng lớn ở quy mô lớn (Hướng dẫn từng bước & Case Study)",en:"How to Create Massive AI Influencer Content at Scale (Step-by-Step Guide & Case Study)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

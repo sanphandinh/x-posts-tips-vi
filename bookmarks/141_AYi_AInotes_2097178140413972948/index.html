@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotify vừa công khai toàn bộ kiến trúc Claude Code nội bộ của mình, trực tiếp cắt giảm lượng token tiêu thụ khi đọc file lớn tới 90%: — X Posts Tips</title>
+<meta name="description" content="Bài viết mô tả kiến trúc Claude Code nội bộ của Spotify, dùng Hook chặn việc đọc file trên 350 dòng và phân luồng cho mô hình rẻ tiền tóm tắt hoặc tạo code lặp lại. Việc chỉnh sửa, suy luận logic cốt ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/141_AYi_AInotes_2097178140413972948/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Spotify vừa công khai toàn bộ kiến trúc Claude Code nội bộ của mình, trực tiếp cắt giảm lượng token tiêu thụ khi đọc file lớn tới 90%:</h1>
+<p class="meta">AYi (@AYi_AInotes) · 2026-09-08 · thread · Bookmark @SanFiveAM
+ · <a href="https://x.com/AYi_AInotes/status/2097178140413972948" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/2</h2>
+<p>Spotify vừa công khai toàn bộ kiến trúc Claude Code nội bộ của mình, trực tiếp cắt giảm lượng token tiêu thụ khi đọc file lớn tới 90%:
+Đại đa số mọi người không nhận ra, 90% hành động của trợ lý lập trình của bạn căn bản không phải đang suy nghĩ, nó lật khắp 5 file lớn chỉ để tìm một cấu hình, chép theo bên cạnh 20 test trùng lặp, toàn là việc tay chân không có hàm lượng kỹ thuật, nhưng lại toàn đốt tiền điên cuồng theo mức phí cao nhất của mô hình flagship hàng đầu.
+3 chiêu sát thủ cứng rắn giúp Spotify giữ chi phí tại chỗ:
+1️⃣ Bỏ hết quy tắc mềm, trực tiếp dùng cổng sắt Hook: trước đây quy củ viết trong cấu hình mô hình toàn coi như gió thoảng bên tai, giờ bất kỳ yêu cầu đọc nào vượt quá 350 dòng, trước khi thực thi trực tiếp cưỡng chế chặn và ngắt mạch;
+2️⃣ Phái ong thợ rẻ tiền trích xuất bản tóm tắt dạng gạch đầu dòng: file lớn bị chặn toàn bộ phân luồng cho mô hình nhỏ rẻ tiền, chỉ mang về các điểm chính có cấu trúc sạch sẽ, mấy nghìn dòng mã nguồn vĩnh viễn không được phép bước vào ngữ cảnh đắt tiền;
+3️⃣ Code mẫu trực tiếp ghi xuống đĩa, không được phép trả về: để mô hình nhỏ theo mẫu tạo hàng loạt code trùng lặp, bóc bỏ dấu định dạng rồi trực tiếp lặng lẽ ghi vào đĩa, mô hình đắt tiền đến nhìn cũng không cần nhìn một cái.
+Nhưng nhất định phải giữ lá bài tẩy: chỉnh sửa file và suy luận phức tạp tuyệt đối không phân luồng, trong kiểm thử mô hình nhỏ bỏ sót một lỗ hổng an toàn luồng (thread safety) nghiêm trọng, mô hình flagship mấy giây đã bắt ra.
+Việc tay chân giao cho ong thợ, logic phức tạp giữ cho flagship, cho nên mọi người đừng cầu xin mô hình tiết kiệm trong prompt nữa, chặn ở cấp code mới là biện pháp tránh thai tính toán duy nhất [nguyên văn: 算力避孕套, cách nói đùa].</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HRqsZDcXYAASjyf.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/2</h2>
+<p>Tôi đã sắp xếp lại các chi tiết kỹ thuật cốt lõi của kiến trúc Spotify này, để các kiến trúc sư đang dựng Agent nghiên cứu phát triển cho đội tham khảo:</p>
+<ol>
+<li>Thiết kế kiến trúc ba lớp:<ul>
+<li>Hooks: lớp duy nhất có tính quyền uy (PreToolUse hooks), trước khi công cụ chạy trực tiếp chặn và từ chối, mô hình hoàn toàn không thể vòng qua;</li>
+<li>Scripts: lớp thực thi, phụ trách lắp ráp yêu cầu và gọi mô hình rẻ tiền, cách ly logic đường ống mạng với mô hình chính;</li>
+<li>Skills: lớp thuần gợi ý, chỉ dùng để dẫn dắt trơn tru, dù mô hình không đọc cũng sẽ không khiến hệ thống sụp đổ.</li>
+</ul>
+</li>
+<li>Ba việc kiên quyết không bị ủy quyền cho mô hình rẻ (nhất định phải trả toàn bộ giá):<ul>
+<li>Sửa file đã có: bản tóm tắt của mô hình nhỏ không có số dòng đáng tin cậy, vì vậy việc đọc chính xác chỉ định offset và limit nhất định phải cho qua tới mô hình chính;</li>
+<li>Suy luận logic cốt lõi: mô hình nhỏ chỉ có thể phát hiện mẫu bề mặt, trong kiểm thử thực tế của Spotify nó hoàn toàn bỏ sót Bug an toàn đa luồng, bị mô hình flagship bắt ra trong mấy giây;</li>
+<li>Đọc file nhỏ: một lần đi về qua mạng của việc ủy quyền tốn 10-30 giây, file nhỏ đi qua ủy quyền ngược lại được không bù mất.</li>
+</ul>
+</li>
+<li>Câu prompt hệ thống tiết kiệm nhất:<ul>
+<li>Ra lệnh chết cho ong thợ tạo code: “只输出纯代码，严禁任何解释，严禁包含 Markdown 格式标记（fences）” [Bản dịch: Chỉ xuất code thuần, nghiêm cấm bất kỳ giải thích nào, nghiêm cấm chứa dấu định dạng Markdown (fences)]; ra lệnh chết cho ong thợ đọc: “只给子弹点，严禁问候语，严禁前言” [Bản dịch: Chỉ cho gạch đầu dòng, nghiêm cấm lời chào, nghiêm cấm lời mở đầu].
+Kiến trúc này do Dimitri Mazmanov của Spotify thiết kế, thật sự thực hiện được việc tách rời về kỹ thuật giữa suy nghĩ giá trị cao và vận chuyển giá trị thấp.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>Bài được quote — Yarchi (@undefinedKi)</h2>
+<p><a href="https://x.com/undefinedKi/status/2095942506433089832" target="_blank" rel="noopener">https://x.com/undefinedKi/status/2095942506433089832</a></p>
+<blockquote>
+<p>Spotify vừa công bố thiết lập nội bộ mà các kỹ sư của họ dùng với Claude Code, cái đã cắt giảm lượng token sử dụng tới 90 phần trăm. Đây là cách nó hoạt động.</p>
+<p>Quan sát đằng sau nó: phần lớn những gì một trợ lý lập trình làm không phải là suy nghĩ. Nó mở năm file để trả lời một câu hỏi về một trong số chúng. Nó viết một test sao chép mẫu của hai mươi test nằm ngay bên cạnh. Lượng công việc khổng lồ, gần như không có phán đoán, và tất cả đều tính phí ở mức cao nhất.</p>
+<p>Vì vậy họ thêm hai trợ lý rẻ tiền. Một cái mở các file và trả lại một bản tóm tắt ngắn. Cái còn lại viết code lặp lại từ một ví dụ và lưu thẳng xuống đĩa. Mô hình đắt tiền không bao giờ thấy bất kỳ phần nào trong đó.</p>
+<p>Phần thông minh là cách họ khiến nó bám trụ. Đầu tiên các quy tắc được viết thành chỉ thị, và mô hình phớt lờ chúng. Giờ bất cứ thứ gì trên 350 dòng đều bị dừng lại trước khi mở và gửi cho cái rẻ tiền thay thế. Quy tắc viết ra là một gợi ý. Một cái chặn thì không.</p>
+<p>Hai việc vẫn đắt tiền. Việc chỉnh sửa vẫn cần file thật. Và worker rẻ tiền đã bỏ sót một bug mà cái đắt tiền bắt được trong mấy giây.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HRZIh24acAAYlCY.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/2</h2>
+<p>Spotify 刚把自家的 Claude Code 内部架构全盘公开了, 直接把大文件读取的 Token 消耗硬生生砍掉了 90%:
+绝大多数人都没意识到,你的编程助手 90% 的动作根本不是在思考, 它翻遍 5 个大文件只为找一个配置,照着旁边抄 20 个重复测试, 全是毫无技术含量的体力活,却全在按顶尖旗舰模型的最高费率狂烧。
+Spotify 能把成本按在原地的 3 套刚性杀手锏:
+1️⃣ 软规则全废直接上 Hook 铁门: 以前写在配置里的规矩模型全当耳旁风,现在任何读取请求只要超过 350 行,在执行前直接强行拦截熔断;
+2️⃣ 派廉价工蜂提取子弹点摘要: 被拦截的大文件全分流给廉价小模型,只带回干干净净的结构化要点,几千行源代码永远不准跨进昂贵的上下文;
+3️⃣ 模板代码直接落地不准回传: 让小模型按样本批量生成重复代码,剥离格式标记后直接静默写入磁盘,昂贵模型连看都不用看一眼。
+但必须保留底牌:编辑文件和复杂推理绝不分流, 测试里小模型漏掉了一个严重的线程安全漏洞,旗舰模型几秒钟就抓了出来。
+体力活交给工蜂,复杂逻辑留给旗舰, 所以大家别在提示词里求模型节约了,代码级拦截才是唯一的算力避孕套。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HRqsZDcXYAASjyf.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/2</h2>
+<p>我把 Spotify 这套架构的核心技术细节整理出来了，供正在给团队搭研发 Agent 的架构师参考：</p>
+<ol>
+<li>架构三层设计：<ul>
+<li>Hooks：唯一具有权威性的层级（PreToolUse hooks），在工具运行前直接拦截拒绝，模型完全无法绕过；</li>
+<li>Scripts：执行层，负责组装请求并唤起廉价模型，把网络管道逻辑与主模型隔离；</li>
+<li>Skills：纯建议层，仅用于平滑指引，就算模型没读也不会导致系统崩溃。</li>
+</ul>
+</li>
+<li>坚决不被代理的三件事（必须全额买单）：<ul>
+<li>修改已有文件：小模型的摘要没有可靠的行号，因此指定 offset 和 limit 的精确读取必须放行给主模型；</li>
+<li>核心逻辑推理：小模型只能发现表层模式，Spotify 实测中它彻底漏掉了多线程安全 Bug，被旗舰模型几秒抓出；</li>
+<li>小文件读取：单次代理网络来回耗时 10-30 秒，小文件走代理反而得不偿失。</li>
+</ul>
+</li>
+<li>最省钱的一句系统提示词：<ul>
+<li>给代码生成工蜂下死命令：“只输出纯代码，严禁任何解释，严禁包含 Markdown 格式标记（fences）”；给读取工蜂下死命令：“只给子弹点，严禁问候语，严禁前言”。
+这套架构由 Spotify 的 Dimitri Mazmanov 设计，真正实现了高价值思考与低价值搬运的工程解耦。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>Bài được quote — Yarchi (@undefinedKi)</h2>
+<p><a href="https://x.com/undefinedKi/status/2095942506433089832" target="_blank" rel="noopener">https://x.com/undefinedKi/status/2095942506433089832</a></p>
+<blockquote>
+<p>Spotify just published the internal setup their engineers use with Claude Code, the one that cut token usage by 90 percent. Here is how it works.</p>
+<p>The observation behind it: most of what a coding assistant does is not thinking. It opens five files to answer a question about one of them. It writes a test that copies the pattern of the twenty tests sitting next to it. Enormous amounts of work, almost no judgment, and all of it billed at top rates.</p>
+<p>So they added two cheap assistants. One opens the files and hands back a short summary. The other writes the repetitive code from an example and saves it straight to disk. The expensive model never sees any of it.</p>
+<p>The clever part is how they made it stick. First the rules were written down as instructions, and the model ignored them. Now anything over 350 lines gets stopped before it opens and sent to the cheap one instead. Written rules are a suggestion. A block is not.</p>
+<p>Two things stayed expensive. Edits still need the real file. And the cheap worker missed a bug the expensive one caught in seconds.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HRZIh24acAAYlCY.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+</div><script>
+const T={vi:"Spotify vừa công khai toàn bộ kiến trúc Claude Code nội bộ của mình, trực tiếp cắt giảm lượng token tiêu thụ khi đọc file lớn tới 90%:",en:"Spotify 刚把自家的 Claude Code 内部架构全盘公开了, 直接把大文件读取的 Token 消耗硬生生砍掉了 90%:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

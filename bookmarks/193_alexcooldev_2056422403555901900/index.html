@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tôi đã xây dựng một Hermes Agent kiếm 10 nghìn đô la/tháng bằng các trang clipping trong khi tôi ngủ (hướng dẫn đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Bài viết mô tả thị trường clipping đang trả tiền lớn và hướng dẫn xây bộ công cụ gồm Vugola để cắt clip, Postiz để lên lịch đăng và Hermes Agent làm bộ não điều phối qua Telegram. Tác giả trình bày cá">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/193_alexcooldev_2056422403555901900/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tôi đã xây dựng một Hermes Agent kiếm 10 nghìn đô la/tháng bằng các trang clipping trong khi tôi ngủ (hướng dẫn đầy đủ)</h1>
+<p class="meta">Alex Nguyen (@alexcooldev) · 2026-05-19 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/alexcooldev/status/2056422403555901900" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @alexcooldev chia sẻ (quote) ngày 2026-05-19 00:11:22 (Asia/Saigon): <a href="https://x.com/alexcooldev/status/2056422403555901900" target="_blank" rel="noopener">https://x.com/alexcooldev/status/2056422403555901900</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HInSmyoWcAAKHHM.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Những người làm clipping đang được trả 1.000.000 đô la một tháng ngay lúc này.</p>
+<p>Không phải các streamer. Những người làm clipping.</p>
+<p>Tôi đã xây dựng bộ agent để in ra các clip trong khi bạn ngủ. Cắt clip, thêm phụ đề, lên lịch, đăng bài. Tất cả đều khởi động từ một tin nhắn Telegram. Đây là toàn bộ mọi thứ.</p>
+<h3>Điều này đã đang xảy ra</h3>
+<p>Daniel Bitton đã trả 50.000 đô la cho những người làm clipping trong một tuần khi chạy Content Rewards.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2003943758849835374" target="_blank" rel="noopener">https://x.com/i/status/2003943758849835374</a></p>
+</blockquote>
+<p>Musa Mustafa đã kiếm 22.000 đô la trong một tháng chỉ từ TikTok, mà không lộ mặt. Anh ấy bắt đầu bằng việc cắt clip cho Sneako với giá 3 nghìn đô la/tháng. Sau đó anh ấy nhận ra mình có thể tự làm cho chính mình và giữ tất cả.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlO6DjXcAAB6lS.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>MrBeast điều hành một đội quân clipping hơn 1.000 người. Anh ấy trả 50 đô la cho mỗi 100.000 lượt xem. Bloomberg đã đưa tin vào tháng Mười.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlPJ0xWEAAIRgr.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Adin Ross và N3on cùng nhau đốt khoảng 1 triệu đô la một tháng cho các khoản trả cho người làm clipping. Một chiến dịch của Adin Ross đã đạt 430 triệu lượt xem trên 11.000 video từ 520 người làm clipping.</p>
+<p>Anthony Fujiwara điều hành Clipping.net. Anh ấy nói người làm clipping trung bình trên nền tảng của mình kiếm 3.000 đô la/tháng. Anh ấy có 62.000 người như vậy.</p>
+<p>Whop có khoảng 1 triệu người trong cộng đồng clipping miễn phí của họ. Họ tạo ra 3,5 tỷ lượt xem clip mỗi tháng.</p>
+<p>Một cậu bé 14 tuổi ở Ohio đã biến một chiếc laptop 200 đô la thành 10.000 đô la trong hai tháng bằng cách cắt các buổi phát trực tiếp Twitch thành các clip 60 giây.</p>
+<p>Thị trường đang trả tiền. Câu hỏi duy nhất là liệu bạn sẽ làm thủ công như mọi người khác, hay xây dựng một agent làm việc đó cho bạn trong khi bạn ngủ.</p>
+<h3>Trang clipping thực sự là gì</h3>
+<p>Nó rất đơn giản....</p>
+<p>Lấy các video dài từ một nhà sáng tạo hoặc một thị trường ngách. Cắt chúng thành các clip 30 đến 60 giây.</p>
+<p>Gắn phụ đề lên và đăng chúng ở mọi nơi trên IG, X, TT và YT.</p>
+<p>Chỉ vậy thôi.</p>
+<p>Các clip nhận được lượt xem và sau đó những lượt xem đó được trả tiền.</p>
+<p>Một số nền tảng trả tiền trực tiếp theo lượt xem.</p>
+<p>Một số nhà sáng tạo trả tiền cho bạn để đăng nội dung của họ.</p>
+<p>Các thương hiệu trả tiền cho nội dung UGC, và người làm clipping ngồi ở giữa tất cả các thương vụ này và thu tiền.</p>
+<p>Điểm khó là khối lượng.</p>
+<p>Để kiếm tiền thật, bạn cần 5 clip một ngày, 4 nền tảng, 3 tài khoản. Đó là 60 lượt tải lên một ngày, (tái bút một số đứa trẻ trung bình 120).</p>
+<p>Không ai làm điều đó bằng tay. Những người kiếm 10 nghìn đô la, 50 nghìn đô la, 100 nghìn đô la một tháng không phải là những biên tập viên nhanh hơn. Họ đã xây dựng các hệ thống.</p>
+<p>Đây là hệ thống.</p>
+<h3>Bộ công cụ</h3>
+<p>Ba công cụ AI, và một harness agent duy nhất gắn kết chúng lại với nhau.</p>
+<p>Vugola cắt video dài của bạn thành các clip bùng nổ, chọn các khoảnh khắc và thêm phụ đề.</p>
+<p>Postiz lên lịch và đăng các clip lên mọi nền tảng. X, TikTok, IG, YouTube, Threads, LinkedIn, Bluesky, và nhiều hơn nữa.</p>
+<p>Hermes Agent từ Nous Research là bộ não và nó chạy toàn bộ quy trình từ một tin nhắn.</p>
+<p>Đó là toàn bộ bộ công cụ.</p>
+<p>Tất cả những gì bạn phải làm là nhắn tin cho Hermes từ điện thoại của bạn:</p>
+<p>&quot;Clip the latest Joe Rogan episode and schedule the 5 best clips to TikTok, Reels, and Shorts at 9am, 12pm, and 6pm CDT for the next 3 days.&quot;</p>
+<p>Bản dịch: &quot;Hãy cắt tập Joe Rogan mới nhất và lên lịch 5 clip hay nhất lên TikTok, Reels và Shorts lúc 9 giờ sáng, 12 giờ trưa và 6 giờ chiều CDT trong 3 ngày tới.&quot;</p>
+<p>Hermes gọi Vugola → Vugola cắt clip → Hermes đưa các clip cho Postiz → Postiz đăng chúng trên tất cả các nền tảng mạng xã hội của bạn.</p>
+<p><a href="https://x.com/VadimStrizheus/status/2056410757063950634" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2056268160056082432/img/k9KR2GGJaeMTYP-q.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>Giờ là Hướng dẫn từng bước</p>
+<p>Bước 1. Chọn thị trường ngách của bạn</p>
+<p>Hãy chọn một. Đừng cố cắt clip cho 5 nhà sáng tạo vào ngày đầu tiên.</p>
+<ul>
+<li><p>Clip streamer trả nhiều nhất (RPM từ 1 đến 5 đô la): Adin Ross, N3on, Sneako, Kai Cenat, Clavicular</p>
+</li>
+<li><p>Clip podcast là lâu dài: Rogan, Lex, Diary of a CEO, Theo Von, Shawn Ryan</p>
+</li>
+<li><p>Hustle và tài chính có CPM thương hiệu cao nhất (từ 1,50 đến 8 đô la trên Content Rewards): Hormozi, Iman Gadzhi, Hamza</p>
+</li>
+<li><p>Câu chuyện Reddit và tin nhắn giả là dễ sản xuất hàng loạt nhất</p>
+</li>
+</ul>
+<p>Hãy chọn thứ bạn có thể xem 10 giờ mà không chán. Bạn sẽ ở gần nội dung này rất nhiều.</p>
+<p>Bước 2. Lấy ba API key của bạn</p>
+<p>Vugola. Đăng nhập tại vugolaai.com/dashboard/api-key. Gói Starter là 14 đô la/tháng. Gói Creator là 21 đô la/tháng và cho bạn đăng bài không giới hạn cộng với quyền truy cập API. Key trông giống như vug_sk_...</p>
+<p>Postiz. Cài đặt rồi Nhà phát triển rồi Public API. Truy cập tại đây <a href="https://postiz.com/" target="_blank" rel="noopener">Postiz</a>.</p>
+<p>Hermes Agent. Miễn phí, giấy phép MIT, mã nguồn mở. github.com/NousResearch/hermes-agent</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlZZ0lXAAAmTJz.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Bước 3. Cài đặt Hermes</p>
+<p>Một dòng trong terminal của bạn.</p>
+<p>curl -fsSL <a href="https://hermes-agent.nousresearch.com/install.sh" target="_blank" rel="noopener">https://hermes-agent.nousresearch.com/install.sh</a> | bash
+hermes setup</p>
+<p>Bản dịch: Chạy lệnh trên để tải và cài đặt Hermes, rồi chạy <code>hermes setup</code> để thiết lập.</p>
+<p>Hãy chọn một nhà cung cấp mô hình khi thiết lập.</p>
+<p>Vì sao là Hermes mà không phải các harness khác?</p>
+<p>Hermes đi kèm với harness đã được tích hợp sẵn. Skills, bộ nhớ, terminal, cổng nhắn tin, tất cả mọi thứ.</p>
+<p>Bước 4. Kết nối Vugola vào Hermes</p>
+<p>Mở ~/.hermes/config.yaml và thêm điều này:</p>
+<p>mcp_servers:
+vugola:
+command: &quot;npx&quot;
+args: [&quot;-y&quot;, &quot;<a href="mailto:vugola-mcp@1.3.1">vugola-mcp@1.3.1</a>&quot;]
+env:
+VUGOLA_API_KEY: &quot;vug_sk_yourkey&quot;</p>
+<p>Bản dịch: Thêm cấu hình máy chủ MCP của Vugola ở trên vào tệp cấu hình, thay <code>vug_sk_yourkey</code> bằng API key của bạn.</p>
+<p>(hoặc đơn giản là nói với agent Hermes của bạn đây là API key của Vugola và đưa cho nó các tệp md)</p>
+<p>Hermes giờ có thể gọi 8 công cụ của Vugola: clip_video, get_clip_status, caption_video, schedule_post, list_scheduled_posts, cancel_scheduled_post, download_clip, get_credits.</p>
+<p>Bước 5. Kết nối Postiz vào Hermes</p>
+<p>Trong cùng tệp config.yaml:</p>
+<p>postiz:
+command: &quot;postiz-mcp&quot;
+env:
+POSTIZ_URL: &quot;<a href="https://api.postiz.com" target="_blank" rel="noopener">https://api.postiz.com</a>&quot;
+POSTIZ_API_KEY: &quot;your-postiz-key&quot;
+POSTIZ_ENABLE_WRITE: &quot;true&quot;</p>
+<p>Bản dịch: Thêm cấu hình Postiz ở trên vào cùng tệp, thay <code>your-postiz-key</code> bằng API key của bạn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlSPtCW0AA_wuc.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Bước 6. Thêm skill Postiz</p>
+<p>Đây là skill Nevo đã xây dựng cho các quy trình agent. Nó cho agent của bạn một CLI sạch xuất ra JSON có cấu trúc, được thiết kế để các LLM phân tích.</p>
+<p>npx skills add gitroomhq/postiz-agent
+export POSTIZ_API_KEY=your_api_key
+postiz integrations:list</p>
+<p>Bản dịch: Chạy lệnh trên để thêm skill Postiz, đặt biến môi trường API key, rồi liệt kê các tích hợp đã kết nối.</p>
+<p>Nếu bạn thấy các mạng xã hội đã kết nối của mình được liệt kê, bạn đã được kết nối. Hermes giờ có thể chạy postiz posts:create, lên lịch trên mọi nền tảng, và kéo dữ liệu phân tích về.</p>
+<p>Bước 7. Kết nối Hermes với Telegram</p>
+<p>hermes gateway add telegram</p>
+<p>Bản dịch: Chạy lệnh trên để thêm cổng Telegram cho Hermes.</p>
+<p>Hãy làm theo thiết lập bot. Mất 60 giây. Bạn cũng có thể dùng Discord, Slack, WhatsApp, Signal, iMessage, hoặc email. Hermes hỗ trợ hơn 14 cổng. Telegram là nhanh nhất.</p>
+<p>Bước 8. Giờ gửi một tin nhắn để khởi động toàn bộ quy trình</p>
+<p>Mở Telegram. Nhắn tin cho bot Hermes của bạn:</p>
+<p>&quot;Clip the latest Lex Fridman podcast. Pull the 5 best moments. Schedule them across TikTok, Reels, YouTube Shorts, and X at 9am, 12pm, and 6pm CDT, spread across the next 3 days.&quot;</p>
+<p>Bản dịch: &quot;Hãy cắt podcast Lex Fridman mới nhất. Lấy 5 khoảnh khắc hay nhất. Lên lịch chúng trên TikTok, Reels, YouTube Shorts và X lúc 9 giờ sáng, 12 giờ trưa và 6 giờ chiều CDT, trải đều trong 3 ngày tới.&quot;</p>
+<p>Hermes lên kế hoạch. Gọi Vugola. Kiểm tra liên tục cho đến khi các clip sẵn sàng. Tải chúng xuống. Đưa chúng cho Postiz. Postiz lên lịch mọi thứ.</p>
+<p>Bạn nhận được xác nhận qua Telegram khi xong. Thường là 15 đến 25 phút cho toàn bộ luồng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlUJo7WoAAVzJ-.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Kế hoạch 30 ngày đầu tiên</h3>
+<p>Đây là điều phân biệt những người kiếm 4 nghìn đô la trong tháng đầu tiên với những người kiếm 40 đô la.</p>
+<p>Tuần 1. Kiểm tra tín hiệu. Chạy 3 clip/ngày trên TikTok, Reels và Shorts. Cùng một nội dung. Đừng thay đổi phụ đề vội. Bạn đang xem nền tảng nào thị trường ngách của bạn sẽ có sức hút.</p>
+<p>Tuần 2. Tăng gấp đôi. Bất kể nền tảng nào đang thắng, hãy đẩy lên 5 clip/ngày ở đó. Thêm tài khoản số 2 trong cùng thị trường ngách. Góc độ khác. Thời gian đăng khác.</p>
+<p>Tuần 3. Thêm lớp thanh toán. Đăng ký Whop Content Rewards. Duyệt các chiến dịch. Lọc theo thị trường ngách của bạn. Một số chiến dịch đang trả CPM 2 đô la ngay lúc này với mức tối thiểu người theo dõi bằng không.</p>
+<p>Hãy đăng ký Vyro (chợ của MrBeast) và Clipping.net trong khi bạn đang làm việc đó.</p>
+<p>(tối đa hóa cơ hội được trả tiền của bạn bằng cách tham gia nhiều mạng lưới chiến dịch clipping)</p>
+<p>Tuần 4. Mở rộng hoặc chuyển hướng. Nếu bạn đang thấy số lượt xem thực, hãy đẩy lên 3 tài khoản × 5 clip × 4 nền tảng = 60 bài đăng/ngày. Điều đó chỉ khả thi vì Hermes đang làm việc đó.</p>
+<p>Nếu bạn không thấy lượt xem vào tuần 4, thị trường ngách hoặc phong cách hook của bạn sai.</p>
+<p>Hãy chuyển thị trường ngách.</p>
+<h3>Những điều tôi sẽ nói với bạn mình</h3>
+<p>Agent không thay thế gu. Nó thay thế lao động.</p>
+<p>Bạn vẫn chọn thị trường ngách. Bạn vẫn viết phong cách hook. Bạn vẫn quyết định giọng nói nào để cắt clip. Agent chỉ làm 4 giờ nhấp chuột từng theo sau quyết định đó.</p>
+<p>Nền kinh tế clipping đang ồn ào ngay lúc này. Bloomberg đã đưa tin. The Verge đã đưa tin. TBPN vừa bán cho OpenAI một phần nhờ các clip của nó. Mọi người sắp tràn vào.</p>
+<p>Cửa sổ cho những người có thể chạy bộ công cụ này là khoảng 12 đến 18 tháng trước khi các nền tảng bắt kịp hoặc các khoản thanh toán bị nén lại.</p>
+<p>Đừng cố cắt clip cho 4 thị trường ngách cùng một lúc.</p>
+<p>Hãy chọn một, cày nó trong 30 ngày và sau đó mở rộng các tài khoản mạng xã hội đó.</p>
+<h3>Bài học lớn hơn</h3>
+<p>Bước đi thông minh nhất trong toàn bộ nền kinh tế nhà sáng tạo ngay lúc này không phải là xây dựng một thương hiệu từ đầu.</p>
+<p>Đó là cắt clip cho những nhà sáng tạo đã có thương hiệu. Và xây dựng agent làm việc đó trong khi bạn ngủ.</p>
+<p>Hầu hết những người làm clipping sẽ tiếp tục làm bằng tay. Họ sẽ biên tập từng clip một. Họ sẽ đạt trần ở mức 2 nghìn đến 3 nghìn đô la một tháng và kiệt sức.</p>
+<p>Những người chạy agent sẽ làm cùng khối lượng trong 20 phút một ngày và chồng các khoản thanh toán trên 12 chiến dịch cùng một lúc.</p>
+<p>Đó là trò chơi.</p>
+<h3>Xây dựng bộ công cụ</h3>
+<p>Vugola → vugolaai.com</p>
+<p>Agent clipping. Thả một video dài vào, nhận lại 10 clip với phụ đề đã được gắn sẵn. Gói Starter là 14 đô la/tháng. Gói Creator là 21 đô la/tháng và cho bạn API. Đây là phần thay thế biên tập viên của bạn.</p>
+<p>Postiz → postiz.com</p>
+<p>Nếu bạn nghiêm túc về việc mở rộng, đây là công cụ tôi sẽ đặt cược. Postiz là trình lên lịch mà thế giới mã nguồn mở đang chuyển sang. Hơn 25 nền tảng từ một bảng điều khiển. Public API. Máy chủ MCP. Nevo đã xây dựng nó cho những người đăng bài như thể đó là công việc của họ. Tự lưu trữ miễn phí hoặc lấy gói lưu trữ và bỏ qua thiết lập. Lấy API key của bạn hôm nay và agent của bạn có thể tiếp tục đăng bài cho bạn mãi mãi.</p>
+<p>→ <a href="https://postiz.com/" target="_blank" rel="noopener">Lấy Postiz</a>. Trình lên lịch duy nhất có một skill agent thực sự được tích hợp sẵn.</p>
+<p>Hermes Agent → hermes-agent.nousresearch.com</p>
+<p>Bộ não. Miễn phí, mã nguồn mở, MIT. 57 nghìn sao GitHub trong 6 tuần. Gắn kết Vugola và Postiz lại với nhau để một tin nhắn Telegram chạy toàn bộ mọi thứ.</p>
+<h3>Không muốn tự kết nối?</h3>
+<p>Vugola tích hợp bộ agent ngay trong ứng dụng. Cắm key Postiz của bạn vào, trỏ nó vào một video dài, bạn sẽ đăng bài trong 4 phút. Không tệp cấu hình. Không terminal.</p>
+<p>→ <a href="https://www.vugolaai.com/" target="_blank" rel="noopener">Bắt đầu tại vugolaai.com</a></p>
+<p>Hãy theo dõi tôi để xem những phân tích như thế này.</p>
+<p>@VadimStrizheus</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @alexcooldev chia sẻ (quote) ngày 2026-05-19 00:11:22 (Asia/Saigon): <a href="https://x.com/alexcooldev/status/2056422403555901900" target="_blank" rel="noopener">https://x.com/alexcooldev/status/2056422403555901900</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HInSmyoWcAAKHHM.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Clippers are getting paid $1,000,000 a month right now.</p>
+<p>Not the streamers. The clippers.</p>
+<p>I built the agent stack to print clips while you sleep. Clipping, captioning, scheduling, posting. All of it firing off one Telegram message. Here&#39;s the entire thing.</p>
+<h3>This is already happening</h3>
+<p>Daniel Bitton paid out $50,000 to clippers in one week running Content Rewards.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2003943758849835374" target="_blank" rel="noopener">https://x.com/i/status/2003943758849835374</a></p>
+</blockquote>
+<p>Musa Mustafa made $22,000 in one month from TikTok alone, without showing his face. He started by clipping Sneako for $3k/mo. Then he realized he could just do it for himself and keep all of it.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlO6DjXcAAB6lS.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>MrBeast runs a clipper army of over 1,000 people. He pays $50 for every 100,000 views. Bloomberg covered it in October.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlPJ0xWEAAIRgr.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Adin Ross and N3on jointly burn around $1M a month on clipper payouts. One Adin Ross campaign hit 430 million views across 11,000 videos from 520 clippers.</p>
+<p>Anthony Fujiwara runs Clipping.net. He says the average clipper on his platform makes $3,000/mo. He has 62,000 of them.</p>
+<p>Whop has roughly 1 million people inside its free clipping community. They generate 3.5 billion clipped views per month.</p>
+<p>A 14-year-old in Ohio turned a $200 laptop into $10,000 in two months slicing Twitch streams into 60-second clips.</p>
+<p>The market is paying. The only question is whether you&#39;re going to do it manually like everyone else, or build an agent that does it for you while you sleep.</p>
+<h3>What a clipping page actually is</h3>
+<p>It&#39;s very simple....</p>
+<p>Take long videos from one creator or one niche. Cut them into 30 to 60 second clips. </p>
+<p>Slap captions on and post them everywhere on IG, X, TT, and YT. </p>
+<p>That&#39;s it.</p>
+<p>The clips get views and then those views get paid. </p>
+<p>Some platforms pay per view directly. </p>
+<p>Some creators pay you to post their content. </p>
+<p>Brands pay for UGC content, and the clipper sits in the middle of all these deals and collects.</p>
+<p>The catch is volume.</p>
+<p>To make real money you need 5 clips a day, 4 platforms, 3 accounts. That&#39;s 60 uploads a day, (p.s some kids average 120).</p>
+<p>Nobody is doing that by hand. The people making $10k, $50k, $100k a month aren&#39;t faster editors. They built systems.</p>
+<p>This is the system.</p>
+<h3>The stack</h3>
+<p>Three AI tools, and the one agentic harness that ties them together.</p>
+<p>Vugola clips your long video into bangers, picks the moments and adds captions.</p>
+<p>Postiz schedules and posts the clips to every platform. X, TikTok, IG, YouTube, Threads, LinkedIn, Bluesky, and much more. </p>
+<p>Hermes Agent from Nous Research is the brain and it runs the whole pipeline from one message.</p>
+<p>That&#39;s the entire stack. </p>
+<p>All you have to do is text Hermes from your phone:</p>
+<p>&quot;Clip the latest Joe Rogan episode and schedule the 5 best clips to TikTok, Reels, and Shorts at 9am, 12pm, and 6pm CDT for the next 3 days.&quot;</p>
+<p>Hermes calls Vugola → Vugola clips → Hermes hands the clips to Postiz → Postiz posts them across all of your social media platforms. </p>
+<p><a href="https://x.com/VadimStrizheus/status/2056410757063950634" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2056268160056082432/img/k9KR2GGJaeMTYP-q.jpg" alt="Video"></a></p>
+<p><em>Video — bấm vào ảnh để xem trên X.</em></p>
+<p>Now the Step-By-Step Guide</p>
+<p>Step 1. Pick your niche</p>
+<p>Pick one. Don&#39;t try to clip 5 creators on day one.</p>
+<ul>
+<li><p>Streamer clips pay the most ($1 to $5 RPM): Adin Ross, N3on, Sneako, Kai Cenat, Clavicular</p>
+</li>
+<li><p>Podcast clips are evergreen: Rogan, Lex, Diary of a CEO, Theo Von, Shawn Ryan</p>
+</li>
+<li><p>Hustle and finance has the highest brand-deal CPM ($1.50 to $8 on Content Rewards): Hormozi, Iman Gadzhi, Hamza</p>
+</li>
+<li><p>Reddit story and fake text is the easiest to mass produce</p>
+</li>
+</ul>
+<p>Pick what you can watch 10 hours of without getting bored. You&#39;ll be near this content a lot.</p>
+<p>Step 2. Get your three API keys</p>
+<p>Vugola. Sign in at vugolaai.com/dashboard/api-key. Starter is $14/mo. Creator is $21/mo and gives you unlimited posting plus API access. Key looks like vug_sk_...</p>
+<p>Postiz. Settings then Developers then Public API. Visit it here <a href="https://postiz.com/" target="_blank" rel="noopener">Postiz</a>. </p>
+<p>Hermes Agent. Free, MIT license, open source. github.com/NousResearch/hermes-agent</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlZZ0lXAAAmTJz.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Step 3. Install Hermes</p>
+<p>One line in your terminal.</p>
+<p>curl -fsSL <a href="https://hermes-agent.nousresearch.com/install.sh" target="_blank" rel="noopener">https://hermes-agent.nousresearch.com/install.sh</a> | bash
+hermes setup</p>
+<p>Pick a model provider on setup. </p>
+<p>Why Hermes and not the other harnesses? </p>
+<p>Hermes ships with the harness already built in. Skills, memory, terminal, messaging gateways, all of it. </p>
+<p>Step 4. Wire Vugola into Hermes</p>
+<p>Open ~/.hermes/config.yaml and add this:</p>
+<p>mcp_servers:
+vugola:
+command: &quot;npx&quot;
+args: [&quot;-y&quot;, &quot;<a href="mailto:vugola-mcp@1.3.1">vugola-mcp@1.3.1</a>&quot;]
+env:
+VUGOLA_API_KEY: &quot;vug_sk_yourkey&quot;</p>
+<p>(or simply tell your Hermes agent here is the Vugola API key and pass it the md files)</p>
+<p>Hermes can now call 8 Vugola tools: clip_video, get_clip_status, caption_video, schedule_post, list_scheduled_posts, cancel_scheduled_post, download_clip, get_credits.</p>
+<p>Step 5. Wire Postiz into Hermes</p>
+<p>In the same config.yaml:</p>
+<p>postiz:
+command: &quot;postiz-mcp&quot;
+env:
+POSTIZ_URL: &quot;<a href="https://api.postiz.com" target="_blank" rel="noopener">https://api.postiz.com</a>&quot;
+POSTIZ_API_KEY: &quot;your-postiz-key&quot;
+POSTIZ_ENABLE_WRITE: &quot;true&quot;</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlSPtCW0AA_wuc.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Step 6. Add the Postiz skill</p>
+<p>This is the one Nevo built for agentic workflows. It gives your agent a clean CLI that outputs structured JSON, designed for LLMs to parse.</p>
+<p>npx skills add gitroomhq/postiz-agent
+export POSTIZ_API_KEY=your_api_key
+postiz integrations:list</p>
+<p>If you see your connected socials listed, you&#39;re wired. Hermes can now run postiz posts:create, schedule across every platform, and pull analytics back.</p>
+<p>Step 7. Connect Hermes to Telegram</p>
+<p>hermes gateway add telegram</p>
+<p>Follow the bot setup. Takes 60 seconds. You can also use Discord, Slack, WhatsApp, Signal, iMessage, or email. Hermes supports 14+ gateways. Telegram is the fastest.</p>
+<p>Step 8. Now send one message to fire the whole pipeline</p>
+<p>Open Telegram. Text your Hermes bot:</p>
+<p>&quot;Clip the latest Lex Fridman podcast. Pull the 5 best moments. Schedule them across TikTok, Reels, YouTube Shorts, and X at 9am, 12pm, and 6pm CDT, spread across the next 3 days.&quot;</p>
+<p>Hermes plans. Calls Vugola. Polls until the clips are ready. Downloads them. Hands them to Postiz. Postiz schedules everything.</p>
+<p>You get a Telegram confirmation when it&#39;s done. Usually 15 to 25 minutes for the whole flow.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HIlUJo7WoAAVzJ-.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>The first 30-day playbook</h3>
+<p>This is what separates the people who make $4k their first month from the people who make $40.</p>
+<p>Week 1. Test signal. Run 3 clips/day across TikTok, Reels, and Shorts. Same content. Don&#39;t change the captions yet. You&#39;re looking at which platform your niche will gain traction. </p>
+<p>Week 2. Double down. Whichever platform is winning, push to 5 clips/day there. Add account #2 in the same niche. Different angle. Different posting times.</p>
+<p>Week 3. Add the payout layer. Sign up for Whop Content Rewards. Browse campaigns. Filter by your niche. Some campaigns are paying $2 CPM right now with zero follower minimum. </p>
+<p>Sign up for Vyro (MrBeast&#39;s marketplace) and Clipping.net while you&#39;re at it.</p>
+<p>(maximize your chances of getting paid by entering multiple clipping campaign networks)</p>
+<p>Week 4. Scale or pivot. If you&#39;re seeing real view counts, push to 3 accounts × 5 clips × 4 platforms = 60 posts/day. That&#39;s only possible because Hermes is doing it.</p>
+<p>If you&#39;re not seeing views by week 4, your niche or your hook style is wrong. </p>
+<p>Switch niches</p>
+<h3>Things I&#39;d tell my friend</h3>
+<p>The agent doesn&#39;t replace taste. It replaces labor.</p>
+<p>You still pick the niche. You still write the hook style. You still decide which voice to clip. The agent just does the 4 hours of clicking that used to follow that decision.</p>
+<p>The clipping economy is loud right now. Bloomberg covered it. The Verge covered it. TBPN just sold to OpenAI partly because of its clips. Everyone is about to flood in.</p>
+<p>The window for the people who can run this stack is roughly 12 to 18 months before the platforms catch up or the payouts compress.</p>
+<p>Don&#39;t try to clip 4 niches at once. </p>
+<p>Pick one, grind on it for 30 days and then scale those social media accounts.</p>
+<h3>The bigger lesson</h3>
+<p>The smartest move in the whole creator economy right now isn&#39;t building a brand from scratch.</p>
+<p>It&#39;s clipping the creators who already have one. And building the agent that does it while you sleep.</p>
+<p>Most clippers will keep doing it by hand. They&#39;ll edit one clip at a time. They&#39;ll cap out at $2k to $3k a month and burn out.</p>
+<p>The ones who run agents will be doing the same volume in 20 minutes a day and stacking the payouts across 12 campaigns at once.</p>
+<p>That&#39;s the game.</p>
+<h3>Build the stack</h3>
+<p>Vugola → vugolaai.com</p>
+<p>The clipping agent. Drop in a long video, get 10 clips back with captions already baked in. Starter is $14/mo. Creator is $21/mo and gives you the API. This is the part that replaces your editor.</p>
+<p>Postiz → postiz.com </p>
+<p>If you&#39;re serious about scaling, this is the one I&#39;d bet on. Postiz is the scheduler the open source world is moving to. 25+ platforms from one dashboard. Public API. MCP server. Nevo built it for people who post like it&#39;s their job. Self-host it for free or grab the hosted plan and skip the setup. Get your API key today and your agent can keep posting for you forever.</p>
+<p>→ <a href="https://postiz.com/" target="_blank" rel="noopener">Get Postiz</a>. The only scheduler with a real agent skill built in.</p>
+<p>Hermes Agent → hermes-agent.nousresearch.com</p>
+<p>The brain. Free, open source, MIT. 57K GitHub stars in 6 weeks. Ties Vugola and Postiz together so one Telegram message runs the whole thing.</p>
+<h3>Don&#39;t want to wire it up yourself?</h3>
+<p>Vugola ships the agent stack inside the app. Plug your Postiz key in, point it at a long video, you&#39;re posting in 4 minutes. No config files. No terminal.</p>
+<p>→ <a href="https://www.vugolaai.com/" target="_blank" rel="noopener">Start at vugolaai.com</a></p>
+<p>Follow me for breakdowns like this. </p>
+<p>@VadimStrizheus </p>
+</article>
+</div><script>
+const T={vi:"Tôi đã xây dựng một Hermes Agent kiếm 10 nghìn đô la/tháng bằng các trang clipping trong khi tôi ngủ (hướng dẫn đầy đủ)",en:"I built a Hermes Agent that makes $10k/mo with clipping pages while I sleep (full-guide) "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

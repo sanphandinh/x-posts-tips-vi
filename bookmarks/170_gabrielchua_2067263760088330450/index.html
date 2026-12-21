@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các vòng lặp bên trong và bên ngoài của tự động hóa Codex — X Posts Tips</title>
+<meta name="description" content="Gabriel Chua dùng ví dụ Codex soạn email trả lời để phân biệt vòng lặp bên trong, nơi mang ngữ cảnh phù hợp đến công việc và tạo bản nháp, với vòng lặp bên ngoài, nơi học từ cách con người chỉnh sửa, ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/170_gabrielchua_2067263760088330450/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Các vòng lặp bên trong và bên ngoài của tự động hóa Codex</h1>
+<p class="meta">Gabriel Chua (@gabrielchua) · 2026-06-17 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/gabrielchua/status/2067263760088330450" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @gabrielchua chia sẻ (quote) ngày 2026-06-17 22:11:02 (Asia/Saigon): <a href="https://x.com/gabrielchua/status/2067263760088330450" target="_blank" rel="noopener">https://x.com/gabrielchua/status/2067263760088330450</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK_1qSmagAAJOeG.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Mỗi hai giờ, Codex chuẩn bị các email trả lời để tôi xem xét.</p>
+<p>Hầu hết các bản nháp đều tốt. Thế nhưng tôi vẫn thay đổi chúng.</p>
+<p>Tôi có thể thêm một quyết định từ một thread cũ hơn hoặc một cuộc trò chuyện trực tiếp, làm mềm giọng điệu vì tôi biết người gửi, hoặc loại bỏ một cam kết mà tôi chưa sẵn sàng đưa ra. Bản nháp có thể được viết tốt mà vẫn cảm thấy chung chung. Cảm giác chung chung đó thường được gọi là &quot;AI slop&quot;, nhưng trong những trường hợp như thế này, vấn đề không phải là trí tuệ. Đó là ngữ cảnh bị thiếu.</p>
+<p>Không ai làm gì sai cả. Codex làm việc từ thông tin nó có, trong khi các chỉnh sửa của tôi cung cấp ngữ cảnh mà nó không có. Điều thú vị là những chỉnh sửa đó cũng chứa ngữ cảnh. Chúng tiết lộ điều gì quan trọng trong tình huống này: điều tôi giữ lại, điều tôi thay đổi, điều tôi bác bỏ, và điều tôi không thoải mái khi gửi.</p>
+<p>Hầu hết các tự động hóa không lưu giữ ngữ cảnh đó. Lần chạy tiếp theo bắt đầu từ cùng một bức tranh không đầy đủ.</p>
+<p>Tôi thấy hữu ích khi nghĩ về ngữ cảnh theo hai loại.</p>
+<p>Thứ nhất, có ngữ cảnh cần thiết trước khi công việc bắt đầu: lịch sử, sự kiện, ràng buộc, các mối quan hệ, và các quyết định trước đó.</p>
+<p>Thứ hai, có ngữ cảnh được tiết lộ sau công việc: điều một người giữ lại, thay đổi, bác bỏ, gửi, hoặc để chờ trong quá trình xem xét.</p>
+<p>Điều đó cho chúng ta hai vòng lặp. Vòng lặp bên trong mang ngữ cảnh phù hợp đến nhiệm vụ và tạo ra một bản nháp. Vòng lặp bên ngoài học từ quá trình xem xét và làm cho ngữ cảnh đó khả dụng vào lần tiếp theo công việc chạy.</p>
+<h2>Vòng lặp bên trong mang ngữ cảnh đến công việc</h2>
+<p>Đối với email, vòng lặp bên trong quyết định liệu một tin nhắn có cần trả lời hay không, tìm ngữ cảnh liên quan, soạn một phản hồi, kiểm tra các khẳng định của nó, và tạo một bản nháp để xem xét.</p>
+<p>Quy trình làm việc có thể được cố định trong một workflow được viết bằng mã hoặc được xây dựng bằng một trình xây dựng workflow: lấy các tin nhắn, lọc nhiễu, phân loại, soạn thảo, và kiểm tra kết quả. Hoặc Codex có thể quyết định các bước cần thực hiện từ một prompt đơn giản như “Create drafts every morning at 9am for emails I need to reply”, và nó sẽ kiểm tra các thread mới, khôi phục lịch sử liên quan, nghiên cứu những gì còn thiếu, chuẩn bị các trả lời, và nêu ra bất cứ điều gì không rõ ràng.
+[Dịch prompt: “Tạo bản nháp mỗi sáng lúc 9 giờ cho các email tôi cần trả lời”.]</p>
+<p>Cả hai cách tiếp cận đều có thể hiệu quả. Phần quan trọng là việc truy xuất là một phần của việc viết.</p>
+<p>Một trả lời có thể phụ thuộc vào một email tương tự, một quyết định từ sáu tháng trước, trạng thái hiện tại trong một trình theo dõi dự án, hoặc một sự kiện từ một nguồn đã được phê duyệt. Codex có thể thu thập ngữ cảnh đó hoặc yêu cầu một subagent nghiên cứu một câu hỏi cụ thể. Mục tiêu không phải là truy xuất mọi thứ, mà là tìm tập hợp thông tin nhỏ nhất làm cho trả lời chính xác và cụ thể.</p>
+<p>Tôi giữ hành động có thể đảo ngược: tạo bản nháp, không bao giờ gửi nó. Trước khi tôi chỉnh sửa, vòng lặp bên trong lưu trả lời được đề xuất, các nguồn của nó, và các phiên bản của prompt cùng hướng dẫn viết của nó. Không có hồ sơ đó, quá trình xem xét là một giai thoại. Với nó, quá trình xem xét trở thành bằng chứng.</p>
+<h2>Vòng lặp bên ngoài khôi phục ngữ cảnh từ quá trình xem xét</h2>
+<p>Vòng lặp bên ngoài bắt đầu sau khi tôi xem xét bản nháp. Nó đã được gửi không thay đổi, được chỉnh sửa và gửi, bị xóa, hay bị để chờ?</p>
+<p>Những kết quả đó có ý nghĩa khác nhau. Một lần gửi không thay đổi gợi ý bản nháp đã hiệu quả. Một lần gửi đã chỉnh sửa cho một cặp trước-và-sau. Một bản nháp bị xóa khó đọc hơn: có lẽ nó đã lệch, hoặc có lẽ không cần trả lời. Một bản nháp đang chờ cho chúng ta biết rất ít.</p>
+<p>Ngay cả email đã gửi cũng chỉ ghi lại điều tôi đã chấp nhận, không phải liệu trả lời có hiệu quả hay không. Kết quả thực sự có thể xuất hiện trong phản hồi hoặc công việc tiếp theo. Tuy vậy, quá trình xem xét bổ sung bằng chứng không có sẵn khi bản nháp được viết.</p>
+<p>Sự khác biệt giữa bản nháp và phiên bản đã gửi là bằng chứng. Nó không tự động là một bài học, và nó không nên tự động trở thành một thay đổi prompt.</p>
+<p>Một phần mở đầu ngắn hơn có thể cho thấy một sở thích viết. Một sự kiện được thêm vào có thể tiết lộ rằng vòng lặp bên trong đã tìm kiếm sai nơi. Một cam kết bị loại bỏ có thể chỉ ra một kiểm tra mà workflow cần. Một đoạn văn được viết lại có thể phản ánh phán đoán nên vẫn thuộc về con người.</p>
+<p>Một diff có thể cho thấy điều gì đã thay đổi. Hiểu ý nghĩa của nó là công việc thực sự của vòng lặp bên ngoài.</p>
+<h2>Vòng lặp bên ngoài cải thiện vòng lặp bên trong</h2>
+<p>Vòng lặp bên ngoài tồn tại để làm cho lần chạy vòng lặp bên trong tiếp theo tốt hơn.</p>
+<p>Nó xem xét điều gì đã thay đổi giữa bản nháp của Codex và phiên bản tôi đã gửi, rồi hỏi: điều gì sẽ giúp Codex đến gần hơn ngay lần đầu tiên?</p>
+<p>Câu trả lời có thể là hướng dẫn viết tốt hơn, một nguồn khác, một bước tìm kiếm mới, một kiểm tra đối với các cam kết không có căn cứ, hoặc một lần bàn giao sớm hơn cho tôi. Không phải mọi chỉnh sửa đều trở thành một quy tắc. Vòng lặp bên ngoài tìm kiếm các mẫu, đề xuất thay đổi hữu ích nhỏ nhất, và tôi quyết định điều gì sẽ giữ lại.</p>
+<p>Trong thực tế, tôi sẽ giữ những bài học đã được phê duyệt này trong một tệp markdown đơn giản. Vòng lặp bên ngoài đề xuất các cập nhật cho tệp đó; tự động hóa bên trong đọc nó trước khi soạn email tiếp theo.</p>
+<p>Đó là cách quá trình xem xét cải thiện vòng lặp bên trong: điều tôi sửa hôm nay trở thành ngữ cảnh hữu ích cho lần chạy ngày mai.</p>
+<h2>Hai vòng lặp, hai đồng hồ</h2>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK_3NtnbIAAZ8ap.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Các vòng lặp chạy ở tốc độ khác nhau. Vòng lặp bên trong giúp ích nhanh chóng, có lẽ mỗi hai giờ. Vòng lặp bên ngoài chờ đủ ví dụ, chạy vào cuối ngày, sau mười bản nháp đã xem xét, hoặc hàng tuần khi các ví dụ thưa thớt.</p>
+<p>Chạy vòng lặp bên ngoài quá thường xuyên và nó có thể học từ một trường hợp bất thường. Không bao giờ chạy nó và những sửa chữa hữu ích biến mất cùng bản nháp tiếp theo.</p>
+<p>Cùng một mẫu áp dụng cho các bộ slide (deck), báo cáo, bản tóm tắt, và phân loại issue. Trong mỗi trường hợp, công việc cải thiện khi workflow có thể sử dụng cả hai loại ngữ cảnh: điều đã biết trước bản nháp đầu tiên và điều quá trình xem xét tiết lộ sau đó.</p>
+<p>Các mô hình đã có năng lực rồi. Cơ hội là xây dựng các workflow không bắt chúng khám phá lại cùng một ngữ cảnh trong mỗi lần chạy.</p>
+<p>Vòng lặp bên trong mang ngữ cảnh phù hợp đến công việc. Vòng lặp bên ngoài lưu giữ ngữ cảnh được tiết lộ bởi công việc.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @gabrielchua chia sẻ (quote) ngày 2026-06-17 22:11:02 (Asia/Saigon): <a href="https://x.com/gabrielchua/status/2067263760088330450" target="_blank" rel="noopener">https://x.com/gabrielchua/status/2067263760088330450</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK_1qSmagAAJOeG.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Every two hours, Codex prepares email replies for me to review.</p>
+<p>Most of the drafts are good. Yet I still change them.</p>
+<p>I might add a decision from an older thread or an in-person conversation, soften the tone because I know the sender, or remove a commitment I&#39;m not ready to make. The draft can be well written and still feel generic. That generic feeling is often called &quot;AI slop,&quot; but in cases like this, the problem isn&#39;t intelligence. It&#39;s missing context.</p>
+<p>No one did anything wrong. Codex worked from the information it had, while my edits supplied context it didn&#39;t. What&#39;s interesting is that those edits contain context too. They reveal what mattered in this situation: what I kept, what I changed, what I rejected, and what I wasn&#39;t comfortable sending.</p>
+<p>Most automations don&#39;t preserve that context. The next run starts from the same incomplete picture.</p>
+<p>I find it useful to think about context in two categories.</p>
+<p>First, there&#39;s the context needed before the work begins: history, facts, constraints, relationships, and prior decisions.</p>
+<p>Second, there&#39;s the context revealed after the work: what a person keeps, changes, rejects, sends, or leaves pending during review.</p>
+<p>That gives us two loops. The inner loop brings the right context to the task and produces a draft. The outer loop learns from review and makes that context available the next time the work runs.</p>
+<h2>The Inner Loop Brings Context to the Work</h2>
+<p>For email, the inner loop decides whether a message needs a reply, finds relevant context, drafts a response, checks its claims, and creates a draft for review.</p>
+<p>The workflow can be fixed in a workflow written in code or built with a workflow builder: fetch messages, filter noise, classify, draft, and check the result. Or Codex can decide what steps to take from a simple prompt like “Create drafts every morning at 9am for emails I need to reply”, and it’ll inspect new threads, recover relevant history, research what is missing, prepare replies, and surface anything unclear.</p>
+<p>Either approach can work. The important part is that retrieval is part of writing.</p>
+<p>A reply may depend on a similar email, a six-month-old decision, the current status in a project tracker, or a fact from an approved source. Codex can gather that context or ask a subagent to research a specific question. The goal is not to retrieve everything, but to find the smallest set of information that makes the reply accurate and specific.</p>
+<p>I keep the action reversible: create the draft, never send it. Before I edit, the inner loop saves the proposed reply, its sources, and the versions of its prompt and writing guidance. Without that record, review is an anecdote. With it, review becomes evidence.</p>
+<h2>The Outer Loop Recovers Context From Review</h2>
+<p>The outer loop starts after I review the draft. Was it sent unchanged, edited and sent, deleted, or left pending?</p>
+<p>Those results mean different things. An unchanged send suggests the draft worked. An edited send gives a before-and-after pair. A deleted draft is harder to read: perhaps it was off, or perhaps no reply was needed. A pending draft tells us little.</p>
+<p>Even the sent email records only what I accepted, not whether the reply worked. The real result may appear in the response or work that follows. Still, review adds evidence that was not available when the draft was written.</p>
+<p>The difference between the draft and the sent version is evidence. It is not automatically a lesson, and it should not automatically become a prompt change.</p>
+<p>A shorter opening may show a writing preference. An added fact may reveal that the inner loop searched the wrong place. A removed commitment may point to a check the workflow needs. A rewritten paragraph may reflect judgment that should remain human.</p>
+<p>A diff can show what changed. Understanding what it means is the real work of the outer loop.</p>
+<h2>The Outer Loop Improves the Inner Loop</h2>
+<p>The outer loop exists to make the next inner-loop run better.</p>
+<p>It reviews what changed between Codex’s draft and the version I sent, then asks: what would have helped Codex get closer the first time?</p>
+<p>The answer may be better writing guidance, another source, a new search step, a check for unsupported commitments, or an earlier handoff to me. Not every edit becomes a rule. The outer loop looks for patterns, proposes the smallest useful change, and I decide what to keep.</p>
+<p>In practice, I would keep these approved lessons in a simple markdown file. The outer loop proposes updates to that file; the inner automation reads it before drafting the next email.</p>
+<p>That is how review improves the inner loop: what I correct today becomes useful context for tomorrow’s run.</p>
+<h2>Two Loops, Two Clocks</h2>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK_3NtnbIAAZ8ap.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The loops run at different speeds. The inner loop helps quickly, perhaps every two hours. The outer loop waits for enough examples, running at day’s end, after ten reviewed drafts, or weekly when examples are sparse.</p>
+<p>Run the outer loop too often and it may learn from an unusual case. Never run it and useful corrections disappear with the next draft.</p>
+<p>The same pattern applies to decks, reports, briefs, and issue triage. In each case, the work improves when the workflow can use both kinds of context: what was known before the first draft and what review revealed afterward.</p>
+<p>Models are already capable. The opportunity is to build workflows that do not make them rediscover the same context on every run.</p>
+<p>The inner loop brings the right context to the work. The outer loop preserves the context revealed by the work.</p>
+</article>
+</div><script>
+const T={vi:"Các vòng lặp bên trong và bên ngoài của tự động hóa Codex",en:"The Inner and Outer Loops of Codex Automations "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

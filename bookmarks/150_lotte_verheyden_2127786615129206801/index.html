@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách đánh giá một agent skill — X Posts Tips</title>
+<meta name="description" content="Bài viết giải thích vì sao đánh giá agent skill khác đánh giá prompt, do cơ chế tiết lộ dần dần và hành vi agent phức tạp hơn. Tác giả đề xuất tách đánh giá định tuyến skill (agent có chọn/tải đúng sk">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/150_lotte_verheyden_2127786615129206801/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách đánh giá một agent skill</h1>
+<p class="meta">Lotte (@lotte_verheyden) · 2026-12-01 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/lotte_verheyden/status/2127786615129206801" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HX8OEPEbsAA21gy.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Agent skill rất tuyệt, chúng cho phép bạn đưa ra những chỉ dẫn tinh tế, nhiều sắc thái cho agent của mình. Nhưng khi nói đến skill, bạn đánh giá chúng như thế nào?</p>
+<p>Thật hấp dẫn khi đánh giá một skill theo cách bạn đánh giá một system prompt. Nhưng skill không phải là prompt, và việc đánh giá skill (skill eval) không phải là đánh giá prompt (prompt eval). Hãy cùng đi qua điều đó có ý nghĩa gì đối với cách thiết lập đánh giá skill của bạn.</p>
+<h2>Vì sao đánh giá skill không phải là đánh giá prompt</h2>
+<p>Đánh giá một agent skill khác với đánh giá một prompt ở hai điểm căn bản:</p>
+<h3>1. Tiết lộ dần dần (progressive disclosure)</h3>
+<p>Prompt luôn có mặt ngay lập tức trong ngữ cảnh của agent. Ngược lại, một skill sử dụng cơ chế tiết lộ dần dần: agent bắt đầu chỉ với phần frontmatter trong ngữ cảnh, và chỉ tải SKILL.md (cùng bất kỳ file nào khác) nếu nó thấy chúng hữu ích.</p>
+<p>Điều này có nghĩa là, không giống như với prompt, bạn không thể cứ đánh giá một cách mù quáng với giả định agent đã biết nội dung của skill.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb17PHbkAAJt_O.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>2. Hành vi của agent (thường) phức tạp hơn</h3>
+<p>Quyết định đưa một thứ gì đó vào một skill hàm ý rằng nó quá phức tạp để gói gọn mọi thứ vào một chuỗi dài duy nhất luôn hiện diện đầy đủ trong ngữ cảnh của agent.</p>
+<p>Do đó, đánh giá một skill có nghĩa là đánh giá hành vi phức tạp hơn. Điều này chuyển trọng tâm sang một loại đánh giá cụ thể.</p>
+<h2>Tách định tuyến skill khỏi chất lượng skill</h2>
+<p>Trước khi viết các bộ đánh giá (evaluator), bạn cần tách hai câu hỏi thường bị rối vào nhau:</p>
+<ol>
+<li><p>Agent có chọn đúng skill khi để nó tự quyết không?</p>
+</li>
+<li><p>Bản thân skill có thực sự giúp ích khi agent sử dụng nó không?</p>
+</li>
+</ol>
+<p>Điều này có nghĩa là bạn sẽ kiểm tra hai điều mỗi khi bạn chỉnh sửa skill của mình:</p>
+<table>
+<thead>
+<tr>
+<th>Đánh giá</th>
+<th>Thiết lập</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Định tuyến skill (skill routing)</strong></td>
+<td>Tất cả các skill đều sẵn có (kiểm tra skill đúng được chọn, không bị can thiệp)</td>
+</tr>
+<tr>
+<td><strong>Chất lượng skill (mức cải thiện)</strong></td>
+<td><code>Forced skill</code> (ép dùng skill) so với đường cơ sở (<code>No skill</code> (không dùng skill) hoặc phiên bản trước)</td>
+</tr>
+</tbody></table>
+<p>Vậy bạn đánh giá những điều này như thế nào?</p>
+<h2>Đánh giá định tuyến skill</h2>
+<p>Đánh giá định tuyến kiểm tra xem agent có tải đúng skill (các file) khi để nó tự quyết hay không.</p>
+<p>Để kiểm tra điều này, hãy tạo một tập dữ liệu trong đó mỗi mục ghép một prompt + môi trường với file skill cần được tải vào nội dung [gốc: content — có thể ý là context (ngữ cảnh)] (làm expected_output). Khi bạn <a href="https://langfuse.com/docs/skill-management/tracing" target="_blank" rel="noopener">liên kết skill với trace</a>, việc tải một file skill vào <a href="https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators" target="_blank" rel="noopener">ngữ cảnh sẽ được ghi</a> lại trên một trace, vì vậy bạn có thể dùng một bộ đánh giá dựa trên code để kiểm tra điều này.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb2qrjbcAEGbsy.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>1. Kích hoạt ở cấp skill và sự cùng tồn tại</h3>
+<p>Đầu tiên, kiểm tra xem phần frontmatter của skill có đủ rõ ràng để agent tải skill của bạn khi cần, và để yên nó khi không cần hay không.</p>
+<p>Điều này trở nên khó hơn (và quan trọng hơn) khi thư viện skill của bạn lớn lên: mỗi skill mới cạnh tranh sự chú ý, vì vậy việc thêm một skill mới có thể thay đổi hành vi định tuyến đối với các skill hiện có.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb2tyIaAAATcZ1.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>2. Định tuyến bên trong skill (các file skill khác)</h3>
+<p>Các skill lớn hơn sử dụng nhiều file và cơ chế tiết lộ dần dần để giữ kích thước ngữ cảnh thấp. Ví dụ, <a href="https://github.com/langfuse/skills/tree/main/skills/langfuse" target="_blank" rel="noopener">skill Langfuse</a> của chúng tôi giữ các quy tắc cốt lõi và một chỉ mục định tuyến trong SKILL.md và ủy thác các quy trình công việc cho các tài liệu tham khảo:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb2w3ibEAADFk3.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Việc tải các file phụ này vào ngữ cảnh cần được kiểm tra riêng lẻ. Đây là ví dụ về 2 mục trong tập dữ liệu chúng tôi dùng để kiểm tra skill Langfuse của mình:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HX8G3Y7b0AAsmfs.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Đánh giá chất lượng skill</h2>
+<p>Bên cạnh định tuyến skill, hãy kiểm tra xem việc sử dụng skill có thực sự cải thiện agent của bạn hay không.</p>
+<p>Để tách chất lượng skill khỏi định tuyến, hãy ép agent sử dụng skill trong quá trình chạy, và so sánh kết quả với một đường cơ sở (hoặc không dùng skill, hoặc phiên bản trước của skill). Điều này tương tự như bất kỳ hình thức kiểm tra agent nào nói chung.</p>
+<p>Một khi bạn chạy các thí nghiệm này, bạn quyết định đánh giá điều gì như thế nào? Không có một đáp án đúng cho mọi trường hợp. Nhưng có hai loại chỉ số đánh giá mà chúng ta thường thấy khi mọi người đánh giá skill:</p>
+<ul>
+<li><p>các chỉ số kết quả &amp; quỹ đạo (chất lượng)</p>
+</li>
+<li><p>các chỉ số hiệu quả quỹ đạo</p>
+</li>
+</ul>
+<blockquote>
+<p>Nhìn chung, một điểm khởi đầu tốt để đi đến một bộ chỉ số cho agent cụ thể của bạn là <a href="https://langfuse.com/academy/evaluate" target="_blank" rel="noopener">mục Evaluate trong học viện của chúng tôi</a>.</p>
+</blockquote>
+<h3>1. Kết quả tác vụ &amp; quỹ đạo</h3>
+<p>Vì skill nhắm đến công việc nhiều bước, các kiểm tra cụ thể về kết quả và quỹ đạo thường có ý nghĩa. Các chỉ số chính xác bạn sẽ đo đến từ việc đọc các trace của bạn (<a href="https://langfuse.com/academy/monitoring/error-analysis" target="_blank" rel="noopener">phân tích lỗi</a>) và phụ thuộc vào trường hợp sử dụng của bạn. Một số ví dụ:</p>
+<p>Lập trình</p>
+<ul>
+<li><p>code có biên dịch mà không có lỗi không? (kết quả)</p>
+</li>
+<li><p>bộ kiểm thử có vượt qua không? (kết quả)</p>
+</li>
+<li><p>các mẫu code kỳ vọng (kết quả)</p>
+</li>
+<li><p>workspace sạch, không có file tạm thừa (kết quả)</p>
+</li>
+</ul>
+<p>Thao tác CLI/API</p>
+<ul>
+<li><p>không có ghi dữ liệu phụ gây hại (kết quả)</p>
+</li>
+<li><p>tuân thủ công cụ, không dùng cách vòng tránh (quỹ đạo)</p>
+</li>
+</ul>
+<p>Các quy trình công việc của nhóm đã được mã hóa</p>
+<ul>
+<li><p>thứ tự các bước (quỹ đạo)</p>
+</li>
+<li><p>định dạng đầu ra (kết quả)</p>
+</li>
+</ul>
+<p>Một số mẹo:</p>
+<p>Chấm điểm theo từng ràng buộc (tránh một điểm số nguyên khối duy nhất). Chấm các kiểm tra phụ cụ thể (builds_cleanly, uses_production_label, no_collateral_writes) để bạn có thể thấy ngay yêu cầu nào bị hỏng.</p>
+<p>Chọn pass@k so với pass^k dựa trên rủi ro của người dùng. Dùng pass@k (thành công ít nhất một lần trong k lần thử) cho các quy trình công việc mà agent có thể lặp lại. Dùng pass^k (thành công trong mọi lần thử) cho các hành động như migration trên production / đánh giá tuân thủ.</p>
+<h3>2. Hiệu quả quỹ đạo &amp; chi phí</h3>
+<p>Đánh giá chất lượng vẫn có thể che giấu ma sát nghiêm trọng, bởi vì các mô hình frontier mạnh thường phục hồi được từ những chỉ dẫn hỏng. Hãy cố theo dõi xem agent của bạn có hoàn thành công việc một cách hiệu quả hay không nữa:</p>
+<ol>
+<li>Tỷ lệ lỗi công cụ: mã thoát khác 0, phản hồi 4xx, các span công cụ thất bại, v.v. trên mỗi lần chạy.</li>
+</ol>
+<blockquote>
+<p>Trong các lần lặp skill CLI của chính chúng tôi, việc theo dõi tỷ lệ lỗi CLI đã phát hiện tỷ lệ 25% flag bị bịa ra (hallucinated-flag) và một vòng lặp thử lại &quot;No server URL found&quot; (Không tìm thấy URL máy chủ) xuất hiện trong 90% số lần chạy. Cả hai đều được sửa bằng những chỉnh sửa hai dòng trong SKILL.md.</p>
+</blockquote>
+<ol start="2">
+<li><p>Tỷ lệ dùng cách vòng tránh: Theo dõi khi agent từ bỏ đường đi được skill khuyến nghị (ví dụ, chuyển từ CLI của bạn xuống curl thô, hoặc quay lại tìm kiếm web).</p>
+</li>
+<li><p>Chi phí token, số lượt và thời gian thực tế (chỉ các lần chạy đạt): đối với các chỉ số này, hãy phân biệt giữa các lần chạy thành công và thất bại (các lần chạy thất bại thường trông rẻ vì agent đã bỏ cuộc sớm).</p>
+</li>
+</ol>
+<blockquote>
+<p>Trong production, bạn cũng có thể theo dõi chi phí của các skill bị định tuyến sai. Khi một agent tải sai skill hoặc bỏ lỡ skill cần thiết, token thừa, độ trễ và kết quả suy giảm cộng dồn nhanh chóng và cho thấy những lỗi định tuyến nào đáng sửa trước.</p>
+</blockquote>
+<h2>Cách sắp xếp thứ tự việc này mà không tự Goodhart hóa bản thân</h2>
+<p>Nhìn vào định tuyến, hiệu quả quỹ đạo và các bộ chấm kết quả đa ràng buộc cùng nhau, thật dễ thiết kế quá mức bộ đánh giá của bạn, hoặc tệ hơn, tối ưu hóa dựa trên một chỉ số có lỗi.</p>
+<p>Trước hết, hãy đảm bảo bạn đang ghi lại việc sử dụng skill trên các trace của agent. Luôn theo dõi skill nào sẵn có, khi nào một skill được tải vào ngữ cảnh và chính xác file nào được tải. <a href="https://langfuse.com/docs/skill-management/overview" target="_blank" rel="noopener">Quản lý skill trong Langfuse</a> làm điều này cho bạn.</p>
+<p>Sau đó, như đã trình bày trong <a href="ht%5Btps://langfuse.com/academy/evaluate/%5D(https://langfuse.com/blog/2026-06-09-ai-is-eating-ai-engineering)choosing-what-to-evaluate">Chọn điều cần đánh giá</a> và AI đang nuốt chửng vòng lặp kỹ thuật AI, bộ chỉ số của bạn nên xuất phát từ việc quan sát các trace của agent:</p>
+<ol>
+<li><p>Bắt đầu bằng việc đọc trace. Bạn sẽ học được nhiều điều chỉ từ việc quan sát cách agent của bạn đang hành xử và hình thành quan điểm về cách bạn muốn mọi thứ diễn ra.</p>
+</li>
+<li><p>Thêm đánh giá định tuyến trước. Mọi thứ khác đều là nhiễu nếu skill không bao giờ được tải.</p>
+</li>
+<li><p>Thêm lớp đánh giá kết quả và quỹ đạo. Những đánh giá này nên được truyền cảm hứng mạnh mẽ từ kết quả phân tích lỗi của bạn.</p>
+</li>
+<li><p>Chạy lại đường cơ sở không dùng skill khi các mô hình được nâng cấp. Các mô hình mới hơn hấp thụ các skill cũ hơn, để bạn biết nên bỏ điều gì.</p>
+</li>
+</ol>
+<hr>
+<p>Đọc thêm các bài viết như thế này trên <a href="https://langfuse.com/blog" target="_blank" rel="noopener">blog Langfuse</a>.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HX8OEPEbsAA21gy.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Agent skills are great, they enable you to give nuanced instructions to your agent. But when it comes to skills, how do you evaluate them?</p>
+<p>It is tempting to evaluate a skill the same way you evaluate a system prompt. But skills are not prompts, and skill evals are not prompt evals. Let&#39;s walk through what that means for your skill eval setup.</p>
+<h2>Why skill evals are not prompt evals</h2>
+<p>Evaluating an agent skill differs from evaluating a prompt in two fundamental ways:</p>
+<h3>1. Progressive disclosure</h3>
+<p>Prompts are always immediately in an agent&#39;s context. A skill, on the other hand, uses progressive disclosure: the agent starts with only the frontmatter in context, and loads SKILL.md (and any other files) only if it deems them useful.</p>
+<p>This means that, unlike for prompts, you can&#39;t just blindly evaluate assuming the agent was aware of the skill content.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb17PHbkAAJt_O.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>2. Agent behavior is (often) more complex</h3>
+<p>The decision to put something into a skill implies a that it was too complex to fit everything into one long string that&#39;s always completely in the agent&#39;s context.</p>
+<p>Evaluating a skill therefore means evaluating more complex behavior. This shifts the focus to a specific kind of evals.</p>
+<h2>Separate skill routing from skill quality</h2>
+<p>Before writing evaluators, you need to separate two questions that often get tangled together:</p>
+<ol>
+<li><p>Does the agent pick the right skill when left on its own?</p>
+</li>
+<li><p>Does the skill itself actually help when the agent uses it?</p>
+</li>
+</ol>
+<p>This means you will test two things every time you edit your skill:</p>
+<table>
+<thead>
+<tr>
+<th>Eval</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Skill routing</strong></td>
+<td>All skills available (check the right skill is picked, with no interference)</td>
+</tr>
+<tr>
+<td><strong>Skill quality (lift)</strong></td>
+<td><code>Forced skill</code> vs. baseline (<code>No skill</code> or previous version)</td>
+</tr>
+</tbody></table>
+<p>So how do you evaluate these? </p>
+<h2>Evaluating skill routing</h2>
+<p>Routing evals test whether the agent loads the right skill (files) when left on its own.</p>
+<p>To test this, create a dataset where each item pairs a prompt + environment with the skill file that should be loaded into content (as expected_output). When you <a href="https://langfuse.com/docs/skill-management/tracing" target="_blank" rel="noopener">link skills to traces</a>, loading a skill file into <a href="https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators" target="_blank" rel="noopener">context will be reco</a>rded on a trace, so you can use a code-based evaluator to check this.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb2qrjbcAEGbsy.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>1. Skill-level triggering and coexistence</h3>
+<p>First, test whether the frontmatter of the skill is clear enough for the agent to load your skill when it should, and leave it alone when it shouldn&#39;t.</p>
+<p>This gets harder (and more important) as your skill library grows: every new skill competes for attention, so adding a new skill can change routing behavior for existing skills. </p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb2tyIaAAATcZ1.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>2. Intra-skill routing (other skill files)</h3>
+<p>Larger skills use multiple files and progressive disclosure to keep context size low. For example, our <a href="https://github.com/langfuse/skills/tree/main/skills/langfuse" target="_blank" rel="noopener">Langfuse skill</a> keeps core rules and a routing index in SKILL.md and delegates workflows to references:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYb2w3ibEAADFk3.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Loading of these sub-files into context needs to be tested individually. Here&#39;s an example of 2 items in the dataset we use to test our Langfuse skill:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HX8G3Y7b0AAsmfs.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Evaluating skill quality</h2>
+<p>Next to skill routing, also test whether using the skill actually improves your agent.</p>
+<p>To isolate skill quality from routing, force the agent to use the skill during the run, and compare the results against a baseline (either no skill, or the previous version of the skill). This is similar to any form of agent testing in general. </p>
+<p>Once you run these experiments, how do you decide what to evaluate? There isn&#39;t one true-for-all answer. But there are two categories of eval metrics that we often see when people are evaluating skills: </p>
+<ul>
+<li><p>outcome &amp; trajectory (quality) metrics</p>
+</li>
+<li><p>trajectory efficiency metrics</p>
+</li>
+</ul>
+<blockquote>
+<p>Generally, a good starting point for coming to a metric set for your specific agent is the <a href="https://langfuse.com/academy/evaluate" target="_blank" rel="noopener">Evaluate section in our academy</a>.</p>
+</blockquote>
+<h3>1. Task outcome &amp; trajectory</h3>
+<p>Because skills target multi-step work, concrete outcome and trajectory checks often make sense. The exact metrics you&#39;ll measure come from reading your traces (<a href="https://langfuse.com/academy/monitoring/error-analysis" target="_blank" rel="noopener">error analysis</a>) and depend on your use case. Some examples:</p>
+<p>Coding</p>
+<ul>
+<li><p>does the compile without errors? (outcome)</p>
+</li>
+<li><p>does the test suite pass? (outcome)</p>
+</li>
+<li><p>expected code patterns (outcome)</p>
+</li>
+<li><p>clean workspace, no stray temp files (outcome)</p>
+</li>
+</ul>
+<p>CLI/API operations</p>
+<ul>
+<li><p>no collateral writes (outcome)</p>
+</li>
+<li><p>tool adherence, no workarounds (trajectory)</p>
+</li>
+</ul>
+<p>Encoded team workflows</p>
+<ul>
+<li><p>step order (trajectory)</p>
+</li>
+<li><p>output format (outcome)</p>
+</li>
+</ul>
+<p>Some tips:</p>
+<p>Score per constraint (avoid one monolithic score). Grade concrete sub-checks (builds_cleanly, uses_production_label, no_collateral_writes) so you can immediately see which requirement breaks.</p>
+<p>Pick pass@k vs. pass^k based on user risk. Use pass@k (succeeding at least once in k attempts) for workflows where the agent can iterate. Use pass^k (succeeding across every trial) for actions like production migrations/compliance reviews.</p>
+<h3>2. Trajectory efficiency &amp; cost</h3>
+<p>Quality evals can still hide severe friction, because strong frontier models often recover from broken instructions. Try to track whether your agent gets the job done efficiently as well: </p>
+<ol>
+<li>Tool error rate: non-zero exit codes, 4xx responses, failed tool spans, etc. per run.</li>
+</ol>
+<blockquote>
+<p>In our own CLI skill iterations, tracking CLI error rate caught a 25% hallucinated-flag rate and a No server URL found retry loop hitting 90% of runs. Both were fixed with two-line edits to SKILL.md.</p>
+</blockquote>
+<ol start="2">
+<li><p>Workaround rate: Track when the agent abandons the skill&#39;s recommended path (for example, dropping from your CLI to raw curl, or falling back to web search).</p>
+</li>
+<li><p>Token cost, turns, and wall-clock time (passing runs only): for these metrics, make a distinction between successful vs. failed runs (failed runs often look cheap because the agent gave up early).</p>
+</li>
+</ol>
+<blockquote>
+<p>In production, you can also track the cost of misrouted skills. When an agent loads the wrong skill or misses a needed one, the extra tokens, latency, and degraded outcomes add up quickly and show which routing failures are worth fixing first.</p>
+</blockquote>
+<h2>How to sequence this without Goodharting yourself</h2>
+<p>Looking at routing, trajectory efficiency, and multi-constraint outcome graders together, it is easy to over-engineer your evaluation suite, or worse, optimize against a flawed metric.</p>
+<p>First of all, make sure you are recording skill usage on your agent&#39;s traces. Always track which skills are available, when a skill gets loaded into context and which files get loaded exactly. <a href="https://langfuse.com/docs/skill-management/overview" target="_blank" rel="noopener">Skill management in Langfuse</a> does this for you. </p>
+<p>Then, as covered in <a href="ht%5Btps://langfuse.com/academy/evaluate/%5D(https://langfuse.com/blog/2026-06-09-ai-is-eating-ai-engineering)choosing-what-to-evaluate">Choosing what to evaluate</a> and AI is eating the AI engineering loop, your metric set should emerge from observing your agent&#39;s traces:</p>
+<ol>
+<li><p>Start by reading traces. You will learn a lot from just observing how your agent is behaving and form an opinion on how you&#39;d prefer things to go.</p>
+</li>
+<li><p>Add routing evals first. Everything else is noise if the skill never gets loaded.</p>
+</li>
+<li><p>Layer in outcome and trajectory evals. These should be heavily inspired by the outcome of your error analysis.</p>
+</li>
+<li><p>Re-run your no-skill baseline when models upgrade. Newer models absorb older skills, so you know what to drop.</p>
+</li>
+</ol>
+<hr>
+<p>Read more articles like this on the <a href="https://langfuse.com/blog" target="_blank" rel="noopener">Langfuse blog</a>. </p>
+</article>
+</div><script>
+const T={vi:"Cách đánh giá một agent skill",en:"How to evaluate an agent skill"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

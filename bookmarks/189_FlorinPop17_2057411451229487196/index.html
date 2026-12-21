@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách Tibo xây dựng một SaaS đạt 30k USD MRR mà không có khán giả — X Posts Tips</title>
+<meta name="description" content="Bài phân tích cách Tibo và Tom, sau 10 ứng dụng thất bại, đã xây dựng TweetHunter và đạt 30k USD MRR bằng cách quảng bá công cụ phát triển Twitter ngay trên Twitter, gửi DM cho khách hàng tiềm năng và">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/189_FlorinPop17_2057411451229487196/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách Tibo xây dựng một SaaS đạt 30k USD MRR mà không có khán giả</h1>
+<p class="meta">Florin Pop 👨🏻‍💻 (@FlorinPop17) · 2026-05-21 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/FlorinPop17/status/2057411451229487196" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HI1g0mabEAAomnL.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Trong bài viết này, chúng ta sẽ phân tích cách bạn có thể thất bại 10 lần nhưng vẫn thắng lớn sau khi tìm ra một chiến lược marketing cụ thể mà hầu hết các nhà sáng lập startup đều quên mất.</p>
+<hr>
+<p>Chúng tôi phân tích những câu chuyện như thế này mỗi tuần trên <a href="https://themarketingos.io/" target="_blank" rel="noopener">The Marketing OS</a> - các playbook marketing SaaS miễn phí, gửi thẳng vào hộp thư của bạn.</p>
+<hr>
+<h3>Bối cảnh</h3>
+<p>Hãy gặp <a href="https://x.com/tibo_maker" target="_blank" rel="noopener">Tibo</a>, một cựu kỹ sư phần mềm đến từ Pháp. Giờ anh là một indie hacker nổi tiếng, người đã thoái vốn startup của mình trong một thương vụ 8 con số, đang điều hành một danh mục các sản phẩm SaaS đạt hơn 10 triệu USD mỗi năm.</p>
+<p>Nhưng chỉ vài năm trước, anh không có tiền, không có khán giả, và có một gia đình phải nuôi, vì vậy anh phải tìm ra cách nào đó, thật nhanh.</p>
+<p>Anh bắt đầu làm việc với <a href="https://x.com/tomjacquesson" target="_blank" rel="noopener">Tom</a>, người bạn cũ của mình, và họ chia vai trò:</p>
+<ul>
+<li><p>Tibo chịu trách nhiệm phần kỹ thuật</p>
+</li>
+<li><p>Tom chịu trách nhiệm marketing</p>
+</li>
+</ul>
+<p>Họ ra mắt 10 ứng dụng rất nhanh, dành ít hơn 2 tuần cho mỗi ứng dụng. Tất cả đều thất bại.</p>
+<p>Nhưng rồi ứng dụng thứ 11 đã thành công!</p>
+<p>Hãy phân tích chính xác chiến lược đã giúp họ có những người dùng đầu tiên và mở rộng doanh nghiệp của mình.</p>
+<h2>Phân tích Marketing</h2>
+<h3>Bước 1: Nhận phản hồi sớm</h3>
+<p>Sau khi ra mắt rất nhiều sản phẩm và ghi lại hành trình của mình trên Twitter, Tom và Tibo nhận thấy một số người dùng ứng dụng của họ đến từ Twitter. Vì vậy họ nảy ra ý tưởng xây dựng một công cụ giúp các nhà sáng tạo trên Twitter phát triển nhanh hơn.</p>
+<p>Để nhận một số phản hồi sớm và hiểu xem công cụ này có hữu ích hay không, Tibo đã cung cấp nó miễn phí cho một nhóm nhỏ người để nhận phản hồi càng sớm càng tốt.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1393222424251011075" target="_blank" rel="noopener">https://x.com/i/status/1393222424251011075</a></p>
+</blockquote>
+<p>Tweet này không viral, nhưng nó giúp anh có một vài người thử nghiệm beta.</p>
+<p>Ngoài việc tự đăng tweet của mình, anh còn tương tác với các nhà sáng tạo Twitter khác và gửi DM cho họ, đề nghị họ dùng thử công cụ của mình miễn phí.</p>
+<p>Sau khi thu thập phản hồi sớm và cải thiện công cụ, phiên bản đầu tiên của TweetHunter đã sẵn sàng. Ban đầu, đó là một ứng dụng đơn giản hiển thị một bộ sưu tập các tweet có hiệu suất cao mà bạn có thể tái sử dụng để tăng cơ hội viral trên Twitter.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HI1hzcDaMAAJkTI.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tại thời điểm này, họ đã chứng minh rằng để có sự xác thực và doanh số sớm, bạn không cần một sản phẩm phức tạp. Miễn là bạn giải quyết một vấn đề đau đớn, và bạn làm điều đó tốt, nó sẽ hiệu quả.</p>
+<h3>Bước 2: Kênh phân phối đúng</h3>
+<p>Tibo không nhận được nhiều lượt xem. Một số bài đăng build-in-public (xây dựng công khai) của anh chỉ nhận được 8 lượt thích:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1394358347227406337" target="_blank" rel="noopener">https://x.com/i/status/1394358347227406337</a></p>
+</blockquote>
+<p>Nhưng anh đã chọn đúng kênh phân phối một cách hoàn hảo.</p>
+<p>Anh đang quảng bá trên Twitter, một công cụ giúp bạn phát triển tài khoản Twitter của mình, tới những người đang ở trên Twitter. Đó là điều bạn sẽ gọi là &quot;nước đi META&quot;.</p>
+<p>Vì anh đã dùng đúng kênh, ngay cả với 8 lượt thích, anh vẫn nhận được khách hàng tiềm năng.</p>
+<p>Nếu anh quảng bá công cụ này trên Instagram, ngay cả với hàng nghìn lượt xem, rất có thể kết quả sẽ không tốt bằng.</p>
+<h3>Bước 3: Khiến mọi người tương tác + gửi DM</h3>
+<p>Sau khi nhận phản hồi sớm và những người thử nghiệm beta đầu tiên, anh bắt đầu bán hàng.</p>
+<p>Để làm điều đó, anh đã dùng một chiến lược đơn giản, mạnh mẽ.</p>
+<p>Anh xác định ICP (Ideal Customer Profile - Hồ sơ khách hàng lý tưởng) của mình và khiến họ tương tác với bài đăng. Tweet này hoạt động rất tốt và khiến khoảng 500 người để lại bình luận.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1393249092546056192" target="_blank" rel="noopener">https://x.com/i/status/1393249092546056192</a></p>
+</blockquote>
+<p>Sau đó, anh gửi DM cho những người đó và đề nghị họ dùng TweetHunter.</p>
+<p>Ngoài ra, anh còn liên hệ với hàng chục nhà sáng tạo Twitter có hơn 1.000 người theo dõi.</p>
+<p>Đây là nội dung DM đó trông như thế nào:</p>
+<blockquote>
+<p>Hey [Name], saw you&#39;re posting consistently about [topic] and clearly taking Twitter growth seriously. Tom and I are building Tweet Hunter, a tool to help people find tweet inspiration, understand what works, and stay consistent. Still early, but a few people are already paying for it. Want me to send you access? I&#39;d love feedback from someone actually using Twitter seriously.</p>
+</blockquote>
+<p>Bản dịch tiếng Việt:</p>
+<blockquote>
+<p>Chào [Tên], mình thấy bạn đang đăng bài đều đặn về [chủ đề] và rõ ràng đang nghiêm túc với việc phát triển trên Twitter. Tom và mình đang xây dựng Tweet Hunter, một công cụ giúp mọi người tìm cảm hứng cho tweet, hiểu điều gì hiệu quả và duy trì sự đều đặn. Vẫn còn ở giai đoạn đầu, nhưng một vài người đã đang trả tiền cho nó. Bạn có muốn mình gửi quyền truy cập cho bạn không? Mình rất muốn nhận phản hồi từ một người thực sự dùng Twitter một cách nghiêm túc.</p>
+</blockquote>
+<p>Sau 2 tuần, họ đạt 288 người dùng, 28 gói đăng ký đang hoạt động và 560 USD MRR:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1399714123412291588" target="_blank" rel="noopener">https://x.com/i/status/1399714123412291588</a></p>
+</blockquote>
+<h3>Bước 4: Không có khán giả? Hãy mượn nó!</h3>
+<p>Sau 4 tháng làm việc với Tweet Hunter và quảng bá nó trên Twitter, họ đạt khoảng 3K USD MRR. Đó là một sản phẩm thành công, nhưng khán giả của chính họ không đủ lớn, vì vậy họ không có đòn bẩy để phát triển công cụ hơn nữa.</p>
+<p>Vì vậy Tibo đã liên hệ với một nhà sáng tạo Twitter lớn, <a href="https://x.com/OneJKMolina" target="_blank" rel="noopener">JK Molina</a>, và đề nghị cho anh ấy cổ phần và chia sẻ doanh thu để bắt đầu quảng bá Tweet Hunter tới khán giả lớn của anh ấy.</p>
+<p>Ký kết thỏa thuận là một quá trình phức tạp, chậm chạp, nhưng sau một tháng, JK đã đưa ra kế hoạch ra mắt, điều đã giúp họ đạt 18K USD MRR chỉ trong 3 tuần.</p>
+<p>Bài học Tibo rút ra từ đó rất đơn giản: đối với các sản phẩm viral, dễ áp dụng, một người làm sản phẩm giỏi cộng với một nhà phân phối giỏi có thể đánh bại một nhà sáng lập cố sở hữu 100% của một chiếc bánh nhỏ xíu.</p>
+<p>Hãy nhớ: 100% của 1.000 USD ít hơn 70% của 10.000 USD. Và Tibo đã hiểu điều đó một cách hoàn hảo.</p>
+<p>Mọi người lo lắng quá nhiều về việc từ bỏ một tỷ lệ cổ phần và không đủ lo lắng về việc liệu quan hệ đối tác có thể đưa sản phẩm lên một tầm cao hoàn toàn mới hay không.</p>
+<p>Sau đó, họ bắt đầu làm SEO, chạy các chương trình tặng quà, các thử thách nhỏ và ra mắt các công cụ miễn phí. Họ tặng cổ phần cho các nhà sáng tạo Twitter khác, và sau 6-7 tháng, khi đạt 30K USD MRR, họ thậm chí còn chạy một chương trình tặng cổ phần:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1479450376243924998" target="_blank" rel="noopener">https://x.com/i/status/1479450376243924998</a></p>
+</blockquote>
+<p>Sau khoảng sáu tháng làm việc với Tweet Hunter, họ ra mắt Taplio, một công cụ tương tự, nhưng dành cho LinkedIn.</p>
+<p>Hai năm sau, họ đã phát triển cả hai sản phẩm lên gần 3 triệu USD ARR.</p>
+<p>Và vào tháng 1 năm 2023, họ đã bán cả hai sản phẩm cho Lemlist với giá 8 con số. Phần đó của câu chuyện xứng đáng có một bài phân tích riêng.</p>
+<p>Nhưng bài học từ hành trình ban đầu của Tibo rất đơn giản: Bạn không cần một khán giả khổng lồ, một đội ngũ lớn hay một ngân sách khổng lồ để đưa sản phẩm của mình lên khỏi mặt đất.</p>
+<p>Bạn cần hiểu khách hàng của mình ở đâu, tạo ra thứ họ rõ ràng muốn, và đặt nó trước mặt họ hết lần này đến lần khác.</p>
+<h2>Kế hoạch hành động</h2>
+<p>Nếu bạn muốn áp dụng khuôn khổ thành công của Tibo, đây là kế hoạch từng bước bạn có thể dùng ngay hôm nay.</p>
+<h3>Bước 1: Tìm nơi khách hàng của bạn đang ở</h3>
+<p>Hãy bắt đầu với khán giả mà bạn có thể tiếp cận dễ dàng nhất. Tibo đang xây dựng một công cụ cho những người muốn phát triển trên Twitter, vì vậy anh quảng bá nó trên Twitter. Điều đó nghe có vẻ hiển nhiên, nhưng hầu hết các nhà sáng lập đều làm sai điều này.</p>
+<p>Nếu bạn đang xây dựng một công cụ cho các nhà sáng tạo trên X, hãy hoạt động trên X. Nếu bạn đang xây dựng một công cụ cho chủ sở hữu thương mại điện tử, hãy tìm các nhóm Facebook, máy chủ Discord, cộng đồng Skool, subReddit, bản tin hoặc podcast nơi các chủ sở hữu thương mại điện tử đã dành thời gian.</p>
+<p>Mục tiêu của bạn rất đơn giản: Tìm 50-100 người phù hợp với khách hàng mục tiêu của bạn.</p>
+<p>Trước khi xây dựng thêm tính năng, hãy đảm bảo bạn biết người dùng tiềm năng của mình ở đâu, cách bạn có thể tiếp cận họ, và các tính năng đang giải quyết vấn đề thực tế của họ, không phải những vấn đề bạn nghĩ họ có.</p>
+<h3>Bước 2: Xây dựng một thứ đơn giản, hữu ích</h3>
+<p>Phiên bản đầu tiên của Tweet Hunter không phải là một nền tảng tất cả trong một khổng lồ. Đó là một công cụ đơn giản hiển thị các tweet có hiệu suất cao mà mọi người có thể dùng làm cảm hứng. Điều đó đủ để có những người dùng đầu tiên và doanh số đầu tiên.</p>
+<p>Bạn không cần một ứng dụng phức tạp để có MRR đầu tiên. Chỉ cần tập trung giải quyết một vấn đề cụ thể thật tốt và ra mắt sớm.</p>
+<h3>Bước 3: Cung cấp miễn phí để nhận phản hồi sớm</h3>
+<p>Một khi bạn có phiên bản đơn giản, hãy quay lại với những người ở Bước 1. Gửi DM cho họ từng người một và đề nghị cấp quyền truy cập miễn phí để đổi lấy phản hồi trung thực. Đừng chào bán sản phẩm của bạn ngay lập tức. Hãy nói chuyện như một nhà sáng lập đang cố gắng học hỏi.</p>
+<p>Bạn có thể nói:</p>
+<blockquote>
+<p>“Hey [Name], I’m building a small tool that helps [target audience] with [specific problem]. I noticed you [personalized observation]. Would you be open to trying it for free and giving me honest feedback?”</p>
+</blockquote>
+<p>Bản dịch tiếng Việt:</p>
+<blockquote>
+<p>“Chào [Tên], mình đang xây dựng một công cụ nhỏ giúp [khán giả mục tiêu] giải quyết [vấn đề cụ thể]. Mình nhận thấy bạn [quan sát được cá nhân hoá]. Bạn có sẵn lòng dùng thử miễn phí và cho mình phản hồi trung thực không?”</p>
+</blockquote>
+<p>Mục tiêu của bạn là trả lời:</p>
+<ul>
+<li><p>Mọi người có hiểu nó không?</p>
+</li>
+<li><p>Họ có dùng nó không?</p>
+</li>
+<li><p>Họ có quay lại không?</p>
+</li>
+<li><p>Họ có nói nó giải quyết một vấn đề thực tế không?</p>
+</li>
+<li><p>Họ có yêu cầu cải tiến không?</p>
+</li>
+</ul>
+<p>Nếu mọi người không quan tâm, hãy sửa sản phẩm hoặc định vị. Nếu đủ số người thích nó, hãy chuyển sang bước tiếp theo.</p>
+<h3>Bước 4: Lặp lại cho đến khi bạn đạt MRR ổn định</h3>
+<p>Sau khi nhận phản hồi sớm và cải thiện sản phẩm, bạn có thể đặt một paywall (tường phí) và bắt đầu thu tiền thanh toán.</p>
+<p>Bạn có thể đi khá xa chỉ bằng cách gửi nhiều DM lạnh, nhưng nếu bạn muốn tăng tốc quá trình, bạn có thể tạo nội dung kêu gọi khách hàng lý tưởng của mình.</p>
+<p>Đó chính xác là điều Tibo đã làm với tweet này, tweet đã nhận được hơn 500 bình luận từ những người mà sau đó anh đã gửi DM.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1393249092546056192" target="_blank" rel="noopener">https://x.com/i/status/1393249092546056192</a></p>
+</blockquote>
+<h3>Bước 5: Mượn khán giả một khi bạn có bằng chứng</h3>
+<p>Nếu bạn không có một khán giả khổng lồ, bạn có thể hợp tác với người có. Nhưng đừng làm điều đó quá sớm. Các influencer và nhà sáng tạo nội dung nhận DM lạnh mọi lúc, vì vậy bạn phải nổi bật.</p>
+<p>Sẽ dễ thuyết phục họ hơn nhiều khi bạn có thể nói:</p>
+<ul>
+<li><p>“Chúng tôi đã có người dùng.”</p>
+</li>
+<li><p>“Chúng tôi đã có doanh thu.”</p>
+</li>
+<li><p>“Mọi người đang yêu cầu điều này.”</p>
+</li>
+<li><p>“Điều này đang diễn ra tốt, nhưng chúng tôi cần thêm kênh phân phối.”</p>
+</li>
+</ul>
+<p>Đó là điều Tibo đã làm với JK Molina. Tweet Hunter đã đang kiếm khoảng 1-2K USD MRR khi Tibo liên hệ với anh ấy. Sau đó JK nhận cổ phần và chia sẻ doanh thu, quảng bá sản phẩm tới khán giả của mình, và giúp họ phát triển nhanh hơn nhiều.</p>
+<p>Đừng yêu cầu ai đó làm cho sản phẩm của bạn hoạt động. Hãy làm cho sản phẩm cho thấy dấu hiệu hoạt động trước, rồi dùng khán giả của họ để mở rộng quy mô.</p>
+<p>Giờ Tibo làm việc với <a href="https://www.outrank.so/" target="_blank" rel="noopener">Outrank</a> (SaaS để phát triển <a href="https://www.revid.ai/" target="_blank" rel="noopener">Traff</a>ic tự nhiên ở chế độ tự động) và Revid (SaaS tạo video AI). Tổng cộng, chúng kiếm hơn 1 triệu USD / tháng.</p>
+<p>Hãy cho chúng tôi biết nếu bạn muốn tìm hiểu cách anh ấy đã bootstrap (tự gây dựng) các dự án đó.</p>
+<hr>
+<p>Nếu bạn thích case study này, chúng tôi viết các bài phân tích như thế này mỗi tuần trên <a href="https://TheMarketingOS.io" target="_blank" rel="noopener">The Marketing OS</a>.</p>
+<p>Nhận một playbook marketing SaaS mới trong hộp thư của bạn mỗi tuần. Miễn phí!</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HI1g0mabEAAomnL.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>In this article, we&#39;ll break down how you can fail 10 times but still win big after figuring out one specific marketing strategy that most startup founders forget about.</p>
+<hr>
+<p>We break down stories like this every week on <a href="https://themarketingos.io/" target="_blank" rel="noopener">The Marketing OS</a> - free SaaS marketing playbooks, straight to your inbox.</p>
+<hr>
+<h3>Background</h3>
+<p>Meet <a href="https://x.com/tibo_maker" target="_blank" rel="noopener">Tibo</a>, an ex-software engineer from France. Now a well-known indie hacker who exited his startup in an 8-figure deal, who&#39;s running a portfolio of SaaS products doing over $10M per year.</p>
+<p>But just a few years ago, he had no money, no audience, and a family he had to provide for, so he had to figure something out, fast.</p>
+<p>He started working with <a href="https://x.com/tomjacquesson" target="_blank" rel="noopener">Tom</a>, his old friend, and they split their roles:</p>
+<ul>
+<li><p>Tibo was responsible for the technical part</p>
+</li>
+<li><p>Tom was responsible for marketing</p>
+</li>
+</ul>
+<p>They shipped 10 apps very quickly, spending less than 2 weeks on each one. All of them failed.</p>
+<p>But then the 11th one worked!</p>
+<p>Let&#39;s break down the exact strategy that helped them get their first users and scale their business.</p>
+<h2>Marketing Breakdown</h2>
+<h3>Step 1: Get early feedback</h3>
+<p>After shipping a lot and documenting their journey on Twitter, Tom and Tibo noticed that some of the users of their apps were coming from Twitter. So they came up with the idea of building a tool that would help Twitter creators grow faster.</p>
+<p>To get some early feedback and understand if this tool would be useful, Tibo offered it for free to a small group of people to get feedback as early as possible.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1393222424251011075" target="_blank" rel="noopener">https://x.com/i/status/1393222424251011075</a></p>
+</blockquote>
+<p>This tweet didn&#39;t go viral, but it got him a few beta testers.</p>
+<p>On top of making his own tweet, he engaged with other Twitter creators and sent them DMs, offering to try out his tool for free.</p>
+<p>After collecting early feedback and improving the tool, the initial version of TweetHunter was ready. Initially, it was a simple application that showed a collection of high-performing tweets that you could repurpose to increase your chances of going viral on Twitter.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HI1hzcDaMAAJkTI.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>At this point, they proved that getting early validation and sales, you don&#39;t need a complex product. As long as you solve a painful problem, and you do it well, it will work.</p>
+<h3>Step 2: Right distribution channel</h3>
+<p>Tibo wasn&#39;t getting a lot of views. Some of his build-in-public posts were getting only 8 likes:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1394358347227406337" target="_blank" rel="noopener">https://x.com/i/status/1394358347227406337</a></p>
+</blockquote>
+<p>But he absolutely nailed the distribution channel.</p>
+<p>He was promoting on Twitter, a tool that helps you grow your Twitter account, to people who were on Twitter. That&#39;s what you&#39;d call &quot;the META play&quot;.</p>
+<p>Because he used the right channel, even with 8 likes, he was getting leads.</p>
+<p>If he were to promote this tool on Instagram, even with thousands of views, most likely the results wouldn&#39;t have been as good.</p>
+<h3>Step 3: Get people to engage + send DMs</h3>
+<p>After getting early feedback and the first beta testers, he started selling.</p>
+<p>For that, he used one simple, powerful strategy.</p>
+<p>He figured out his ICP (Ideal Customer Profile) and got them to engage with the post. This tweet performed very well and got ~500 people to leave a comment.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1393249092546056192" target="_blank" rel="noopener">https://x.com/i/status/1393249092546056192</a></p>
+</blockquote>
+<p>After that, he DMed those people and offered them TweetHunter.</p>
+<p>On top of that, he reached out to dozens of Twitter creators with over 1,000 followers.</p>
+<p>Here is what this DM looked like:</p>
+<blockquote>
+<p>Hey [Name], saw you&#39;re posting consistently about [topic] and clearly taking Twitter growth seriously. Tom and I are building Tweet Hunter, a tool to help people find tweet inspiration, understand what works, and stay consistent. Still early, but a few people are already paying for it. Want me to send you access? I&#39;d love feedback from someone actually using Twitter seriously.</p>
+</blockquote>
+<p>After 2 weeks, they reached 288 users, 28 active subscriptions, and $560 MRR:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1399714123412291588" target="_blank" rel="noopener">https://x.com/i/status/1399714123412291588</a></p>
+</blockquote>
+<h3>Step 4: No audience? Borrow it!</h3>
+<p>After 4 months of working on Tweet Hunter and promoting it on Twitter, they reached ~$3K MRR. It was a successful product, but their own audience wasn&#39;t big enough, so they didn&#39;t have the leverage to grow the tool any further.</p>
+<p>So Tibo reached out to a big Twitter creator, <a href="https://x.com/OneJKMolina" target="_blank" rel="noopener">JK Molina</a>, and offered him equity and revenue share to start promoting Tweet Hunter to his big audience.</p>
+<p>Signing the deal was a complex, slow process, but after a month, JK came up with the launch plan, which helped them get to $18K MRR in just 3 weeks.</p>
+<p>The lesson Tibo took from that was simple: for viral, easy-to-adopt products, a great maker plus a great distributor can beat a founder trying to own 100% of a tiny pie.</p>
+<p>Remember: 100% of $1,000 is less than 70% of $10,000. And Tibo figured that out perfectly.</p>
+<p>People worry too much about giving up an equity percentage and not enough about whether the partnership can take the product to a whole new level.</p>
+<p>After that, they started working on SEO, running giveaways, mini-challenges, and launching free tools. They gave equity to other Twitter creators, and after 6-7 months, when they reached $30K MRR, they even ran an equity giveaway:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1479450376243924998" target="_blank" rel="noopener">https://x.com/i/status/1479450376243924998</a></p>
+</blockquote>
+<p>After about six months of working on Tweet Hunter, they launched Taplio, a similar tool, but for LinkedIn.</p>
+<p>Two years later, they grew both products to almost $3M ARR.</p>
+<p>And in January 2023, they sold both products to Lemlist for 8 figures. That part of the story deserves its own breakdown.</p>
+<p>But the lesson from Tibo’s early journey is simple: You don’t need a huge audience, a big team, or a massive budget to get your product off the ground.</p>
+<p>You need to understand where your customers are, create something they clearly want, and put it in front of them again and again.</p>
+<h2>Action Plan</h2>
+<p>If you want to adapt Tibo’s success framework, here is the step-by-step plan you can use today.</p>
+<h3>Step 1: Find where your customers are</h3>
+<p>Start with the audience you can access most easily. Tibo was building a tool for people who wanted to grow on Twitter, so he promoted it on Twitter. That sounds obvious, but most founders get this wrong.</p>
+<p>If you are building a tool for X creators, be active on X. If you are building a tool for e-commerce owners, find Facebook groups, Discord servers, Skool communities, subReddits, newsletters, or podcasts where e-commerce owners already spend time.</p>
+<p>Your goal is simple: Find 50-100 people who match your target customer.</p>
+<p>Before building more features, make sure you know where your potential users are, how you can reach them, and that the features are solving their actual problems, not the ones you think they have.</p>
+<h3>Step 2: Build one simple, useful thing</h3>
+<p>The first version of Tweet Hunter wasn&#39;t a huge all-in-one platform. It was a simple tool that showed high-performing tweets that people could use as inspiration. That was enough to get early users and first sales.</p>
+<p>You don&#39;t need a complex application to get your first MRR. Just focus on solving one specific problem really well and ship it early.</p>
+<h3>Step 3: Offer it for free to get early feedback</h3>
+<p>Once you have the simple version, go back to the people from Step 1. DM them one by one and offer them free access in exchange for honest feedback. Don’t pitch your product straight away. Talk like a founder who is trying to learn.</p>
+<p>You can say:</p>
+<blockquote>
+<p>“Hey [Name], I’m building a small tool that helps [target audience] with [specific problem]. I noticed you [personalized observation]. Would you be open to trying it for free and giving me honest feedback?”</p>
+</blockquote>
+<p>Your goal is to answer:</p>
+<ul>
+<li><p>Do people understand it?</p>
+</li>
+<li><p>Do they use it?</p>
+</li>
+<li><p>Do they come back?</p>
+</li>
+<li><p>Do they say it solves a real problem?</p>
+</li>
+<li><p>Do they ask for improvements?</p>
+</li>
+</ul>
+<p>If people don’t care, fix the product or positioning. If enough people like it, move to the next step.</p>
+<h3>Step 4: Repeat until you reach consistent MRR</h3>
+<p>After getting early feedback and improving the product, you can put a paywall and start collecting payments.</p>
+<p>You can get quite far just by sending a lot of cold DMs, but if you want to speed up the process, you can create content that calls out your ideal customers.</p>
+<p>That’s exactly what Tibo did with this tweet, which got over 500 comments from people he later DMed.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/1393249092546056192" target="_blank" rel="noopener">https://x.com/i/status/1393249092546056192</a></p>
+</blockquote>
+<h3>Step 5: Borrow an audience once you have proof</h3>
+<p>If you don’t have a huge audience, you can partner with someone who does. But don’t do it too early. Influencers and content creators get cold DMs all the time, so you have to stand out.</p>
+<p>It’s much easier to convince them when you can say:</p>
+<ul>
+<li><p>“We already have users.”</p>
+</li>
+<li><p>“We already have revenue.”</p>
+</li>
+<li><p>“People are asking for this.”</p>
+</li>
+<li><p>“This is going well, but we need more distribution.”</p>
+</li>
+</ul>
+<p>That’s what Tibo did with JK Molina. Tweet Hunter was already making around $1-2K MRR when Tibo reached out to him. Then JK got equity and revenue share, promoted the product to his audience, and helped them grow much faster.</p>
+<p>Don’t ask someone to make your product work. Make the product show signs of working first, then use their audience to scale it.</p>
+<p>Now Tibo works on <a href="https://www.outrank.so/" target="_blank" rel="noopener">Outrank</a> (SaaS to Grow Organic <a href="https://www.revid.ai/" target="_blank" rel="noopener">Traff</a>ic on Auto-Pilot) and Revid (SaaS for AI video generation). Collectively, they do over $1M / month. </p>
+<p>Let us know if you want to learn how he bootstrapped those projects.</p>
+<hr>
+<p>If you enjoyed this case study, we write breakdowns like this every week on <a href="https://TheMarketingOS.io" target="_blank" rel="noopener">The Marketing OS</a>.</p>
+<p>Get a new SaaS marketing playbook in your inbox every week. For free!</p>
+</article>
+</div><script>
+const T={vi:"Cách Tibo xây dựng một SaaS đạt 30k USD MRR mà không có khán giả",en:"How Tibo built a $30k MRR SaaS without an audience "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

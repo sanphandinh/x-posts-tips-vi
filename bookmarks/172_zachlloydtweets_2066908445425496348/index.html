@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách xây dựng một vòng lặp tự cải thiện cho các Skill của bạn — X Posts Tips</title>
+<meta name="description" content="Zach Lloyd hướng dẫn xây dựng vòng lặp tự cải thiện cho Skill bằng ví dụ phân loại issue với Warp và Oz. Vòng lặp bên trong áp dụng Skill cho mỗi issue mới, còn vòng lặp bên ngoài chạy theo lịch để xe">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/172_zachlloydtweets_2066908445425496348/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách xây dựng một vòng lặp tự cải thiện cho các Skill của bạn</h1>
+<p class="meta">Zach Lloyd (@zachlloydtweets) · 2026-06-16 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/zachlloydtweets/status/2066908445425496348" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hWHvXUAAYhuq.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Gần đây đã có nhiều bàn tán về việc sử dụng các “vòng lặp” (loop) để điều khiển các agent, và tôi nghĩ điều này đi kèm với một chút thắc mắc “một vòng lặp thực sự là gì”?</p>
+<p>Tôi không thể nói thay cho mọi người khác đang sử dụng thuật ngữ này, nhưng tôi muốn cho thấy một cách tiếp cận thực tế sử dụng các Skill và các agent trên đám mây cho một loại vòng lặp đặc biệt mạnh mẽ: một vòng lặp tự cải thiện.</p>
+<p>Đây là ý tưởng rằng một agent có thể cải thiện chất lượng của chính các Skill của nó theo thời gian từ phản hồi bên ngoài. Ví dụ của tôi là một vòng lặp có một bước phản hồi của con người, nhưng nếu bạn có một mục tiêu rõ ràng không cần con người, bạn có thể sử dụng cùng một phương pháp với một bộ chấm điểm tự động.</p>
+<p>Để làm cho vấn đề cụ thể, giả sử Skill này thực hiện phân loại issue, tách các issue đến thành một vài nhóm: sẵn sàng triển khai (ready-to-implement), trùng lặp (duplicate), cần thêm thông tin (needs-info). Điều này cũng sẽ hiệu quả cho một Skill review mã, một Skill sửa lỗi, một Skill ứng phó sự cố, v.v.</p>
+<p>Đây là hình dung một bản nháp đầu tiên của Skill có thể trông như thế nào:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hQ7JWYAE-Kye.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop/blob/main/.agents/skills/triage-issue/SKILL.md" target="_blank" rel="noopener">Skill triage-issue đầy đủ</a></p>
+<p>Điều bạn cần làm là thiết lập các vòng lặp sau:</p>
+<ol>
+<li><p>Một vòng lặp agent bên trong: đây là nơi bạn thực sự áp dụng Skill. Đối với phân loại issue, bạn có thể chạy nó thủ công, hoặc, nhiều khả năng hơn, bạn có một tích hợp với trình theo dõi nhiệm vụ của mình chạy Skill mỗi khi một issue mới được tạo. Các tương tác với Skill được ghi lại ở đâu đó: trong một tệp, một dấu vết agent (agent trace), hoặc một tương tác trong một hệ thống bên ngoài như Slack hoặc Github.</p>
+</li>
+<li><p>Một vòng lặp agent bên ngoài: đây là một agent chạy theo lịch trình và quan sát việc sử dụng Skill của vòng lặp bên trong. Đối với trình phân loại issue, đây nhiều khả năng sẽ là một agent trên đám mây kéo các hồ sơ của mỗi lần agent Triage chạy. Công việc của nó là xem xét tất cả các lần chạy của agent bên trong và điều chỉnh Skill của nó dựa trên hiệu năng của những lần chạy đó. Vì các Skill chỉ là các tệp, điều này có nghĩa là nó nên tạo một diff để cải thiện Skill dựa trên phản hồi của người dùng từ các lần chạy trước.</p>
+</li>
+</ol>
+<p>Tôi sẽ cho bạn thấy cách làm điều này trong thực tế sử dụng Warp và <a href="http://oz.dev/" target="_blank" rel="noopener">Oz</a>, nền tảng agent trên đám mây của chúng tôi, nhưng có nhiều cách để bạn thực hiện nó. Chúng ta sẽ sử dụng Github Issues làm trình theo dõi issue.</p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop" target="_blank" rel="noopener">Đây là một repo mẫu</a> với các Skill và các workflow GitHub để làm theo.</p>
+<h3>Bước 1: thiết lập vòng lặp agent bên trong</h3>
+<p>Vòng lặp agent bên trong sử dụng một Github action chạy trên mỗi issue mới được tạo.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hOL0WcAAD1Bl.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop/blob/main/.github/workflows/triage-new-issues.yml" target="_blank" rel="noopener">GitHub Action đầy đủ</a></p>
+<p>Github action gọi một agent trên đám mây thông qua <a href="https://oz.dev" target="_blank" rel="noopener">Oz</a>, nền tảng agent trên đám mây của Warp. Agent trên đám mây này đồng bộ repo, kéo nội dung issue từ github, và cố gắng phân loại nó. Mã về cách thiết lập điều này nằm trong repo được liên kết bên dưới.</p>
+<p>Bây giờ khi một issue mới đến, một agent trên đám mây chạy skill phân loại của vòng lặp bên trong, và áp dụng một nhãn cho biết một yêu cầu tính năng mới đã sẵn sàng để triển khai.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hGZUWkAAYQSe.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Bước 2: thiết lập vòng lặp bên ngoài để tự cải thiện</h3>
+<p>Tuy nhiên, giả sử một người xem xét là con người không đồng ý với việc gán của agent. Là một người đang xem các nhãn được agent gán, tôi chuyển issue từ “ready to implement” sang “needs info” và thêm một bình luận trên thread về lý do nó bị phân loại sai, ví dụ vì có sự mơ hồ về việc liệu chúng ta có nên thêm một cài đặt cho tính năng mới hay không.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hAONXwAAZuLb.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Đây là nơi vòng lặp bên ngoài trở nên thú vị. Agent vòng lặp bên ngoài chạy mỗi ngày một lần và xem xét tất cả các issue đã được phân loại, và khi nó chạy, nó sẽ thấy rằng tôi đã điều chỉnh nhãn thủ công và đưa ra một lý do tại sao.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8g7ZyXcAAc6L0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop/blob/main/.agents/skills/improve-triage-skill/SKILL.md" target="_blank" rel="noopener">Skill improve-triage-issue đầy đủ</a></p>
+<p>Vì Skill của agent vòng lặp bên ngoài được chạy thông qua một agent lập trình, nó sẽ lấy phản hồi tôi đã cung cấp và tạo một diff để cập nhật Skill phân loại.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8g2crXYAAwYbw.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Một khi diff đó được hợp nhất, nó sẽ quay trở lại Skill điều khiển agent vòng lặp bên trong, và lần tiếp theo agent chạy, Skill nên hoạt động tốt hơn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8gzH-XgAECNAY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Rất muốn biết liệu điều này có hữu ích cho mọi người không. Chúng tôi sử dụng các vòng lặp tự cải thiện để quản lý repo mã nguồn mở Warp, và chúng tôi đã trích xuất khung (framework) đằng sau nó để người khác áp dụng. <a href="https://github.com/warpdotdev/oz-for-oss" target="_blank" rel="noopener">Phiên bản đầu ở đây</a>.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hWHvXUAAYhuq.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>There’s been a lot of chatter about using “loops” lately to drive agents, and I think this has been accompanied by a bit of “what actually is a loop”?</p>
+<p>I can’t speak for everyone else using the term, but I wanted to show a practical approach using Skills and cloud agents for a particularly powerful kind of loop: a self-improvement loop.</p>
+<p>This is the idea that an agent can improve the quality of its own Skills over time from external feedback. My example is a loop that involves a human feedback step, but if you have a clear goal that doesn’t require a human, you can use the same method with an automated grader.</p>
+<p>To make matters concrete, say this Skill does issue triage, separating incoming issues into a few buckets: ready-to-implement, duplicate, needs-info. This would also work for a code review Skill, a bug fixing Skill, an incident response Skill, and so on.</p>
+<p>Here’s what a first draft of the Skill might look like:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hQ7JWYAE-Kye.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop/blob/main/.agents/skills/triage-issue/SKILL.md" target="_blank" rel="noopener">Full triage-issue Skill</a></p>
+<p>What you need to do is set up the following loops:</p>
+<ol>
+<li><p>An inner agent loop: this is where you actually apply the Skill. For issue triage, you could be running it manually, or, more likely, you have an integration with your task tracker that runs the Skill whenever a new issue is filed. Interactions with the Skill are recorded somewhere: in a file, an agent trace, or an interaction in an external system like Slack or Github.</p>
+</li>
+<li><p>An outer agent loop: this is an agent that runs on a schedule and observes the inner loop use of the Skill. For the issue triager, this will likely be a cloud agent that pulls records of every time the Triage agent ran. Its job is to look at all the runs of the inner agent and adjust its Skill based on the performance of those runs. Since Skills are just files, this means it should make a diff to improve Skill based on user feedback from past runs.</p>
+</li>
+</ol>
+<p>I’ll show you how to do this in practice using Warp and <a href="http://oz.dev/" target="_blank" rel="noopener">Oz</a>, our cloud agent platform, but there are lots of ways you can accomplish it. We will use Github Issues as the issue tracker.</p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop" target="_blank" rel="noopener">Here is a sample repo</a> with the Skills and GitHub workflows to follow along.</p>
+<h3>Step 1: set up the inner agent loop</h3>
+<p>The inner agent loop uses a Github action that runs on every new issue created.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hOL0WcAAD1Bl.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop/blob/main/.github/workflows/triage-new-issues.yml" target="_blank" rel="noopener">Full GitHub Action</a></p>
+<p>The Github action invokes a cloud agent through <a href="https://oz.dev" target="_blank" rel="noopener">Oz</a>, Warp’s cloud agent platform. This cloud agent syncs the repo, pulls in the issue contents from github, and tries to classify it. The code on how to set this up is in the repo linked below.</p>
+<p>Now when a new issue comes in, a cloud agent runs the inner loop triaging skill, and applies a label indicating that a new feature request is ready to implement.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hGZUWkAAYQSe.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Step 2: set up the outer loop for self-improvement</h3>
+<p>Let’s say though that a human reviewer doesn’t agree with the agent assignment. As a person looking at the agent’s assigned labels, I switch the issue from “ready to implement” to “needs info” and add a comment on the thread as to why it was mis-categorized, e.g. because there is ambiguity on whether we should add a setting for the new feature.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8hAONXwAAZuLb.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Here’s where the outer loop becomes interesting. The outer loop agent runs once a day and looks at all issues that have been triaged, and when it runs, it will find that I manually adjusted the label and gave a reason why.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8g7ZyXcAAc6L0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><a href="https://github.com/warpdotdev-demos/issue-triage-loop/blob/main/.agents/skills/improve-triage-skill/SKILL.md" target="_blank" rel="noopener">Full improve-triage-issue Skill</a></p>
+<p>Since the outer loop agent Skill is run through a coding agent, it will take the feedback I provided and make a diff to update the triage Skill.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8g2crXYAAwYbw.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Once that diff merges, it feeds back into Skill that drives the inner loop agent, and the next time the agent runs the Skill should work better.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HK8gzH-XgAECNAY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Would love to know if this is useful for folks. We use self improvement loops to manage the Warp open-source repository, and we extracted the framework behind it for others to adopt. <a href="https://github.com/warpdotdev/oz-for-oss" target="_blank" rel="noopener">Early version here</a>.</p>
+</article>
+</div><script>
+const T={vi:"Cách xây dựng một vòng lặp tự cải thiện cho các Skill của bạn",en:"How to build a self-improvement loop for your Skills"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

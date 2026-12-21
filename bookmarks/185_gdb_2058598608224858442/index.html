@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prompt tự cải thiện cho codex — X Posts Tips</title>
+<meta name="description" content="Greg Brockman chia sẻ lại một prompt tự cải thiện cho Codex từ Vaibhav Srivastav. Prompt yêu cầu Codex xem lại 30 ngày công việc qua các phiên làm việc, Memories và Chronicle để tìm các quy trình thủ ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/185_gdb_2058598608224858442/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">prompt tự cải thiện cho codex</h1>
+<p class="meta">Greg Brockman (@gdb) · 2026-05-25 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/gdb/status/2058598608224858442" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>prompt tự cải thiện cho codex</p>
+<hr>
+<h2>Bài được quote — Vaibhav (VB) Srivastav (@reach_vb)</h2>
+<p><a href="https://x.com/reach_vb/status/2058538305872949490" target="_blank" rel="noopener">https://x.com/reach_vb/status/2058538305872949490</a></p>
+<blockquote>
+<p>UPDATE: Came up with an even better version of this prompt after the feedback</p>
+<p>Ask Codex to look across your sessions, Memories, and Chronicle, identify patterns, reuse what already exists, and only create the smallest useful skill, subagent, or automation.</p>
+<p>&quot;Look back over my recent work from the last 30 days, or all available history if shorter, and identify repeated manual workflows worth packaging.</p>
+<p>Use available evidence in this order:</p>
+<ul>
+<li>Recent Codex sessions and task summaries.</li>
+<li>Codex Memories and rollout summaries to find patterns repeated across sessions.</li>
+<li>Chronicle, if enabled, to spot repeated work outside Codex. Use Chronicle for discovery only; confirm important details in the relevant source system when possible.</li>
+<li>Existing skills, custom agents, and automations, so you reuse or extend what already exists instead of duplicating it.</li>
+</ul>
+<p>Look broadly for work that is repeated, time-consuming, error-prone, context-heavy, or benefits from a consistent process. Include workflows across coding, research, writing, planning, communication, operations, analysis, and personal administration.</p>
+<p>Only act on a candidate when it:</p>
+<ul>
+<li>occurred at least twice, or is clearly likely to recur and costly to repeat;</li>
+<li>has stable inputs, a repeatable procedure, and a clear output or stopping condition;</li>
+<li>would materially improve speed, quality, consistency, or reliability;</li>
+<li>is not already adequately covered.</li>
+</ul>
+<p>Choose the smallest appropriate form:</p>
+<ul>
+<li>Skill: a reusable workflow or playbook.</li>
+<li>Custom subagent: a bounded specialist role or investigation task suitable for delegation.</li>
+<li>Automation: a scheduled or recurring check, report, reminder, or monitor.</li>
+<li>Skip: work that is too one-off, ambiguous, sensitive, or poorly evidenced to package.</li>
+</ul>
+<p>First produce a compact shortlist with:</p>
+<ul>
+<li>repeated workflow</li>
+<li>supporting evidence and dates</li>
+<li>frequency/confidence</li>
+<li>recommended form: skill, subagent, automation, extend existing, or skip</li>
+<li>why it is or is not worth creating</li>
+</ul>
+<p>Then create only the high-confidence missing items. Keep them narrow, practical, source-aware, and easy to validate. Do not create speculative, overlapping, or overly broad assets.</p>
+<p>Finish with:</p>
+<ul>
+<li>what you created or extended</li>
+<li>what you deliberately skipped</li>
+<li>what needs more evidence before packaging&quot;</li>
+</ul>
+</blockquote>
+<p>Bản dịch:</p>
+<blockquote>
+<p>CẬP NHẬT: Đã nghĩ ra một phiên bản còn tốt hơn của prompt này sau phản hồi</p>
+<p>Hãy yêu cầu Codex xem xét các phiên làm việc, Memories và Chronicle của bạn, xác định các mẫu, tái sử dụng những gì đã tồn tại, và chỉ tạo skill, subagent hoặc automation hữu ích nhỏ nhất.</p>
+<p>&quot;Hãy xem lại công việc gần đây của tôi trong 30 ngày qua, hoặc toàn bộ lịch sử có sẵn nếu ngắn hơn, và xác định các quy trình thủ công lặp lại đáng đóng gói.</p>
+<p>Sử dụng bằng chứng có sẵn theo thứ tự này:</p>
+<ul>
+<li>Các phiên Codex gần đây và tóm tắt nhiệm vụ.</li>
+<li>Codex Memories và tóm tắt rollout để tìm các mẫu lặp lại qua các phiên.</li>
+<li>Chronicle, nếu được bật, để phát hiện công việc lặp lại bên ngoài Codex. Chỉ dùng Chronicle để khám phá; xác nhận các chi tiết quan trọng trong hệ thống nguồn liên quan khi có thể.</li>
+<li>Các skill, agent tùy chỉnh và automation hiện có, để bạn tái sử dụng hoặc mở rộng những gì đã tồn tại thay vì sao chép nó.</li>
+</ul>
+<p>Hãy xem xét rộng rãi công việc lặp lại, tốn thời gian, dễ lỗi, nặng ngữ cảnh, hoặc hưởng lợi từ một quy trình nhất quán. Bao gồm các quy trình trong lập trình, nghiên cứu, viết lách, lập kế hoạch, giao tiếp, vận hành, phân tích và quản trị cá nhân.</p>
+<p>Chỉ hành động với một ứng viên khi nó:</p>
+<ul>
+<li>đã xảy ra ít nhất hai lần, hoặc rõ ràng có khả năng lặp lại và tốn kém khi lặp lại;</li>
+<li>có đầu vào ổn định, một quy trình có thể lặp lại, và đầu ra hoặc điều kiện dừng rõ ràng;</li>
+<li>sẽ cải thiện đáng kể tốc độ, chất lượng, tính nhất quán hoặc độ tin cậy;</li>
+<li>chưa được bao phủ đầy đủ.</li>
+</ul>
+<p>Chọn hình thức phù hợp nhỏ nhất:</p>
+<ul>
+<li>Skill: một quy trình hoặc playbook có thể tái sử dụng.</li>
+<li>Subagent tùy chỉnh: một vai trò chuyên gia có giới hạn hoặc nhiệm vụ điều tra phù hợp để giao phó.</li>
+<li>Automation: một kiểm tra, báo cáo, lời nhắc hoặc giám sát theo lịch hoặc lặp lại.</li>
+<li>Bỏ qua: công việc quá một lần, mơ hồ, nhạy cảm hoặc bằng chứng kém để đóng gói.</li>
+</ul>
+<p>Trước tiên, tạo một danh sách rút gọn súc tích với:</p>
+<ul>
+<li>quy trình lặp lại</li>
+<li>bằng chứng hỗ trợ và ngày tháng</li>
+<li>tần suất/độ tin cậy</li>
+<li>hình thức được đề xuất: skill, subagent, automation, mở rộng hiện có, hoặc bỏ qua</li>
+<li>vì sao nó đáng hoặc không đáng tạo</li>
+</ul>
+<p>Sau đó chỉ tạo các mục còn thiếu có độ tin cậy cao. Giữ chúng hẹp, thực tế, nhận biết nguồn và dễ xác thực. Không tạo các tài sản suy đoán, chồng chéo hoặc quá rộng.</p>
+<p>Kết thúc với:</p>
+<ul>
+<li>những gì bạn đã tạo hoặc mở rộng</li>
+<li>những gì bạn cố tình bỏ qua</li>
+<li>những gì cần thêm bằng chứng trước khi đóng gói&quot;</li>
+</ul>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJFldFIWsAAL_6o.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+<article id="body-en" hidden><p>self improvement prompt for codex</p>
+<hr>
+<h2>Bài được quote — Vaibhav (VB) Srivastav (@reach_vb)</h2>
+<p><a href="https://x.com/reach_vb/status/2058538305872949490" target="_blank" rel="noopener">https://x.com/reach_vb/status/2058538305872949490</a></p>
+<blockquote>
+<p>UPDATE: Came up with an even better version of this prompt after the feedback</p>
+<p>Ask Codex to look across your sessions, Memories, and Chronicle, identify patterns, reuse what already exists, and only create the smallest useful skill, subagent, or automation.</p>
+<p>&quot;Look back over my recent work from the last 30 days, or all available history if shorter, and identify repeated manual workflows worth packaging.</p>
+<p>Use available evidence in this order:</p>
+<ul>
+<li>Recent Codex sessions and task summaries.</li>
+<li>Codex Memories and rollout summaries to find patterns repeated across sessions.</li>
+<li>Chronicle, if enabled, to spot repeated work outside Codex. Use Chronicle for discovery only; confirm important details in the relevant source system when possible.</li>
+<li>Existing skills, custom agents, and automations, so you reuse or extend what already exists instead of duplicating it.</li>
+</ul>
+<p>Look broadly for work that is repeated, time-consuming, error-prone, context-heavy, or benefits from a consistent process. Include workflows across coding, research, writing, planning, communication, operations, analysis, and personal administration.</p>
+<p>Only act on a candidate when it:</p>
+<ul>
+<li>occurred at least twice, or is clearly likely to recur and costly to repeat;</li>
+<li>has stable inputs, a repeatable procedure, and a clear output or stopping condition;</li>
+<li>would materially improve speed, quality, consistency, or reliability;</li>
+<li>is not already adequately covered.</li>
+</ul>
+<p>Choose the smallest appropriate form:</p>
+<ul>
+<li>Skill: a reusable workflow or playbook.</li>
+<li>Custom subagent: a bounded specialist role or investigation task suitable for delegation.</li>
+<li>Automation: a scheduled or recurring check, report, reminder, or monitor.</li>
+<li>Skip: work that is too one-off, ambiguous, sensitive, or poorly evidenced to package.</li>
+</ul>
+<p>First produce a compact shortlist with:</p>
+<ul>
+<li>repeated workflow</li>
+<li>supporting evidence and dates</li>
+<li>frequency/confidence</li>
+<li>recommended form: skill, subagent, automation, extend existing, or skip</li>
+<li>why it is or is not worth creating</li>
+</ul>
+<p>Then create only the high-confidence missing items. Keep them narrow, practical, source-aware, and easy to validate. Do not create speculative, overlapping, or overly broad assets.</p>
+<p>Finish with:</p>
+<ul>
+<li>what you created or extended</li>
+<li>what you deliberately skipped</li>
+<li>what needs more evidence before packaging&quot;</li>
+</ul>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJFldFIWsAAL_6o.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+</div><script>
+const T={vi:"prompt tự cải thiện cho codex",en:"self improvement prompt for codex"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

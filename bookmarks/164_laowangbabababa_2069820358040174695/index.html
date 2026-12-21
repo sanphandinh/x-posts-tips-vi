@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Một bài giảng siêu chi tiết về GitHub: đăng ký, xác thực hai yếu tố, tìm kiếm, tạo kho lưu trữ, issue, Git cục bộ, triển khai, fork, star, pull, push — X Posts Tips</title>
+<meta name="description" content="Bài hướng dẫn toàn diện cho người mới về GitHub, từ khái niệm mã nguồn mở, khác biệt Git và GitHub, đăng ký tài khoản, bật xác thực hai yếu tố đến tạo kho và tìm kiếm dự án. Bài viết cũng giải thích c">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/164_laowangbabababa_2069820358040174695/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Một bài giảng siêu chi tiết về GitHub: đăng ký, xác thực hai yếu tố, tìm kiếm, tạo kho lưu trữ, issue, Git cục bộ, triển khai, fork, star, pull, push</h1>
+<p class="meta">产品经理老王霸 (@laowangbabababa) · 2026-06-24 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/laowangbabababa/status/2069820358040174695" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @laowangbabababa chia sẻ (quote) ngày 2026-06-24 23:30:03 (Asia/Saigon): <a href="https://x.com/laowangbabababa/status/2069820358040174695" target="_blank" rel="noopener">https://x.com/laowangbabababa/status/2069820358040174695</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJuCBUWbIAAcfIt.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Đây là một bài hướng dẫn GitHub ở cấp độ &quot;ông bố bỉm sữa&quot; [người mới hoàn toàn cũng theo được]. Nếu bạn là người yêu thích lập trình bằng AI, bài viết này sẽ giúp ích cho bạn rất nhiều.</p>
+<p>GitHub ghê gớm đến mức nào? Nó có 180 triệu nhà phát triển, ít nhất hơn 600 triệu kho lưu trữ. Các dự án mã nguồn mở của Tencent, Alibaba, ByteDance mà bạn biết đều sẽ được đưa lên GitHub.</p>
+<p>Nội dung trên đó đủ mọi loại, tất cả đều là mã nguồn mở miễn phí, ví dụ như OpenClaw đang cực kỳ hot gần đây, có người số, có kho Skill, thậm chí còn có cả mã nguồn đổ bộ lên Mặt Trăng của Apollo, v.v.</p>
+<p>GitHub không phải là đặc quyền riêng của lập trình viên, vì khả năng lập trình của AI đã mạnh lên, bây giờ gần như ai cũng cần có một kho GitHub.</p>
+<p>Tiếp theo, Lão Vương sẽ dẫn bạn học các tính năng cốt lõi của nó, bao gồm:</p>
+<ul>
+<li><p>Cách đăng ký, tìm kiếm, sử dụng GitHub</p>
+</li>
+<li><p>Tìm hiểu các điểm tính năng chi tiết của GitHub</p>
+</li>
+<li><p>Cách gửi và sao lưu dự án GitHub</p>
+</li>
+</ul>
+<h3>Trước hết nói về mã nguồn mở là gì</h3>
+<p>Trước khi nói về GitHub, hãy làm rõ một vấn đề cơ bản hơn. Người ta nói mình đã mở mã nguồn đoạn code của mình, rốt cuộc là có ý nghĩa gì.</p>
+<p>Code về bản chất là văn bản, bạn viết một đoạn chương trình, nó chính là một file văn bản. Không mở mã nguồn có nghĩa là đoạn văn bản này chỉ nằm trong máy tính của bạn, người khác không nhìn thấy. Mở mã nguồn có nghĩa là bạn đưa file văn bản này lên GitHub, đặt thành kho công khai, bất kỳ ai cũng có thể xem, có thể sao chép, có thể lấy về sửa.</p>
+<p>Nhưng mở mã nguồn không đồng nghĩa với từ bỏ quyền sở hữu. Bạn vẫn có thể đặt trong code một giấy phép, quy định người khác được dùng nó làm gì, không được làm gì. Giấy phép MIT lỏng nhất, gần như không hạn chế. Giấy phép GPL nghiêm ngặt nhất, người khác dùng code của bạn thì code của chính họ cũng phải mở mã nguồn. Không đặt gì cả thì về mặt pháp lý mặc định giữ lại mọi quyền, nhưng thực tế chẳng ai quản nổi.</p>
+<p>Hiểu rõ tiền đề này, mọi thao tác tiếp theo đều xoay quanh nó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9TpSasAAnUnY.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Lại nói về sự khác biệt giữa Git và GitHub</h3>
+<p>Hai cái tên trông giống nhau, nhưng không phải là một.</p>
+<p>Git là một công cụ quản lý phiên bản, cài trên máy tính của bạn. Nó giúp bạn ghi lại mỗi lần sửa code, ai đã sửa cái gì vào lúc nào, bất cứ lúc nào cũng quay lại được bất kỳ phiên bản lịch sử nào. Git không cần nối mạng, dùng trên một máy cũng được.</p>
+<p>GitHub là một trang web, chạy trên đám mây. Nó lưu trữ kho Git lên máy chủ, cho phép bạn chia sẻ code với người khác, cùng nhau phát triển. Bạn đẩy kho Git cục bộ lên GitHub, người khác liền có thể nhìn thấy và tải xuống.</p>
+<p>Tức là, Git là cuốn sổ ghi phiên bản trên máy tính của bạn, GitHub là bản sao lưu trên đám mây cộng với nền tảng chia sẻ của cuốn sổ đó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9Ue5acAAZ9Ef.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Tài khoản GitHub</h3>
+<p>Mở trình duyệt, thanh địa chỉ nhập github.com, nhấn Enter. Ở chính giữa trang nhấp nút Sign up màu xanh lá.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9VLya8AAcOQ9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Cần điền bốn mục: email, mật khẩu, tên người dùng, quốc gia.</p>
+<p>Email cứ dùng Gmail trực tiếp. Nếu không có, hãy đăng ký trước một cái, địa chỉ web:</p>
+<p>Không chỉ GitHub, sau này làm phát triển còn dùng đến cơ sở dữ liệu Supabase, triển khai Vercel, tên miền Cloudflare, tất cả những thứ này đều hỗ trợ đăng nhập một chạm bằng tài khoản Google. Một Gmail trong trình duyệt Chrome là bao trọn hết, đỡ phiền phức đăng ký đi đăng ký lại.</p>
+<p>Email QQ và email 163 thường ném thư xác minh vào hộp thư rác, không khuyến khích dùng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9VxabIAAx9Rj.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tên người dùng là dấu hiệu nhận diện của bạn trên GitHub, sau này sẽ xuất hiện trong mọi liên kết code, đừng đặt những cái tên tạm thời kiểu test001, hãy dùng phiên âm tên thật hoặc ID tiếng Anh dùng lâu dài.</p>
+<p>Mật khẩu nên để trình duyệt tự động tạo mật khẩu mạnh, lưu vào trình quản lý mật khẩu. Mật khẩu tự nghĩ ra có khả năng cao trùng với nơi khác, một chỗ rò rỉ là cả mạng gặp họa.</p>
+<p>Điền xong, giải câu đố xác minh, GitHub sẽ gửi vào email của bạn một thư xác minh, trong đó có một mã xác minh gồm 8 chữ số. Sao chép dán trở lại để xác minh, đăng ký liền hoàn thành.</p>
+<h3>Bật xác thực hai yếu tố</h3>
+<p>Việc đầu tiên sau khi đăng ký, bật xác thực hai yếu tố 2FA.</p>
+<p>GitHub từ năm 2023 bắt buộc mọi tài khoản đã đóng góp code phải bật 2FA. Chỉ cần bạn từng tải file lên, từng gửi Issue, từng gửi PR, trong vòng 90 ngày phải bật, nếu không tài khoản sẽ bị hạn chế.</p>
+<p>Đường dẫn là, nhấp ảnh đại diện ở góc trên bên phải, chọn Settings, menu bên trái nhấp Password and authentication, tìm Two-factor authentication, nhấp Enable.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9WdlaQAALYU7.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Trong ba cách, khuyến khích Authenticator app. Trên điện thoại tải Google Authenticator, quét mã liên kết xong, mỗi lần đăng nhập ngoài mật khẩu còn phải nhập mã động 6 số trong App.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9XIia4AAqo0x.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sau khi liên kết hoàn thành, GitHub sẽ cho bạn 16 mã khôi phục.</p>
+<p>Mã khôi phục nhất định phải lưu kỹ. Điện thoại mất, App bị xóa, 16 mã này là chiếc chìa khóa cứu mạng duy nhất.</p>
+<p>Sao chép vào trình quản lý mật khẩu hoặc in ra khóa trong ngăn kéo.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9Xk3aQAAUXxK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Tạo kho lưu trữ</h3>
+<p>Có tài khoản rồi, việc đầu tiên là tạo một kho của riêng mình. Kho là đơn vị nhỏ nhất chứa code trên GitHub, một dự án một kho.</p>
+<p>Góc trên bên phải nhấp biểu tượng dấu cộng, chọn New repository. Vào trang tạo mới, điền vài mục:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9YNFbcAAcnQq.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tên kho, toàn bộ chữ tiếng Anh viết thường, giữa các từ dùng dấu gạch nối. Ví dụ my-first-project, đừng dùng tiếng Trung.</p>
+<p>Description mô tả, một câu nói rõ kho này dùng để làm gì. Điền hay không đều được, khuyến khích điền, sau này tự mình quay lại nhìn một cái là hiểu.</p>
+<p>Public hay Private. Kho công khai bất kỳ ai cũng có thể nhìn thấy code của bạn, kho riêng tư chỉ bạn và người bạn mời mới nhìn thấy. Tài khoản miễn phí cả hai loại đều có thể tạo không giới hạn, yên tâm chọn.</p>
+<p>Ba tùy chọn khởi tạo ở dưới. Add a README file đánh dấu chọn, đây là bộ mặt của kho, mở kho ra cái đầu tiên nhìn thấy chính là nó. Add .gitignore chọn None, sau này nói tiếp. Choose a license nếu không định mở mã nguồn cho người khác dùng, có thể không chọn.</p>
+<p>Nhấp nút Create repository màu xanh lá, kho liền được tạo xong. Bây giờ bên trong chỉ có một file README.md, sau này đẩy code cục bộ lên sẽ dần dần đầy đặn. Lão Vương khi tạo kho mới nhất định đánh dấu README, kho không có README người khác nhấp vào là đi, căn bản sẽ không xem kỹ.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9Yt7aQAA3p30.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Tìm kiếm dự án</h3>
+<p>Trên GitHub có hàng trăm triệu kho, tìm được thứ bạn cần là kỹ năng thực tế đầu tiên.</p>
+<p>Thanh tìm kiếm ở trên cùng gõ chữ trực tiếp là tìm được. Ví dụ nhập OpenClaw, nhấn Enter. Trang kết quả tìm kiếm bên trái có một cột bộ lọc theo loại, chuyển sang Repositories để xem kho, chuyển sang Code để xem nội dung code.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9ZiKbYAAR7Ts.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vài ký hiệu giới hạn thường dùng nhất, kết hợp lại có thể chính xác đến mức vô lý:</p>
+<ul>
+<li><p>language:python, chỉ tìm dự án Python</p>
+</li>
+<li><p>stars:&gt;1000, chỉ lấy dự án hot có số Star vượt một nghìn</p>
+</li>
+<li><p>pushed:&gt;2026-01-01, dự án năm nay vẫn còn cập nhật, đang hoạt động</p>
+</li>
+<li><p>in:name, từ khóa xuất hiện trong tên kho</p>
+</li>
+</ul>
+<p>Kết hợp lại mà dùng. Muốn tìm dự án học máy viết bằng Python, Star vượt năm nghìn, năm nay vẫn hoạt động, trong ô tìm kiếm gõ: machine learning language:python stars:&gt;5000 pushed:&gt;2026-01-01.</p>
+<p>Lão Vương hằng ngày tìm giải pháp mã nguồn mở, so sánh đối thủ cạnh tranh, tra cứu cách triển khai tham khảo, toàn dựa vào bộ cú pháp tìm kiếm này. Nhanh hơn một bậc độ lớn so với tìm trên công cụ tìm kiếm kiểu giới thiệu dự án nào đó, kết quả đưa ra cũng sạch, không có bài viết bơm SEO kẹp ở giữa.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9aLsaYAAnqvt.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Đọc hiểu một kho lưu trữ</h3>
+<p>Trên GitHub một dự án chính là một kho, tiếng Anh là Repository. Mở bất kỳ trang kho nào, từ trên xuống dưới, mỗi khu vực và nút bấm đều giảng rõ ràng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9bHBbcAADEd2.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tên kho, định dạng là tên người dùng / tên kho, nhấp tên người dùng có thể nhảy tới trang chủ của người đó.</p>
+<p>Bên cạnh có một nhãn nhỏ ghi Public hay Private, công khai hay riêng tư.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9bw0akAAWgvv.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Lại sang phải ba nút:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9cgtaMAAK0B0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Star, lưu lại cộng thích. Nhấp xong kho vào hộp lưu của bạn, trong menu ảnh đại diện mục Your stars có thể tìm thấy. Số Star càng cao chứng tỏ dự án càng được ưa chuộng, khi tìm dự án mã nguồn mở hãy nhìn con số này trước.</p>
+<p>Fork, sao chép toàn bộ kho thành một bản vào dưới tài khoản của chính bạn. Sao chép xong là bản sao độc lập của bạn, sửa tùy ý không ảnh hưởng dự án gốc.</p>
+<p>Watch, đăng ký thông báo cập nhật. Nhấp xong kho này có Issue mới, PR, phát hành phiên bản, bạn đều sẽ nhận được thông báo. Không cần thông báo thì đừng nhấp, để mặc định là được.</p>
+<p>Bên dưới thanh ngang là một hàng thẻ tab. Hằng ngày chỉ dùng ba cái đầu tiên.</p>
+<p>Lại nữa,</p>
+<p>Code, trang mặc định, nơi xem code và file. Mọi thao tác đều ở đây.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9c4fbwAAoZZD.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Issues, khu vực phiếu công việc. Báo bug, đề xuất nhu cầu, hỏi cách dùng, đều đăng bài ở đây. Có vấn đề với dự án mã nguồn mở, trước tiên đến đây tìm xem có ai đã hỏi chưa.</p>
+<p>Pull requests, khu vực yêu cầu hợp nhất. Người khác muốn đóng góp code cho dự án này, liền gửi thay đổi ở đây chờ phê duyệt. Khi dùng Fork và PR đóng góp code cho dự án mã nguồn mở mới dùng đến.</p>
+<p>Sáu thẻ phía sau Actions, Projects, Wiki, Security, Insights, Settings, tuần đầu tiên làm quen không dùng đến, không cần quan tâm.</p>
+<p>Thẻ Code là nơi cốt lõi nhất của toàn bộ kho, chia thành ba cột trái giữa phải.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9d5NaAAALPwK.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Góc trên bên trái có một ô thả xuống chọn nhánh, mặc định hiển thị main. main chính là nhánh chính, code phiên bản đầu tiên ở đây. Một số dự án sẽ có các nhánh dev, develop v.v., không cần quan tâm, chỉ xem main là được.</p>
+<p>Danh sách file ở giữa, giống hệt thư mục trên máy tính. Nhấp thư mục để vào, nhấp tên file để xem code. Bên cạnh mỗi tên file có một dòng chữ nhỏ hiển thị thời gian sửa cuối cùng và mô tả, nhấp vào xem lần đó cụ thể đã sửa những code nào, dòng đỏ là dòng đã xóa, dòng xanh lá là dòng mới thêm.</p>
+<p>Phía trên danh sách file là nút Code màu xanh lá, đây chính là lối vào tải code xuống.</p>
+<p>Bên dưới danh sách file là README.md, mở kho ra sẽ tự động hiển thị ở vị trí nổi bật nhất. README là cuốn sách hướng dẫn dự án do tác giả viết, thường bao gồm bốn phần: dự án là gì, cài đặt thế nào, dùng thế nào, vài ví dụ. Xem một dự án lạ, trước tiên xem README, liền biết kho này có đáng xem kỹ hay không.</p>
+<p>Cột thông tin About bên phải, hiển thị giới thiệu dự án, ngôn ngữ lập trình chính, số Star, số Fork. Kéo xuống dưới có khu vực phát hành phiên bản Releases, nếu tác giả từng phát hành phiên bản chính thức, ở đây sẽ có số phiên bản và gói tải xuống. Muốn tải phiên bản ổn định không cần clone toàn bộ kho, đến Releases tìm gói nén tương ứng là được.</p>
+<p>Nếu trong README không viết cách cài đặt, dự án này phần lớn không định cho người khác dùng, hoặc người bảo trì không kịp viết tài liệu. Đổi sang một dự án cùng loại có README sẽ tiết kiệm thời gian hơn.</p>
+<h3>Hệ thống phiếu công việc Issues</h3>
+<p>Thẻ Issues ở trên cùng của kho, có thể hiểu là bảng nhắn tin cộng hệ thống nhiệm vụ cộng trung tâm báo bug của dự án này.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9e9jbIAEYS67.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Bất kỳ ai cũng có thể gửi Issue ở đây, dùng để báo bug, đề xuất tính năng mới, hỏi cách dùng. Nhấp nút New issue, viết tiêu đề và nội dung, gửi là xong.</p>
+<p>Trước khi gửi Issue cho dự án mã nguồn mở hãy làm hai việc: trước tiên trên trang Issues tìm xem có ai đã gửi vấn đề tương tự chưa, Issue trùng lặp người bảo trì sẽ đóng thẳng. Lại xem thư mục gốc của kho có CONTRIBUTING.md hoặc ISSUE_TEMPLATE hay không, điền theo định dạng đối phương yêu cầu.</p>
+<h3>Thao tác Git cục bộ</h3>
+<p>Không cần cài Git, không cần học thuộc lệnh. Mở công cụ lập trình AI của bạn (Cursor, Copilot, Claude Code, Trae đều được), trực tiếp nói chuyện với nó là được. Dưới đây là vài câu cần nói với nó.</p>
+<p>Khi biến dự án thành kho Git, nói với Agent: 帮我初始化 Git 仓库。</p>
+<p><em>Dịch: Giúp tôi khởi tạo kho Git.</em></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9gEQbsAAxwOL.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tải kho của người khác xuống, sao chép địa chỉ kho lại, nói với Agent: 帮我把这个仓库克隆到本地 github.com/xxx/xxx。</p>
+<p><em>Dịch: Giúp tôi clone kho này về máy cục bộ github.com/xxx/xxx.</em></p>
+<p>Sửa code xong gửi lên, nói với Agent: 提交所有改动，说明是：修复了登录页白屏。</p>
+<p><em>Dịch: Gửi mọi thay đổi, mô tả là: Đã sửa lỗi trang đăng nhập trắng màn hình.</em></p>
+<p>Đẩy lên GitHub, nói với Agent: 推送到 GitHub。</p>
+<p><em>Dịch: Đẩy lên GitHub.</em></p>
+<p>Kéo bản cập nhật từ xa về, nói với Agent: 拉一下最新代码。</p>
+<p><em>Dịch: Kéo code mới nhất về một chút.</em></p>
+<p>Cục bộ đã có code muốn liên kết với kho trống vừa tạo trên GitHub, nói với Agent: 帮我把这个项目关联到 GitHub 上的 xxx 仓库，然后推送上去。</p>
+<p><em>Dịch: Giúp tôi liên kết dự án này với kho xxx trên GitHub, rồi đẩy lên đó.</em></p>
+<p>Chỉ sáu câu này. Agent ở hậu trường tự động thực thi mọi thứ, bao gồm khi đẩy lần đầu tự động cấu hình sẵn SSH Key, bạn không cần quan tâm nó cụ thể đã làm gì.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9gcybsAAgfv9.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Triển khai đưa lên mạng</h3>
+<p>Code đẩy lên GitHub xong, làm sao để người khác nhìn thấy tác phẩm của bạn trong trình duyệt. Nói với Agent là được.</p>
+<p>Trang HTML tĩnh đi qua GitHub Pages, nói với Agent: 帮我把这个仓库部署到 GitHub Pages。 Ba mươi giây sau Agent cho bạn một địa chỉ công khai dạng tên người dùng của bạn.github.io/tên kho, bất kỳ ai mở ra cũng xem được.</p>
+<p><em>Dịch: Giúp tôi triển khai kho này lên GitHub Pages.</em></p>
+<p>Dự án framework frontend kiểu React, Vue, Next.js đi qua Vercel, nói với Agent: 帮我把这个项目部署到 Vercel。 Agent sẽ tự động liên kết kho GitHub, tự động build, tự động cấp một tên miền vercel.app. Sau này mỗi lần git push, Vercel tự động triển khai lại. Gói miễn phí cho dự án cá nhân là đủ dùng.</p>
+<p><em>Dịch: Giúp tôi triển khai dự án này lên Vercel.</em></p>
+<p>Blog của chính Lão Vương chính là do GitHub Pages lưu trữ, 1 năm không tốn một xu, tốc độ tải còn nhanh hơn nhiều máy chủ ảo trả phí trong nước.</p>
+<p>Thích hợp để đặt: hồ sơ tác phẩm cá nhân, blog, trang tài liệu dự án mã nguồn mở. Không thích hợp: ứng dụng cần cơ sở dữ liệu backend, hệ thống cần đăng nhập đăng ký.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9hLWbsAAipvl.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Fork sao chép kho lưu trữ</h3>
+<p>Cơ chế hợp tác cốt lõi nhất của GitHub chính là hai động tác này. Giảng riêng, vì đây là nền tảng của hợp tác mã nguồn mở.</p>
+<p>Vào bất kỳ kho công khai nào, góc trên bên phải có một nút Fork. Nhấp xong, GitHub sẽ sao chép toàn bộ kho một cách đầy đủ thành một bản vào dưới tài khoản của chính bạn, bạn có quyền kiểm soát hoàn toàn đối với bản sao này.</p>
+<p>Kho fork ra có thể sửa tùy ý, không ảnh hưởng dự án gốc. Tác giả gốc cập nhật code mới, phía bạn sẽ không tự động đồng bộ, muốn đồng bộ thì nhấp một cái Sync fork.</p>
+<p>Khi nào Fork? Muốn đóng góp code cho dự án của người khác, trước tiên Fork về dưới tài khoản của mình, sửa trong bản sao của mình, sửa xong khởi tạo Pull Request xin hợp nhất trở lại dự án gốc. Hoặc muốn dựa trên code của người khác sửa thành một phiên bản của riêng mình.</p>
+<h3>Pull Request yêu cầu hợp nhất</h3>
+<p>PR là bước then chốt của hợp tác mã nguồn mở. Quy trình là:</p>
+<p>Trước tiên Fork dự án mục tiêu về dưới tài khoản của mình. Dùng git clone kéo kho Fork của mình về cục bộ. Ở cục bộ sửa code, add, commit, push đẩy lên.</p>
+<p>Mở trang GitHub của kho Fork của mình, trên cùng sẽ xuất hiện thanh nhắc màu vàng, hỏi bạn có muốn khởi tạo Compare and pull request hay không. Nhấp xong điền tiêu đề và mô tả, nói rõ mình đã sửa cái gì, vì sao sửa như vậy, rồi nhấp Create pull request.</p>
+<p>Gửi xong, người bảo trì dự án gốc sẽ nhận được thông báo. Anh ta đến xem thay đổi code của bạn, có thể để lại lời nhắn bảo bạn sửa vài chỗ, cũng có thể trực tiếp nhấp Merge hợp nhất. Nếu anh ta nhấp hợp nhất, code của bạn liền chính thức đi vào dự án gốc.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9h2xa0AAl229.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Lại nói một số dự án mã nguồn mở</h3>
+<p>GitHub lưu trữ gần như mọi dự án mã nguồn mở quan trọng trên toàn cầu. Dưới đây liệt kê vài dự án đại diện của các hãng lớn trong nước và cộng đồng. Những dự án này tự thân chính là tài nguyên học tập tốt nhất, mở ra xem cấu trúc code, cách viết README, cách quản lý Issue của chúng, nhanh hơn nhiều so với lật từng bài hướng dẫn một.</p>
+<p>Qwen Thông Nghĩa Thiên Vấn của Alibaba, loạt mô hình ngôn ngữ lớn mã nguồn mở của Alibaba, từ 7B đến 72B tham số mở toàn bộ, trên GitHub trọng số mô hình và code huấn luyện đều có thể tải xuống. Địa chỉ:</p>
+<p>github.com/QwenLM/Qwen</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9ilEaIAAbZPD.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Feishu , công cụ dòng lệnh mã nguồn mở chính thức của Feishu, bao phủ 11 miền nghiệp vụ như tin nhắn, lịch, tài liệu, email, cuộc họp v.v., còn kèm theo 19 AI Agent Skills. Phát hành chưa đầy hai tháng GitHub Star phá mười nghìn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9i-pbMAAi1xA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nói hai cái thú vị.</p>
+<p>Mã nguồn đổ bộ Mặt Trăng Apollo 11, mã nguồn gốc của máy tính dẫn đường Apollo 11 năm 1969, 145 nghìn dòng, trên GitHub hơn 30 nghìn Star. Mở kho đó ra, nhìn thấy là tư liệu kỹ thuật tận tay đưa con người lên Mặt Trăng hơn năm mươi năm trước, trong chú thích code thậm chí còn có thể nhìn thấy tiếng lóng tiếng Anh của các kỹ sư thời đó.</p>
+<p>Địa chỉ: github.com/chrislgarry/Apollo-11</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9jZlbAAAXSfv.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>HowToCook, hướng dẫn nấu ăn cho lập trình viên, 80K Star. Kỹ sư Microsoft viết khi cách ly tại nhà, cấu trúc hóa công thức nấu ăn theo tư duy lập trình viên: mỗi món ăn ghi cấp độ khó, nguyên liệu chính xác đến gam, các bước tách thành nhánh điều kiện. Không chứa một dòng code nào, nhưng có thể là kho phi code thực dụng nhất trên GitHub. Địa chỉ:</p>
+<p>github.com/Anduin2017/HowToCook</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9kkBbkAAfgVW.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>English-level-up-tips, 46K Star. Tác giả năm cuối đại học một học kỳ qua 26 môn thi, kỳ thi đại học đề Giang Tô môn tiếng Anh cộng ngữ văn hai môn đứng đầu tỉnh. Cấu trúc 7 lớp từ nhận thức nền tảng đến công cụ AI, mỗi lớp độc lập, chọn mà chép cũng được. Địa chỉ:</p>
+<p>github.com/byoungd/English-level-up-tips</p>
+<p>Xem những dự án này không cần hiểu hoàn toàn code. Mở mỗi kho trước tiên xem README, hiểu dự án dùng để làm gì. Lại xem cấu trúc file, xem nó được tổ chức thế nào. Nhấp code của vài file cốt lõi xem thử, cảm nhận code của dự án thật trông như thế nào. Việc duyệt xem như vậy tự thân chính là cách học tốt nhất.</p>
+<p>Đến bước này, bạn đã có thể đăng ký tài khoản, tìm kiếm dự án, đọc hiểu kho, dùng Git đồng bộ code giữa cục bộ và từ xa, triển khai trang web lên mạng, gửi PR cho dự án mã nguồn mở. Toàn bộ thao tác đủ dùng cho phát triển GitHub đều ở đây.</p>
+<p>Còn lại chỉ một việc, mở GitHub, tìm một dự án bạn quan tâm, nhấp vào xem README và cấu trúc file của nó. Lại dùng git clone kéo về cục bộ, sửa chút gì đó, push lên. Đi qua một lần quy trình đầy đủ, những kiến thức này mới là của bạn.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @laowangbabababa chia sẻ (quote) ngày 2026-06-24 23:30:03 (Asia/Saigon): <a href="https://x.com/laowangbabababa/status/2069820358040174695" target="_blank" rel="noopener">https://x.com/laowangbabababa/status/2069820358040174695</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJuCBUWbIAAcfIt.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>这是一篇 GitHub 的奶爸级别教学。如果你是 AI 编程爱好者，本文对你帮助是极大的。</p>
+<p>GitHub 有多牛？它有 1.8 亿开发者，至少 6 亿以上的仓库数量。你知道的腾讯，阿里，字节的开源项目全部都会放到 GitHub 上。</p>
+<p>上面内容五花八门，全部开源免费，比如有最近爆火的 OpenClaw，有数字人，有 Skill 仓库，甚至还有阿波罗登月的代码等等。</p>
+<p>GitHub 可不是程序员专属，因为 AI 编程能力变强了，现在几乎要人手一个 GitHub 仓库里。</p>
+<p>接下来老王带你学习它的核心功能，包括：</p>
+<ul>
+<li><p>怎么注册，搜索，使用 GitHub</p>
+</li>
+<li><p>了解 GitHub 详细功能点</p>
+</li>
+<li><p>如何提交和备份 GitHub 项目</p>
+</li>
+</ul>
+<h3>先说说开源是什么</h3>
+<p>说 GitHub 之前，先讲清楚一个更基础的问题。别人说把自己的代码开源了，到底是什么意思。</p>
+<p>代码本质上是文字，你写了一段程序，它就是一个文本文件。不开源的意思是这段文字只在你电脑里，别人看不到。开源的意思是你把这个文本文件放到 GitHub 上，设成公开仓库，任何人都能看、能复制、能拿去改。</p>
+<p>但开源不等于放弃所有权。你仍然可以在代码里放一份许可证，规定别人能用它做什么、不能做什么。MIT 协议最宽松，几乎不限制。GPL 协议最严格，别人用了你的代码，他自己的代码也得开源。什么都不放，法律上默认保留所有权利，但实际没人管得住。</p>
+<p>搞清楚这个前提，接下来所有操作都围绕它展开。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9TpSasAAnUnY.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>再说说 Git 和 GitHub 的区别</h3>
+<p>两个名字长得像，但不是一回事。</p>
+<p>Git 是一个版本控制工具，装在你电脑上。它帮你记录代码的每一次改动，谁在什么时候改了什么，随时能退回到任意一个历史版本。Git 不用联网，单机就能用。</p>
+<p>GitHub 是一个网站，跑在云端。它把 Git 仓库托管到服务器上，让你能和别人共享代码、协作开发。你把本地 Git 仓库推到 GitHub，别人就能看到和下载。</p>
+<p>就是，Git 是你电脑上的版本记录本，GitHub 是这本记录本的云端备份加共享平台。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9Ue5acAAZ9Ef.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>GitHub 账号</h3>
+<p>打开浏览器，地址栏输入 github.com，回车。页面正中间点绿色的 Sign up 按钮。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9VLya8AAcOQ9.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>要填四项：邮箱、密码、用户名、国家。</p>
+<p>邮箱直接用 Gmail。没有的话，提前注册一个，网址：</p>
+<p>不只是 GitHub，后面做开发还会用到 Supabase 数据库、Vercel 部署、Cloudflare 域名，这些全部支持 Google 账号一键登录。一个 Gmail 在 Chrome 浏览器里就包圆了，省掉反复注册的麻烦。</p>
+<p>QQ 邮箱和 163 邮箱经常把验证邮件扔进垃圾箱，不推荐用。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9VxabIAAx9Rj.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>用户名是你在 GitHub 上的身份标识，以后会出现在所有代码链接里，别起 test001 这种临时名字，用真实姓名拼音或长期用的英文 ID。</p>
+<p>密码建议让浏览器自动生成强密码，存进密码管理器。自己想出来的密码大概率跟别处重复，一处泄露全网遭殃。</p>
+<p>填完解谜验证，GitHub 会往你邮箱发一封验证邮件，里面有一个 8 位数字的验证码。复制粘贴回来验证，注册就完成了。</p>
+<h3>开双重认证</h3>
+<p>注册完第一件事，开 2FA 双重认证。</p>
+<p>GitHub 从 2023 年起强制要求所有做过代码贡献的账号开 2FA。只要你上传过文件、提过 Issue、发过 PR，90 天内必须开，不然账号会被限制。</p>
+<p>路径是，点右上角头像，选 Settings，左侧菜单点 Password and authentication，找到 Two-factor authentication，点 Enable。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9WdlaQAALYU7.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>三种方式里推荐 Authenticator app。手机上下载 Google Authenticator，扫码绑定后每次登录除了密码还要输入 App 里 6 位动态码。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9XIia4AAqo0x.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>绑定完成后 GitHub 会给你 16 个恢复码。</p>
+<p>恢复码必须存好。手机丢了、App 删了，这 16 个码是唯一的救命钥匙。</p>
+<p>复制进密码管理器或打印出来锁抽屉里。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9Xk3aQAAUXxK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>创建仓库</h3>
+<p>有了账号，第一件事是建一个自己的仓库。仓库是 GitHub 上装代码的最小单位，一个项目一个仓库。</p>
+<p>右上角点加号图标，选 New repository。进入新建页面，填几项：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9YNFbcAAcnQq.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>仓库名，全小写英文，单词之间用连字符。比如 my-first-project，别用中文。</p>
+<p>Description 描述，一句话说清楚这个仓库是干什么的。可填可不填，建议填上，以后自己回来看一眼就懂。</p>
+<p>Public 还是 Private。公开仓库任何人都能看到你的代码，私有仓库只有你和你邀请的人能看到。免费账号两种都能无限建，放心选。</p>
+<p>下面三个初始化选项。Add a README file 勾上，这是仓库的脸面，打开仓库第一眼看到的就是它。Add .gitignore 选 None，后面再说。Choose a license 如果不打算开源给别人用，可以不选。</p>
+<p>点绿色的 Create repository 按钮，仓库就建好了。现在里面只有一个 README.md 文件，后面把本地代码推上来就会慢慢充实。老王建新仓库时 README 一定勾上，没 README 的仓库别人点进来就走，根本不会细看。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9Yt7aQAA3p30.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>搜索项目</h3>
+<p>GitHub 上有几亿个仓库，搜到你要的东西是第一个实际技能。</p>
+<p>顶部搜索栏直接打字就能搜。比如输入 OpenClaw，回车。搜索结果页左边有一列类型筛选，切到 Repositories 看仓库，切到 Code 看代码内容。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9ZiKbYAAR7Ts.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>几个最常用的限定符，组合起来能精确到离谱的程度：</p>
+<ul>
+<li><p>language:python，只搜 Python 项目</p>
+</li>
+<li><p>stars:&gt;1000，只要 Star 数超过一千的热门项目</p>
+</li>
+<li><p>pushed:&gt;2026-01-01，今年还在更新的活跃项目</p>
+</li>
+<li><p>in:name，关键词出现在仓库名里</p>
+</li>
+</ul>
+<p>组合起来用。想找 Python 写的、Star 过五千、今年还活跃的机器学习项目，搜索框里打：machine learning language:python stars:&gt;5000 pushed:&gt;2026-01-01。</p>
+<p>老王日常找开源方案、对比竞品、翻参考实现，全靠这套搜索语法。比在搜索引擎里搜某某项目推荐快一个数量级，出来的结果也干净，没有 SEO 灌水文章夹在中间。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9aLsaYAAnqvt.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>读懂一个仓库</h3>
+<p>GitHub 上一个项目就是一个仓库，英文 Repository。打开任意一个仓库页面，从上到下，每个区域和按钮都讲清楚。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9bHBbcAADEd2.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>仓库名，格式是 用户名 / 仓库名，点用户名能跳到那个人主页。</p>
+<p>旁边有一个小标签标注 Public 还是 Private，公开还是私有。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9bw0akAAWgvv.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>再往右三个按钮：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9cgtaMAAK0B0.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Star，收藏加点赞。点了之后仓库进你的收藏夹，头像菜单的 Your stars 里能找到。Star 数越高说明项目越受欢迎，找开源项目时先看这个数字。</p>
+<p>Fork，把整个仓库复制一份到你自己的账号下。复制完是你的独立副本，随便改不影响原项目。</p>
+<p>Watch，订阅更新通知。点了之后这个仓库有新的 Issue、PR、版本发布，你都会收到通知。不需要通知就别点，默认就好。</p>
+<p>横栏下面一排标签页。日常只用前三个。</p>
+<p>再者，</p>
+<p>Code，默认页，看代码和文件的地方。所有操作都在这。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9c4fbwAAoZZD.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Issues，工单区。提 bug、提需求、问怎么用，都在这发帖。对开源项目有问题，先来这搜一下有没有人问过。</p>
+<p>Pull requests，合并请求区。别人想给这个项目贡献代码，就在这里提交改动等审批。用 Fork 和 PR 给开源项目贡献代码时才会用到。</p>
+<p>后面 Actions、Projects、Wiki、Security、Insights、Settings 六个标签，上手第一周用不到，不用管。</p>
+<p>Code 标签页是整个仓库最核心的地方，分左中右三栏。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9d5NaAAALPwK.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>左上角有一个分支下拉框，默认显示 main。main 就是主分支，第一版代码在这。有些项目会有 dev、develop 等分支，不用管，只看 main 就行。</p>
+<p>中间文件列表，跟电脑上的文件夹一模一样。点文件夹进去，点文件名看代码。每个文件名旁边有一行小字显示最后修改时间和说明，点进去看那次具体改了哪些代码，红色行是删掉的，绿色行是新增的。</p>
+<p>文件列表上方绿色 Code 按钮，这就是下载代码的入口。</p>
+<p>文件列表下方是 README.md，打开仓库自动渲染在最显眼的位置。README 是作者写的项目说明书，一般包括四块：项目是什么、怎么安装、怎么用、几个示例。看一个陌生项目，先看 README，就知道这个仓库值不值得细看了。</p>
+<p>右侧 About 信息栏，显示项目简介、主要编程语言、Star 数、Fork 数。往下拉有 Releases 版本发布区，如果作者发过正式版本，这里会有版本号和下载包。想下载稳定版本不用克隆整个仓库，来 Releases 找对应的压缩包就行。</p>
+<p>如果 README 里没写怎么装，这个项目大概率没打算给别人用，或者维护者没顾上写文档。换个同类型有 README 的项目会更省时间。</p>
+<h3>Issues 工单系统</h3>
+<p>仓库顶部的 Issues 标签，可以理解为这个项目的留言板加任务系统加 bug 报告中心。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9e9jbIAEYS67.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>任何人都能在这里提 Issue，用来报告 bug、提议新功能、问怎么用。点 New issue 按钮，写标题和正文，提交就行。</p>
+<p>给开源项目提 Issue 之前做两件事：先在 Issues 页面搜一下有没有人提过同样的问题，重复的 Issue 维护者直接关掉。再看仓库根目录有没有 CONTRIBUTING.md 或 ISSUE_TEMPLATE，按对方要求的格式填。</p>
+<h3>本地 Git 操作</h3>
+<p>不需要装 Git，不需要背命令。打开你的 AI 编程工具（Cursor、Copilot、Claude Code、Trae 都行），直接跟它说话就行。下面是要对它说的几句话。</p>
+<p>把项目变成 Git 仓库时，对 Agent 说：帮我初始化 Git 仓库。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9gEQbsAAxwOL.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>下载别人的仓库，把仓库地址复制下来，对 Agent 说：帮我把这个仓库克隆到本地 github.com/xxx/xxx。</p>
+<p>改完代码提交，对 Agent 说：提交所有改动，说明是：修复了登录页白屏。</p>
+<p>推到 GitHub，对 Agent 说：推送到 GitHub。</p>
+<p>拉取远端更新，对 Agent 说：拉一下最新代码。</p>
+<p>本地已有代码想关联 GitHub 上刚建的空仓库，对 Agent 说：帮我把这个项目关联到 GitHub 上的 xxx 仓库，然后推送上去。</p>
+<p>就这六句话。Agent 在后台自动执行一切，包括第一次推送时自动配好 SSH Key，你不用管它具体做了什么。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9gcybsAAgfv9.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>部署上线</h3>
+<p>代码推到 GitHub 之后，怎么让别人在浏览器里看到你的作品。跟 Agent 说就行。</p>
+<p>静态 HTML 页面走 GitHub Pages，对 Agent 说：帮我把这个仓库部署到 GitHub Pages。三十秒后 Agent 给你一个 你的用户名.github.io/仓库名 的公开地址，任何人打开就能看。</p>
+<p>React、Vue、Next.js 这类前端框架项目走 Vercel，对 Agent 说：帮我把这个项目部署到 Vercel。Agent 会自动关联 GitHub 仓库、自动 build、自动分配一个 vercel.app 域名。以后每次 git push，Vercel 自动重新部署。免费套餐个人项目够用。</p>
+<p>老王自己的博客就是 GitHub Pages 托管的，1 年没花过一分钱，加载速度比国内很多付费虚拟主机还快。</p>
+<p>适合放的：个人作品集、博客、开源项目文档站。不适合的：需要后端数据库的应用、需要登录注册的系统。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9hLWbsAAipvl.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Fork 复制仓库</h3>
+<p>GitHub 最核心的协作机制就这两个动作。单独讲，因为这是开源协作的基础。</p>
+<p>进任何一个公开仓库，右上角有一个 Fork 按钮。点了之后，GitHub 会把整个仓库完整复制一份到你自己的账号下，你拥有这个副本的完全控制权。</p>
+<p>Fork 出来的仓库可以随便改，不影响原项目。原作者更新了新代码，你这边不会自动同步，想同步的话点一下 Sync fork。</p>
+<p>什么时候 Fork？想给别人的项目贡献代码，先 Fork 到自己的账号下，在自己副本里改，改完发起 Pull Request 申请合并回原项目。或者想基于别人的代码改一个自己的版本。</p>
+<h3>Pull Request 合并请求</h3>
+<p>PR 是开源协作的关键一步。流程是：</p>
+<p>先 Fork 目标项目到自己的账号下。用 git clone 把自己的 Fork 仓库拉到本地。在本地改代码，add、commit、push 推上去。</p>
+<p>打开自己 Fork 仓库的 GitHub 页面，顶部会出现黄色提示条，问你要不要发起 Compare and pull request。点了之后填写标题和描述，说清楚自己改了什么、为什么这么改，然后点 Create pull request。</p>
+<p>提交之后，原项目的维护者会收到通知。他来看你的代码改动，可能会留言让你改几处，也可能直接点 Merge 合并。如果他点了合并，你的代码就正式进入原项目了。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9h2xa0AAl229.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>再说一些开源项目</h3>
+<p>GitHub 上托管着全球几乎所有重要的开源项目。下面列几个国内大厂和社区的代表项目。这些项目本身就是最好的学习资源，打开看它们的代码结构、README 写法、Issue 管理方式，比一篇一篇翻教程快得多。</p>
+<p>阿里巴巴通义千问 Qwen，阿里开源的大语言模型系列，从 7B 到 72B 参数全量开放，GitHub 上模型权重和训练代码全部可下载。地址：</p>
+<p>github.com/QwenLM/Qwen</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9ilEaIAAbZPD.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>飞书 ，飞书官方开源的命令行工具，覆盖消息、日历、文档、邮箱、会议等 11 个业务域，还带了 19 项 AI Agent Skills。发布不到两个月 GitHub Star 破万。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9i-pbMAAi1xA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>说两个有意思的。</p>
+<p>Apollo 11 登月源代码，1969 年阿波罗 11 号制导计算机的原始代码，14.5 万行，GitHub 上 3 万多 Star。打开那个仓库，看到的是五十多年前送人类上月球的第一手工程资料，代码注释里甚至能看到那个年代工程师的英文俚语。</p>
+<p>地址：github.com/chrislgarry/Apollo-11</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9jZlbAAAXSfv.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>HowToCook，程序员做饭指南，80K Star。微软工程师居家隔离时写的，把菜谱按程序员思维结构化：每道菜标难度等级、材料精确到克、步骤拆成条件分支。不含一行代码，但可能是 GitHub 上最实用的非代码仓库。地址：</p>
+<p>github.com/Anduin2017/HowToCook</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HJt9kkBbkAAfgVW.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>English-level-up-tips，46K Star。作者大四一学期过了 26 门考试，高考江苏卷英语加语文双科省第一。7 层结构从基础认知到 AI 工具，每层独立，挑着抄都行。 地址：</p>
+<p>github.com/byoungd/English-level-up-tips</p>
+<p>看这些项目不需要完全看懂代码。打开每个仓库先看 README，了解项目是干什么的。再看文件结构，看它是怎么组织的。点几个核心文件的代码看一看，感受一下真实项目的代码长什么样。这种浏览本身就是最好的学习。</p>
+<p>到这一步，你已经能注册账号、搜索项目、读懂仓库、用 Git 在本地和远端之间同步代码、把网站部署上线、给开源项目发 PR。GitHub 开发够用的全套操作都在这里。</p>
+<p>剩下的就一件事了，打开 GitHub，搜一个你感兴趣的项目，点进去看它的 README 和文件结构。再用 git clone 拉到本地，改点东西，push 上去。踩过一次完整流程，这些知识才是你的。</p>
+</article>
+</div><script>
+const T={vi:"Một bài giảng siêu chi tiết về GitHub: đăng ký, xác thực hai yếu tố, tìm kiếm, tạo kho lưu trữ, issue, Git cục bộ, triển khai, fork, star, pull, push",en:"一文超详细讲透GitHub：注册，双重认证，搜索，建仓库，issue，本地git，部署，fork，star，pull，push"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

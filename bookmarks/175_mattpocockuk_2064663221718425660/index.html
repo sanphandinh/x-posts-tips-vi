@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các bước để trở thành lập trình viên senior: — X Posts Tips</title>
+<meta name="description" content="Matt Pocock hướng dẫn 6 bước dùng skill /teach của mình với coding agent để học kỹ năng lập trình chiến lược, thứ ngày càng quan trọng khi AI ăn phần lập trình chiến thuật. Bài kèm prompt mẫu và giới ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/175_mattpocockuk_2064663221718425660/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Các bước để trở thành lập trình viên senior:</h1>
+<p class="meta">Matt Pocock (will be back 1st Jan) (@mattpocockuk) · 2026-06-10 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/mattpocockuk/status/2064663221718425660" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/2</h2>
+<p>Các bước để trở thành lập trình viên senior:</p>
+<ol>
+<li>Cài skill /teach của tôi</li>
+</ol>
+<p>npx skills add mattpocock/skills --skill teach</p>
+<ol start="2">
+<li>Tạo một thư mục làm việc mới trên laptop của bạn</li>
+</ol>
+<p>mkdir junior-to-senior
+cd junior-to-senior</p>
+<ol start="3">
+<li>Khởi động coding agent của bạn trong thư mục đó</li>
+</ol>
+<p>claude</p>
+<ol start="4">
+<li>Copy prompt này</li>
+</ol>
+<p>/teach me how to be a great strategic programmer. My opinion is that AI is eating &#39;tactical, on-the-ground&#39; programming. The day-to-day work of a developer involves not only coding, but also planning, QA, codebase design, and much more. I&#39;m interested in learning the strategic skills - that, in a previous era, would take me from junior to senior - but in this era are table stakes.</p>
+<p>Bản dịch: /teach dạy tôi cách trở thành một lập trình viên chiến lược giỏi. Quan điểm của tôi là AI đang ăn mất phần lập trình &#39;chiến thuật, thực địa&#39;. Công việc hằng ngày của một developer không chỉ gồm code, mà còn gồm lập kế hoạch, QA, thiết kế codebase, và nhiều thứ nữa. Tôi quan tâm đến việc học các kỹ năng chiến lược — những kỹ năng mà ở thời trước sẽ đưa tôi từ junior lên senior — nhưng ở thời này là điều kiện tối thiểu phải có.</p>
+<ol start="5">
+<li>Paste nó vào coding agent</li>
+</ol>
+<p>Dưới đây là ví dụ kết quả đầu tiên sẽ trông như thế nào. Tôi dùng Opus 4.8, mức effort medium.</p>
+<ol start="6">
+<li>Tiếp tục làm việc với agent cho đến khi bạn thành senior</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HKcn_G2XQAEAA1O.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/2</h2>
+<p>Muốn cập nhật các skill của tôi, đặc biệt là các skill kỹ thuật?</p>
+<p>Newsletter là nơi nên đến.</p>
+<p><a href="https://www.aihero.dev/s/VK1yjl" target="_blank" rel="noopener">https://www.aihero.dev/s/VK1yjl</a></p>
+<p>🔗 <a href="https://t.co/vS2doZDzyC" target="_blank" rel="noopener">AI Skills for Real Engineers: Free Seven-Lesson Email Course</a></p>
+<blockquote>
+<p>Một khóa học email miễn phí bảy bài cho kỹ sư xây dựng các workflow lặp lại được với coding agent. Đi nhanh bao nhiêu tùy bạn.</p>
+</blockquote>
+</article>
+<article id="body-en" hidden><h2>Bài 1/2</h2>
+<p>Steps to become a senior programmer:</p>
+<ol>
+<li>Install my /teach skill</li>
+</ol>
+<p>npx skills add mattpocock/skills --skill teach</p>
+<ol start="2">
+<li>Create a new working directory on your laptop</li>
+</ol>
+<p>mkdir junior-to-senior
+cd junior-to-senior</p>
+<ol start="3">
+<li>Kick off your coding agent in the directory</li>
+</ol>
+<p>claude</p>
+<ol start="4">
+<li>Copy this prompt</li>
+</ol>
+<p>/teach me how to be a great strategic programmer. My opinion is that AI is eating &#39;tactical, on-the-ground&#39; programming. The day-to-day work of a developer involves not only coding, but also planning, QA, codebase design, and much more. I&#39;m interested in learning the strategic skills - that, in a previous era, would take me from junior to senior - but in this era are table stakes.</p>
+<ol start="5">
+<li>Paste it into the coding agent</li>
+</ol>
+<p>Below is an example of what the first output will look like. I used Opus 4.8, medium effort.</p>
+<ol start="6">
+<li>Continue working with the agent until you&#39;re a senior</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HKcn_G2XQAEAA1O.png?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/2</h2>
+<p>Want to stay up to date with my skills, especially my engineering ones?</p>
+<p>The newsletter&#39;s the place to go.</p>
+<p><a href="https://www.aihero.dev/s/VK1yjl" target="_blank" rel="noopener">https://www.aihero.dev/s/VK1yjl</a></p>
+<p>🔗 <a href="https://t.co/vS2doZDzyC" target="_blank" rel="noopener">AI Skills for Real Engineers: Free Seven-Lesson Email Course</a></p>
+<blockquote>
+<p>A free seven-lesson email course for engineers building repeatable workflows with coding agents. Go as fast as you want.</p>
+</blockquote>
+</article>
+</div><script>
+const T={vi:"Các bước để trở thành lập trình viên senior:",en:"Steps to become a senior programmer:"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

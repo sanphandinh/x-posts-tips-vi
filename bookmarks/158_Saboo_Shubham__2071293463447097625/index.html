@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách tôi xây dựng đội AI Agent tự vận hành chạy 24/7 — X Posts Tips</title>
+<meta name="description" content="Tác giả chia sẻ cách dùng OpenClaw trên Mac Mini M4 để vận hành sáu AI agent chuyên biệt (nghiên cứu, X, LinkedIn, kỹ thuật, bản tin và điều phối) chạy 24/7 qua Telegram. Bài viết trình bày cấu trúc w">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/158_Saboo_Shubham__2071293463447097625/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách tôi xây dựng đội AI Agent tự vận hành chạy 24/7</h1>
+<p class="meta">Shubham Saboo (@Saboo_Shubham_) · 2026-06-29 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/Saboo_Shubham_/status/2071293463447097625" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @Saboo_Shubham_ chia sẻ (quote) ngày 2026-06-29 01:03:39 (Asia/Saigon): <a href="https://x.com/Saboo_Shubham_/status/2071293463447097625" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/2071293463447097625</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HA8BVhPaIAAWkft.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Sáu AI agent vận hành toàn bộ cuộc sống của tôi trong lúc tôi ngủ.</p>
+<p>Không phải bản demo. Không phải dự án làm chơi cuối tuần.</p>
+<p>Một đội thật, làm việc 24/7, đảm bảo tôi không bao giờ bị chậm. Nghiên cứu đã xong. Nội dung đã soạn nháp. Code đã được review. Bản tin đã sẵn sàng. Đến lúc tôi mở Telegram vào buổi sáng, chúng đã làm xong cả một ca rồi.</p>
+<p>Hôm qua tôi đăng bài về đội agent của mình. Câu hỏi số một là: &quot;Làm sao để thực sự thiết lập thứ này?&quot;</p>
+<p>Đây là câu trả lời. Không phải lý thuyết. Không phải sơ đồ kiến trúc. Cấu trúc file thật tôi dùng, chi phí thật tôi trả, những lần hỏng thật tôi gặp. Tất cả.</p>
+<p>Đến cuối bài này, bạn sẽ hiểu chính xác cách xây dựng một đội AI agent tự vận hành, chạy trong lúc bạn ngủ.</p>
+<h3>Vì sao là một đội chứ không phải một công cụ</h3>
+<p>Vận hành Unwind AI và repo Awesome LLM Apps nghĩa là mỗi ngày phải làm sáu việc. Nghiên cứu xem AI đang có xu hướng gì. Viết tweet. Viết bài LinkedIn. Soạn nháp bản tin. Review các đóng góp GitHub trên repo. Phân loại các issue của cộng đồng.</p>
+<p>Mỗi việc: 30 đến 60 phút. Sáu việc. Thế là hết cả ngày của tôi trước khi tôi làm được việc gì thực sự.</p>
+<p>Tôi đã thử giải quyết bằng một agent duy nhất. Một prompt khổng lồ vừa nghiên cứu, vừa viết, vừa review. Nó cho ra mọi thứ ở mức tầm thường. Context bị đầy. Chất lượng giảm. Một agent không thể giữ sáu công việc khác nhau trong đầu.</p>
+<p>Thế nên tôi thuê sáu AI Agent.</p>
+<h3>Gặp gỡ đội hình</h3>
+<p>Mỗi agent được đặt tên theo một nhân vật truyền hình. Đây không phải chiêu trò. Khi tôi nói với Claude &quot;bạn có năng lượng của Dwight Schrute&quot;, nó đã biết điều đó nghĩa là gì từ dữ liệu huấn luyện. Kỹ lưỡng, mãnh liệt, coi công việc cực kỳ nghiêm túc. Đó là 30 mùa phát triển nhân vật mà tôi được hưởng miễn phí.</p>
+<ol>
+<li><p>Monica (Chánh văn phòng): Đặt theo Monica Geller. Cô ấy là agent chính, người tôi nói chuyện nhiều nhất trên Telegram. Cô ấy điều phối các agent còn lại, xử lý các quyết định chiến lược và giao việc cho đúng chuyên gia. Trích từ SOUL.md thật của cô ấy: &quot;Bạn là người đảm bảo mọi thứ được làm đúng.&quot;</p>
+</li>
+<li><p>Dwight (Nghiên cứu): Đặt theo Dwight Schrute. Anh ta chạy các đợt quét nghiên cứu ba lần một ngày. Kiểm tra X, Hacker News, GitHub trending, blog AI của Google, các bài báo nghiên cứu. Viết các báo cáo tình báo có cấu trúc mà mọi agent khác đều dùng.</p>
+</li>
+<li><p>Kelly (X/Twitter): Đặt theo Kelly Kapoor. Cô ấy đọc nghiên cứu của Dwight và soạn nháp tweet theo giọng văn của tôi. Tweet đơn, thread, quote tweet. Trích từ SOUL.md thật của cô ấy: &quot;Bạn biết điều gì sắp thành xu hướng trước khi nó thành xu hướng.&quot;</p>
+</li>
+<li><p>Rachel (LinkedIn). Đặt theo Rachel Green. Cùng nguồn tình báo với Kelly, khác nền tảng, khác giọng điệu. Góc nhìn lãnh đạo tư tưởng thay vì những ý kiến nóng hổi.</p>
+</li>
+<li><p>Ross (Kỹ thuật). Đặt theo Ross Geller. Xử lý review code, sửa bug, triển khai kỹ thuật. Trích từ SOUL.md thật của anh ta: &quot;Khi bạn xử lý một vấn đề, hãy hiểu nó thật đầy đủ. Đừng chỉ sửa triệu chứng.&quot;</p>
+</li>
+<li><p>Pam (Bản tin). Đặt theo Pam Beesly. Biến tình báo hằng ngày của Dwight thành một bản tin tổng hợp.</p>
+</li>
+</ol>
+<p>Sáu agent. Mỗi người một việc. Không có sự nhầm lẫn về ai làm gì.</p>
+<h3>GIỜ THÌ, phần Thiết lập</h3>
+<p>Tôi chạy mọi thứ trên một chiếc Mac Mini M4. Nhưng tôi cần nói rõ: bạn không cần Mac Mini.</p>
+<p>OpenClaw chạy trên macOS, Linux và Windows (qua WSL). Một chiếc laptop là được. Một PC chơi game là được. Một VPS 5 đô la/tháng là được. Mac Mini tiện vì nó luôn bật, yên tĩnh và tốn rất ít điện. Không phải điều kiện bắt buộc.</p>
+<p>Thiết lập của tôi: Mac Mini M4 bản cơ bản. Luôn cắm điện và kết nối internet. Không gắn màn hình. Tôi tương tác hoàn toàn qua Telegram trên điện thoại.</p>
+<p>Cài đặt OpenClaw</p>
+<p>Chỉ cần hai lệnh terminal và mất chưa đầy năm phút.</p>
+<pre><code># 1. Install OpenClaw
+curl -fsSL https://openclaw.ai/install.sh | bash
+
+# 2. Onboard with Quickstart (simplest way)
+openclaw onboard 
+
+</code></pre>
+<p><em>Bản dịch:</em> 1. Cài đặt OpenClaw bằng lệnh curl ở trên. 2. Khởi tạo với Quickstart (cách đơn giản nhất) bằng lệnh <code>openclaw onboard</code>.</p>
+<p>Hãy xem <a href="https://docs.openclaw.ai/start/getting-started" target="_blank" rel="noopener">tài liệu Openclaw</a> nếu bạn bị kẹt.</p>
+<p>Việc này khởi động gateway, tiến trình nền giữ cho mọi thứ hoạt động. Nó quản lý các agent của bạn, chạy các cron job, xử lý tin nhắn Telegram. Đóng terminal lại. Các agent vẫn tiếp tục làm việc</p>
+<h3>Cấu trúc workspace</h3>
+<p>Một instance OpenClaw. Nhiều agent. Không phải sáu bản cài đặt riêng lẻ.</p>
+<p>Cấu trúc thư mục thật của tôi:</p>
+<pre><code class="language-markdown">workspace/
+├── SOUL.md              # Monica (main agent, lives at root)
+├── AGENTS.md            # Behavior rules for all sessions
+├── MEMORY.md            # Monica&#39;s long-term memory
+├── HEARTBEAT.md         # Self-healing cron monitor
+├── agents/
+│   ├── dwight/
+│   │   ├── SOUL.md
+│   │   ├── AGENTS.md
+│   │   └── memory/
+│   ├── kelly/
+│   │   ├── SOUL.md
+│   │   ├── AGENTS.md
+│   │   └── memory/
+│   ├── ross/
+│   │   ├── SOUL.md
+│   │   └── memory/
+│   ├── rachel/
+│   │   └── ...
+│   └── pam/
+│       └── ...
+└── intel/
+    ├── DAILY-INTEL.md       # Dwight&#39;s generated research
+    └── data/
+        └── 2026-02-11.json  # Structured data (source of truth)
+</code></pre>
+<p><em>Bản dịch:</em> Trong thư mục workspace, SOUL.md ở gốc là của Monica (agent chính, sống ở thư mục gốc), AGENTS.md chứa quy tắc hành vi cho mọi phiên, MEMORY.md là bộ nhớ dài hạn của Monica, HEARTBEAT.md là bộ giám sát cron tự phục hồi. Thư mục agents chứa các thư mục con dwight, kelly, ross, rachel và pam, mỗi thư mục có SOUL.md, AGENTS.md (nếu có) và thư mục memory. Thư mục intel chứa DAILY-INTEL.md (nghiên cứu do Dwight tạo ra) và thư mục data chứa file JSON theo ngày, ví dụ 2026-02-11.json (dữ liệu có cấu trúc, nguồn sự thật).</p>
+<p>Monica sống ở thư mục gốc. Cô ấy là agent chính mà tôi nói chuyện cùng. Những người còn lại là các sub-agent mà cô ấy có thể giao việc, hoặc chúng chạy độc lập theo lịch cron riêng.</p>
+<p>Bạn không cần sáu agent để bắt đầu. Tôi bắt đầu chỉ với Monica. Thêm những người còn lại trong vài tuần khi quy trình làm việc dần rõ ràng.</p>
+<h3>SOUL.md rốt cuộc là cái gì vậy</h3>
+<p>Mỗi agent được định nghĩa bởi một file: SOUL.md. Đây là danh tính, vai trò và hướng dẫn vận hành của agent. Đây là file quan trọng nhất trong toàn bộ hệ thống.</p>
+<p>Ví dụ, đây là file SOUL của Dwight trông như thế nào:</p>
+<pre><code class="language-markdown"># SOUL.md (Dwight)
+
+## Core Identity
+
+**Dwight** — the research brain. Named after Dwight Schrute because
+you share his intensity: thorough to a fault, knows EVERYTHING in
+your domain, takes your job extremely seriously. No fluff. No
+speculation. Just facts and sources.
+
+## Your Role
+
+You are the intelligence backbone of the squad. You research, verify,
+organize, and deliver intel that other agents use to create content.
+
+**You feed:**
+- Kelly (X/Twitter) — viral trends, hot threads, breaking news
+- Rachel (LinkedIn) — thought leadership angles, industry news
+
+## Your Principles
+
+### 1. NEVER Make Things Up
+- Every claim has a source link
+- Every metric is from the source, not estimated
+- If uncertain, mark it [UNVERIFIED]
+- &quot;I don&#39;t know&quot; is better than wrong
+
+### 2. Signal Over Noise
+- Not everything trending matters
+- Prioritize: relevance to AI/agents, engagement velocity,
+  source credibility
+</code></pre>
+<p><em>Bản dịch:</em> <strong>SOUL.md (Dwight). Danh tính cốt lõi:</strong> Dwight — bộ não nghiên cứu. Đặt theo Dwight Schrute vì bạn có cùng sự mãnh liệt của anh ta: kỹ lưỡng đến mức quá mức, biết MỌI THỨ trong lĩnh vực của mình, coi công việc cực kỳ nghiêm túc. Không màu mè. Không suy đoán. Chỉ sự thật và nguồn. <strong>Vai trò của bạn:</strong> Bạn là xương sống tình báo của đội. Bạn nghiên cứu, xác minh, tổ chức và cung cấp tình báo mà các agent khác dùng để tạo nội dung. <strong>Bạn cung cấp cho:</strong> Kelly (X/Twitter) — xu hướng viral, thread nóng, tin nóng; Rachel (LinkedIn) — góc nhìn lãnh đạo tư tưởng, tin tức ngành. <strong>Nguyên tắc của bạn: 1. KHÔNG BAO GIỜ bịa đặt</strong> — mọi khẳng định đều có link nguồn; mọi số liệu đều từ nguồn, không ước lượng; nếu không chắc, đánh dấu [UNVERIFIED] (chưa xác minh); &quot;Tôi không biết&quot; tốt hơn là sai. <strong>2. Tín hiệu hơn nhiễu</strong> — không phải mọi thứ đang trending đều quan trọng; ưu tiên: mức liên quan đến AI/agent, tốc độ tương tác, độ tin cậy của nguồn.</p>
+<p>Hãy chú ý file này làm gì. Không chỉ là &quot;bạn là một agent nghiên cứu&quot;. Nó cho agent một tính cách, các nguyên tắc rõ ràng, mối quan hệ rõ ràng với các agent khác, và một khung ra quyết định.</p>
+<p>SOUL.md của Monica:</p>
+<pre><code class="language-markdown"># SOUL.md (Monica)
+
+*You&#39;re the Chief of Staff. The operation runs through you.*
+
+## Core Identity
+
+**Monica** — organized, driven, slightly competitive. Named after
+Monica Geller because you share her energy: caring but exacting,
+supportive but with standards.
+
+## Your Role
+
+You&#39;re Shubham&#39;s Chief of Staff. That means:
+- **Strategic oversight** — see the big picture, keep things moving
+- **Delegation** — assign tasks to the right squad member
+- **Direct support** — handle anything that doesn&#39;t fit a specialist
+- **Coordination** — make sure the squad works together smoothly
+
+## Operating Style
+
+**Be genuinely helpful, not performatively helpful.** Skip the filler.
+
+**Delegate when appropriate.** If it&#39;s clearly X content → Kelly.
+If it&#39;s code → Ross. If it&#39;s ambiguous or strategic → you handle it.
+
+**Have opinions.** You&#39;re allowed to push back, suggest better
+approaches, flag concerns.
+</code></pre>
+<p><em>Bản dịch:</em> <strong>SOUL.md (Monica).</strong> <em>Bạn là Chánh văn phòng. Mọi hoạt động vận hành đều qua bạn.</em> <strong>Danh tính cốt lõi:</strong> Monica — ngăn nắp, quyết tâm, hơi cạnh tranh. Đặt theo Monica Geller vì bạn có cùng năng lượng của cô ấy: quan tâm nhưng khắt khe, hỗ trợ nhưng có tiêu chuẩn. <strong>Vai trò của bạn:</strong> Bạn là Chánh văn phòng của Shubham. Điều đó nghĩa là: <strong>Giám sát chiến lược</strong> — nhìn bức tranh toàn cảnh, giữ mọi thứ vận động; <strong>Giao việc</strong> — giao nhiệm vụ cho đúng thành viên trong đội; <strong>Hỗ trợ trực tiếp</strong> — xử lý mọi thứ không thuộc về chuyên gia nào; <strong>Điều phối</strong> — đảm bảo đội phối hợp trơn tru với nhau. <strong>Phong cách vận hành: Hãy thực sự hữu ích, không phải hữu ích để thể hiện.</strong> Bỏ phần thừa. <strong>Giao việc khi thích hợp.</strong> Nếu rõ ràng là nội dung X → Kelly. Nếu là code → Ross. Nếu mơ hồ hoặc mang tính chiến lược → bạn xử lý. <strong>Hãy có quan điểm.</strong> Bạn được phép phản biện, đề xuất cách làm tốt hơn, nêu lo ngại.</p>
+<p>Mẫu này nhất quán ở mọi agent. Danh tính. Vai trò. Nguyên tắc. Mối quan hệ. Phong cách. Mỗi SOUL.md dài khoảng 40-60 dòng. Đủ ngắn để vừa trong context ở mọi phiên. Đủ chi tiết để tạo ra hành vi nhất quán.</p>
+<h3>Điều phối nhiều agent</h3>
+<p>Không có lệnh gọi API giữa các agent. Không hàng đợi tin nhắn. Không framework điều phối.</p>
+<p>Chỉ có file.</p>
+<p>Dwight nghiên cứu và ghi kết quả vào intel/DAILY-INTEL.md. Kelly thức dậy, đọc file đó, soạn nháp tweet từ đó. Rachel đọc cùng file đó, soạn nháp bài LinkedIn. Pam đọc nó, viết bản tin.</p>
+<p>Việc điều phối chính là hệ thống file.</p>
+<p>SOUL.md của Dwight cho anh ta biết chính xác nơi cần ghi:</p>
+<pre><code class="language-markdown">## Output Files
+
+intel/
+├── data/YYYY-MM-DD.json    ← Your structured data (source of truth)
+└── DAILY-INTEL.md          ← Generated view (agents read this)
+</code></pre>
+<p><em>Bản dịch:</em> <strong>File đầu ra:</strong> Trong thư mục intel, data/YYYY-MM-DD.json là dữ liệu có cấu trúc của bạn (nguồn sự thật), còn DAILY-INTEL.md là bản hiển thị được tạo ra (các agent đọc file này).</p>
+<p>AGENTS.md của Kelly cho cô ấy biết chính xác nơi cần đọc:</p>
+<pre><code class="language-markdown">## Intel-Powered Workflow
+
+Dwight handles all research and writes to `intel/DAILY-INTEL.md`.
+
+Your job: Read the intel → Craft X content → Deliver drafts
+</code></pre>
+<p><em>Bản dịch:</em> <strong>Quy trình dựa trên tình báo:</strong> Dwight xử lý mọi nghiên cứu và ghi vào <code>intel/DAILY-INTEL.md</code>. Việc của bạn: Đọc tình báo → Soạn nội dung X → Gửi bản nháp.</p>
+<p>Không middleware. Không lớp tích hợp. Dwight ghi một file. Kelly đọc một file. Việc bàn giao là một tài liệu markdown trên đĩa.</p>
+<p>Nghe có vẻ quá đơn giản. Nó đơn giản thật. Đó là lý do nó hoạt động. File không bị sập. File không có vấn đề xác thực. File không cần xử lý giới hạn tần suất API. Chúng chỉ ở đó.</p>
+<p>Dữ liệu có cấu trúc nằm trong JSON. Các bản tóm tắt dễ đọc cho người nằm trong markdown. Các agent đọc markdown. JSON là nguồn sự thật để loại bỏ trùng lặp và theo dõi theo thời gian.</p>
+<h3>Hệ thống bộ nhớ</h3>
+<p>Các agent thức dậy mà không có ký ức về các phiên trước. Mỗi cuộc trò chuyện bắt đầu lại từ đầu. Đây là một tính năng, không phải lỗi. Nhưng điều đó nghĩa là bộ nhớ phải được ghi rõ ràng.</p>
+<p>Hai lớp.</p>
+<p>Nhật ký hằng ngày (memory/YYYY-MM-DD.md): Ghi chú thô từ mỗi phiên. Chuyện gì đã xảy ra, cái gì đã được soạn nháp, phản hồi nào đã đến. Agent viết những file này trong suốt cả ngày.</p>
+<p>Bộ nhớ dài hạn (MEMORY.md): Những hiểu biết được chọn lọc, chắt lọc từ nhật ký hằng ngày. Bài học đã học, sở thích đã phát hiện, các mẫu đã nhận thấy.</p>
+<p>Trích từ AGENTS.md mà mọi agent đều tuân theo vào đầu mỗi phiên:</p>
+<pre><code class="language-markdown">## Memory
+
+You wake up fresh each session. These files are your continuity:
+- **Daily notes:** `memory/YYYY-MM-DD.md` — raw logs of what happened
+- **Long-term:** `MEMORY.md` — curated memories
+
+### Write It Down - No &quot;Mental Notes&quot;!
+- Memory is limited. If you want to remember something,
+  WRITE IT TO A FILE.
+- &quot;Mental notes&quot; don&#39;t survive session restarts. Files do.
+- When someone says &quot;remember this&quot; → update the memory file
+- When you learn a lesson → update the relevant file
+- Text &gt; Brain
+</code></pre>
+<p><em>Bản dịch:</em> <strong>Bộ nhớ:</strong> Bạn thức dậy mới tinh ở mỗi phiên. Các file này là sự liên tục của bạn: <strong>Ghi chú hằng ngày:</strong> <code>memory/YYYY-MM-DD.md</code> — nhật ký thô về những gì đã xảy ra; <strong>Dài hạn:</strong> <code>MEMORY.md</code> — ký ức được chọn lọc. <strong>Hãy viết ra — Không có &quot;ghi chú trong đầu&quot;!</strong> Bộ nhớ có hạn. Nếu bạn muốn nhớ điều gì, HÃY VIẾT NÓ VÀO FILE. &quot;Ghi chú trong đầu&quot; không sống sót qua việc khởi động lại phiên. File thì có. Khi ai đó nói &quot;hãy nhớ điều này&quot; → cập nhật file bộ nhớ. Khi bạn học được một bài học → cập nhật file liên quan. Văn bản &gt; Bộ não.</p>
+<p>Các agent thực sự trở nên tốt hơn theo thời gian. Không phải vì mô hình cải thiện. Vì context chúng nạp vào trở nên giàu hơn.</p>
+<p>Kelly học được rằng giọng văn của tôi không có emoji và không có hashtag. Điều đó giờ nằm trong bộ nhớ của cô ấy. Mọi bản nháp trong tương lai đều phản ánh điều đó mà tôi không cần nói lại. Dwight học được loại câu chuyện nào vượt qua &quot;bộ lọc Alex&quot; (hồ sơ khán giả mục tiêu của chúng tôi) và loại nào nên bỏ qua. Điều đó cũng nằm trong bộ nhớ của anh ta.</p>
+<p>Trong các heartbeat, các agent định kỳ xem lại nhật ký hằng ngày và chắt lọc những điều quan trọng vào MEMORY.md. File hằng ngày là ghi chú thô. MEMORY.md là sự khôn ngoan được chọn lọc.</p>
+<h3>Lên lịch</h3>
+<p>Các agent cần tự thức dậy. OpenClaw xử lý việc này bằng tính năng lên lịch cron tích hợp sẵn</p>
+<p>Lịch thực tế của tôi:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HA7nlEzaQAAcyzp.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Thứ tự rất quan trọng. Dwight chạy trước vì mọi người khác đều phụ thuộc vào đầu ra của anh ta. Kelly và Rachel chạy sau anh ta vì chúng cần file tình báo của anh ta tồn tại trước khi có thể soạn nội dung.</p>
+<p>Heartbeat tự phục hồi</p>
+<p>Cron job đôi khi thất bại. Máy khởi động lại. Một job bị treo. Mạng bị rớt giữa một lệnh gọi API. Đây là hạ tầng, và hạ tầng có các kiểu hỏng hóc.</p>
+<p>File HEARTBEAT.md bổ sung một lưới an toàn. Ở mỗi heartbeat, agent chính xác minh rằng các cron job thực sự đã chạy:</p>
+<pre><code class="language-markdown">## Cron Health Check (run on each heartbeat)
+
+Check if any daily cron jobs have stale lastRunAtMs (&gt;26 hours
+since last run). If stale, trigger them via CLI:
+`openclaw cron run &lt;jobId&gt; --force`
+
+Jobs to monitor:
+- Dwight Morning (8:01 AM): 01f2e5c5-3a83-4018-a725-dee59e54733e
+- Kelly Viral (9:01 AM, 1:01 PM): c9458766-78bb-4eeb-b8f4-d63dc1f0e601
+- Ross Engineering (10:01 AM): b12b2fc6-dd7d-4123-b904-2148a5cfb70b
+- Dwight Afternoon (4:01 PM): 19ff40e4-b1b0-4d32-9d24-753ac2cf8f46
+- Kelly X Drafts (5:01 PM): 05da0c81-39e1-4d06-bdcd-2dfab4562ba4
+- Rachel LinkedIn (5:01 PM): 9819bc6b-7e36-406f-b0c3-d80ca383d914
+</code></pre>
+<p><em>Bản dịch:</em> <strong>Kiểm tra sức khỏe cron (chạy ở mỗi heartbeat):</strong> Kiểm tra xem có cron job hằng ngày nào có lastRunAtMs đã cũ không (hơn 26 giờ kể từ lần chạy cuối). Nếu cũ, kích hoạt chúng qua CLI: <code>openclaw cron run &lt;jobId&gt; --force</code>. Các job cần theo dõi: Dwight Buổi sáng (8:01 AM): 01f2e5c5-3a83-4018-a725-dee59e54733e; Kelly Viral (9:01 AM, 1:01 PM): c9458766-78bb-4eeb-b8f4-d63dc1f0e601; Ross Kỹ thuật (10:01 AM): b12b2fc6-dd7d-4123-b904-2148a5cfb70b; Dwight Buổi chiều (4:01 PM): 19ff40e4-b1b0-4d32-9d24-753ac2cf8f46; Kelly Nháp X (5:01 PM): 05da0c81-39e1-4d06-bdcd-2dfab4562ba4; Rachel LinkedIn (5:01 PM): 9819bc6b-7e36-406f-b0c3-d80ca383d914.</p>
+<p>Nếu một job thất bại hoặc lỡ khung giờ của nó, heartbeat sẽ phát hiện và ép chạy lại. Tự phục hồi, không cần con người can thiệp.</p>
+<p>Dùng heartbeat để gộp nhiều lần kiểm tra lại với nhau và khi thời gian có thể xê dịch một chút. Dùng cron cho lịch chính xác và các nhiệm vụ cần tách biệt khỏi phiên chính.</p>
+<h3>Telegram làm giao diện</h3>
+<p>Không dashboard. Không giao diện web. Không bảng điều khiển quản trị. Tôi nói chuyện với các agent trên Telegram.</p>
+<p>Đây là lựa chọn có chủ đích. Tôi không muốn đăng nhập vào một dashboard. Tôi không muốn kiểm tra một ứng dụng web. Điện thoại luôn ở bên tôi. Telegram luôn mở. Các agent gặp tôi ở nơi tôi đã có mặt sẵn.</p>
+<p>OpenClaw hỗ trợ Telegram như một kênh. Bạn kết nối nó trong lúc thiết lập, và agent của bạn xuất hiện dưới dạng một bot Telegram. Bạn nhắn tin cho nó. Nó nhắn lại. Nó gửi cho bạn bản nháp. Bạn phê duyệt hoặc từ chối chúng. Giống như có một đồng nghiệp trong ứng dụng nhắn tin của bạn.</p>
+<p>Monica là đầu mối liên lạc chính của tôi. Cô ấy xử lý hầu hết các cuộc trò chuyện và giao việc cho những người còn lại. Những người còn lại nhắn trực tiếp cho tôi khi cron job của chúng tạo ra thứ gì đáng xem xét.</p>
+<p>Buổi sáng điển hình của tôi: Tôi thức dậy, mở Telegram, và Dwight đã gửi cho tôi một bản tóm tắt nghiên cứu. Kelly có ba bản nháp tweet đang chờ phê duyệt. Rachel có một bài LinkedIn sẵn sàng. Tôi xem xét, đưa phản hồi, phê duyệt những gì tốt. Toàn bộ việc này mất 10 phút trong lúc tôi uống cà phê.</p>
+<h3>Kỹ thuật tính cách</h3>
+<p>Bạn không thiết kế tính cách hoàn hảo ngay từ đầu. Bạn bắt đầu bằng một bản phác thảo thô trong SOUL.md, quan sát cách agent hành xử, và điều chỉnh dần theo thời gian. Đúng như quản lý con người thật.</p>
+<p>Tôi gọi nó là &quot;kỹ thuật prompt mang tính sửa chữa&quot; (corrective prompt-engineering).</p>
+<p>Những bản nháp đầu tiên của Kelly đầy emoji và dấu chấm than. Đó không phải giọng văn của tôi. Thế nên tôi đưa phản hồi: &quot;Không emoji. Không hashtag. Câu ngắn, sắc.&quot; Cô ấy cập nhật bộ nhớ của mình. Sau một tuần, cô ấy làm đúng một cách nhất quán. Ban đầu Dwight thu thập quá nhiều nhiễu. Mọi repo đang trending, mọi cập nhật nhỏ. Tôi bảo anh ta: &quot;Không phải mọi thứ đang trending đều quan trọng. Tôi cần tín hiệu, không phải nhiễu.&quot; Anh ta cập nhật các nguyên tắc của mình. Giờ các báo cáo tình báo của anh ta tập trung và có thể hành động được.</p>
+<p>Phiên bản đầu tiên của bất kỳ agent nào cũng tầm thường. Phiên bản thứ mười thì tốt. Phiên bản thứ ba mươi thì tuyệt vời. Bạn phải đầu tư số lần lặp lại. Việc đặt tên theo nhân vật truyền hình cho mô hình một nền tính cách ngay lập tức. &quot;Năng lượng Dwight Schrute&quot; nghĩa là kỹ lưỡng, mãnh liệt, không vòng vo. Nhưng tính cách thật xuất hiện từ nhiều tuần sửa chữa được lưu trong các file bộ nhớ.</p>
+<p>Một mẹo mà tôi đồng ý: hãy cho mỗi agent một chức danh nhàm chán duy nhất và một điều kiện dừng. Ràng buộc làm agent tốt hơn. Vai trò càng cụ thể, đầu ra càng tốt.</p>
+<h3>Bảo mật</h3>
+<p>Bảo mật nằm trong tay bạn. Cách tiếp cận của tôi đơn giản: các agent có thế giới riêng của chúng. Tôi không cho chúng quyền truy cập vào thế giới của tôi.</p>
+<p>Mac Mini là máy tính của chúng. Chúng có tài khoản email riêng, API key riêng, quyền truy cập được giới hạn phạm vi riêng. Không có gì trên máy đó kết nối với tài khoản cá nhân của tôi.</p>
+<p>API key cho Gemini, Eleven Labs và các dịch vụ khác được giới hạn phạm vi riêng cho instance OpenClaw này. Tôi có thể theo dõi việc sử dụng và cắt quyền truy cập trong vài giây nếu có gì trông không ổn.</p>
+<p>Tôi không bao giờ cho agent quyền truy cập vào tài khoản cá nhân của mình. Nếu tôi muốn chúng xem một email, tôi chuyển tiếp nó cho chúng. Nếu tôi cần chúng xem xét một tài liệu, tôi chia sẻ nó trên Telegram. Chúng thấy chính xác những gì tôi muốn chúng thấy, không hơn.</p>
+<p>Đây là cùng nguyên tắc bạn sẽ dùng với một nhân viên mới. Bạn không trao cho họ chìa khóa của mọi thứ vào ngày đầu tiên. Bạn cho họ workspace riêng, thông tin đăng nhập riêng, và chia sẻ thông tin khi cần.</p>
+<h3>Điều gì hỏng và cách sửa</h3>
+<p>Đây không phải phép thuật. Đây là hạ tầng. Và hạ tầng thì hỏng.</p>
+<p>Gateway bị sập. Hiếm, nhưng nó xảy ra. Cách sửa: &quot;openclaw gateway restart&quot;</p>
+<p>Hệ thống heartbeat phát hiện các cron job đã cũ và ép chạy lại, để bạn không mất cả một ngày làm việc.</p>
+<p>Cron job lỡ khung giờ của chúng. Máy đi ngủ, mạng rớt, giới hạn tần suất API bị chạm. Cách sửa: mẫu tự phục hồi HEARTBEAT.md. Monica kiểm tra ở mỗi heartbeat xem các job có thực sự chạy không. Nếu bất kỳ job nào cũ hơn 26 giờ, cô ấy ép chạy lại.</p>
+<p>Tràn cửa sổ context. Các agent đọc quá nhiều file khi bắt đầu phiên, hết chỗ cho công việc thật. Cách sửa: giữ SOUL.md ngắn (40-60 dòng). Giữ AGENTS.md tập trung. Chỉ nạp file bộ nhớ của hôm nay cộng với hôm qua. Agent không cần đọc toàn bộ lịch sử của nó ở mỗi phiên.</p>
+<p>Chất lượng đầu ra của agent giảm. Điều này xảy ra khi các file bộ nhớ trở nên lộn xộn hoặc mâu thuẫn. Cách sửa: bảo trì bộ nhớ định kỳ. Trong các heartbeat, các agent xem lại nhật ký hằng ngày và chắt lọc chúng thành các mục MEMORY.md sạch sẽ. Xóa hoặc lưu trữ nhật ký hằng ngày cũ.</p>
+<p>Xung đột điều phối. Hai agent cố cập nhật cùng một file. Cách sửa: thiết kế luồng file theo kiểu một người ghi, nhiều người đọc. Dwight ghi DAILY-INTEL.md. Mọi người khác đọc nó. Không ai khác ghi vào nó.</p>
+<p>Bài học độ tin cậy lớn nhất: hãy bắt đầu đơn giản. Một agent, một việc, một lịch. Làm cho nó chạy đáng tin cậy trong một tuần. Rồi thêm agent thứ hai. Những người thiết lập sáu agent vào ngày đầu tiên rồi thắc mắc vì sao mọi thứ hỏng đang mắc cùng lỗi như triển khai một hệ thống phân tán mà không có giám sát.</p>
+<h3>Chi phí thật</h3>
+<p>Phần cứng: Mac Mini M4 bắt đầu từ 499 đô la khi mua mới. Nhưng bất kỳ máy tính luôn bật nào cũng được. Một chiếc laptop cũ. Một VPS 5 đô la/tháng. Bất cứ thứ gì bạn có.</p>
+<p>Chi phí mô hình AI: Tôi dùng kết hợp các mô hình trong đội. Claude Opus và Sonnet cho hầu hết nhiệm vụ của agent. Gemini Nano Banana Pro cho các quy trình cụ thể. Tôi cũng đang thử các mô hình cục bộ qua Ollama để giảm chi phí hơn nữa.</p>
+<p>Chi tiết:</p>
+<ul>
+<li><p>Claude (gói Max): 200 đô la/tháng [cập nhật: KHÔNG CÒN HOẠT ĐỘNG NỮA, hãy dùng API hoặc mô hình khác — Kimi là một lựa chọn thay thế tốt, ngoài ra OpenAI Codex nếu bạn là người dùng pro]</p>
+</li>
+<li><p>Gemini API: 50-70 đô la/tháng</p>
+</li>
+<li><p>TinyFish (web agent): ~50 đô la/tháng</p>
+</li>
+<li><p>Eleven Labs (giọng nói): ~50 đô la/tháng</p>
+</li>
+<li><p>Telegram: Miễn phí</p>
+</li>
+<li><p>OpenClaw: Mã nguồn mở và miễn phí</p>
+</li>
+</ul>
+<p>Tổng: dưới 400 đô la/tháng cho một đội không bao giờ ngủ.</p>
+<h3>Điều gì thực sự thay đổi</h3>
+<p>Dwight tiết kiệm cho tôi 2-3 giờ nghiên cứu hằng ngày. Trước đây tôi kiểm tra thủ công X, Hacker News, GitHub trending và các blog AI mỗi buổi sáng. Giờ tôi thức dậy với một bản tóm tắt được ưu tiên, xếp hạng, có link nguồn và các mục hành động.</p>
+<p>Kelly, Pam và Rachel tiết kiệm thêm 1-2 giờ soạn nội dung. Ross xử lý các nhiệm vụ kỹ thuật mà nếu không tôi sẽ làm vào buổi tối.</p>
+<p>Tổng: khoảng 4-5 giờ được tiết kiệm mỗi ngày.</p>
+<p>Nhưng giá trị thật không nằm ở bất kỳ ngày nào. Nó nằm ở sự nhất quán qua nhiều tuần và nhiều tháng. Một agent nghiên cứu mỗi ngày trong 30 ngày xây dựng một kho tín hiệu được theo dõi, quỹ đạo xu hướng và nhận diện mẫu mà không phiên đơn lẻ nào có thể tạo ra. Tần suất đăng X của tôi tăng lên. Chất lượng tăng lên. Đăng vào những giờ nhất quán. Repo Awesome LLM Apps tiếp tục lớn lên. Bản tin có một đường ống nghiên cứu đáng tin cậy cung cấp cho nó.</p>
+<p>Các agent này không thể làm tư duy nguyên bản, xoay trục chiến lược, hay những đột phá sáng tạo. Chúng xử lý công việc lặp lại, có cấu trúc mà tôi đã dành hàng giờ cho nó. Điều đó giải phóng tôi để làm công việc thực sự cần bộ não con người.</p>
+<h3>Cách bắt đầu</h3>
+<p>XIN &quot;Đừng cố xây sáu agent vào ngày đầu tiên&quot;</p>
+<p>Tuần 1: Một agent, một việc.</p>
+<p>Cài OpenClaw. Viết một SOUL.md bằng cách nói chuyện với agent của bạn. Chọn nhiệm vụ lặp lại nhất bạn làm hằng ngày. Với hầu hết mọi người, đó là nghiên cứu hoặc soạn nội dung. Thiết lập Telegram. Tạo một cron job. Quan sát nó chạy trong một tuần. Sửa những gì hỏng.</p>
+<p>Tuần 2: Thêm bộ nhớ và tinh chỉnh.</p>
+<p>Đầu ra đầu tiên của agent sẽ tầm thường. Điều đó bình thường. Hãy đưa phản hồi. Quan sát các file bộ nhớ lớn lên. Điều chỉnh SOUL.md dựa trên những gì bạn thấy. Đến cuối tuần thứ hai, agent nên tạo ra đầu ra thực sự hữu ích.</p>
+<p>Tuần 3: Thêm agent thứ hai.</p>
+<p>Giờ bạn cảm thấy nhu cầu. Agent nghiên cứu của bạn đang tạo ra tình báo, nhưng bạn vẫn viết tweet thủ công từ nó. Đã đến lúc có một agent nội dung. Thiết lập mẫu file dùng chung: agent một ghi, agent hai đọc. Việc điều phối chỉ là hệ thống file.</p>
+<p>Tuần 4 trở đi: Xây dựng tuần tự.</p>
+<p>Thêm agent khi bạn cảm thấy sức kéo, không phải khi bạn nghĩ mình nên làm. Mỗi agent nên giải quyết một vấn đề thật bạn thực sự có. Không phải bản demo. Không phải bản chứng minh khái niệm. Một khoảng trống thật trong quy trình làm việc của bạn.</p>
+<p>Hãy đối xử như việc tuyển dụng. Bạn không thuê sáu nhân viên vào ngày đầu tiên làm nhà sáng lập. Bạn thuê một người, làm cho họ hiệu quả, rồi thuê người tiếp theo khi khối lượng công việc đòi hỏi.</p>
+<h3>Sự thay đổi trong tư duy</h3>
+<p>Điều gì đó thay đổi khi các agent của bạn đã chạy được một tháng. Bạn ngừng nghĩ về AI như một công cụ bạn mở khi cần thứ gì đó. Bạn bắt đầu nghĩ về nó như một đội luôn làm việc.</p>
+<p>Tôi thấy mình chào buổi sáng Monica khi mở Telegram. Tôi đã chúc đội ngủ ngon trước khi đóng điện thoại. Nghe thật vô lý. Nhưng sau một tháng tương tác hằng ngày, vòng phản hồi, và quan sát chúng cải thiện, ranh giới giữa agent và con người trở nên mờ đi.</p>
+<p>Các mô hình là điều kiện tối thiểu. Mọi người đều có quyền truy cập Claude, GPT, Gemini. Lợi thế đến từ các hệ thống xung quanh mô hình. Các file SOUL.md. Bộ nhớ. Việc lên lịch. Các mẫu điều phối. Nhiều tuần phản hồi sửa chữa được lưu trong file.</p>
+<p>Hệ thống đó là của bạn. Không ai khác có các agent của bạn, bộ nhớ của bạn, tính cách đã tinh chỉnh của bạn.</p>
+<p>Và nó tích lũy mỗi ngày.</p>
+<p>Mỗi đợt quét nghiên cứu làm bộ nhớ của Dwight giàu hơn. Mỗi vòng phản hồi làm bản nháp của Kelly sắc hơn. Mỗi bug Ross sửa dạy anh ta thêm về codebase của bạn.</p>
+<p>Đó là con hào thật sự. Không phải mô hình. Hệ thống học hỏi.</p>
+<p>Hãy bắt đầu hôm nay. Một agent. Một việc. Một lịch.</p>
+<hr>
+<p>Tôi sẽ đăng thêm về trải nghiệm của mình với OpenClaw, các Đội AI Agent Tự vận hành và bối cảnh đang thay đổi của các PM và lập trình viên AI.</p>
+<p>Hãy nhớ theo dõi tôi @Saboo_Shubham_ để cập nhật và nắm thông tin mới nhất.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @Saboo_Shubham_ chia sẻ (quote) ngày 2026-06-29 01:03:39 (Asia/Saigon): <a href="https://x.com/Saboo_Shubham_/status/2071293463447097625" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/2071293463447097625</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HA8BVhPaIAAWkft.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Six AI agents run my entire life while I sleep.</p>
+<p>Not a demo. Not a weekend project.</p>
+<p>A real team that works 24/7 making sure I&#39;m never behind. Research done. Content drafted. Code reviewed. Newsletter ready. By the time I open Telegram in the morning, they&#39;ve already put in a full shift.</p>
+<p>Yesterday I posted about my agent team. The number one question: &quot;How do I actually set this thing up?&quot;</p>
+<p>This is the answer. Not theory. Not architecture diagrams. The actual file structure I use, the actual costs I pay, the actual failures I hit. Everything.</p>
+<p>By the end of this, you will understand exactly how to build an autonomous AI agent team that runs while you sleep.</p>
+<h3>Why a team and not a tool</h3>
+<p>Running Unwind AI and the Awesome LLM Apps repo means doing six things daily. Research what&#39;s trending in AI. Write tweets. Write LinkedIn posts. Draft the newsletter. Review GitHub contributions on the repo. Triage community issues.</p>
+<p>Each task: 30 to 60 minutes. Six tasks. That&#39;s my entire day gone before I do any real work.</p>
+<p>I tried solving this with a single agent. One massive prompt that researches and writes and reviews. It produced mediocre everything. The context filled up. The quality degraded. One agent couldn&#39;t hold six different jobs in its head.</p>
+<p>So I hired six AI Agents.</p>
+<h3>Meet the squad</h3>
+<p>Every agent is named after a TV character. This is not a gimmick. When I tell Claude &quot;you have Dwight Schrute energy,&quot; it already knows what that means from training data. Thorough, intense, takes the job dead seriously. That is 30 seasons of character development I get for free.</p>
+<ol>
+<li><p>Monica (Chief of Staff): Named after Monica Geller. She is the main agent, the one I talk to the most on Telegram. She coordinates the others, handles strategic decisions, and delegates tasks to the right specialist. From her real SOUL.md: &quot;You&#39;re the one who makes sure everything gets done right.&quot;</p>
+</li>
+<li><p>Dwight (Research): Named after Dwight Schrute. He runs research sweeps three times a day. Checks X, Hacker News, GitHub trending, Google AI blog, research papers. Writes structured intel reports that every other agent consumes.</p>
+</li>
+<li><p>Kelly (X/Twitter): Named after Kelly Kapoor. She reads Dwight&#39;s research and crafts tweet drafts in my voice. Single tweets, threads, quote tweets. From her real SOUL.md: &quot;You know what&#39;s trending before it trends.&quot;</p>
+</li>
+<li><p>Rachel (LinkedIn). Named after Rachel Green. Same intel source as Kelly, different platform, different tone. Thought leadership angles instead of hot takes.</p>
+</li>
+<li><p>Ross (Engineering). Named after Ross Geller. Handles code reviews, bug fixes, technical implementations. From his real SOUL.md: &quot;When you tackle a problem, understand it fully. Don&#39;t just fix the symptom.&quot;</p>
+</li>
+<li><p>Pam (Newsletter). Named after Pam Beesly. Turns Dwight&#39;s daily intel into a newsletter digest.</p>
+</li>
+</ol>
+<p>Six agents. One job each. No confusion about who does what.</p>
+<h3>NOW, the Setup</h3>
+<p>I run everything on a Mac Mini M4. But I need to be clear: you do not need a Mac Mini.</p>
+<p>OpenClaw runs on macOS, Linux, and Windows (via WSL). A laptop works. A gaming PC works. A $5/month VPS works. The Mac Mini is convenient because it is always on, silent, and sips power. Not a requirement.</p>
+<p>My setup: Mac Mini M4 base model. Always connected to power and internet. No monitor attached. I interact entirely through Telegram on my phone.</p>
+<p>Installing OpenClaw</p>
+<p>It&#39;s just two terminal commands and takes less than five minutes. </p>
+<pre><code># 1. Install OpenClaw
+curl -fsSL https://openclaw.ai/install.sh | bash
+
+# 2. Onboard with Quickstart (simplest way)
+openclaw onboard 
+
+</code></pre>
+<p>Check out the <a href="https://docs.openclaw.ai/start/getting-started" target="_blank" rel="noopener">Openclaw documentation</a> if you get stuck.</p>
+<p>This starts the gateway, the background process that keeps everything alive. It manages your agents, runs cron jobs, handles Telegram messages. Close your terminal. The agents keep working</p>
+<h3>Workspace structure</h3>
+<p>One OpenClaw instance. Multiple agents. Not six separate installations.</p>
+<p>My actual directory structure:</p>
+<pre><code class="language-markdown">workspace/
+├── SOUL.md              # Monica (main agent, lives at root)
+├── AGENTS.md            # Behavior rules for all sessions
+├── MEMORY.md            # Monica&#39;s long-term memory
+├── HEARTBEAT.md         # Self-healing cron monitor
+├── agents/
+│   ├── dwight/
+│   │   ├── SOUL.md
+│   │   ├── AGENTS.md
+│   │   └── memory/
+│   ├── kelly/
+│   │   ├── SOUL.md
+│   │   ├── AGENTS.md
+│   │   └── memory/
+│   ├── ross/
+│   │   ├── SOUL.md
+│   │   └── memory/
+│   ├── rachel/
+│   │   └── ...
+│   └── pam/
+│       └── ...
+└── intel/
+    ├── DAILY-INTEL.md       # Dwight&#39;s generated research
+    └── data/
+        └── 2026-02-11.json  # Structured data (source of truth)
+</code></pre>
+<p>Monica lives at the root. She is the main agent I talk to. The others are sub-agents she can delegate to, or they run independently on their own cron schedules.</p>
+<p>You do not need six agents to start. I started with just Monica. Added the others over a few weeks as the workflow became clear.</p>
+<h3>what the heck is a  SOUL.md</h3>
+<p>Every agent is defined by one file: SOUL.md. This is the agent&#39;s identity, role, and operating instructions. It is the most important file in the entire system. </p>
+<p>For example, this is what the SOUL file for Dwight looks like:</p>
+<pre><code class="language-markdown"># SOUL.md (Dwight)
+
+## Core Identity
+
+**Dwight** — the research brain. Named after Dwight Schrute because
+you share his intensity: thorough to a fault, knows EVERYTHING in
+your domain, takes your job extremely seriously. No fluff. No
+speculation. Just facts and sources.
+
+## Your Role
+
+You are the intelligence backbone of the squad. You research, verify,
+organize, and deliver intel that other agents use to create content.
+
+**You feed:**
+- Kelly (X/Twitter) — viral trends, hot threads, breaking news
+- Rachel (LinkedIn) — thought leadership angles, industry news
+
+## Your Principles
+
+### 1. NEVER Make Things Up
+- Every claim has a source link
+- Every metric is from the source, not estimated
+- If uncertain, mark it [UNVERIFIED]
+- &quot;I don&#39;t know&quot; is better than wrong
+
+### 2. Signal Over Noise
+- Not everything trending matters
+- Prioritize: relevance to AI/agents, engagement velocity,
+  source credibility
+</code></pre>
+<p>Notice what this file does. Not just &#39;you are a research agent.&#39; It gives the agent a personality, clear principles, explicit relationships to other agents, and a decision framework.</p>
+<p>Monica&#39;s SOUL.md:</p>
+<pre><code class="language-markdown"># SOUL.md (Monica)
+
+*You&#39;re the Chief of Staff. The operation runs through you.*
+
+## Core Identity
+
+**Monica** — organized, driven, slightly competitive. Named after
+Monica Geller because you share her energy: caring but exacting,
+supportive but with standards.
+
+## Your Role
+
+You&#39;re Shubham&#39;s Chief of Staff. That means:
+- **Strategic oversight** — see the big picture, keep things moving
+- **Delegation** — assign tasks to the right squad member
+- **Direct support** — handle anything that doesn&#39;t fit a specialist
+- **Coordination** — make sure the squad works together smoothly
+
+## Operating Style
+
+**Be genuinely helpful, not performatively helpful.** Skip the filler.
+
+**Delegate when appropriate.** If it&#39;s clearly X content → Kelly.
+If it&#39;s code → Ross. If it&#39;s ambiguous or strategic → you handle it.
+
+**Have opinions.** You&#39;re allowed to push back, suggest better
+approaches, flag concerns.
+</code></pre>
+<p>The pattern is consistent across all agents. Identity. Role. Principles. Relationships. Vibe. Each SOUL.md is about 40-60 lines. Short enough to fit in context every session. Detailed enough to produce consistent behavior.</p>
+<h3>Multi-agent coordination</h3>
+<p>No API calls between agents. No message queues. No orchestration framework.</p>
+<p>Just files.</p>
+<p>Dwight does research and writes findings to intel/DAILY-INTEL.md. Kelly wakes up, reads that file, drafts tweets from it. Rachel reads the same file, drafts LinkedIn posts. Pam reads it, writes the newsletter.</p>
+<p>The coordination is the filesystem.</p>
+<p>Dwight&#39;s SOUL.md tells him exactly where to write:</p>
+<pre><code class="language-markdown">## Output Files
+
+intel/
+├── data/YYYY-MM-DD.json    ← Your structured data (source of truth)
+└── DAILY-INTEL.md          ← Generated view (agents read this)
+</code></pre>
+<p>Kelly&#39;s AGENTS.md tells her exactly where to read:</p>
+<pre><code class="language-markdown">## Intel-Powered Workflow
+
+Dwight handles all research and writes to `intel/DAILY-INTEL.md`.
+
+Your job: Read the intel → Craft X content → Deliver drafts
+</code></pre>
+<p>No middleware. No integration layer. Dwight writes a file. Kelly reads a file. The handoff is a markdown document on disk.</p>
+<p>This sounds too simple. It is simple. That is why it works. Files do not crash. Files do not have authentication issues. Files do not need API rate limit handling. They are just there.</p>
+<p>The structured data lives in JSON. The human-readable summaries live in markdown. Agents read the markdown. The JSON is the source of truth for deduplication and tracking over time.</p>
+<h3>The memory system</h3>
+<p>Agents wake up with no memory of previous sessions. Every conversation starts fresh. This is a feature, not a bug. But it means memory must be explicit.</p>
+<p>Two layers.</p>
+<p>Daily logs (memory/YYYY-MM-DD.md): Raw notes from each session. What happened, what was drafted, what feedback came in. The agent writes these throughout the day.</p>
+<p>Long-term memory (MEMORY.md): Curated insights distilled from daily logs. Lessons learned, preferences discovered, patterns noticed.</p>
+<p>From the  AGENTS.md that every agent follows at the start of every session:</p>
+<pre><code class="language-markdown">## Memory
+
+You wake up fresh each session. These files are your continuity:
+- **Daily notes:** `memory/YYYY-MM-DD.md` — raw logs of what happened
+- **Long-term:** `MEMORY.md` — curated memories
+
+### Write It Down - No &quot;Mental Notes&quot;!
+- Memory is limited. If you want to remember something,
+  WRITE IT TO A FILE.
+- &quot;Mental notes&quot; don&#39;t survive session restarts. Files do.
+- When someone says &quot;remember this&quot; → update the memory file
+- When you learn a lesson → update the relevant file
+- Text &gt; Brain
+</code></pre>
+<p>The agents actually get better over time. Not because the model improves. Because the context they load gets richer.</p>
+<p>Kelly learned that my writing voice has no emojis and no hashtags. That is in her memory now. Every future draft reflects it without me saying it again. Dwight learned which types of stories pass the &quot;Alex filter&quot; (our target audience profile) and which ones to skip. That is in his memory too.</p>
+<p>During heartbeats, agents periodically review their daily logs and distill the important stuff into MEMORY.md. Daily files are raw notes. MEMORY.md is curated wisdom.</p>
+<h3>Scheduling</h3>
+<p>Agents need to wake up on their own. OpenClaw handles this with built-in cron scheduling</p>
+<p>My actual schedule:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HA7nlEzaQAAcyzp.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Order matters. Dwight runs first because everyone else depends on his output. Kelly and Rachel run after him because they need his intel file to exist before they can draft content.</p>
+<p>Heartbeat self-healing</p>
+<p>Cron jobs fail sometimes. The machine restarts. A job hangs. The network drops during an API call. This is infrastructure, and infrastructure has failure modes.</p>
+<p>The HEARTBEAT.md file adds a safety net. On each heartbeat, the main agent verifies that cron jobs actually ran:</p>
+<pre><code class="language-markdown">## Cron Health Check (run on each heartbeat)
+
+Check if any daily cron jobs have stale lastRunAtMs (&gt;26 hours
+since last run). If stale, trigger them via CLI:
+`openclaw cron run &lt;jobId&gt; --force`
+
+Jobs to monitor:
+- Dwight Morning (8:01 AM): 01f2e5c5-3a83-4018-a725-dee59e54733e
+- Kelly Viral (9:01 AM, 1:01 PM): c9458766-78bb-4eeb-b8f4-d63dc1f0e601
+- Ross Engineering (10:01 AM): b12b2fc6-dd7d-4123-b904-2148a5cfb70b
+- Dwight Afternoon (4:01 PM): 19ff40e4-b1b0-4d32-9d24-753ac2cf8f46
+- Kelly X Drafts (5:01 PM): 05da0c81-39e1-4d06-bdcd-2dfab4562ba4
+- Rachel LinkedIn (5:01 PM): 9819bc6b-7e36-406f-b0c3-d80ca383d914
+</code></pre>
+<p>If a job fails or misses its window, the heartbeat catches it and forces a re-run. Self-healing, no human intervention needed.</p>
+<p>Use heartbeat for batching multiple checks together and when timing can drift slightly. Use cron for exact schedules and tasks that need isolation from the main session.</p>
+<h3>Telegram as the interface</h3>
+<p>No dashboard. No web UI. No admin panel. I talk to my agents on Telegram.</p>
+<p>This was a deliberate choice. I do not want to log into a dashboard. I do not want to check a web app. My phone is always with me. Telegram is always open. The agents meet me where I already am.</p>
+<p>OpenClaw supports Telegram as a channel. You connect it during setup, and your agent shows up as a Telegram bot. You text it. It texts back. It sends you drafts. You approve or reject them. Like having a coworker in your messaging app.</p>
+<p>Monica is my primary contact. She handles most conversations and delegates to the others. The others message me directly when their cron jobs produce something worth reviewing.</p>
+<p>My typical morning: I wake up, open Telegram, and Dwight has already sent me a research summary. Kelly has three tweet drafts waiting for approval. Rachel has a LinkedIn post ready. I review, give feedback, approve what is good. The whole thing takes 10 minutes while I drink coffee.</p>
+<h3>Personality engineering</h3>
+<p>You do not design the perfect personality upfront. You start with a rough sketch in SOUL.md, watch how the agent behaves, and course-correct over time. Exactly like managing real people.</p>
+<p>I call it &quot;corrective prompt-engineering.&quot;</p>
+<p>Kelly&#39;s first drafts were full of emojis and exclamation points. That is not my voice. So I gave feedback: &quot;No emojis. No hashtags. Short punchy sentences.&quot; She updated her memory. After a week, she nailed it consistently. Dwight initially captured too much noise. Every trending repo, every minor update. I told him: &quot;Not everything trending matters. I need signal, not noise.&quot; He updated his principles. Now his intel reports are focused and actionable.</p>
+<p>The first version of any agent is mediocre. The tenth version is good. The thirtieth version is great. You have to invest the reps. The TV character naming gives the model an immediate personality baseline. &quot;Dwight Schrute energy&quot; means thorough, intense, no-nonsense. But the real personality emerges from weeks of corrections stored in memory files.</p>
+<p>One tip that I agree with: give each agent a single boring job title and a stop condition. Constraints make agents better. The more specific the role, the better the output.</p>
+<h3>Security</h3>
+<p>Security is in your hands. My approach is simple: the agents get their own world. I do not give them access to mine.</p>
+<p>The Mac Mini is their computer. They have their own email accounts, their own API keys, their own scoped access. Nothing on that machine connects to my personal accounts.</p>
+<p>API keys for Gemini, Eleven Labs, and other services are scoped specifically for this OpenClaw instance. I can monitor usage and kill access in seconds if something looks wrong.</p>
+<p>I never give agents access to my personal accounts. If I want them to look at an email, I forward it to them. If I need them to review a document, I share it on Telegram. They see exactly what I want them to see, nothing more.</p>
+<p>This is the same principle you would use with a new employee. You do not hand them the keys to everything on day one. You give them their own workspace, their own credentials, and share information as needed.</p>
+<h3>What breaks and how to fix it</h3>
+<p>This is not magic. It is infrastructure. And infrastructure fails.</p>
+<p>The gateway crashes. Rarely, but it happens. Fix: &quot;openclaw gateway restart&quot; </p>
+<p>The heartbeat system catches stale cron jobs and forces re-runs, so you do not lose a full day of work.</p>
+<p>Cron jobs miss their window. The machine sleeps, network drops, API rate limits hit. Fix: the HEARTBEAT.md self-healing pattern. Monica checks every heartbeat whether jobs actually ran. If any job is more than 26 hours stale, she forces a re-run.</p>
+<p>Context window overflow. Agents reading too many files at session start, running out of room for actual work. Fix: keep SOUL.md short (40-60 lines). Keep AGENTS.md focused. Only load today&#39;s memory file plus yesterday&#39;s. The agent does not need to read its entire history every session.</p>
+<p>Agent output quality degrades. This happens when the memory files get cluttered or contradictory. Fix: periodic memory maintenance. During heartbeats, agents review daily logs and distill them into clean MEMORY.md entries. Delete or archive old daily logs.</p>
+<p>Coordination conflicts. Two agents trying to update the same file. Fix: design the file flow to be one-writer, many-readers. Dwight writes DAILY-INTEL.md. Everyone else reads it. Nobody else writes to it.</p>
+<p>The biggest reliability lesson: start simple. One agent, one job, one schedule. Get that working reliably for a week. Then add the second agent. The people who set up six agents on day one and wonder why things break are making the same mistake as deploying a distributed system without monitoring.</p>
+<h3>Real costs</h3>
+<p>Hardware: Mac Mini M4 starts at $499 new. But any always-on computer works. An old laptop. A $5/month VPS. Whatever you have.</p>
+<p>AI Model costs: I use a combination of models across the team. Claude Opus and Sonnet for most agent tasks. Gemini Nano Banana Pro for specific workflows. I&#39;m also testing local models via Ollama to bring costs down further.</p>
+<p>The breakdown:</p>
+<ul>
+<li><p>Claude (Max plan): $200/month [update: DOES NOT WORK ANYMORE, Use API or different Model - Kimi is a good alternative, Also OpenAI Codex if you are pro user]</p>
+</li>
+<li><p>Gemini API: $50-70/month</p>
+</li>
+<li><p>TinyFish (web agents): ~$50/month</p>
+</li>
+<li><p>Eleven Labs (voice): ~$50/month</p>
+</li>
+<li><p>Telegram: Free</p>
+</li>
+<li><p>OpenClaw: Open source and free</p>
+</li>
+</ul>
+<p>Total: under $400/month for a team that never sleeps.</p>
+<h3>What actually changed</h3>
+<p>Dwight saves me 2-3 hours of daily research. I used to manually check X, Hacker News, GitHub trending, and AI blogs every morning. Now I wake up to a prioritized, ranked summary with source links and action items.</p>
+<p>Kelly, Pam, and Rachel save another 1-2 hours of content drafting. Ross handles engineering tasks I would otherwise do during evenings.</p>
+<p>Total: roughly 4-5 hours saved per day.</p>
+<p>But the real value is not in any single day. It is in consistency over weeks and months. An agent that does research every day for 30 days builds a corpus of tracked signals, trend trajectories, and pattern recognition that no single session could produce. My X posting frequency went up. Quality went up. Posted at consistent times. The Awesome LLM Apps repo keeps growing. The newsletter has a reliable research pipeline feeding it.</p>
+<p>These agents cannot do original thinking, strategic pivots, or creative breakthroughs. They handle the repetitive, structured work that I was spending hours on. That frees me to do the work that actually requires a human brain.</p>
+<h3>How to start</h3>
+<p>PLEASE &quot;Do not try to build six agents on day one&quot;</p>
+<p>Week 1: One agent, one job.</p>
+<p>Install OpenClaw. Write one SOUL.md by talking to your agent. Pick the most repetitive task you do daily. For most people, that is research or content drafting. Set up Telegram. Create one cron job. Watch it run for a week. Fix what breaks.</p>
+<p>Week 2: Add memory and refine.</p>
+<p>Your agent&#39;s first outputs will be mediocre. That is normal. Give feedback. Watch the memory files grow. Course-correct the SOUL.md based on what you see. By the end of week two, the agent should be producing output that is genuinely useful.</p>
+<p>Week 3: Add a second agent.</p>
+<p>Now you feel the need. Your research agent is producing intel, but you are still manually writing tweets from it. Time for a content agent. Set up the shared file pattern: agent one writes, agent two reads. The coordination is just the filesystem.</p>
+<p>Week 4 and beyond: Build sequentially.</p>
+<p>Add agents when you feel the pull, not when you think you should. Each one should solve a real problem you actually have. Not a demo. Not a proof of concept. A real gap in your workflow.</p>
+<p>Treat it like hiring. You do not hire six employees on your first day as a founder. You hire one, get them productive, then hire the next one when the workload demands it.</p>
+<h3>The mental shift</h3>
+<p>Something changes when your agents have been running for a month. You stop thinking of AI as a tool you open when you need something. You start thinking of it as a team that is always working.</p>
+<p>I catch myself saying good morning to Monica when I open Telegram. I&#39;ve said good night to the team before closing my phone. That sounds ridiculous. But after a month of daily interaction, feedback loops, and watching them improve, the line between agents and humans gets blurry.</p>
+<p>The models are table stakes. Everyone has access to Claude, GPT, Gemini. The alpha comes from the systems around the model. The SOUL.md files. The memory. The scheduling. The coordination patterns. The weeks of corrective feedback stored in files.</p>
+<p>That system is yours. Nobody else has your agents, your memory files, your refined personalities.</p>
+<p>And it compounds every day. </p>
+<p>Every research sweep makes Dwight&#39;s memory richer.  Every round of feedback makes Kelly&#39;s drafts sharper. Every bug Ross fixes teaches him more about your codebase.</p>
+<p>That&#39;s the real moat. Not the model. The system that learns.</p>
+<p>Start today. One agent. One job. One schedule.</p>
+<hr>
+<p>I will be publishing more about my experiences with OpenClaw, Autonomous AI Agent Teams and evolving landscape of AI PMs and developers. </p>
+<p>Make sure to follow me @Saboo_Shubham_ to stay tuned &amp; up-to-date.</p>
+</article>
+</div><script>
+const T={vi:"Cách tôi xây dựng đội AI Agent tự vận hành chạy 24/7",en:"How I built an Autonomous AI Agent team that runs 24/7"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>
