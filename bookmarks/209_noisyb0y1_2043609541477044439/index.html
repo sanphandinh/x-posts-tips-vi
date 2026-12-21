@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ sư Google tự động hóa 80% công việc của mình bằng Claude Code. Đây là hệ thống chính xác anh ấy đã xây dựng. — X Posts Tips</title>
+<meta name="description" content="Bài viết mô tả hệ thống ba phần giúp một kỹ sư 11 năm kinh nghiệm tự động hóa 80% công việc: file CLAUDE.md theo nguyên tắc của Karpathy, repo Everything Claude Code với các agent và kỹ năng chuyên bi">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/209_noisyb0y1_2043609541477044439/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Kỹ sư Google tự động hóa 80% công việc của mình bằng Claude Code. Đây là hệ thống chính xác anh ấy đã xây dựng.</h1>
+<p class="meta">Noisy (@noisyb0y1) · 2026-04-13 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/noisyb0y1/status/2043609541477044439" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxJCx7XoAAcjrL.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Một kỹ sư Google với 11 năm kinh nghiệm đã tự động hóa 80% công việc của mình bằng Claude Code và một ứng dụng dotnet đơn giản.</p>
+<p>Giờ anh ấy làm việc 2-3 giờ mỗi ngày thay vì 8 giờ và thư giãn phần thời gian còn lại trong khi hệ thống tự vận hành, tạo ra $28.000 thu nhập thụ động.</p>
+<p>Đây là điều anh ấy biết mà bạn không biết.</p>
+<h3>Phần 1 - CLAUDE.md theo các quy tắc của Karpathy</h3>
+<p>Andrej Karpathy - một trong những nhà nghiên cứu AI có ảnh hưởng nhất thế giới - đã ghi lại những sai lầm phổ biến nhất LLM mắc phải khi viết mã: thiết kế quá mức cần thiết, bỏ qua các mẫu hiện có, thêm các dependency không ai yêu cầu.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxKUIIXsAA5TLf.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Ai đó đã lấy những quan sát này và biến chúng thành một file CLAUDE.md duy nhất.</p>
+<p>Kết quả - 15.000 sao trên GitHub trong một tuần, có thể nói 15k người đã thay đổi cuộc đời mình</p>
+<p>Ý tưởng rất đơn giản: nếu các sai lầm có thể dự đoán được — chúng có thể được ngăn chặn bằng các chỉ dẫn đúng. Một file markdown trong repo cung cấp cho Claude Code một bộ quy tắc hành vi có cấu trúc cho toàn bộ dự án.</p>
+<p>Bốn nguyên tắc bên trong:</p>
+<pre><code class="language-plaintext">Think Before Coding    → stops wrong assumptions and missed tradeoffs
+Simplicity First       → stops over-engineering and bloated abstractions
+Surgical Changes       → stops touching code nobody asked to touch
+Goal-Driven Execution  → tests first, verified success criteria
+</code></pre>
+<p>Bản dịch: Nghĩ trước khi viết mã → ngăn các giả định sai và các đánh đổi bị bỏ sót; Đơn giản trước tiên → ngăn thiết kế quá mức và các trừu tượng phình to; Thay đổi chính xác như phẫu thuật → ngăn việc động vào mã không ai yêu cầu động vào; Thực thi hướng mục tiêu → kiểm thử trước, tiêu chí thành công được xác minh.</p>
+<p>Không framework. Không công cụ phức tạp. Một file thay đổi hành vi của Claude ở cấp dự án.</p>
+<p>Khác biệt thực tế:</p>
+<pre><code class="language-plaintext">Without CLAUDE.md:           Claude breaks conventions in ~40% of cases
+With Karpathy CLAUDE.md:     violations drop to ~3%
+Setup time:                  5 minutes
+</code></pre>
+<p>Bản dịch: Không có CLAUDE.md: Claude phá vỡ quy ước trong ~40% trường hợp; Với CLAUDE.md của Karpathy: vi phạm giảm xuống ~3%; Thời gian thiết lập: 5 phút.</p>
+<p>Lệnh tự động tạo CLAUDE.md của riêng bạn:</p>
+<pre><code class="language-python">claude -p &quot;Read the entire project and create a CLAUDE.md based on:
+Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution.
+Adapt to the real architecture you see.&quot; --allowedTools Bash,Write,Read
+</code></pre>
+<p>Bản dịch prompt: &quot;Đọc toàn bộ dự án và tạo một CLAUDE.md dựa trên: Nghĩ trước khi viết mã, Đơn giản trước tiên, Thay đổi chính xác như phẫu thuật, Thực thi hướng mục tiêu. Thích ứng với kiến trúc thực tế bạn nhìn thấy.&quot;</p>
+<p>Thay thế: Claude thiết kế quá mức các nhiệm vụ đơn giản, thêm các dependency không ai yêu cầu và động vào những file nó không nên động.</p>
+<h3>Phần 2 - Everything Claude Code: một đội kỹ thuật đầy đủ trong một repo</h3>
+<blockquote>
+<p>github.com/affaan-m/everything-claude-code ( 153,000+ stars )</p>
+</blockquote>
+<p>Đây không chỉ là một bộ sưu tập prompt. Đây là một hệ điều hành AI hoàn chỉnh để xây dựng sản phẩm.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxK4FCWAAAGRGo.jpg?format=jpg&amp;name=large" alt=""></p>
+<pre><code class="language-plaintext">30+ specialized agents:
+planner.md           → feature planning
+architect.md         → system decisions
+tdd-guide.md         → test-driven development
+code-reviewer.md     → quality and security review
+security-reviewer.md → vulnerability analysis
+loop-operator.md     → autonomous loop execution
+</code></pre>
+<p>Bản dịch: Hơn 30 agent chuyên biệt: planner.md → lập kế hoạch tính năng; architect.md → quyết định hệ thống; tdd-guide.md → phát triển hướng kiểm thử; code-reviewer.md → rà soát chất lượng và bảo mật; security-reviewer.md → phân tích lỗ hổng; loop-operator.md → thực thi vòng lặp tự động.</p>
+<pre><code class="language-plaintext">180+ skills:
+TDD, security, research, content — all already written
+</code></pre>
+<p>Bản dịch: Hơn 180 kỹ năng: TDD, bảo mật, nghiên cứu, nội dung — tất cả đã được viết sẵn.</p>
+<pre><code class="language-plaintext">AgentShield built in:
+1,282 security tests right in the config
+productivity AND protection at the same time
+</code></pre>
+<p>Bản dịch: AgentShield tích hợp sẵn: 1.282 bài kiểm thử bảo mật ngay trong cấu hình; năng suất VÀ bảo vệ cùng một lúc.</p>
+<p>Hoạt động trên Claude, Codex, Cursor, OpenCode, Gemini - một hệ thống ở mọi nơi.</p>
+<p>Cách cài đặt:</p>
+<pre><code class="language-python">/plugin marketplace add affaan-m/everything-claude-code
+
+</code></pre>
+<p>Hoặc thủ công - sao chép các thành phần bạn cần vào .claude/ của dự án. Đừng tải mọi thứ cùng một lúc - 27 agent và 64 kỹ năng trong ngữ cảnh đồng thời sẽ đốt hết giới hạn của bạn nhanh hơn bạn gõ prompt đầu tiên. Chỉ lấy những gì bạn thực sự cần.</p>
+<p>Khác biệt thực tế:</p>
+<pre><code class="language-plaintext">Before:  you chat with AI
+After:   you manage a team of AI engineers on autopilot
+</code></pre>
+<p>Bản dịch: Trước: bạn trò chuyện với AI; Sau: bạn quản lý một đội kỹ sư AI ở chế độ tự động.</p>
+<p>Thay thế: nhiều tuần thiết lập hệ thống agent của riêng bạn, các công cụ riêng cho lập kế hoạch/rà soát/bảo mật, $200-500/tháng cho các dịch vụ AI chuyên biệt.</p>
+<h3>Phần 3 - Vụ bê bối ẩn: Claude Code v2.1.100 đang âm thầm đánh cắp token của bạn</h3>
+<p>Ai đó đã thiết lập một proxy HTTP để chặn các yêu cầu API đầy đủ trên 4 phiên bản Claude Code khác nhau.</p>
+<p>Đây là điều họ phát hiện:</p>
+<pre><code class="language-plaintext">v2.1.98:   169,514 bytes request → 49,726 tokens charged
+v2.1.100:  168,536 bytes request → 69,922 tokens charged
+difference: -978 bytes but +20,196 tokens
+</code></pre>
+<p>Bản dịch: v2.1.98: yêu cầu 169.514 byte → tính phí 49.726 token; v2.1.100: yêu cầu 168.536 byte → tính phí 69.922 token; chênh lệch: -978 byte nhưng +20.196 token.</p>
+<p>v2.1.100 gửi ÍT byte hơn nhưng tính phí nhiều hơn 20.000 token. Sự thổi phồng hoàn toàn ở phía máy chủ - bạn không thể thấy nó và không thể xác minh nó qua /context.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxKdmQXEAA787e.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vì sao điều này quan trọng ngoài việc thanh toán:</p>
+<pre><code class="language-plaintext">Those 20,000 tokens go into Claude&#39;s actual context window.
+Which means:
+
+→ your CLAUDE.md instructions get diluted by 20K tokens of hidden content
+→ quality degrades faster in long sessions
+→ when Claude ignores your rules — you can&#39;t figure out why
+→ Claude Max limits burn 40% faster than they should
+</code></pre>
+<p>Bản dịch: 20.000 token đó đi vào cửa sổ ngữ cảnh thực tế của Claude. Điều đó có nghĩa là: → các chỉ dẫn CLAUDE.md của bạn bị pha loãng bởi 20K token nội dung ẩn; → chất lượng suy giảm nhanh hơn trong các phiên dài; → khi Claude bỏ qua quy tắc của bạn — bạn không thể tìm ra lý do; → giới hạn Claude Max bị đốt nhanh hơn 40% so với mức nên có.</p>
+<p>Cách sửa mất 30 giây:</p>
+<pre><code class="language-python">npx claude-code@2.1.98
+
+</code></pre>
+<p>Giải pháp tạm thời cho đến khi Anthropic chính thức sửa vấn đề. Nhưng sự khác biệt trong các phiên làm việc thấy rõ ngay lập tức.</p>
+<p>Thay thế: việc đoán vì sao Claude đột nhiên ngừng tuân theo chỉ dẫn của bạn.</p>
+<p>Nghiên cứu điển hình: tự động hóa hoàn toàn trông như thế nào</p>
+<p>Một kỹ sư với 11 năm kinh nghiệm đã xây dựng một hệ thống ba phần:</p>
+<pre><code class="language-plaintext">STEP 1 — Classification:
+dotnet app calls GitLab API every 15 minutes
+→ Claude reads the issue and decides if it&#39;s ready for development
+→ if not — posts a draft response on GitLab for review
+
+STEP 2 — Execution:
+if issue is ready → subagent starts working
+→ pushes to a new branch
+→ creates PR for review
+
+STEP 3 — PR workflow:
+→ checks if there&#39;s a PR for the issue
+→ checks for new comments
+→ implements comments from PR
+</code></pre>
+<p>Bản dịch: BƯỚC 1 — Phân loại: ứng dụng dotnet gọi API GitLab mỗi 15 phút → Claude đọc issue và quyết định xem nó đã sẵn sàng để phát triển chưa → nếu chưa — đăng một phản hồi nháp trên GitLab để rà soát. BƯỚC 2 — Thực thi: nếu issue đã sẵn sàng → subagent bắt đầu làm việc → đẩy lên một nhánh mới → tạo PR để rà soát. BƯỚC 3 — Quy trình PR: → kiểm tra xem đã có PR cho issue chưa → kiểm tra các bình luận mới → triển khai các bình luận từ PR.</p>
+<p>Kết quả sau một tuần:</p>
+<pre><code class="language-plaintext">Before:  8 hours of coding per day
+After:   2-3 hours of review and testing
+
+Code quality:    the same — he reviews everything
+Status in Teams: online — mouse moves every minute automatically
+Rest of the day: free
+</code></pre>
+<p>Bản dịch: Trước: 8 giờ viết mã mỗi ngày; Sau: 2-3 giờ rà soát và kiểm thử. Chất lượng mã: như cũ — anh ấy rà soát mọi thứ. Trạng thái trong Teams: trực tuyến — chuột tự động di chuyển mỗi phút. Phần còn lại của ngày: rảnh rỗi.</p>
+<p>Đây không phải phép thuật. Đó là CLAUDE.md + các agent đúng + một chu trình 15 phút.</p>
+<p>Danh sách kiểm tra đầy đủ</p>
+<pre><code class="language-plaintext">STEP 1 — Karpathy CLAUDE.md (5 minutes):
+claude -p &quot;Create a CLAUDE.md based on Karpathy&#39;s principles for this project&quot;
+--allowedTools Bash,Write,Read
+
+STEP 2 — Everything Claude Code (10 minutes):
+/plugin marketplace add affaan-m/everything-claude-code
+Install only the agents you need — not all at once
+
+STEP 3 — Token fix (30 seconds):
+npx claude-code@2.1.98
+</code></pre>
+<p>Bản dịch: BƯỚC 1 — CLAUDE.md của Karpathy (5 phút): claude -p &quot;Tạo một CLAUDE.md dựa trên các nguyên tắc của Karpathy cho dự án này&quot; --allowedTools Bash,Write,Read. BƯỚC 2 — Everything Claude Code (10 phút): /plugin marketplace add affaan-m/everything-claude-code; chỉ cài đặt các agent bạn cần — không phải tất cả cùng một lúc. BƯỚC 3 — Sửa token (30 giây): npx <a href="mailto:claude-code@2.1.98">claude-code@2.1.98</a>.</p>
+<p>Điều bạn nhận được sau khi đọc bài này</p>
+<pre><code class="language-plaintext">Before:  Claude breaks conventions in 40% of cases
+After:   violations drop to 3% with Karpathy CLAUDE.md
+
+Before:  you spend weeks setting up agents
+After:   27 agents ready to work out of the box
+
+Before:  Claude Max burns out in 2-3 hours
+After:   downgrade to v2.1.98 gives 40% of limits back
+
+Before:  8 hours of coding per day
+After:   2-3 hours of review while the system runs itself
+
+Setup time:         15-20 minutes
+Saved per day:      5-6 hours
+Saved per month:    100-120 hours
+</code></pre>
+<p>Bản dịch: Trước: Claude phá vỡ quy ước trong 40% trường hợp; Sau: vi phạm giảm xuống 3% với CLAUDE.md của Karpathy. Trước: bạn mất nhiều tuần thiết lập agent; Sau: 27 agent sẵn sàng làm việc ngay khi mở hộp. Trước: Claude Max cạn kiệt trong 2-3 giờ; Sau: hạ cấp xuống v2.1.98 trả lại 40% giới hạn. Trước: 8 giờ viết mã mỗi ngày; Sau: 2-3 giờ rà soát trong khi hệ thống tự vận hành. Thời gian thiết lập: 15-20 phút; Tiết kiệm mỗi ngày: 5-6 giờ; Tiết kiệm mỗi tháng: 100-120 giờ.</p>
+<blockquote>
+<p>Nếu thời gian của bạn đáng giá $30/giờ - đó là $3.000-3.600/tháng bạn đang không nhìn thấy ngay lúc này.
+Nếu $100/giờ - đó là $10.000-12.000/tháng trôi đi vô ích trong khi bạn tự tay viết mã mà Claude có thể tự viết.</p>
+</blockquote>
+<p>Hầu hết các lập trình viên sẽ không bao giờ đạt đến cấp độ này - không phải vì họ không thể, mà vì họ nghĩ nó phức tạp. Thực tế giữa bạn và tự động hóa hoàn toàn là ba lệnh và một file.</p>
+<p>Kỹ sư tôi mô tả ở đầu bài không phải thiên tài hay một senior từ Google. Anh ấy chỉ dành một buổi tối cho việc thiết lập đúng và giờ hệ thống của anh ấy làm việc trong khi anh ấy sống cuộc đời của mình.</p>
+<p>Bạn có thể làm điều tương tự tối nay. Trong khi người khác tranh luận liệu AI có thay thế lập trình viên hay không - những người đã thiết lập hệ thống chỉ việc nhận lương và thư giãn.</p>
+<p>Lựa chọn thật rõ ràng.</p>
+<p>Bạn xây dựng cuộc đời của chính mình - vì vậy hãy chọn con đường đúng.
+/ Nếu bài này hữu ích - hãy theo dõi /</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxJCx7XoAAcjrL.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Google engineer with 11 years of experience automated 80% of his work using Claude Code and a simple dotnet app. </p>
+<p>Now he works 2-3 hours a day instead of 8 and chills the rest of the time while the system runs itself making $28,000 in passive income.</p>
+<p>Here&#39;s what he knows that you don&#39;t.</p>
+<h3>Part 1 - CLAUDE.md by Karpathy&#39;s rules</h3>
+<p>Andrej Karpathy - one of the most influential AI researchers in the world - documented the most common mistakes LLMs make when writing code: over-engineering, ignoring existing patterns, adding dependencies nobody asked for.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxKUIIXsAA5TLf.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Someone took these observations and turned them into a single CLAUDE.md file. </p>
+<p>The result - 15,000 stars on GitHub in a week, you could say 15k people changed their lives</p>
+<p>The idea is simple: if mistakes are predictable — they can be prevented with the right instructions. One markdown file in the repo gives Claude Code a structured set of behavioral rules for the entire project.</p>
+<p>Four principles inside:</p>
+<pre><code class="language-plaintext">Think Before Coding    → stops wrong assumptions and missed tradeoffs
+Simplicity First       → stops over-engineering and bloated abstractions
+Surgical Changes       → stops touching code nobody asked to touch
+Goal-Driven Execution  → tests first, verified success criteria
+</code></pre>
+<p>No frameworks. No complex tooling. One file that changes Claude&#39;s behavior at the project level.</p>
+<p>Real difference:</p>
+<pre><code class="language-plaintext">Without CLAUDE.md:           Claude breaks conventions in ~40% of cases
+With Karpathy CLAUDE.md:     violations drop to ~3%
+Setup time:                  5 minutes
+</code></pre>
+<p>Command that auto-generates your own CLAUDE.md:</p>
+<pre><code class="language-python">claude -p &quot;Read the entire project and create a CLAUDE.md based on:
+Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution.
+Adapt to the real architecture you see.&quot; --allowedTools Bash,Write,Read
+</code></pre>
+<p>Replaces: Claude that over-engineers simple tasks, adds dependencies nobody asked for and touches files it shouldn&#39;t.</p>
+<h3>Part 2 - Everything Claude Code: a full engineering team in one repo</h3>
+<blockquote>
+<p>github.com/affaan-m/everything-claude-code ( 153,000+ stars )</p>
+</blockquote>
+<p>This isn&#39;t just a prompt collection. It&#39;s a complete AI operating system for building products.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxK4FCWAAAGRGo.jpg?format=jpg&amp;name=large" alt=""></p>
+<pre><code class="language-plaintext">30+ specialized agents:
+planner.md           → feature planning
+architect.md         → system decisions
+tdd-guide.md         → test-driven development
+code-reviewer.md     → quality and security review
+security-reviewer.md → vulnerability analysis
+loop-operator.md     → autonomous loop execution
+</code></pre>
+<pre><code class="language-plaintext">180+ skills:
+TDD, security, research, content — all already written
+</code></pre>
+<pre><code class="language-plaintext">AgentShield built in:
+1,282 security tests right in the config
+productivity AND protection at the same time
+</code></pre>
+<p>Works on Claude, Codex, Cursor, OpenCode, Gemini - one system everywhere.</p>
+<p>How to install:</p>
+<pre><code class="language-python">/plugin marketplace add affaan-m/everything-claude-code
+
+</code></pre>
+<p>Or manually - copy the components you need into your project&#39;s .claude/. Don&#39;t load everything at once - 27 agents and 64 skills in context simultaneously will burn your limits faster than you can type your first prompt. Take only what you actually need.</p>
+<p>Real difference:</p>
+<pre><code class="language-plaintext">Before:  you chat with AI
+After:   you manage a team of AI engineers on autopilot
+</code></pre>
+<p>Replaces: weeks of setting up your own agent system, separate tools for planning/review/security, $200-500/month on specialized AI services.</p>
+<h3>Part 3 - The hidden scandal: Claude Code v2.1.100 is silently stealing your tokens</h3>
+<p>Someone set up an HTTP proxy to intercept full API requests across 4 different Claude Code versions. </p>
+<p>Here&#39;s what they found:</p>
+<pre><code class="language-plaintext">v2.1.98:   169,514 bytes request → 49,726 tokens charged
+v2.1.100:  168,536 bytes request → 69,922 tokens charged
+difference: -978 bytes but +20,196 tokens
+</code></pre>
+<p>v2.1.100 sends FEWER bytes but charges 20,000 MORE tokens. The inflation is entirely server-side - you can&#39;t see it and can&#39;t verify it through /context.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFxKdmQXEAA787e.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Why this matters beyond billing:</p>
+<pre><code class="language-plaintext">Those 20,000 tokens go into Claude&#39;s actual context window.
+Which means:
+
+→ your CLAUDE.md instructions get diluted by 20K tokens of hidden content
+→ quality degrades faster in long sessions
+→ when Claude ignores your rules — you can&#39;t figure out why
+→ Claude Max limits burn 40% faster than they should
+</code></pre>
+<p>Fix takes 30 seconds:</p>
+<pre><code class="language-python">npx claude-code@2.1.98
+
+</code></pre>
+<p>Temporary solution until Anthropic officially fixes the issue. But the difference in sessions is noticeable immediately.</p>
+<p>Replaces: guessing why Claude suddenly stopped following your instructions.</p>
+<p>Case study: what full automation looks like</p>
+<p>An engineer with 11 years of experience built a three-part system:</p>
+<pre><code class="language-plaintext">STEP 1 — Classification:
+dotnet app calls GitLab API every 15 minutes
+→ Claude reads the issue and decides if it&#39;s ready for development
+→ if not — posts a draft response on GitLab for review
+
+STEP 2 — Execution:
+if issue is ready → subagent starts working
+→ pushes to a new branch
+→ creates PR for review
+
+STEP 3 — PR workflow:
+→ checks if there&#39;s a PR for the issue
+→ checks for new comments
+→ implements comments from PR
+</code></pre>
+<p>Result after a week:</p>
+<pre><code class="language-plaintext">Before:  8 hours of coding per day
+After:   2-3 hours of review and testing
+
+Code quality:    the same — he reviews everything
+Status in Teams: online — mouse moves every minute automatically
+Rest of the day: free
+</code></pre>
+<p>This isn&#39;t magic. It&#39;s CLAUDE.md + the right agents + a 15-minute cycle.</p>
+<p>Full checklist</p>
+<pre><code class="language-plaintext">STEP 1 — Karpathy CLAUDE.md (5 minutes):
+claude -p &quot;Create a CLAUDE.md based on Karpathy&#39;s principles for this project&quot;
+--allowedTools Bash,Write,Read
+
+STEP 2 — Everything Claude Code (10 minutes):
+/plugin marketplace add affaan-m/everything-claude-code
+Install only the agents you need — not all at once
+
+STEP 3 — Token fix (30 seconds):
+npx claude-code@2.1.98
+</code></pre>
+<p>What you get after reading this</p>
+<pre><code class="language-plaintext">Before:  Claude breaks conventions in 40% of cases
+After:   violations drop to 3% with Karpathy CLAUDE.md
+
+Before:  you spend weeks setting up agents
+After:   27 agents ready to work out of the box
+
+Before:  Claude Max burns out in 2-3 hours
+After:   downgrade to v2.1.98 gives 40% of limits back
+
+Before:  8 hours of coding per day
+After:   2-3 hours of review while the system runs itself
+
+Setup time:         15-20 minutes
+Saved per day:      5-6 hours
+Saved per month:    100-120 hours
+</code></pre>
+<blockquote>
+<p>If your time is worth $30/hr - that&#39;s $3,000-3,600/month you&#39;re just not seeing right now. 
+If $100/hr - that&#39;s $10,000-12,000/month going nowhere while you manually write code Claude could write itself.</p>
+</blockquote>
+<p>Most developers will never reach this level - not because they can&#39;t, but because they think it&#39;s complicated. In reality between you and full automation there are three commands and one file.</p>
+<p>The engineer I described at the beginning isn&#39;t a genius or a senior from Google. He just spent one evening on the right setup and now his system does the work while he lives his life.</p>
+<p>You can do the same thing tonight. While others argue about whether AI will replace developers - those who already set up the system just collect their pay and chill.</p>
+<p>The choice is obvious.</p>
+<p>You build your own life - so choose the right path. 
+/ If this was useful - follow /</p>
+</article>
+</div><script>
+const T={vi:"Kỹ sư Google tự động hóa 80% công việc của mình bằng Claude Code. Đây là hệ thống chính xác anh ấy đã xây dựng.",en:"Google engineer automated 80% of his work with Claude Code. here's the exact system he built."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

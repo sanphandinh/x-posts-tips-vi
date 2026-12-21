@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lớp học chuyên sâu OpenClaw cho người mới bắt đầu (hướng dẫn đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Hướng dẫn dành cho người mới về OpenClaw, công cụ biến Claude thành trợ lý AI cá nhân nhắn tin được qua WhatsApp, Telegram và nhiều ứng dụng khác với quyền truy cập công cụ thực sự. Bài viết gồm cách ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/235_coreyganim_2029891287046909994/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Lớp học chuyên sâu OpenClaw cho người mới bắt đầu (hướng dẫn đầy đủ)</h1>
+<p class="meta">Corey Ganim (@coreyganim) · 2026-03-06 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/coreyganim/status/2029891287046909994" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HCub5QAawAADVTE.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hầu hết mọi người dùng AI như một chatbot.</p>
+<p>Mở trình duyệt, hỏi một câu, sao chép-dán câu trả lời đi nơi khác.</p>
+<p>Nhưng nếu AI của bạn thực sự có thể làm mọi việc thì sao?</p>
+<p>Gửi email, cập nhật lịch của bạn, nghiên cứu ai đó trước một cuộc họp, soạn nội dung, quản lý các tác vụ của bạn.</p>
+<p>Tất cả từ một tin nhắn văn bản trên điện thoại của bạn.</p>
+<p>Đó là những gì OpenClaw làm. Nó biến AI thành một trợ lý cá nhân mà bạn có thể nhắn tin từ bất cứ đâu, với quyền truy cập công cụ thực sự, không chỉ trò chuyện.</p>
+<p>Tôi đã chạy nó nhiều tháng. Đây là mọi thứ bạn cần biết.</p>
+<p>PS: Tôi đang tổ chức một workshop tên 48 Hour AI ở Nashville. Hai ngày. 25 chủ doanh nghiệp. Bạn ra về với một hệ điều hành AI đã cài đặt đầy đủ, được xây dựng riêng cho doanh nghiệp của bạn.</p>
+<p><a href="https://docs.google.com/document/d/1WPZK819MjYq86hn2QF6Nm70o8XrEJoLPnkec-MvMMds/edit?usp=sharing" target="_blank" rel="noopener">Chi tiết và đơn đăng ký tại đây.</a></p>
+<hr>
+<h2>OpenClaw là gì (Và tại sao bạn nên quan tâm)?</h2>
+<p>OpenClaw là một công cụ miễn phí, mã nguồn mở biến Claude thành một trợ lý AI cá nhân mà bạn có thể nhắn tin từ bất cứ đâu.</p>
+<p>Đây là phiên bản đơn giản: Bạn cài OpenClaw trên máy tính của bạn (hoặc một máy chủ). Nó kết nối với các ứng dụng nhắn tin của bạn như WhatsApp, Telegram, Discord, iMessage hoặc Signal.</p>
+<p>Sau đó bạn có thể nhắn tin cho trợ lý AI của mình giống như bạn nhắn cho một người bạn, và nó phản hồi với năng lực thực sự, không chỉ trò chuyện.</p>
+<h3>Tại sao điều này quan trọng với người dùng không chuyên kỹ thuật:</h3>
+<p>Hầu hết các công cụ AI sống trong một tab trình duyệt. Bạn phải đến với chúng. OpenClaw đảo ngược điều đó. AI của bạn đến với bạn, bất cứ nơi nào bạn đã ở.</p>
+<p>Đang xếp hàng ở cửa hàng tạp hóa? Nhắn tin cho trợ lý của bạn để kiểm tra lịch và đổi lịch một cuộc họp.</p>
+<p>Đang lái xe về nhà? Gửi một ghi chú thoại bảo nó soạn email cho một khách hàng.</p>
+<p>Nằm trên giường trước khi ngủ? Bảo nó nghiên cứu những người tham dự cuộc họp ngày mai và gửi cho bạn một bản tóm tắt.</p>
+<p>AI trở nên bao quanh bạn. Nó chỉ ở đó, sẵn sàng giúp đỡ, trong các ứng dụng bạn đã dùng mỗi ngày.</p>
+<h3>Những điều chính khiến OpenClaw khác biệt:</h3>
+<ol>
+<li><p>Tự lưu trữ nghĩa là bạn sở hữu dữ liệu của mình. Không giống các dịch vụ AI đám mây, OpenClaw chạy trên máy tính của chính bạn. Các cuộc trò chuyện, file và dữ liệu kinh doanh của bạn không bao giờ rời khỏi sự kiểm soát của bạn. Với bất kỳ ai xử lý thông tin khách hàng nhạy cảm hoặc dữ liệu kinh doanh độc quyền, điều này quan trọng.</p>
+</li>
+<li><p>Đa kênh nghĩa là một trợ lý, nhiều ứng dụng. Kết nối WhatsApp VÀ Telegram VÀ Discord VÀ iMessage cùng lúc. Cùng một trợ lý, cùng bộ nhớ, truy cập được từ bất kỳ ứng dụng nào bạn thích vào lúc đó.</p>
+</li>
+<li><p>Quyền truy cập công cụ nghĩa là nó thực sự có thể làm mọi việc. AI thông thường chỉ có thể nói. OpenClaw có thể duyệt web, chạy lệnh, quản lý file, điều khiển ứng dụng, gửi tin nhắn và tương tác với hàng chục công cụ khác. Đó là sự khác biệt giữa một cố vấn và một nhân viên.</p>
+</li>
+<li><p>Mã nguồn mở nghĩa là không bị khóa vào nhà cung cấp. Nó miễn phí để dùng, mã nguồn công khai, và có một cộng đồng tích cực xây dựng các tính năng và tích hợp mới. Bạn không phụ thuộc vào lộ trình hay thay đổi giá của một công ty.</p>
+</li>
+</ol>
+<h2>Cách thiết lập (Phiên bản không chuyên kỹ thuật)</h2>
+<p>Tôi sẽ thành thật: thiết lập OpenClaw đòi hỏi bạn thoải mái phần nào với terminal của máy tính (cửa sổ đen nơi bạn gõ lệnh). Nhưng nó không đáng sợ như nghe có vẻ, và tôi sẽ hướng dẫn bạn chính xác phải làm gì.</p>
+<p>Những gì bạn cần trước khi bắt đầu:</p>
+<ul>
+<li><p>Một máy tính Mac hoặc Windows (hoặc Linux nếu bạn rành kỹ thuật)</p>
+</li>
+<li><p>Node.js phiên bản 22 hoặc mới hơn (phần mềm miễn phí, cài trong 2 phút từ nodejs.org)</p>
+</li>
+<li><p>Một API key từ Anthropic (công ty làm ra Claude)</p>
+</li>
+</ul>
+<p>Lấy API key Anthropic của bạn:</p>
+<ol>
+<li><p>Vào console.anthropic.com và tạo một tài khoản</p>
+</li>
+<li><p>Thêm phương thức thanh toán (bạn sẽ trả theo mức sử dụng, thường $5-20/tháng cho mức dùng bình thường)</p>
+</li>
+<li><p>Tạo một API key và sao chép nó tới nơi an toàn</p>
+</li>
+</ol>
+<p>Cài đặt OpenClaw:</p>
+<p>Mở terminal của bạn (trên Mac, tìm &quot;Terminal&quot; trong Spotlight) và gõ:</p>
+<pre><code>npm install -g @openclaw/openclaw
+</code></pre>
+<p>Bản dịch: cài đặt gói OpenClaw toàn cục bằng npm.</p>
+<p>Sau đó chạy trình hướng dẫn thiết lập:</p>
+<pre><code>openclaw setup
+
+</code></pre>
+<p>Bản dịch: chạy lệnh thiết lập OpenClaw.</p>
+<p>Trình hướng dẫn đưa bạn qua mọi thứ: nhập API key của bạn, chọn ứng dụng nhắn tin nào để kết nối, và đặt các tùy chọn cơ bản.</p>
+<p>Cuối cùng, khởi động Gateway:</p>
+<pre><code>openclaw gateway
+
+</code></pre>
+<p>Bản dịch: khởi động Gateway của OpenClaw.</p>
+<p>Vậy là xong. OpenClaw giờ đang chạy trên máy tính của bạn.</p>
+<p>Kết nối ứng dụng nhắn tin đầu tiên của bạn:</p>
+<p>Với hầu hết mọi người, tôi khuyên bắt đầu với Telegram. Đây là lý do:</p>
+<ul>
+<li><p>Thiết lập mất 2 phút (chỉ cần tạo một bot và dán token)</p>
+</li>
+<li><p>Không cần liên kết số điện thoại hay quét mã QR</p>
+</li>
+<li><p>Hoạt động ngay lập tức</p>
+</li>
+<li><p>Tuyệt vời để thử nghiệm trước khi kết nối các ứng dụng chính của bạn</p>
+</li>
+</ul>
+<p>WhatsApp là lựa chọn phổ biến nhất về lâu dài, nhưng nó đòi hỏi quét mã QR để liên kết tài khoản của bạn, tương tự WhatsApp Web. Trình hướng dẫn thiết lập sẽ hướng dẫn bạn qua việc này.</p>
+<h2>Bảo mật: Giữ trợ lý AI của bạn an toàn</h2>
+<p>Điều này quan trọng. Bạn đang trao cho một trợ lý AI quyền truy cập thực sự vào tài khoản và dữ liệu của bạn. Đây là cách làm điều đó an toàn.</p>
+<p>Quy tắc 1: Luôn dùng xác thực.</p>
+<p>OpenClaw yêu cầu mật khẩu hoặc token theo mặc định. Không bao giờ tắt điều này. Nó ngăn người lạ gửi lệnh cho trợ lý của bạn.</p>
+<p>Quy tắc 2: Hạn chế ai có thể nhắn tin cho bot của bạn.</p>
+<p>Ngay khi cài xong, trợ lý của bạn sẽ phản hồi bất kỳ ai nhắn tin cho nó. Điều đó nguy hiểm. Hãy khóa nó để chỉ chấp nhận tin nhắn từ số điện thoại của chính bạn hoặc các liên hệ đáng tin cậy cụ thể.</p>
+<p>Trình hướng dẫn thiết lập giúp bạn cấu hình điều này, nhưng khái niệm thì đơn giản: tạo một &quot;allowlist&quot; gồm các số điện thoại hoặc tên người dùng được phép tương tác với trợ lý của bạn.</p>
+<p>Quy tắc 3: Giữ nó ở local theo mặc định.</p>
+<p>OpenClaw chỉ lắng nghe trên máy tính local của bạn theo mặc định. Nó không bị phơi ra internet. Nếu bạn muốn truy cập nó từ xa (như từ điện thoại khi bạn xa nhà), hãy dùng một phương pháp an toàn như Tailscale (một dịch vụ VPN miễn phí, dễ dùng) thay vì mở cổng trực tiếp.</p>
+<p>Quy tắc 4: Chạy kiểm tra bảo mật thường xuyên.</p>
+<p>OpenClaw có một lệnh tích hợp kiểm tra các vấn đề bảo mật thường gặp:</p>
+<pre><code>openclaw security audit
+
+</code></pre>
+<p>Bản dịch: chạy kiểm tra bảo mật của OpenClaw.</p>
+<p>Chạy lệnh này sau bất kỳ thay đổi cấu hình nào. Nó đánh dấu các vấn đề và có thể tự động sửa nhiều vấn đề trong số đó.</p>
+<p>Quy tắc 5: Coi nó là cá nhân, không chia sẻ.</p>
+<p>OpenClaw được thiết kế cho một người (hoặc một hộ gia đình/đội đáng tin cậy). Đừng chia sẻ quyền truy cập với những người bạn không hoàn toàn tin tưởng. Mỗi người có thể nhắn tin cho trợ lý của bạn đều có cùng mức truy cập như bạn.</p>
+<h2>OpenClaw thực sự có thể làm gì?</h2>
+<p>Khi đã chạy, trợ lý AI của bạn có được năng lực nghiêm túc. Đây là phân tích chi tiết:</p>
+<ol>
+<li>Phản hồi trên mọi ứng dụng nhắn tin của bạn</li>
+</ol>
+<p>WhatsApp, Telegram, Discord, iMessage, Signal, Slack, Google Chat và nhiều hơn nữa. Bạn nhắn tin từ bất kỳ ứng dụng nào, và trợ lý phản hồi trong chính ứng dụng đó. Không cần chuyển ứng dụng.</p>
+<p>Chỉ riêng điều này đã có giá trị. Thay vì mở trình duyệt và vào Claude, bạn chỉ cần nhắn tin. Ma sát biến mất.</p>
+<ol start="2">
+<li>Duyệt web và làm nghiên cứu</li>
+</ol>
+<p>Trợ lý của bạn có thể mở trang web, đọc nội dung, tìm kiếm Google và tổng hợp thông tin. Cần biết một công ty làm gì trước cuộc gọi bán hàng? Hỏi trợ lý của bạn. Muốn tóm tắt tin tức mới nhất về một chủ đề? Nhắn tin cho nó.</p>
+<ol start="3">
+<li>Quản lý file và tài liệu</li>
+</ol>
+<p>Tạo tài liệu, sắp xếp thư mục, chuyển đổi định dạng file, nén hình ảnh. Trợ lý của bạn có quyền truy cập hệ thống file của bạn (trong giới hạn bạn đặt ra) và có thể thao tác file thay bạn.</p>
+<ol start="4">
+<li>Điều khiển trình duyệt của bạn</li>
+</ol>
+<p>Cần điền một biểu mẫu? Điều hướng một trang web phức tạp? Chụp màn hình một trang? Trợ lý của bạn có thể điều khiển trình duyệt web, nhìn thấy những gì trên màn hình và tương tác với nó giống như bạn sẽ làm.</p>
+<ol start="5">
+<li>Kết nối với các ứng dụng của bạn qua &quot;Skills&quot;</li>
+</ol>
+<p>Skills là các bộ hướng dẫn dựng sẵn dạy trợ lý của bạn cách sử dụng các công cụ cụ thể. Có cả một chợ skills do cộng đồng tạo cho những thứ như:</p>
+<ul>
+<li><p>Google Workspace (Gmail, Calendar, Drive, Docs, Sheets)</p>
+</li>
+<li><p>Notion</p>
+</li>
+<li><p>Todoist</p>
+</li>
+<li><p>Slack</p>
+</li>
+<li><p>Tạo hình ảnh</p>
+</li>
+<li><p>Cuộc gọi thoại</p>
+</li>
+<li><p>Và hàng chục thứ khác</p>
+</li>
+</ul>
+<p>Cài một skill là một lệnh. Khi đã cài, trợ lý của bạn biết cách sử dụng công cụ đó.</p>
+<ol start="6">
+<li>Chạy theo lịch trình</li>
+</ol>
+<p>Thiết lập các tác vụ tự động chạy vào thời điểm cụ thể. Mỗi sáng lúc 6 giờ, bảo trợ lý kiểm tra lịch của bạn, tóm tắt các cuộc họp hôm nay và gửi cho bạn một bản tóm tắt. Mỗi thứ Sáu lúc 5 giờ chiều, bảo nó tổng hợp bản tóm tắt hàng tuần về các tác vụ đã hoàn thành.</p>
+<ol start="7">
+<li>Kết nối với điện thoại của bạn</li>
+</ol>
+<p>Điều này mạnh mẽ. Bạn có thể cài một ứng dụng đồng hành trên iPhone hoặc Android liên kết với thiết lập OpenClaw của bạn. Trợ lý của bạn sau đó có thể:</p>
+<ul>
+<li><p>Chụp ảnh bằng camera điện thoại của bạn</p>
+</li>
+<li><p>Chụp màn hình điện thoại của bạn</p>
+</li>
+<li><p>Gửi thông báo đẩy</p>
+</li>
+<li><p>Lấy vị trí hiện tại của bạn</p>
+</li>
+<li><p>Chạy lệnh trên thiết bị di động của bạn</p>
+</li>
+</ul>
+<p>Điều này biến điện thoại của bạn thành phần mở rộng của trợ lý AI của bạn.</p>
+<h2>Các trường hợp sử dụng thực tế từ quy trình làm việc của tôi</h2>
+<p>Lý thuyết thì hay, nhưng đây là những gì tôi thực sự dùng OpenClaw mỗi ngày:</p>
+<ol>
+<li>Chuẩn bị họp tự động</li>
+</ol>
+<p>Tôi có nhiều cuộc gọi với những người tôi chưa từng nói chuyện trước đây. Trước OpenClaw, tôi sẽ vội vàng nghiên cứu họ 5 phút trước cuộc gọi, hoặc cứ ứng biến.</p>
+<p>Giờ, trợ lý của tôi tự động theo dõi lịch của tôi. Khi nó thấy một cuộc gọi với ai đó mới (ai đó tôi chưa gặp trước đây), nó:</p>
+<ul>
+<li><p>Tra cứu hồ sơ LinkedIn của họ</p>
+</li>
+<li><p>Nghiên cứu công ty của họ</p>
+</li>
+<li><p>Tìm bất kỳ tin tức hoặc nội dung gần đây nào họ đã đăng</p>
+</li>
+<li><p>Kiểm tra xem chúng tôi có mối liên hệ chung nào không</p>
+</li>
+<li><p>Tổng hợp mọi thứ thành một tài liệu tóm tắt một trang</p>
+</li>
+<li><p>Lưu nó vào Google Drive của tôi</p>
+</li>
+<li><p>Gửi cho tôi thông báo kèm link</p>
+</li>
+</ul>
+<p>Tất cả điều này diễn ra tự động, 30 phút trước cuộc gọi. Tôi bước vào mọi cuộc họp đã chuẩn bị sẵn.</p>
+<ol start="2">
+<li>Tạo nội dung từ điện thoại của tôi</li>
+</ol>
+<p>Tôi đăng nội dung hàng ngày, nghĩa là tôi luôn viết. Với OpenClaw, tôi có thể nhắn tin một thứ như:</p>
+<p>&quot;Viết một bài viết X về cách thiết lập Claude Cowork cho người mới bắt đầu&quot;</p>
+<p>Trợ lý của tôi sau đó:</p>
+<ul>
+<li><p>Nghiên cứu chủ đề (kiểm tra tài liệu chính thức, bài viết gần đây, câu hỏi thường gặp)</p>
+</li>
+<li><p>Viết một bài đầy đủ 800-1000 từ bằng giọng của tôi</p>
+</li>
+<li><p>Tạo nhiều lựa chọn tiêu đề</p>
+</li>
+<li><p>Tạo hình ảnh thumbnail</p>
+</li>
+<li><p>Tải mọi thứ lên Google Drive</p>
+</li>
+<li><p>Gửi cho tôi link để xem xét</p>
+</li>
+</ul>
+<p>Tôi chỉnh sửa nhanh, và nó sẵn sàng để đăng. Việc từng mất 2-3 giờ giờ mất 20 phút xem xét và trau chuốt.</p>
+<ol start="3">
+<li>Phân loại email và tác vụ</li>
+</ol>
+<p>Mỗi sáng, trợ lý của tôi kéo các tác vụ đến hạn hôm nay và phân loại chúng:</p>
+<ul>
+<li><p>Các tác vụ nó có thể hoàn thành cho tôi (như soạn nội dung)</p>
+</li>
+<li><p>Các tác vụ nó có thể giúp (như nghiên cứu hoặc chuẩn bị)</p>
+</li>
+<li><p>Các tác vụ đòi hỏi tôi trực tiếp tham gia (như cuộc gọi hoặc quyết định)</p>
+</li>
+</ul>
+<p>Sau đó nó soạn những gì nó có thể và gửi cho tôi một bản tóm tắt. Tôi xem xét, phê duyệt và tiếp tục. Buổi sáng của tôi giờ là về việc xem xét công việc AI đã hoàn thành thay vì bắt đầu mọi thứ từ đầu.</p>
+<ol start="4">
+<li>Tiếp cận khách mời podcast</li>
+</ol>
+<p>Tôi dẫn một podcast và liên tục cần tìm và chào mời các khách mời tiềm năng. Tôi đưa cho trợ lý của mình một danh sách các kênh YouTube hoặc podcast trong ngách của tôi. Nó:</p>
+<ul>
+<li><p>Nghiên cứu từng nhà sáng tạo</p>
+</li>
+<li><p>Tìm thông tin liên hệ của họ (email, LinkedIn, v.v.)</p>
+</li>
+<li><p>Xem/đọc nội dung gần đây của họ để hiểu góc nhìn của họ</p>
+</li>
+<li><p>Viết email chào mời cá nhân hóa bằng mẫu đã được chứng minh của tôi</p>
+</li>
+<li><p>Lưu mỗi email chào mời dưới dạng bản nháp Gmail sẵn sàng gửi</p>
+</li>
+</ul>
+<p>Tôi xem xét các bản nháp, chỉnh sửa nếu cần và bấm gửi. Mười email chào mời cá nhân hóa từng mất hàng giờ giờ mất 15 phút xem xét.</p>
+<ol start="5">
+<li>Cuộc gọi thoại và theo dõi</li>
+</ol>
+<p>Qua tích hợp Twilio, trợ lý của tôi thực sự có thể thực hiện cuộc gọi điện thoại. Tôi đã dùng điều này cho:</p>
+<ul>
+<li><p>Nhắc lịch hẹn tự động cho khách hàng</p>
+</li>
+<li><p>Cuộc gọi theo dõi sau khi ai đó tải lead magnet</p>
+</li>
+<li><p>Kiểm tra thoại nhanh mà nếu không sẽ bị bỏ sót</p>
+</li>
+</ul>
+<p>Trợ lý dùng chuyển văn bản thành giọng nói cho tin nhắn gửi đi và có thể chép lại phản hồi.</p>
+<ol start="6">
+<li>Nghiên cứu nhanh khi đang di chuyển</li>
+</ol>
+<p>Điều này diễn ra nhiều lần mỗi ngày. Tôi đang trong một cuộc trò chuyện và cần tham chiếu điều gì đó. Thay vì dừng lại để tra cứu, tôi nhắn tin cho trợ lý của mình:</p>
+<p>&quot;Giá gói team của Notion là bao nhiêu?&quot; &quot;Tìm cho tôi số tập nơi chúng ta thảo luận chủ đề X&quot; &quot;Công ty và vai trò của [tên người] là gì?&quot;</p>
+<p>Tôi nhận được câu trả lời trong vài giây mà không làm gián đoạn dòng chảy của mình.</p>
+<h2>Các câu hỏi thường gặp</h2>
+<p>Tôi có cần giữ máy tính chạy không?</p>
+<p>Có, nếu bạn đang chạy OpenClaw trên laptop hoặc máy tính để bàn của mình. Gateway cần đang chạy để nhận và phản hồi tin nhắn. Hầu hết mọi người hoặc:</p>
+<ul>
+<li><p>Chạy nó trên Mac Mini hoặc laptop cũ luôn bật</p>
+</li>
+<li><p>Chạy nó trên một máy chủ đám mây nhỏ (DigitalOcean, v.v.) với $5-10/tháng</p>
+</li>
+<li><p>Dùng Raspberry Pi</p>
+</li>
+</ul>
+<p>Nếu máy tính của bạn ngủ, bạn sẽ không nhận được phản hồi cho đến khi nó thức dậy.</p>
+<p>Chi phí bao nhiêu?</p>
+<p>Bản thân OpenClaw miễn phí. Bạn trả cho:</p>
+<ul>
+<li><p>Mức sử dụng API Anthropic (thường $5-20/tháng cho mức dùng bình thường)</p>
+</li>
+<li><p>Tùy chọn, một máy chủ nếu bạn không muốn chạy nó trên máy tính của chính mình</p>
+</li>
+</ul>
+<p>Nó có khó bảo trì không?</p>
+<p>Thành thật mà nói, khi đã thiết lập, nó phần lớn chỉ hoạt động. Cập nhật là một lệnh. Cộng đồng tích cực và hữu ích nếu bạn gặp vấn đề.</p>
+<p>Tôi có thể dùng nó với ChatGPT thay vì Claude không?</p>
+<p>Có. OpenClaw hỗ trợ nhiều nhà cung cấp AI gồm OpenAI, Gemini của Google và các nhà cung cấp khác. Hầu hết mọi người dùng Claude vì nó tốt nhất cho sử dụng công cụ và các tác vụ ngữ cảnh dài, nhưng bạn có lựa chọn.</p>
+<p>Nếu tôi làm hỏng thứ gì đó thì sao?</p>
+<p>OpenClaw có các mặc định tốt và rào chắn an toàn. Lệnh kiểm tra bảo mật bắt được hầu hết các vấn đề. Và vì nó tự lưu trữ, bạn luôn có thể đặt lại về trạng thái sạch nếu cần.</p>
+<h2>Kết luận</h2>
+<p>OpenClaw biến AI từ một giao diện trò chuyện thành một hệ điều hành AI thực sự.</p>
+<p>Thay vì đến với AI, AI đến với bạn. Thay vì sao chép-dán giữa các ứng dụng, trợ lý của bạn làm việc trên tất cả chúng. Thay vì chỉ nhận câu trả lời, bạn nhận được hành động đã hoàn thành.</p>
+<p>Thiết lập đòi hỏi một chút thoải mái về kỹ thuật. Nó không phải cài đặt một cú bấm. Nhưng với bất kỳ ai dành hàng giờ mỗi ngày cho công việc tri thức lặp đi lặp lại, khoản đầu tư nhanh chóng sinh lời.</p>
+<p>Tôi đã tiết kiệm hơn 10 giờ mỗi tuần kể từ khi triển khai các quy trình OpenClaw của mình. Không phải vì AI là phép màu, mà vì nó loại bỏ mọi ma sát giữa &quot;Tôi cần một việc được làm&quot; và &quot;xong rồi&quot;.</p>
+<p>Tài nguyên:</p>
+<ul>
+<li><p>Tài liệu chính thức: <a href="https://docs.openclaw.ai" target="_blank" rel="noopener">https://docs.openclaw.ai</a></p>
+</li>
+<li><p>GitHub: <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">https://github.com/openclaw/openclaw</a></p>
+</li>
+<li><p>Skills cộng đồng: <a href="https://clawhub.com" target="_blank" rel="noopener">https://clawhub.com</a></p>
+</li>
+<li><p>Discord cộng đồng: <a href="https://discord.gg/openclaw" target="_blank" rel="noopener">https://discord.gg/openclaw</a></p>
+</li>
+</ul>
+<p>Và nếu bạn muốn một hệ điều hành AI đã cài đặt đầy đủ (bao gồm OpenClaw) thì bạn sẽ thích workshop trực tiếp 48 Hour AI của tôi. Ngày 24-25 tháng 4 ở Nashville, TN.</p>
+<p><a href="https://docs.google.com/document/d/1WPZK819MjYq86hn2QF6Nm70o8XrEJoLPnkec-MvMMds/edit?usp=sharing" target="_blank" rel="noopener">Chi tiết và đơn đăng ký tại đây.</a></p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HCub5QAawAADVTE.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Most people use AI like a chatbot. </p>
+<p>Open a browser, ask a question, copy-paste the answer somewhere else.</p>
+<p>But what if your AI could actually do things? </p>
+<p>Send emails, update your calendar, research someone before a meeting, draft content, manage your tasks. </p>
+<p>All from a text message on your phone.  </p>
+<p>That&#39;s what OpenClaw does. It turns AI into a personal assistant you can message from anywhere, with real tool access, not just chat. </p>
+<p>I&#39;ve been running it for months. Here&#39;s everything you need to know.</p>
+<p>PS: I&#39;m hosting  a workshop called 48 Hour AI in Nashville. Two days. 25 business owners. You leave with a fully installed AI operating system, custom-built for your business.</p>
+<p><a href="https://docs.google.com/document/d/1WPZK819MjYq86hn2QF6Nm70o8XrEJoLPnkec-MvMMds/edit?usp=sharing" target="_blank" rel="noopener">Details and application here.</a></p>
+<hr>
+<h2>What Is OpenClaw (And Why Should You Care)?</h2>
+<p>OpenClaw is a free, open-source tool that turns Claude into a personal AI assistant you can message from anywhere.</p>
+<p>Here&#39;s the simple version: You install OpenClaw on your computer (or a server). It connects to your messaging apps like WhatsApp, Telegram, Discord, iMessage, or Signal. </p>
+<p>Then you can text your AI assistant just like you&#39;d text a friend, and it responds with real capabilities, not just chat.</p>
+<h3>Why this matters for non-technical users:</h3>
+<p>Most AI tools live in a browser tab. You have to go to them. OpenClaw flips that. Your AI comes to you, wherever you already are.</p>
+<p>Waiting in line at the grocery store? Text your assistant to check your calendar and reschedule a meeting.</p>
+<p>Driving home? Send a voice note asking it to draft an email to a client.</p>
+<p>Lying in bed before sleep? Ask it to research tomorrow&#39;s meeting attendees and send you a briefing.</p>
+<p>The AI becomes ambient. It&#39;s just there, ready to help, in the apps you already use every day.</p>
+<h3>Key things that make OpenClaw different:</h3>
+<ol>
+<li><p>Self-hosted means you own your data. Unlike cloud AI services, OpenClaw runs on your own computer. Your conversations, files, and business data never leave your control. For anyone handling sensitive client information or proprietary business data, this matters.</p>
+</li>
+<li><p>Multi-channel means one assistant, many apps. Connect WhatsApp AND Telegram AND Discord AND iMessage all at once. Same assistant, same memory, accessible from whatever app you prefer at that moment.</p>
+</li>
+<li><p>Tool access means it can actually do things. Regular AI can only talk. OpenClaw can browse the web, run commands, manage files, control apps, send messages, and interact with dozens of other tools. It&#39;s the difference between an advisor and an employee.</p>
+</li>
+<li><p>Open source means no vendor lock-in. It&#39;s free to use, the code is public, and there&#39;s an active community building new features and integrations. You&#39;re not dependent on one company&#39;s roadmap or pricing changes.</p>
+</li>
+</ol>
+<h2>How to Set It Up (The Non-Technical Version)</h2>
+<p>I&#39;m going to be honest: setting up OpenClaw requires some comfort with your computer&#39;s terminal (that black window where you type commands). But it&#39;s not as scary as it sounds, and I&#39;ll walk you through exactly what to do.</p>
+<p>What you need before starting:</p>
+<ul>
+<li><p>A Mac or Windows computer (or Linux if you&#39;re technical)</p>
+</li>
+<li><p>Node.js version 22 or newer (free software, 2-minute install from nodejs.org)</p>
+</li>
+<li><p>An API key from Anthropic (the company that makes Claude)</p>
+</li>
+</ul>
+<p>Getting your Anthropic API key:</p>
+<ol>
+<li><p>Go to console.anthropic.com and create an account</p>
+</li>
+<li><p>Add a payment method (you&#39;ll pay per use, typically $5-20/month for normal usage)</p>
+</li>
+<li><p>Create an API key and copy it somewhere safe</p>
+</li>
+</ol>
+<p>Installing OpenClaw:</p>
+<p>Open your terminal (on Mac, search for &quot;Terminal&quot; in Spotlight) and type:</p>
+<pre><code>npm install -g @openclaw/openclaw
+</code></pre>
+<p>Then run the setup wizard:</p>
+<pre><code>openclaw setup
+
+</code></pre>
+<p>The wizard walks you through everything: entering your API key, choosing which messaging apps to connect, and setting basic preferences.</p>
+<p>Finally, start the Gateway:</p>
+<pre><code>openclaw gateway
+
+</code></pre>
+<p>That&#39;s it. OpenClaw is now running on your computer.</p>
+<p>Connecting your first messaging app:</p>
+<p>For most people, I recommend starting with Telegram. Here&#39;s why:</p>
+<ul>
+<li><p>Setup takes 2 minutes (just create a bot and paste the token)</p>
+</li>
+<li><p>No phone number linking or QR code scanning</p>
+</li>
+<li><p>Works immediately</p>
+</li>
+<li><p>Great for testing before connecting your main apps</p>
+</li>
+</ul>
+<p>WhatsApp is the most popular choice long-term, but it requires scanning a QR code to link your account, similar to WhatsApp Web. The setup wizard guides you through this.</p>
+<h2>Security: Keeping Your AI Assistant Safe</h2>
+<p>This is important. You&#39;re giving an AI assistant real access to your accounts and data. Here&#39;s how to do it safely.</p>
+<p>Rule 1: Always use authentication.</p>
+<p>OpenClaw requires a password or token by default. Never disable this. It prevents random people from sending commands to your assistant.</p>
+<p>Rule 2: Restrict who can message your bot.</p>
+<p>Out of the box, your assistant will respond to anyone who messages it. That&#39;s dangerous. Lock it down to only accept messages from your own phone number or specific trusted contacts.</p>
+<p>The setup wizard helps you configure this, but the concept is simple: create an &quot;allowlist&quot; of phone numbers or usernames that are permitted to interact with your assistant.</p>
+<p>Rule 3: Keep it local by default.</p>
+<p>OpenClaw only listens on your local computer by default. It&#39;s not exposed to the internet. If you want to access it remotely (like from your phone when you&#39;re away from home), use a secure method like Tailscale (a free, easy VPN service) rather than opening ports directly.</p>
+<p>Rule 4: Run security audits regularly.</p>
+<p>OpenClaw has a built-in command that checks for common security issues:</p>
+<pre><code>openclaw security audit
+
+</code></pre>
+<p>Run this after any configuration changes. It flags problems and can automatically fix many of them.</p>
+<p>Rule 5: Treat it as personal, not shared.</p>
+<p>OpenClaw is designed for one person (or one trusted household/team). Don&#39;t share access with people you don&#39;t fully trust. Each person who can message your assistant has the same level of access you do.</p>
+<h2>What Can OpenClaw Actually Do?</h2>
+<p>Once running, your AI assistant gains serious capabilities. Here&#39;s a breakdown:</p>
+<ol>
+<li>Respond across all your messaging apps</li>
+</ol>
+<p>WhatsApp, Telegram, Discord, iMessage, Signal, Slack, Google Chat, and more. You message from any app, and the assistant responds in that same app. No app switching required.</p>
+<p>This alone is valuable. Instead of opening a browser and going to Claude, you just text. The friction disappears.</p>
+<ol start="2">
+<li>Browse the web and do research</li>
+</ol>
+<p>Your assistant can open websites, read content, search Google, and compile information. Need to know what a company does before a sales call? Ask your assistant. Want a summary of the latest news on a topic? Text it.</p>
+<ol start="3">
+<li>Manage files and documents</li>
+</ol>
+<p>Create documents, organize folders, convert file formats, compress images. Your assistant has access to your filesystem (within boundaries you set) and can manipulate files on your behalf.</p>
+<ol start="4">
+<li>Control your browser</li>
+</ol>
+<p>Need to fill out a form? Navigate a complex website? Take screenshots of a page? Your assistant can control a web browser, seeing what&#39;s on screen and interacting with it just like you would.</p>
+<ol start="5">
+<li>Connect to your apps through &quot;Skills&quot;</li>
+</ol>
+<p>Skills are pre-built instruction sets that teach your assistant how to use specific tools. There&#39;s a whole marketplace of community-created skills for things like:</p>
+<ul>
+<li><p>Google Workspace (Gmail, Calendar, Drive, Docs, Sheets)</p>
+</li>
+<li><p>Notion</p>
+</li>
+<li><p>Todoist</p>
+</li>
+<li><p>Slack</p>
+</li>
+<li><p>Image generation</p>
+</li>
+<li><p>Voice calls</p>
+</li>
+<li><p>And dozens more</p>
+</li>
+</ul>
+<p>Installing a skill is one command. Once installed, your assistant knows how to use that tool.</p>
+<ol start="6">
+<li>Run on a schedule</li>
+</ol>
+<p>Set up automated tasks that run at specific times. Every morning at 6am, have your assistant check your calendar, summarize today&#39;s meetings, and send you a briefing. Every Friday at 5pm, have it compile a weekly summary of completed tasks.</p>
+<ol start="7">
+<li>Connect to your phone</li>
+</ol>
+<p>This one is powerful. You can install a companion app on your iPhone or Android that links to your OpenClaw setup. Your assistant can then:</p>
+<ul>
+<li><p>Take photos using your phone&#39;s camera</p>
+</li>
+<li><p>Capture screenshots of your phone</p>
+</li>
+<li><p>Send push notifications</p>
+</li>
+<li><p>Get your current location</p>
+</li>
+<li><p>Run commands on your mobile device</p>
+</li>
+</ul>
+<p>This turns your phone into an extension of your AI assistant.</p>
+<h2>Real Use Cases From My Workflow</h2>
+<p>Theory is nice, but here&#39;s what I actually use OpenClaw for every single day:</p>
+<ol>
+<li>Automatic meeting prep</li>
+</ol>
+<p>I have a lot of calls with people I&#39;ve never spoken to before. Before OpenClaw, I&#39;d scramble to research them 5 minutes before the call, or just wing it.</p>
+<p>Now, my assistant automatically monitors my calendar. When it sees a call with someone new (someone I haven&#39;t met before), it:</p>
+<ul>
+<li><p>Looks up their LinkedIn profile</p>
+</li>
+<li><p>Researches their company</p>
+</li>
+<li><p>Finds any recent news or content they&#39;ve published</p>
+</li>
+<li><p>Checks if we have any mutual connections</p>
+</li>
+<li><p>Compiles everything into a one-page briefing document</p>
+</li>
+<li><p>Saves it to my Google Drive</p>
+</li>
+<li><p>Sends me a notification with the link</p>
+</li>
+</ul>
+<p>All of this happens automatically, 30 minutes before the call. I walk into every meeting prepared.</p>
+<ol start="2">
+<li>Content creation from my phone</li>
+</ol>
+<p>I publish daily content, which means I&#39;m always writing. With OpenClaw, I can text something like:</p>
+<p>&quot;Write an X article about how to set up Claude Cowork for beginners&quot;</p>
+<p>My assistant then:</p>
+<ul>
+<li><p>Researches the topic (checks official docs, recent articles, common questions)</p>
+</li>
+<li><p>Writes a full 800-1000 word article in my voice</p>
+</li>
+<li><p>Creates multiple headline options</p>
+</li>
+<li><p>Generates thumbnail images</p>
+</li>
+<li><p>Uploads everything to Google Drive</p>
+</li>
+<li><p>Sends me links to review</p>
+</li>
+</ul>
+<p>I do a quick edit, and it&#39;s ready to publish. What used to take 2-3 hours now takes 20 minutes of review and polish.</p>
+<ol start="3">
+<li>Email and task triage</li>
+</ol>
+<p>Every morning, my assistant pulls my tasks that are due today and categorizes them:</p>
+<ul>
+<li><p>Tasks it can complete for me (like drafting content)</p>
+</li>
+<li><p>Tasks it can help with (like research or prep work)</p>
+</li>
+<li><p>Tasks that require my direct involvement (like calls or decisions)</p>
+</li>
+</ul>
+<p>It then drafts what it can and sends me a summary. I review, approve, and move on. My mornings are now about reviewing AI-completed work rather than starting everything from scratch.</p>
+<ol start="4">
+<li>Podcast guest outreach</li>
+</ol>
+<p>I host a podcast and constantly need to find and pitch potential guests. I give my assistant a list of YouTube channels or podcasts in my niche. It:</p>
+<ul>
+<li><p>Researches each creator</p>
+</li>
+<li><p>Finds their contact information (email, LinkedIn, etc.)</p>
+</li>
+<li><p>Watches/reads their recent content to understand their angle</p>
+</li>
+<li><p>Writes personalized pitch emails using my proven template</p>
+</li>
+<li><p>Saves each pitch as a Gmail draft ready to send</p>
+</li>
+</ul>
+<p>I review the drafts, make any tweaks, and hit send. Ten personalized pitches that would take me hours now take 15 minutes of review time.</p>
+<ol start="5">
+<li>Voice calls and follow-ups</li>
+</ol>
+<p>Through Twilio integration, my assistant can actually make phone calls. I&#39;ve used this for:</p>
+<ul>
+<li><p>Automated appointment reminders to clients</p>
+</li>
+<li><p>Follow-up calls after someone downloads a lead magnet</p>
+</li>
+<li><p>Quick voice check-ins that would otherwise fall through the cracks</p>
+</li>
+</ul>
+<p>The assistant uses text-to-speech for outbound messages and can transcribe responses.</p>
+<ol start="6">
+<li>Quick research on the go</li>
+</ol>
+<p>This happens multiple times a day. I&#39;m in a conversation and need to reference something. Instead of stopping to look it up, I text my assistant:</p>
+<p>&quot;What&#39;s the pricing for Notion&#39;s team plan?&quot; &quot;Find me the episode number where we discussed X topic&quot; &quot;What&#39;s [person&#39;s name]&#39;s company and role?&quot;</p>
+<p>I get answers in seconds without breaking my flow.</p>
+<h2>Common Questions</h2>
+<p>Do I need to keep my computer running?</p>
+<p>Yes, if you&#39;re running OpenClaw on your laptop or desktop. The Gateway needs to be running to receive and respond to messages. Most people either:</p>
+<ul>
+<li><p>Run it on a Mac Mini or old laptop that stays on</p>
+</li>
+<li><p>Run it on a small cloud server (DigitalOcean, etc.) for $5-10/month</p>
+</li>
+<li><p>Use a Raspberry Pi</p>
+</li>
+</ul>
+<p>If your computer sleeps, you won&#39;t get responses until it wakes up.</p>
+<p>How much does it cost?</p>
+<p>OpenClaw itself is free. You pay for:</p>
+<ul>
+<li><p>Anthropic API usage (typically $5-20/month for normal use)</p>
+</li>
+<li><p>Optionally, a server if you don&#39;t want to run it on your own computer</p>
+</li>
+</ul>
+<p>Is it hard to maintain?</p>
+<p>Honestly, once set up, it mostly just works. Updates are one command. The community is active and helpful if you hit issues.</p>
+<p>Can I use it with ChatGPT instead of Claude?</p>
+<p>Yes. OpenClaw supports multiple AI providers including OpenAI, Google&#39;s Gemini, and others. Most people use Claude because it&#39;s best for tool use and long-context tasks, but you have options.</p>
+<p>What if I break something?</p>
+<p>OpenClaw has good defaults and safety guardrails. The security audit command catches most issues. And since it&#39;s self-hosted, you can always reset to a clean state if needed.</p>
+<h2>The Bottom Line</h2>
+<p>OpenClaw turns AI from a chat interface into a true AI operating system.</p>
+<p>Instead of going to AI, AI comes to you. Instead of copy-pasting between apps, your assistant works across all of them. Instead of just getting answers, you get actions completed.</p>
+<p>The setup requires some technical comfort. It&#39;s not a one-click install. But for anyone who spends hours a day on repetitive knowledge work, the investment pays off quickly.</p>
+<p>I&#39;ve saved 10+ hours per week since implementing my OpenClaw workflows. Not because the AI is magic, but because it removes all the friction between &quot;I need something done&quot; and &quot;it&#39;s done.&quot;</p>
+<p>Resources:</p>
+<ul>
+<li><p>Official Docs: <a href="https://docs.openclaw.ai" target="_blank" rel="noopener">https://docs.openclaw.ai</a></p>
+</li>
+<li><p>GitHub: <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">https://github.com/openclaw/openclaw</a></p>
+</li>
+<li><p>Community Skills: <a href="https://clawhub.com" target="_blank" rel="noopener">https://clawhub.com</a></p>
+</li>
+<li><p>Community Discord: <a href="https://discord.gg/openclaw" target="_blank" rel="noopener">https://discord.gg/openclaw</a></p>
+</li>
+</ul>
+<p>And if you want a fully installed AI operating system (including OpenClaw) then you&#39;ll love my in-person 48 Hour AI workshop. April 24-25 in Nashville, TN.</p>
+<p><a href="https://docs.google.com/document/d/1WPZK819MjYq86hn2QF6Nm70o8XrEJoLPnkec-MvMMds/edit?usp=sharing" target="_blank" rel="noopener">Details and application here.</a></p>
+</article>
+</div><script>
+const T={vi:"Lớp học chuyên sâu OpenClaw cho người mới bắt đầu (hướng dẫn đầy đủ)",en:"OpenClaw Masterclass for Beginners (full tutorial)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

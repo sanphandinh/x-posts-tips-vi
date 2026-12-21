@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hãy sao chép cách này: Tôi đã xây dựng và phát hành ứng dụng iOS đầu tiên của mình bằng AI như thế nào — X Posts Tips</title>
+<meta name="description" content="Steve Avon kể cách dùng Claude, Appthetics, React Native/Expo và ChatGPT để xây dựng Cluck, ứng dụng theo dõi thói quen buổi sáng và buổi tối với tiếng gà trống nhắc nhở. Ứng dụng đơn giản, không thu ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/242_AdityaShips_2024420402265804954/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Hãy sao chép cách này: Tôi đã xây dựng và phát hành ứng dụng iOS đầu tiên của mình bằng AI như thế nào</h1>
+<p class="meta">Aditya (@AdityaShips) · 2026-02-19 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/AdityaShips/status/2024420402265804954" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @AdityaShips chia sẻ (quote) ngày 2026-02-19 16:46:50 (Asia/Saigon): <a href="https://x.com/AdityaShips/status/2024420402265804954" target="_blank" rel="noopener">https://x.com/AdityaShips/status/2024420402265804954</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HBdqa1pXQAAZobG.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Không chắc có ai đọc bài này không, nhưng tôi vừa đưa ứng dụng đầu tiên của mình lên iOS App Store. Tôi còn rất mới với việc này, và tôi nghĩ chia sẻ câu chuyện của mình có thể giúp những người khác cũng mới và đang gặp khó khăn khi bắt đầu.</p>
+<p>Đầu tiên - giới thiệu nhanh về tôi: Tôi đã làm việc với Salesforce hơn 10 năm, nhưng với những tiến bộ của AI, gần đây tôi quyết định thử sức với ứng dụng di động. Tôi muốn xây dựng một thứ gì đó thật nhanh để hiểu toàn bộ quy trình và các công cụ hiện có từ đầu đến cuối. Ý tưởng của tôi là thử xây dựng một thứ có ích cho chính tôi, vì tôi không kỳ vọng người khác sẽ dùng nó.</p>
+<p>Tôi sẽ bắt đầu bằng cách nói ứng dụng này là gì, rồi đi vào cách nó được xây dựng - ứng dụng tôi tạo tên là Cluck - đó là một ứng dụng theo dõi thói quen buổi sáng và buổi tối. Người dùng có thể đặt thời gian bắt đầu thói quen, một chuông báo bằng âm thanh, đặt các thói quen của mình, và được nhắc liên tục để hoàn thành thói quen. Ý tưởng là &quot;cằn nhằn&quot; người đó bằng tiếng gà trống kêu (Rooster Clucks) để họ cảm thấy không còn lựa chọn nào ngoài việc hoàn thành thói quen.</p>
+<p>Giờ đến phần xây dựng. Tôi thấy bài đăng này của @ErnestoSOFTWARE -</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2018392700022563015" target="_blank" rel="noopener">https://x.com/i/status/2018392700022563015</a></p>
+</blockquote>
+<ul>
+<li>và quyết định đưa nó vào Claude để lấy ý tưởng. Các ý tưởng được tạo ra rất chung chung, và một số tôi không thích, nhưng có một ý tưởng nổi bật với tôi - một ứng dụng theo dõi thói quen buổi sáng và buổi tối. Đây là điều tôi đã gặp khó khăn - duy trì sự đều đặn trong các thói quen của mình, nên tôi nghĩ một thứ như vậy sẽ có ích cho tôi.</li>
+</ul>
+<p>Tôi trao đổi qua lại với Claude để lên kế hoạch, rồi tôi sẵn sàng xây dựng. Tôi lấy ý tưởng và đưa vào <a href="https://t.co/r0s09HVZfS" target="_blank" rel="noopener">Appthetics.com</a> - <a href="https://x.com/AdityaShips" target="_blank" rel="noopener">mà tôi tìm thấ</a>y trên đây từ @AdityaShips - Tôi yêu cầu nó đưa cho tôi một số bản mô phỏng (mockup) về giao diện các màn hình có thể trông như thế nào. Tôi thực sự thích ứng dụng này - tôi đã có thể trao đổi qua lại tốt để làm cho các màn hình thật đúng ý.</p>
+<p>Tiếp theo, tôi để Claude trên web tạo một tệp MD với kế hoạch xây dựng. Tôi chọn dùng React Native và Expo, vì tôi đã có một chút quen thuộc. Tôi lấy nó và đưa vào Claude Code của mình và bảo nó xây dựng. Việc này mất một thời gian - có rất nhiều trao đổi qua lại khi tôi kiểm thử và xử lý các chức năng.</p>
+<p>Claude chắc chắn đã làm rất tốt, nhưng có một số việc nó gặp khó khăn: Có vấn đề quanh &quot;chuông báo&quot; - âm thanh kích hoạt bắt đầu phát khi đến lúc bắt đầu thói quen của bạn. Việc làm mới (refreshing) và thông báo đẩy (push notifications) cũng là một vấn đề - mất rất nhiều trao đổi qua lại với việc kiểm thử.</p>
+<p>Tôi muốn chi càng ít tiền càng tốt ở đây, vì đây không phải ứng dụng tôi định kiếm tiền từ nó. Tôi muốn âm thanh miễn phí, việc tìm kiếm mất một thời gian. Cuối cùng tôi tìm thấy trên pixabay.com - họ có một bộ sưu tập tốt các mẫu âm thanh miễn phí mà tôi thấy đủ &quot;truyền động lực&quot;. Vào một lúc nào đó, tôi muốn tìm hiểu xem có thể lấy các bài phát biểu nổi tiếng hay thứ gì đó tương tự không.</p>
+<p>Tôi dùng ChatGPT để tạo biểu tượng ứng dụng. Tôi hỏi Claude xin một prompt, dán vào, và tôi nhận được thứ gì đó khá nhanh. Tôi thực sự hài lòng với kết quả này. Cuối cùng, tôi sẵn sàng triển khai.</p>
+<p>Đưa nó lên App Store hơi khó khăn một chút. Họ yêu cầu rất nhiều chi tiết để nộp. May mắn thay, họ chấp nhận ngay lần đầu tiên tôi thử. Đây là một ứng dụng rất đơn giản - tôi không thu thập dữ liệu nào hay dùng bất kỳ backend nào. Thói quen của bạn được lưu trong chính điện thoại. Tôi đoán các ứng dụng phức tạp hơn sẽ kém may mắn hơn nhiều. App Store mất 3 ngày để phê duyệt.</p>
+<p>Tôi đoán vậy là hết. Nếu bạn đã kiên nhẫn đọc đến đây, tôi rất cảm kích. Đây là một quá trình vui, và thực sự không mất quá lâu. Tôi hy vọng điều này giúp được ai đó.</p>
+<p>Đây là <a href="https://apps.apple.com/app/cluck%5B-daily-routine-t%5D(https://github.com/savon40/Cluck)racker/id6759136957" target="_blank" rel="noopener">liên kết đến ứng dụng</a> nếu bạn tò mò. Và đây là liên kết đến repo</p>
+<p>Và cho những ai thắc mắc, đây là thói quen buổi sáng của tôi trông như thế nào:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HBdm6aYWcAAc5wO.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @AdityaShips chia sẻ (quote) ngày 2026-02-19 16:46:50 (Asia/Saigon): <a href="https://x.com/AdityaShips/status/2024420402265804954" target="_blank" rel="noopener">https://x.com/AdityaShips/status/2024420402265804954</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HBdqa1pXQAAZobG.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Not sure if anyone will read this, but I just deployed my first app to the iOS App Store. I am very new to this, and I thought sharing my story may help some others that are new and having trouble getting started.</p>
+<p>First - a quick about me: I have worked in Salesforce for 10+ years, but with the advancements of AI, I recently decided to take a swing at mobile apps. I wanted to build something quickly so I can get an end-to-end understanding of the process and tools out there. My thought was to try to build something that would be beneficial to me personally, as I don’t expect anyone else to use this.</p>
+<p>I’ll start by telling you what the app is and then go into how it was built - the app I created is called Cluck - it is a morning and night routine tracker. A user can set a time for their routine to start, an audio alarm, set their habits, and be reminded constantly to finish their routine. The idea was to ‘nag’ the person with Rooster Clucks so they feel no choice but to finish the routine.</p>
+<p>So now, the build. I saw this post by @ErnestoSOFTWARE - </p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2018392700022563015" target="_blank" rel="noopener">https://x.com/i/status/2018392700022563015</a></p>
+</blockquote>
+<ul>
+<li>and decided to post this into Claude to get ideas. The ideas generated were very high level, and some I wasn’t a fan of, but there was one that stuck out to me - a morning and night routine tracker. This is something I have struggled with - staying consistent in my routines, so I thought something like this would be beneficial to me.</li>
+</ul>
+<p>I went back and forth with Claude for planning, then I was ready to build. I took the idea and plugged it into <a href="https://t.co/r0s09HVZfS" target="_blank" rel="noopener">Appthetics.com</a> - <a href="https://x.com/AdityaShips" target="_blank" rel="noopener">which I foun</a>d on here from @AdityaShips - I asked it to give me some mockups of what the screens could look like. I really like this app - I was able to have a good back and forth to get the screens just right.</p>
+<p>Next, I had the Claude web create an MD file with the build plan. I chose to go with React Native and Expo, since I have some familiarity already. I took it and put it into my Claude Code and told it to build. This did take a while - there was a lot of back and forth with me testing and working through the functionality.</p>
+<p>Claude definitely did a great job, but there were some things it struggled with: There were issues around the ‘alarm’ - the trigger audio that begins playing when it’s time to start your routine. The refreshing and push notifications were also an issue - took a lot of back and forth with testing.</p>
+<p>I wanted to spend as little money as possible here, since it’s not an app I plan to make money on. I wanted free audio, which took a little while to find. I finally found it on pixabay.com - they had a good selection of free audio samples that I considered ‘motivational’ enough. At some point, I want to look into if it’s possible to get famous speeches or something.</p>
+<p>I used ChatGPT to generate an app icon. I asked Claude for a prompt, pasted it in, and I got something pretty quick. I was really happy with these results. Finally, I was ready to deploy.</p>
+<p>Getting it on the App Store was a little challenging. They require a lot of detail for submission. Luckily, they accepted on my first attempt. It’s a very simple app - I don’t collect any data or use any backend. Your routine is stored in the phone itself. I would imagine more complex apps have a lot less luck. It took 3 days for the app store to approve.</p>
+<p>I guess that’s it. If you stuck around this long, I appreciate that very much. This was a fun process, and really didn’t take too long. I hope this helps someone.</p>
+<p>Here&#39;s a <a href="https://apps.apple.com/app/cluck%5B-daily-routine-t%5D(https://github.com/savon40/Cluck)racker/id6759136957" target="_blank" rel="noopener">link to the app</a> if you are curious. And here is a link to the repo </p>
+<p>And for those of you wondering, this is what my morning routine looks like:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HBdm6aYWcAAc5wO.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+</div><script>
+const T={vi:"Hãy sao chép cách này: Tôi đã xây dựng và phát hành ứng dụng iOS đầu tiên của mình bằng AI như thế nào",en:"Copy This: How I Built & Shipped My First iOS App Using AI"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Từ 0 đô la đến 10 nghìn đô la/tháng — hướng dẫn từng bước cách ra mắt sản phẩm của bạn với Claude — X Posts Tips</title>
+<meta name="description" content="Bài viết đưa ra kế hoạch từng bước để một người ra mắt sản phẩm SaaS với Claude Code, dùng Open SaaS, Supabase, Repomix, các skill chính thức, Flowise hoặc LangChain, Vercel và Stripe. Tác giả so sánh">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/215_noisyb0y1_2040364532514566276/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Từ 0 đô la đến 10 nghìn đô la/tháng — hướng dẫn từng bước cách ra mắt sản phẩm của bạn với Claude</h1>
+<p class="meta">Noisy (@noisyb0y1) · 2026-04-04 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/noisyb0y1/status/2040364532514566276" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFDDYqWWEAArASx.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hầu hết mọi người nghĩ ra mắt một sản phẩm cần một đội, nhà đầu tư và một năm phát triển.</p>
+<p>Năm 2026 điều đó hoàn toàn vô nghĩa.</p>
+<p>44% sản phẩm SaaS có lợi nhuận hiện được ra mắt bởi một người. Một anh chàng đã xây dựng một danh mục sản phẩm đạt 28 nghìn đô la/tháng. Bạn tôi bỏ công việc 42 nghìn đô la/năm và trong 8 tháng đạt 30 nghìn đô la/tháng từ hai sản phẩm.</p>
+<p>Dưới đây — một kế hoạch từng bước với các công cụ, lệnh và kho GitHub cụ thể.</p>
+<h3>Bước 1 — Nền tảng trong 10 phút (đừng tự viết auth và thanh toán từ đầu)</h3>
+<p>Đây là thứ thường ngốn 2–3 tuần đầu tiên của bất kỳ dự án nào: xác thực, thanh toán, email, trang đích (landing page), bảng quản trị, tải file lên. Đó không phải sản phẩm của bạn. Đó là hạ tầng. Và nó đã được viết sẵn cho bạn.</p>
+<p>Open SaaS — bộ khởi đầu SaaS đầy đủ với tích hợp Claude Code (hơn 10.000 sao)</p>
+<blockquote>
+<p>github.com/wasp-lang/open-saas</p>
+</blockquote>
+<p>Một lệnh:</p>
+<pre><code class="language-python">wasp new my-product -t saas
+</code></pre>
+<p>Thứ bạn nhận được trong 10 phút:</p>
+<pre><code class="language-plaintext">Auth             → email, Google, GitHub, Slack, Microsoft
+Payments         → Stripe, Polar.sh, Lemon Squeezy
+Email            → already configured and ready
+Landing page     → ready, responsive
+Admin dashboard  → with user analytics
+S3 file upload   → works out of the box
+Claude Code      → plugin + AGENTS.md + llms.txt
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: Auth (xác thực) → email, Google, GitHub, Slack, Microsoft; Payments (thanh toán) → Stripe, Polar.sh, Lemon Squeezy; Email → đã cấu hình sẵn và sẵn sàng; Landing page (trang đích) → sẵn sàng, responsive; Admin dashboard (bảng quản trị) → có phân tích người dùng; S3 file upload (tải file lên S3) → hoạt động ngay; Claude Code → plugin + AGENTS.md + llms.txt.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFC7MaxXEAAVbux.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Chi tiết quan trọng: đây là boilerplate duy nhất có tích hợp đầy đủ với Claude Code. Nó có AGENTS.md — một file giải thích cấu trúc dự án cho Claude.
+Nó có llms.txt cho tài liệu. Claude hiểu dự án này như của chính nó và viết code phù hợp với kiến trúc, không xung đột với nó.</p>
+<p>Nếu stack này không phù hợp — có danh mục awesome-opensource-boilerplates (github.com/EinGuterWaran/awesome-opensource-boilerplates) với hơn 50 lựa chọn thay thế: Next.js, Svelte, Python, Go, Laravel. Mỗi cái đều có auth và thanh toán.</p>
+<blockquote>
+<p>Thay thế: 2–3 tuần làm việc + 2.000–5.000 đô la thuê một lập trình viên.</p>
+</blockquote>
+<h3>Bước 2 — Cơ sở dữ liệu và backend trong 5 phút</h3>
+<p>Supabase — PostgreSQL + auth + lưu trữ + realtime (hơn 80.000 sao)</p>
+<blockquote>
+<p>github.com/supabase/supabase</p>
+</blockquote>
+<pre><code class="language-python">npx supabase init
+npx supabase start
+</code></pre>
+<p>Thứ có bên trong gói miễn phí:</p>
+<pre><code class="language-python">PostgreSQL         → full relational DB
+Auth               → another auth layer on top of the boilerplate
+Storage            → files, images, documents
+Realtime           → live subscriptions to DB changes
+Edge Functions     → serverless functions
+REST + GraphQL API → auto-generated from tables
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: PostgreSQL → cơ sở dữ liệu quan hệ đầy đủ; Auth → một lớp xác thực nữa trên boilerplate; Storage (lưu trữ) → file, hình ảnh, tài liệu; Realtime → đăng ký trực tiếp các thay đổi của cơ sở dữ liệu; Edge Functions → các hàm serverless; REST + GraphQL API → tự động tạo từ các bảng.</p>
+<p>CLI tích hợp trực tiếp với Claude Code.
+Claude viết một migration -&gt; lập tức triển khai lên cơ sở dữ liệu -&gt; không cần mở một giao diện riêng.</p>
+<p>Gói miễn phí bao phủ MVP và vài trăm người dùng đầu tiên.</p>
+<p>Và đây là một chi tiết hầu hết mọi người không biết: đội kỹ thuật của Supabase đã công bố một skill chính thức cho AI agent — các thực hành tốt nhất về PostgreSQL. Cài nó và Claude Code viết truy vấn SQL và migration như một DBA giàu kinh nghiệm.</p>
+<blockquote>
+<p>Thay thế: 50–100 đô la/tháng cho cơ sở dữ liệu được quản lý + auth riêng + lưu trữ file.</p>
+</blockquote>
+<h3>Bước 3 — Claude Code làm lập trình viên của bạn</h3>
+<p>Repomix — Claude nhìn thấy toàn bộ dự án bằng một lệnh (hơn 23.000 sao)</p>
+<blockquote>
+<p>github.com/yamadashy/repomix</p>
+</blockquote>
+<p>Vấn đề: bạn muốn Claude hiểu dự án của mình — hàng trăm file, hàng chục thư mục. Không có ngữ cảnh, Claude viết code không phù hợp với kiến trúc.</p>
+<pre><code class="language-python">npx repomix
+
+</code></pre>
+<p>Repomix đóng gói toàn bộ kho mã vào một file thân thiện với AI. Nén bằng Tree-sitter — giảm 70% token. Claude nhìn thấy mọi thứ và hiểu các phần kết nối với nhau như thế nào.</p>
+<pre><code class="language-python"># 3 plugins for Claude Code
+/plugin install repomix-mcp@repomix
+/plugin install repomix-commands@repomix
+/plugin install repomix-explorer@repomix
+
+# Generate a skill from any repo with one command
+repomix --skill-generate
+
+# Choose where to save:
+# ~/.claude/skills/    → available in all projects
+# .claude/skills/      → only in this project
+</code></pre>
+<p>Bản dịch tiếng Việt của các chú thích trong khối trên: 3 plugin cho Claude Code; Tạo một skill từ bất kỳ repo nào bằng một lệnh; Chọn nơi lưu: ~/.claude/skills/ → khả dụng trong mọi dự án; .claude/skills/ → chỉ trong dự án này.</p>
+<pre><code class="language-python">repomix --skill-generate 
+
+</code></pre>
+<p>Tìm thấy một dự án mã nguồn mở thú vị trên GitHub?</p>
+<p>Một lệnh — và Claude Code biết kiến trúc, các mẫu (pattern) và quy ước của nó. Sau đó bạn có thể dùng kiến thức đó làm tham chiếu khi xây dựng sản phẩm của riêng mình.</p>
+<p>Cũng có một tiện ích mở rộng Chrome — thêm một nút &quot;Repomix&quot; vào mọi trang GitHub.</p>
+<p>Thấy một repo -&gt; nhấp -&gt; xong.</p>
+<blockquote>
+<p>Thay thế: Hàng giờ giải thích cho Claude cái gì ở đâu.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFC7iDCWEAAJBHJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Các skill chính thức từ Stripe, Google và Vercel — Claude biết công cụ của họ hơn bạn</p>
+<blockquote>
+<p>github.com/VoltAgent/awesome-agent-skills (hơn 14.000 sao)</p>
+</blockquote>
+<p>Đây là điều hầu hết mọi người không biết. Khi bạn tích hợp Stripe, triển khai lên Vercel hoặc viết truy vấn trong Supabase — bạn không cần giải thích cho Claude cách làm. Đội kỹ thuật của các công ty này đã viết các skill chính thức:</p>
+<pre><code class="language-python">Stripe         → correct webhook handlers, edge cases, security
+Vercel         → deploy, DNS, edge functions, optimization
+Supabase       → PostgreSQL best practices, migrations
+Cloudflare     → Workers, Pages, DNS
+Sentry         → error monitoring from day one
+Figma          → design → production-ready code
+Google Labs    → design-to-code loop with React components
+Expo           → 9 skills for mobile apps
+Composio       → connect to 1000+ external services
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: Stripe → bộ xử lý webhook đúng, các trường hợp biên, bảo mật; Vercel → triển khai, DNS, edge function, tối ưu hóa; Supabase → thực hành tốt nhất PostgreSQL, migration; Cloudflare → Workers, Pages, DNS; Sentry → giám sát lỗi ngay từ ngày đầu; Figma → thiết kế → code sẵn sàng cho production; Google Labs → vòng lặp từ thiết kế đến code với component React; Expo → 9 skill cho ứng dụng di động; Composio → kết nối tới hơn 1000 dịch vụ bên ngoài.</p>
+<p>Composio xứng đáng được chú ý đặc biệt: một lệnh — và Claude Code có thể gửi email qua Gmail, tạo nhiệm vụ trong Jira, đăng bài trong Slack, viết trong Notion. Hơn 1000 tích hợp mà không cần viết code.</p>
+<p>Nó giống như thuê một chuyên gia tư vấn từ mỗi công ty — chỉ là hoàn toàn miễn phí.</p>
+<blockquote>
+<p>Thay thế: Nhiều ngày đọc tài liệu cho mọi dịch vụ.</p>
+</blockquote>
+<p>anthropics/skills — kho mã nội bộ của Anthropic (hơn 110.000 sao)</p>
+<blockquote>
+<p>github.com/anthropics/skills</p>
+</blockquote>
+<p>Anthropic đã mở các skill nội bộ của họ. 110 nghìn sao — repo skill phổ biến nhất trên GitHub. Đây là ba skill thực sự hữu ích để xây dựng một sản phẩm:</p>
+<p>mcp-builder — mẫu đầy đủ để tạo MCP server của riêng bạn. Cấu trúc dự án sẵn sàng:</p>
+<pre><code class="language-python">{service}-mcp-server/
+├── src/
+│   ├── index.ts        # entry point
+│   ├── types.ts        # TypeScript types
+│   ├── tools/          # tool implementations
+│   ├── services/       # API clients
+│   └── schemas/        # Zod validation
+├── package.json
+└── tsconfig.json
+</code></pre>
+<p>Bản dịch tiếng Việt của các chú thích trong khối trên: index.ts # điểm vào (entry point); types.ts # các kiểu TypeScript; tools/ # phần triển khai công cụ; services/ # các client API; schemas/ # xác thực bằng Zod.</p>
+<p>Nếu sản phẩm của bạn có một API — bạn có thể tạo một MCP server và nó trở thành một kênh phân phối bổ sung. Mọi người đã bán các MCP server và skill tùy chỉnh với giá 5–50 euro.</p>
+<p>skill-creator — một skill dạy bạn tạo skill của riêng mình. Skill tối thiểu — một file:</p>
+<pre><code class="language-python"># SKILL.md
+---
+name: my-custom-skill
+description: What it does and when to trigger it
+---
+# Instructions here
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: name: my-custom-skill (tên: skill tùy chỉnh của tôi); description: What it does and when to trigger it (mô tả: Nó làm gì và khi nào kích hoạt nó); # Instructions here (# Chỉ dẫn ở đây).</p>
+<p>Một nhận định thú vị lấy thẳng từ code: Anthropic viết rằng Claude có xu hướng &quot;undertrigger&quot; skill — không dùng chúng khi lẽ ra phải dùng.</p>
+<p>Họ khuyến nghị làm cho mô tả &quot;pushy&quot; (ép buộc hơn). Ví dụ, thay vì &quot;How to build a dashboard&quot; (Cách xây dựng một bảng điều khiển), hãy viết &quot;How to build a dashboard. Use this skill whenever the user mentions dashboards, data visualization, metrics, or wants to display any kind of data.&quot; (Cách xây dựng một bảng điều khiển. Hãy dùng skill này bất cứ khi nào người dùng nhắc đến bảng điều khiển, trực quan hóa dữ liệu, số liệu, hoặc muốn hiển thị bất kỳ loại dữ liệu nào.)</p>
+<p>webapp-testing — kiểm thử ứng dụng web tự động.</p>
+<p>Đã xây dựng một MVP -&gt; đã ra mắt -&gt; tìm thấy lỗi trước khi người dùng tìm thấy.</p>
+<blockquote>
+<p>Thay thế: Lặp đi lặp lại cùng những giải thích cho Claude hết lần này đến lần khác.</p>
+</blockquote>
+<h3>Bước 4 — Thêm tính năng AI (lợi thế cạnh tranh hầu như chưa tồn tại)</h3>
+<p>Một tính năng AI trong một sản phẩm năm 2026 không phải là &quot;có thì tốt&quot;. Nó là thứ phân biệt bạn với các đối thủ đã xây dựng cùng một thứ mà không có AI.</p>
+<p>Flowise — AI agent kéo-thả không cần code (hơn 35.000 sao)</p>
+<blockquote>
+<p>github.com/FlowiseAI/Flowise</p>
+</blockquote>
+<pre><code class="language-python">npm install -g flowise
+npx flowise start
+</code></pre>
+<p>Mở -&gt; kéo các khối -&gt; kết nối -&gt; hoạt động.</p>
+<p>Kết nối Claude + tài liệu của bạn + giao diện trò chuyện = trong một giờ bạn có một bot AI cho sản phẩm của mình.</p>
+<p>Được xây dựng tại Y Combinator. Hoàn hảo để kiểm thử: xây dựng một tính năng AI trong một ngày, cho người dùng xem, thu thập phản hồi.</p>
+<p>LangChain — khi bạn cần thứ gì đó nghiêm túc hơn (hơn 130.000 sao)</p>
+<blockquote>
+<p>github.com/langchain-ai/langchain</p>
+</blockquote>
+<p>Nếu Flowise là LEGO, thì LangChain là một xưởng đầy đủ. 130 nghìn sao. Hơn 500 công ty đang xây dựng trên nền này.</p>
+<p>Khi nào dùng thay cho Flowise:</p>
+<ul>
+<li><p>Hệ thống RAG đọc tài liệu của khách hàng của bạn</p>
+</li>
+<li><p>AI agent với logic nhiều bước</p>
+</li>
+<li><p>Kết nối tới nhiều LLM cùng lúc</p>
+</li>
+<li><p>Các chuỗi phức tạp, trong đó đầu ra này trở thành đầu vào cho đầu ra khác</p>
+</li>
+</ul>
+<p>Trường hợp thực tế: một anh chàng đã thêm tính năng AI vào một sản phẩm hiện có với chi phí API 497 đô la. Đi từ 2 nghìn đô la MRR lên 50 nghìn đô la MRR trong 8 tháng. Một công ty Fortune 500 tự tìm đến.</p>
+<blockquote>
+<p>Thay thế: Nhiều tuần phát triển tích hợp AI hoặc 200–500 đô la/tháng cho một nền tảng AI SaaS.</p>
+</blockquote>
+<h3>Bước 5 — Triển khai và tiền</h3>
+<p>Vercel — triển khai bằng một lần đẩy (push) (miễn phí)</p>
+<pre><code class="language-python">npx vercel
+
+</code></pre>
+<p>Repo GitHub -&gt; mỗi lần đẩy tự động triển khai -&gt; bản xem trước cho mỗi PR
+-&gt; SSL miễn phí -&gt; CDN trên toàn thế giới.</p>
+<p>Gói miễn phí bao phủ các dự án sở thích, MVP, hàng nghìn người dùng đầu tiên.</p>
+<p>Stripe — đã tích hợp sẵn trong Open SaaS</p>
+<p>Thứ còn lại cho bạn:</p>
+<ol>
+<li><p>Tạo một tài khoản Stripe (miễn phí)</p>
+</li>
+<li><p>Thiết lập các gói giá</p>
+</li>
+<li><p>Kết nối webhook</p>
+</li>
+</ol>
+<pre><code class="language-python">Subscriptions    → recurring revenue, $X/month
+One-time         → lifetime deals for initial traction
+Free trial       → 14 days, 15-25% conversion to paid
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: Subscriptions (gói đăng ký) → doanh thu định kỳ, X đô la/tháng; One-time (một lần) → các ưu đãi trọn đời để có sức hút ban đầu; Free trial (dùng thử miễn phí) → 14 ngày, 15–25% chuyển đổi sang trả phí.</p>
+<p>Stripe lấy 2,9% + 0,30 đô la cho mỗi giao dịch. Bạn không phải trả cho đến khi bạn kiếm được tiền.</p>
+<h3>Toàn bộ stack</h3>
+<pre><code class="language-python">FOUNDATION:
+Open SaaS               → wasp new my-product -t saas
+Supabase                 → npx supabase init
+Vercel                   → npx vercel
+
+DEVELOPMENT:
+Claude Code              → writes business logic
+Repomix                  → /plugin install repomix-mcp@repomix
+Stripe/Vercel skills     → Claude knows best practices
+
+AI FEATURES:
+Flowise                  → npx flowise start
+LangChain                → pip install langchain
+
+ACCELERATORS:
+anthropics/skills        → mcp-builder, skill-creator, webapp-testing
+awesome-agent-skills     → 1000+ official skills
+awesome-boilerplates     → 50+ alternative starters
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: FOUNDATION (nền tảng): Open SaaS, Supabase, Vercel với các lệnh như trên; DEVELOPMENT (phát triển): Claude Code → viết logic nghiệp vụ, Repomix → lệnh cài plugin như trên, skill Stripe/Vercel → Claude biết các thực hành tốt nhất; AI FEATURES (tính năng AI): Flowise, LangChain với các lệnh như trên; ACCELERATORS (bộ tăng tốc): anthropics/skills → mcp-builder, skill-creator, webapp-testing, awesome-agent-skills → hơn 1000 skill chính thức, awesome-boilerplates → hơn 50 bộ khởi đầu thay thế.</p>
+<p>Chi phí: 0 đô la cho đến thu nhập đầu tiên. Claude Pro 20 đô la/tháng. Thời gian thiết lập: một buổi tối.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFC8fuxaYAAHtxN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Bài toán</h3>
+<p>Cách cũ (2020):</p>
+<pre><code class="language-python">Developer              $5,000-15,000
+Designer               $2,000-5,000
+Hosting + services     $100-300/month
+Time to launch         3-6 months
+Investment             $10,000-25,000
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: Developer (lập trình viên) 5.000–15.000 đô la; Designer (nhà thiết kế) 2.000–5.000 đô la; Hosting + services (lưu trữ + dịch vụ) 100–300 đô la/tháng; Time to launch (thời gian ra mắt) 3–6 tháng; Investment (đầu tư) 10.000–25.000 đô la.</p>
+<p>Cách mới (2026):</p>
+<pre><code class="language-python">Claude Pro             $20/month
+Everything else        $0 (open source)
+Time to launch         1-2 weeks
+Investment             $20-50
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: Claude Pro 20 đô la/tháng; Everything else (mọi thứ khác) 0 đô la (mã nguồn mở); Time to launch (thời gian ra mắt) 1–2 tuần; Investment (đầu tư) 20–50 đô la.</p>
+<p>Ít tiền hơn 500 lần. Ít thời gian hơn 10 lần.</p>
+<p>Tăng trưởng:</p>
+<pre><code class="language-python">Month 1:  10 users × $29  = $290
+Month 2:  50 users × $29  = $1,450
+Month 3:  180 users × $29 = $5,220
+Month 4:  350 users × $29 = $10,150
+</code></pre>
+<p>Bản dịch tiếng Việt của khối trên: Tháng 1: 10 người dùng × 29 đô la = 290 đô la; Tháng 2: 50 người dùng × 29 đô la = 1.450 đô la; Tháng 3: 180 người dùng × 29 đô la = 5.220 đô la; Tháng 4: 350 người dùng × 29 đô la = 10.150 đô la.</p>
+<p>350 người dùng trả phí. Không phải một triệu. 350 người mà sản phẩm của bạn tiết kiệm thời gian cho họ.</p>
+<h3>Các trường hợp thực tế</h3>
+<p>28 nghìn đô la/tháng — danh mục gồm vài micro-SaaS. Một mình. Sản phẩm nhỏ, một stack, ra mắt nhanh.
+100 nghìn đô la MRR — từ con số không trong 4 năm. Hai sản phẩm chết trước đó. Chìa khóa: đừng bỏ cuộc.
+50 nghìn đô la MRR trong 8 tháng — bắt đầu ở 2 nghìn đô la. Thêm tính năng AI với chi phí API 497 đô la. Fortune 500 tự tìm đến.
+12 nghìn đô la trong 4 tháng — không blog, không TikTok, không tiếp cận lạnh. Tăng trưởng qua các thư mục AI.
+Thương vụ mua lại 80 triệu đô la — Lovable.dev. 100 nghìn người dùng trong những tuần đầu tiên. Wix mua lại họ một năm sau đó.</p>
+<p>Mẫu chung: tìm nỗi đau -&gt; xây dựng tối thiểu -&gt; có người dùng trả phí đầu tiên -&gt; lặp lại.</p>
+<p>Đừng trì hoãn điều có thể thay đổi cuộc đời bạn mãi mãi.</p>
+<p>Bạn tự xây dựng cuộc đời của mình — vì vậy hãy chọn con đường đúng.
+/ Nếu điều này hữu ích — hãy theo dõi /
+kênh telegram của tôi: <a href="https://t.me/noisyclub01" target="_blank" rel="noopener">https://t.me/noisyclub01</a></p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFDDYqWWEAArASx.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Most people think launching a product requires a team, investors and a year of development.</p>
+<p>In 2026 that&#39;s complete nonsense.</p>
+<p>44% of profitable SaaS products are now launched by one person. One guy built a portfolio doing $28K/month.My friend quit his $42K/year job and in 8 months hit $30K/month from two products.</p>
+<p>Below - a step by step plan with concrete tools, commands and GitHub repositories.</p>
+<h3>Step 1 - Foundation in 10 minutes (don&#39;t write auth and payments from scratch)</h3>
+<p>Here&#39;s what usually eats the first 2-3 weeks of any project: authorization, payments, email, landing page, admin panel, file uploads. That&#39;s not your product. That&#39;s infrastructure. And it&#39;s already been written for you.</p>
+<p>Open SaaS - full SaaS starter with Claude Code integration (10,000+ stars)</p>
+<blockquote>
+<p>github.com/wasp-lang/open-saas</p>
+</blockquote>
+<p>One command:</p>
+<pre><code class="language-python">wasp new my-product -t saas
+</code></pre>
+<p>What you get in 10 minutes:</p>
+<pre><code class="language-plaintext">Auth             → email, Google, GitHub, Slack, Microsoft
+Payments         → Stripe, Polar.sh, Lemon Squeezy
+Email            → already configured and ready
+Landing page     → ready, responsive
+Admin dashboard  → with user analytics
+S3 file upload   → works out of the box
+Claude Code      → plugin + AGENTS.md + llms.txt
+</code></pre>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFC7MaxXEAAVbux.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Key detail: this is the only boilerplate with full Claude Code integration. It has AGENTS.md - a file that explains the project structure to Claude. 
+It has llms.txt for documentation. Claude understands this project like its own and writes code that fits the architecture, not conflicts with it.</p>
+<p>If this stack doesn&#39;t fit - there&#39;s the awesome-opensource-boilerplates catalog (github.com/EinGuterWaran/awesome-opensource-boilerplates) with 50+ alternatives: Next.js, Svelte, Python, Go, Laravel. Each with auth and payments.</p>
+<blockquote>
+<p>Replaces: 2-3 weeks of work + $2,000-5,000 on a developer.</p>
+</blockquote>
+<h3>Step 2 - Database and backend in 5 minutes</h3>
+<p>Supabase - PostgreSQL + auth + storage + realtime (80,000+ stars)</p>
+<blockquote>
+<p>github.com/supabase/supabase</p>
+</blockquote>
+<pre><code class="language-python">npx supabase init
+npx supabase start
+</code></pre>
+<p>What&#39;s inside the free tier:</p>
+<pre><code class="language-python">PostgreSQL         → full relational DB
+Auth               → another auth layer on top of the boilerplate
+Storage            → files, images, documents
+Realtime           → live subscriptions to DB changes
+Edge Functions     → serverless functions
+REST + GraphQL API → auto-generated from tables
+</code></pre>
+<p>CLI integrates with Claude Code directly. 
+Claude writes a migration -&gt; immediately deploys to the database -&gt; no need to open a separate interface.</p>
+<p>Free tier covers MVP and the first few hundred users.</p>
+<p>And here&#39;s a detail most people don&#39;t know: the Supabase engineering team published an official skill for AI agents - PostgreSQL best practices. Install it and Claude Code writes SQL queries and migrations like an experienced DBA.</p>
+<blockquote>
+<p>Replaces: $50-100/month for managed database + separate auth + file storage.</p>
+</blockquote>
+<h3>Step 3 - Claude Code as your developer</h3>
+<p>Repomix - Claude sees the whole project with one command (23,000+ stars)</p>
+<blockquote>
+<p>github.com/yamadashy/repomix</p>
+</blockquote>
+<p>The problem: you want Claude to understand your project - hundreds of files, dozens of folders. Without context Claude writes code that doesn&#39;t fit the architecture.</p>
+<pre><code class="language-python">npx repomix
+
+</code></pre>
+<p>Repomix packs the entire repository into one AI-friendly file. Tree-sitter compression - minus 70% tokens. Claude sees everything and understands how the parts connect.</p>
+<pre><code class="language-python"># 3 plugins for Claude Code
+/plugin install repomix-mcp@repomix
+/plugin install repomix-commands@repomix
+/plugin install repomix-explorer@repomix
+
+# Generate a skill from any repo with one command
+repomix --skill-generate
+
+# Choose where to save:
+# ~/.claude/skills/    → available in all projects
+# .claude/skills/      → only in this project
+</code></pre>
+<pre><code class="language-python">repomix --skill-generate 
+
+</code></pre>
+<p>Found an interesting open source project on GitHub? </p>
+<p>One command - and Claude Code knows its architecture, patterns and conventions. Then you can use that knowledge as a reference when building your own product.</p>
+<p>There&#39;s also a Chrome extension - adds a &quot;Repomix&quot; button to every GitHub page. </p>
+<p>Saw a repo -&gt; clicked -&gt; done.</p>
+<blockquote>
+<p>Replaces: Hours of explaining to Claude what&#39;s where.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFC7iDCWEAAJBHJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Official skills from Stripe, Google and Vercel - Claude knows their tools better than you</p>
+<blockquote>
+<p>github.com/VoltAgent/awesome-agent-skills (14,000+ stars)</p>
+</blockquote>
+<p>Here&#39;s what most people don&#39;t know. When you integrate Stripe, deploy to Vercel or write queries in Supabase - you don&#39;t need to explain to Claude how to do it. The engineering teams of these companies already wrote official skills:</p>
+<pre><code class="language-python">Stripe         → correct webhook handlers, edge cases, security
+Vercel         → deploy, DNS, edge functions, optimization
+Supabase       → PostgreSQL best practices, migrations
+Cloudflare     → Workers, Pages, DNS
+Sentry         → error monitoring from day one
+Figma          → design → production-ready code
+Google Labs    → design-to-code loop with React components
+Expo           → 9 skills for mobile apps
+Composio       → connect to 1000+ external services
+</code></pre>
+<p>Composio deserves special attention: one command - and Claude Code can send emails through Gmail, create tasks in Jira, post in Slack, write in Notion. 1000+ integrations without writing code.</p>
+<p>It&#39;s like hiring a consultant from each company - only completely free.</p>
+<blockquote>
+<p>Replaces: Days of reading documentation for every service.</p>
+</blockquote>
+<p>anthropics/skills - Anthropic&#39;s internal repository (110,000+ stars)</p>
+<blockquote>
+<p>github.com/anthropics/skills</p>
+</blockquote>
+<p>Anthropic opened their internal skills. 110K stars - the most popular skills repo on GitHub. Here are three skills that are actually useful for building a product:</p>
+<p>mcp-builder - full template for creating your own MCP server. Ready project structure:</p>
+<pre><code class="language-python">{service}-mcp-server/
+├── src/
+│   ├── index.ts        # entry point
+│   ├── types.ts        # TypeScript types
+│   ├── tools/          # tool implementations
+│   ├── services/       # API clients
+│   └── schemas/        # Zod validation
+├── package.json
+└── tsconfig.json
+</code></pre>
+<p>If your product has an API - you can make an MCP server and it becomes an additional distribution channel. People are already selling custom MCP servers and skills for €5-50.</p>
+<p>skill-creator - a skill that teaches you to create your own skills. Minimal skill - one file:</p>
+<pre><code class="language-python"># SKILL.md
+---
+name: my-custom-skill
+description: What it does and when to trigger it
+---
+# Instructions here
+</code></pre>
+<p>Interesting insight straight from the code: Anthropic writes that Claude tends to &quot;undertrigger&quot; skills - not use them when it should. </p>
+<p>They recommend making descriptions &quot;pushy&quot;. For example, instead of &quot;How to build a dashboard&quot; write &quot;How to build a dashboard. Use this skill whenever the user mentions dashboards, data visualization, metrics, or wants to display any kind of data.&quot;</p>
+<p>webapp-testing - automatic web app testing. </p>
+<p>Built an MVP -&gt; launched -&gt; found bugs before users do.</p>
+<blockquote>
+<p>Replaces: Repeating the same explanations to Claude over and over.</p>
+</blockquote>
+<h3>Step 4 - Add AI features (competitive advantage that barely exists yet)</h3>
+<p>An AI feature in a product in 2026 is not &quot;nice to have.&quot; It&#39;s what separates you from competitors who built the same thing without AI.</p>
+<p>Flowise - drag-and-drop AI agents without code (35,000+ stars)</p>
+<blockquote>
+<p>github.com/FlowiseAI/Flowise</p>
+</blockquote>
+<pre><code class="language-python">npm install -g flowise
+npx flowise start
+</code></pre>
+<p>Open -&gt; drag blocks -&gt; connect -&gt; works.</p>
+<p>Connect Claude + your documents + chat interface = in an hour you have an AI bot for your product.</p>
+<p>Built at Y Combinator. Perfect for testing: build an AI feature in a day, show users, collect feedback.</p>
+<p>LangChain - when you need something more serious (130,000+ stars)</p>
+<blockquote>
+<p>github.com/langchain-ai/langchain</p>
+</blockquote>
+<p>If Flowise is LEGO, then LangChain is a full workshop. 130K stars. 500+ companies building on this.</p>
+<p>When to use instead of Flowise:</p>
+<ul>
+<li><p>RAG system that reads your clients&#39; documents</p>
+</li>
+<li><p>AI agent with multi-step logic</p>
+</li>
+<li><p>Connecting to multiple LLMs at once</p>
+</li>
+<li><p>Complex chains where one output becomes input for another</p>
+</li>
+</ul>
+<p>Real case: a guy added AI features to an existing product for $497 in API costs. Went from $2K MRR to $50K MRR in 8 months. A Fortune 500 company came on its own.</p>
+<blockquote>
+<p>Replaces: Weeks of AI integration development or $200-500/month for an AI SaaS platform.</p>
+</blockquote>
+<h3>Step 5 - Deploy and money</h3>
+<p>Vercel - deploy with one push (free)</p>
+<pre><code class="language-python">npx vercel
+
+</code></pre>
+<p>GitHub repo -&gt; every push deploys automatically -&gt; preview for every PR 
+-&gt; free SSL -&gt; CDN worldwide.</p>
+<p>Free tier covers hobby projects, MVPs, first thousands of users.</p>
+<p>Stripe - already integrated in Open SaaS</p>
+<p>What&#39;s left for you:</p>
+<ol>
+<li><p>Create a Stripe account (free)</p>
+</li>
+<li><p>Set up pricing plans</p>
+</li>
+<li><p>Connect webhook</p>
+</li>
+</ol>
+<pre><code class="language-python">Subscriptions    → recurring revenue, $X/month
+One-time         → lifetime deals for initial traction
+Free trial       → 14 days, 15-25% conversion to paid
+</code></pre>
+<p>Stripe takes 2.9% + $0.30 per transaction. You don&#39;t pay until you earn.</p>
+<h3>Full stack</h3>
+<pre><code class="language-python">FOUNDATION:
+Open SaaS               → wasp new my-product -t saas
+Supabase                 → npx supabase init
+Vercel                   → npx vercel
+
+DEVELOPMENT:
+Claude Code              → writes business logic
+Repomix                  → /plugin install repomix-mcp@repomix
+Stripe/Vercel skills     → Claude knows best practices
+
+AI FEATURES:
+Flowise                  → npx flowise start
+LangChain                → pip install langchain
+
+ACCELERATORS:
+anthropics/skills        → mcp-builder, skill-creator, webapp-testing
+awesome-agent-skills     → 1000+ official skills
+awesome-boilerplates     → 50+ alternative starters
+</code></pre>
+<p>Cost: $0 until first earnings. Claude Pro $20/month. Setup time: one evening.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HFC8fuxaYAAHtxN.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>The math</h3>
+<p>Old way (2020):</p>
+<pre><code class="language-python">Developer              $5,000-15,000
+Designer               $2,000-5,000
+Hosting + services     $100-300/month
+Time to launch         3-6 months
+Investment             $10,000-25,000
+</code></pre>
+<p>New way (2026):</p>
+<pre><code class="language-python">Claude Pro             $20/month
+Everything else        $0 (open source)
+Time to launch         1-2 weeks
+Investment             $20-50
+</code></pre>
+<p>500x less money. 10x less time.</p>
+<p>Growth:</p>
+<pre><code class="language-python">Month 1:  10 users × $29  = $290
+Month 2:  50 users × $29  = $1,450
+Month 3:  180 users × $29 = $5,220
+Month 4:  350 users × $29 = $10,150
+</code></pre>
+<p>350 paid users. Not a million. 350 people your product saves time for.</p>
+<h3>Real cases</h3>
+<p>$28K/month - portfolio of several micro-SaaS. Solo. Small products, one stack, fast launch.
+$100K MRR - from zero in 4 years. Two dead products before that. Key: don&#39;t give up.
+$50K MRR in 8 months - started at $2K. Added AI features for $497 in API costs. Fortune 500 came on its own.
+$12K in 4 months - no blog, no TikTok, no cold outreach. Growth through AI directories.
+$80M acquisition - Lovable.dev. 100K users in the first weeks. Wix acquired them a year later.</p>
+<p>Pattern: find pain -&gt; build minimum -&gt; get first paid users -&gt; iterate.</p>
+<p>Stop putting off what can change your life forever.</p>
+<p>You build your own life - so choose the right path. 
+/ If this was useful - follow /
+my telegram channel: <a href="https://t.me/noisyclub01" target="_blank" rel="noopener">https://t.me/noisyclub01</a></p>
+</article>
+</div><script>
+const T={vi:"Từ 0 đô la đến 10 nghìn đô la/tháng — hướng dẫn từng bước cách ra mắt sản phẩm của bạn với Claude",en:"From $0 to $10K/month - step by step guide on how to launch your product with Claude"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

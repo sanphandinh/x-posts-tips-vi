@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các bạn yêu cầu skills của TanStack, chúng tôi đã xây dựng toàn bộ pipeline. — X Posts Tips</title>
+<meta name="description" content="TanStack giới thiệu Intent (alpha), công cụ đóng gói các agent skills ngay trong package npm để AI biết cách dùng thư viện. Skills được tự động phát hiện từ node_modules, đồng bộ khi cập nhật npm và h">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/232_tan_stack_2029973163455766769/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Các bạn yêu cầu skills của TanStack, chúng tôi đã xây dựng toàn bộ pipeline.</h1>
+<p class="meta">TANSTACK (@tan_stack) · 2026-03-07 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/tan_stack/status/2029973163455766769" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/3</h2>
+<p>Các bạn yêu cầu skills của TanStack, chúng tôi đã xây dựng toàn bộ pipeline.</p>
+<p>Giới thiệu @tan_stack Intent (alpha)</p>
+<p>📦 Đóng gói các &quot;skills&quot; mà agent đọc được ngay bên trong các package npm
+🔍 Tự động được phát hiện từ node_modules
+🔄 Kiến thức được đồng bộ khi cập nhật npm
+📂 Phân tán - skills nằm trong repo của thư viện
+🧩 Có thể kết hợp - trộn skills cốt lõi + skills riêng cho từng framework
+🌐 npm, pnpm, bun, yarn, deno</p>
+<p>Không còn dữ liệu huấn luyện cũ kỹ. Chỉ cần npm install!</p>
+<p>🔗 ⬇️🧵</p>
+<h2>Bài 2/3</h2>
+<p><a href="https://tanstack.com/blog/from-docs-to-agents" target="_blank" rel="noopener">https://tanstack.com/blog/from-docs-to-agents</a>
+<a href="http://github.com/TanStack/intent" target="_blank" rel="noopener">http://github.com/TanStack/intent</a></p>
+<p>🔗 <a href="https://t.co/VNlTR353uo" target="_blank" rel="noopener">Giới thiệu TanStack Intent: Đóng gói Agent Skills cùng các package npm của bạn | TanStack Blog</a></p>
+<blockquote>
+<p>Tài liệu của bạn tốt. Các type của bạn vững chắc. Agent của bạn vẫn làm sai. TanStack Intent cho phép bạn đóng gói các agent skills kèm theo các package npm của mình để các công cụ AI thực sự biết cách sử dụng thư viện của bạn.</p>
+</blockquote>
+<h2>Bài 3/3</h2>
+<p>À, và nếu bạn là người bảo trì (maintainer) của một thư viện, chúng tôi cũng đóng gói sẵn <em>skills</em> để bạn:</p>
+<ul>
+<li>Tạo skills</li>
+<li>Kiểm tra (audit) skills</li>
+<li>Nhận phản hồi về skills từ người dùng (tất nhiên là dùng skills)</li>
+</ul>
+<p>Và bạn có thể tự động hóa tất cả những việc này qua CI</p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/3</h2>
+<p>You asked for TanStack skills, we built the whole pipeline.</p>
+<p>Introducing @tan_stack Intent (alpha)</p>
+<p>📦 Ship agent-readable &quot;skills&quot; inside npm packages
+🔍 Auto-discovered from node_modules
+🔄 Knowledge sync with npm update
+📂 Distributed - skills live in library repo
+🧩 Composable - mix core + framework-specific skills
+🌐 npm, pnpm, bun, yarn, deno</p>
+<p>No stale training data. Just npm install!</p>
+<p>🔗 ⬇️🧵</p>
+<h2>Bài 2/3</h2>
+<p><a href="https://tanstack.com/blog/from-docs-to-agents" target="_blank" rel="noopener">https://tanstack.com/blog/from-docs-to-agents</a>
+<a href="http://github.com/TanStack/intent" target="_blank" rel="noopener">http://github.com/TanStack/intent</a></p>
+<p>🔗 <a href="https://t.co/VNlTR353uo" target="_blank" rel="noopener">Introducing TanStack Intent: Ship Agent Skills with your npm Packages | TanStack Blog</a></p>
+<blockquote>
+<p>Your docs are good. Your types are solid. Your agent still gets it wrong. TanStack Intent lets you ship agent skills alongside your npm packages so AI tools actually know how to use your library.</p>
+</blockquote>
+<h2>Bài 3/3</h2>
+<p>Oh, and if you&#39;re a maintainer of a library, we ship <em>skills</em> for you to: </p>
+<ul>
+<li>Generate skills</li>
+<li>Audit skills</li>
+<li>Get feedback on skills from users (using skills of course)</li>
+</ul>
+<p>And you can automate all of this via CI</p>
+</article>
+</div><script>
+const T={vi:"Các bạn yêu cầu skills của TanStack, chúng tôi đã xây dựng toàn bộ pipeline.",en:"You asked for TanStack skills, we built the whole pipeline."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

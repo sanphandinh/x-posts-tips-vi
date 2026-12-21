@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hướng dẫn toàn diện để xây dựng skills cho claude/codex — X Posts Tips</title>
+<meta name="description" content="Bài hướng dẫn toàn diện về agent skills: cấu trúc một skill, cơ chế tiết lộ dần ba cấp, cách viết mô tả và chỉ dẫn, cùng CLI skills.sh của Vercel để cài đặt và quản lý skills. Bài cũng trình bày các t">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/203_rohit4verse_2021622526112358663/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">hướng dẫn toàn diện để xây dựng skills cho claude/codex</h1>
+<p class="meta">Rohit (@rohit4verse) · 2026-02-11 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/rohit4verse/status/2021622526112358663" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HAuRajuasAA8iTi.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>thời đại coi ai như một chatbot đa dụng chính thức kết thúc. trong khi 99% người dùng vẫn đang viết những prompt cơ bản, 1% dẫn đầu đang xây dựng skills. đây là khác biệt giữa có một món đồ chơi và có một nhân viên chuyên biệt, làm việc 24/7.</p>
+<p>nhưng để tới được đó, bạn cần ngừng viết prompt và bắt đầu ship code bằng skills.</p>
+<p>đây là hướng dẫn kỹ thuật toàn diện về chuẩn skills mới.</p>
+<p>được anthropic ra mắt vào tháng 10 năm 2025, skills không chỉ là chỉ dẫn, chúng là những gói động, có tổ chức, cho phép agent tải ngữ cảnh theo nhu cầu. nó từng là tính năng độc quyền, nay đã phát triển thành một chuẩn mở, với các nền tảng lớn như openai và microsoft áp dụng đặc tả này, và các công cụ như cli skills.sh của vercel giúp việc quản lý skill trở nên dễ tiếp cận với lập trình viên trên toàn thế giới.</p>
+<h3>phân tích agent skills:</h3>
+<p>không giống function calling hay thực thi code truyền thống, skills vận hành qua việc mở rộng prompt và sửa đổi ngữ cảnh một cách tinh vi, chúng dạy agent cách tư duy về vấn đề và cách tiếp cận vấn đề, thay vì chỉ đơn giản thực thi các hàm định sẵn.</p>
+<p>một skill có cấu trúc đơn giản đến bất ngờ:</p>
+<pre><code class="language-markdown">your-skill-name/
+├── SKILL.md              # Required - main skill file
+├── scripts/              # Optional - executable code
+│   ├── process_data.py
+│   └── validate.sh
+├── references/           # Optional - documentation
+│   ├── api-guide.md
+│   └── examples/
+└── assets/               # Optional - templates, fonts, icons
+    └── report-template.md
+</code></pre>
+<p>Bản dịch: <code>your-skill-name/</code> (tên-skill-của-bạn/) chứa <code>SKILL.md</code> — bắt buộc, file skill chính; <code>scripts/</code> — tùy chọn, code thực thi được, gồm <code>process_data.py</code> và <code>validate.sh</code>; <code>references/</code> — tùy chọn, tài liệu, gồm <code>api-guide.md</code> và <code>examples/</code>; <code>assets/</code> — tùy chọn, template, font, icon, gồm <code>report-template.md</code>.</p>
+<p>trái tim của mỗi skill là file skill.md, chứa yaml frontmatter cho metadata và nội dung Markdown cho chỉ dẫn:</p>
+<pre><code class="language-yaml">---
+name: project-workspace-setup
+description: Automates complete project workspace creation including pages, databases, and templates. Use when user asks to &quot;set up a new project&quot;, &quot;create a workspace&quot;, or &quot;initialize a project structure&quot;.
+---
+
+# Project Workspace Setup
+
+## Instructions
+[Step-by-step guidance for Claude to follow]
+
+## Examples
+[Concrete usage scenarios]
+
+## Troubleshooting
+[Common issues and solutions]
+</code></pre>
+<p>Bản dịch: name: project-workspace-setup (thiết lập không gian làm việc của dự án); description: Tự động hóa việc tạo toàn bộ không gian làm việc của dự án, bao gồm các trang, cơ sở dữ liệu và template. Dùng khi người dùng yêu cầu &quot;set up a new project&quot; (thiết lập một dự án mới), &quot;create a workspace&quot; (tạo một không gian làm việc), hoặc &quot;initialize a project structure&quot; (khởi tạo cấu trúc dự án). Phần thân: Project Workspace Setup (Thiết lập không gian làm việc của dự án); Instructions (Chỉ dẫn): [Hướng dẫn từng bước cho Claude làm theo]; Examples (Ví dụ): [Các tình huống sử dụng cụ thể]; Troubleshooting (Xử lý sự cố): [Các vấn đề thường gặp và cách giải quyết].</p>
+<p>skills rất đơn giản và có chủ đích, điều này giúp skills dễ tiếp cận với người không phải lập trình viên mà vẫn đủ vững chắc cho các triển khai quy mô doanh nghiệp.</p>
+<h3>skills thực sự hoạt động như thế nào:</h3>
+<p>hiểu skills hoạt động ra sao ở bên dưới là rất quan trọng để xây dựng skills hiệu quả. theo một phân tích kỹ thuật chuyên sâu, skills đại diện cho một kiến trúc meta-tool dựa trên prompt, vận hành khác hẳn về căn bản so với các công cụ ai truyền thống.</p>
+<p>hệ thống tiết lộ dần ba cấp (three-level progressive disclosure)</p>
+<p>cấp 1 - yaml frontmatter (luôn được tải): tên skill và mô tả được chèn vào system prompt của claude. điều này cung cấp vừa đủ thông tin để claude quyết định khi nào tải toàn bộ skill mà không tiêu tốn token không cần thiết.</p>
+<p>cấp 2 - thân SKILL.md (tải khi liên quan): khi claude xác định một skill là liên quan, nó tải toàn bộ chỉ dẫn từ thân markdown. phần này chứa hướng dẫn từng bước chi tiết, ví dụ và các thực hành tốt nhất.</p>
+<p>cấp 3 - tài nguyên liên kết (tải khi cần): các file bổ sung trong thư mục scripts/, references/ và assets/ chỉ được truy cập khi thật sự cần, càng giảm thiểu việc dùng token.</p>
+<p>cách tiết lộ dần này nghĩa là skills có thể cực kỳ chi tiết mà không làm tràn cửa sổ ngữ cảnh, claude chỉ tải những gì nó cần, khi nó cần.</p>
+<p>mẫu hai tin nhắn và meta-communication</p>
+<p>một trong những khía cạnh khéo léo nhất của skills là cách chúng xử lý tính hiển thị. khi claude kích hoạt một skill, hệ thống gửi hai loại tin nhắn:</p>
+<ul>
+<li><p>tin nhắn người dùng nhìn thấy (isMeta: false): những tin này xuất hiện trong bản ghi cuộc trò chuyện</p>
+</li>
+<li><p>meta messages (isMeta: true): những tin này chứa toàn bộ chỉ dẫn của skill và được gửi tới api của claude nhưng không bao giờ hiển thị cho người dùng</p>
+</li>
+</ul>
+<p>sự tách biệt này giải quyết một vấn đề UX then chốt: người dùng cần minh bạch về skills nào đang chạy, nhưng họ không cần nhìn thấy hàng nghìn từ chỉ dẫn kỹ thuật làm rối giao diện chat của họ.</p>
+<h3>xây dựng skill đầu tiên của bạn:</h3>
+<p>bước 1: xác định trường hợp sử dụng của bạn</p>
+<p>trước khi viết bất kỳ code nào, hãy xác định 2-3 tình huống cụ thể mà skill của bạn nên xử lý. các nhóm phổ biến nhất là:</p>
+<p>nhóm 1: tạo tài liệu &amp; tài nguyên
+dùng để tạo các đầu ra nhất quán, chất lượng cao như tài liệu, bài thuyết trình hay thiết kế. ví dụ: skill frontend-design tạo ra giao diện web chuyên nghiệp thay vì thứ rác ai chung chung.</p>
+<p>nhóm 2: tự động hóa quy trình làm việc
+các quy trình nhiều bước được hưởng lợi từ phương pháp nhất quán. ví dụ: skill skill-creator hướng dẫn người dùng xây dựng skills mới.</p>
+<p>nhóm 3: tăng cường mcp
+cung cấp hướng dẫn quy trình trên nền các tích hợp model context protocol (mcp) server. ví dụ: skill code review của sentry tự động phân tích và sửa lỗi trong các pull request trên github bằng dữ liệu giám sát lỗi.</p>
+<p>bước 2: định nghĩa tiêu chí thành công</p>
+<p>làm sao bạn biết skill của mình hoạt động? hãy đặt các mục tiêu đo được:</p>
+<ul>
+<li><p>độ chính xác kích hoạt: skill nên tải ở 90% các truy vấn liên quan</p>
+</li>
+<li><p>hiệu quả công cụ: hoàn thành quy trình trong X lần gọi công cụ (so với mức nền)</p>
+</li>
+<li><p>tỉ lệ lỗi: không có lần gọi api nào thất bại trong mỗi quy trình</p>
+</li>
+<li><p>tính nhất quán: cùng một nhiệm vụ cho ra đầu ra tương tự qua các phiên</p>
+</li>
+</ul>
+<p>bước 3: viết mô tả hiệu quả</p>
+<p>trường description rất quan trọng, đó là thứ claude dùng để quyết định khi nào tải skill của bạn. hãy dùng cấu trúc này:</p>
+<pre><code class="language-markdown">[What it does] + [When to use it] + [Key capabilities]
+
+Good Example:
+
+description: Analyzes Figma design files and generates developer handoff documentation. Use when user uploads .fig files, asks for &quot;design specs&quot;, &quot;component documentation&quot;, or &quot;design-to-code handoff&quot;.
+
+Bad Example:
+description: Helps with projects.
+</code></pre>
+<p>Bản dịch: [Nó làm gì] + [Khi nào dùng nó] + [Các khả năng chính]. Ví dụ tốt: description: Phân tích các file thiết kế Figma và tạo tài liệu bàn giao cho lập trình viên. Dùng khi người dùng tải lên file .fig, yêu cầu &quot;design specs&quot; (đặc tả thiết kế), &quot;component documentation&quot; (tài liệu component), hoặc &quot;design-to-code handoff&quot; (bàn giao từ thiết kế sang code). Ví dụ xấu: description: Giúp đỡ với các dự án.</p>
+<p>hãy đưa vào các cụm từ kích hoạt mà người dùng thực sự sẽ nói, nhắc tới các loại file liên quan, và nêu rõ skill giải quyết vấn đề gì.</p>
+<p>bước 4: cấu trúc chỉ dẫn của bạn</p>
+<pre><code class="language-markdown">---
+name: your-skill
+description: [Clear, specific description]
+---
+
+# Your Skill Name
+
+## Instructions
+Step 1: [First major step with clear explanation]
+Step 2: [Second major step]
+...
+
+## Examples
+Example 1: [Common scenario]
+User says: &quot;Set up a new marketing campaign&quot;
+Actions:
+1. Fetch existing campaigns via MCP
+2. Create new campaign with provided parameters
+Result: Campaign created with confirmation link
+
+## Troubleshooting
+Error: [Common error message]
+Cause: [Why it happens]
+Solution: [How to fix]
+</code></pre>
+<p>Bản dịch: name: your-skill (skill-của-bạn); description: [Mô tả rõ ràng, cụ thể]. Your Skill Name (Tên Skill Của Bạn). Instructions (Chỉ dẫn): Bước 1: [Bước chính đầu tiên kèm giải thích rõ ràng]; Bước 2: [Bước chính thứ hai]; … Examples (Ví dụ): Ví dụ 1: [Tình huống phổ biến]; Người dùng nói: &quot;Set up a new marketing campaign&quot; (Thiết lập một chiến dịch marketing mới); Hành động: 1. Lấy các chiến dịch hiện có qua MCP; 2. Tạo chiến dịch mới với các tham số được cung cấp; Kết quả: Chiến dịch được tạo kèm liên kết xác nhận. Troubleshooting (Xử lý sự cố): Lỗi: [Thông báo lỗi thường gặp]; Nguyên nhân: [Vì sao nó xảy ra]; Cách giải quyết: [Cách khắc phục].</p>
+<p>bước 5: kiểm thử lặp đi lặp lại</p>
+<p>cách hiệu quả nhất là lặp lại trên một nhiệm vụ khó duy nhất cho tới khi claude thành công, rồi trích xuất cách tiếp cận đó thành skill của bạn. hãy kiểm thử:</p>
+<ul>
+<li><p>kích hoạt: nó có tải khi cần không? nó có tránh dương tính giả không?</p>
+</li>
+<li><p>chức năng: nó có tạo ra đầu ra đúng một cách nhất quán không?</p>
+</li>
+<li><p>hiệu năng: nó có tốt hơn mức nền (không có skill) không?</p>
+</li>
+</ul>
+<h3>CLI SKILLS.sh</h3>
+<p>vào đầu năm 2026, vercel phát hành skills.sh, một công cụ dòng lệnh đã trở thành npm cho các ai agent. cli này giúp cài đặt và quản lý skills trên các nền tảng ai khác nhau.</p>
+<p>cài đặt cơ bản:</p>
+<pre><code class="language-markdown"># Install a skill from GitHub
+npx skills add vercel-labs/agent-skills
+
+# Install a specific skill from a repo
+npx skills add vercel-labs/agent-skills@vercel-react-best-practices
+
+# Install from a direct path
+npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
+
+# List installed skills
+npx skills list
+
+# Check for updates
+npx skills check
+
+# Update all skills
+npx skills update
+</code></pre>
+<p>Bản dịch: Cài một skill từ GitHub: <code>npx skills add vercel-labs/agent-skills</code>. Cài một skill cụ thể từ một repo: <code>npx skills add vercel-labs/agent-skills@vercel-react-best-practices</code>. Cài từ một đường dẫn trực tiếp: <code>npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines</code>. Liệt kê các skills đã cài: <code>npx skills list</code>. Kiểm tra bản cập nhật: <code>npx skills check</code>. Cập nhật mọi skills: <code>npx skills update</code>.</p>
+<p>cli skills.sh tự động phát hiện bạn đã cài những ai coding agent nào và cấu hình skills cho phù hợp. Hiện nó hỗ trợ hơn 35 agent, bao gồm claude code, cursor, codex, open code, windsurf và nhiều nữa.</p>
+<p>nền tảng này bao gồm bảng xếp hạng độ phổ biến dựa trên dữ liệu đo lường cài đặt, duyệt theo nhóm trường hợp sử dụng, chức năng tìm kiếm để tìm skills liên quan, liên kết cài đặt trực tiếp để thiết lập chỉ bằng một lệnh</p>
+<h3>các trường hợp sử dụng thực tế</h3>
+<p>nghiên cứu tình huống 1: biến đổi thiết kế frontend</p>
+<p>khi được giao tạo một landing page, claude code không có skill frontend-design tạo ra kết quả trông chung chung, dùng được nhưng rõ ràng là do ai tạo. tuy nhiên, khi skill được tải, cùng nhiệm vụ đó cho ra một website chuyên nghiệp, hiện đại với các mẫu thiết kế tinh vi, khoảng cách hợp lý và các yếu tố giao diện đương đại.</p>
+<p>điều này minh họa một nguyên tắc then chốt: skills mã hóa kiến thức chuyên gia vượt ra ngoài dữ liệu huấn luyện của claude. skill frontend-design chứa sự khôn ngoan chắt lọc từ các nhà thiết kế chuyên nghiệp, lý thuyết màu sắc, nguyên tắc bố cục, hướng dẫn khả năng tiếp cận, được đóng gói thành kiến thức quy trình.</p>
+<p>nghiên cứu tình huống 2: tạo tài liệu doanh nghiệp</p>
+<p>các skills dựng sẵn của anthropic cho powerpoint, excel, word và pdf thể hiện khả năng cấp doanh nghiệp. các skills này cho phép:</p>
+<ul>
+<li><p>nhất quán thương hiệu: tự động áp dụng hướng dẫn phong cách của công ty</p>
+</li>
+<li><p>tuân thủ template: làm theo cấu trúc tài liệu của tổ chức</p>
+</li>
+<li><p>trí tuệ công thức: tạo các công thức excel phức tạp một cách chính xác</p>
+</li>
+<li><p>điền biểu mẫu pdf: hoàn thành các biểu mẫu pdf điền được bằng chương trình</p>
+</li>
+</ul>
+<p>các tổ chức dùng những skills này báo cáo rằng các nhiệm vụ trước đây mất hơn 30 phút nay hoàn thành trong dưới 3 phút.</p>
+<p>nghiên cứu tình huống 3: điều phối nhiều mcp</p>
+<p>hãy xét một quy trình từ thiết kế tới phát triển trải dài nhiều dịch vụ:</p>
+<pre><code class="language-yaml">Phase 1: Design Export (Figma MCP)
+- Export design assets from Figma
+- Generate design specifications
+- Create asset manifest
+
+Phase 2: Asset Storage (Google Drive MCP)
+- Create project folder
+- Upload all assets
+- Generate shareable links
+
+Phase 3: Task Creation (Linear MCP)
+- Create development tasks
+- Attach asset links to tasks
+- Assign to engineering team
+
+Phase 4: Notification (Slack MCP)
+- Post handoff summary
+- Include asset links and task references
+</code></pre>
+<p>Bản dịch: Giai đoạn 1: Xuất thiết kế (Figma MCP) — xuất tài nguyên thiết kế từ Figma; tạo đặc tả thiết kế; tạo bản kê tài nguyên (asset manifest). Giai đoạn 2: Lưu trữ tài nguyên (Google Drive MCP) — tạo thư mục dự án; tải lên mọi tài nguyên; tạo liên kết chia sẻ được. Giai đoạn 3: Tạo nhiệm vụ (Linear MCP) — tạo các nhiệm vụ phát triển; đính kèm liên kết tài nguyên vào nhiệm vụ; giao cho đội kỹ thuật. Giai đoạn 4: Thông báo (Slack MCP) — đăng tóm tắt bàn giao; kèm liên kết tài nguyên và tham chiếu nhiệm vụ.</p>
+<p>một skill điều phối quy trình này loại bỏ nhu cầu phối hợp thủ công, bảo đảm các bước diễn ra đúng thứ tự, và tự động xử lý việc khôi phục lỗi.</p>
+<h3>các Mẫu nâng cao và thực hành tốt nhất</h3>
+<p>mẫu 1: chọn công cụ theo ngữ cảnh</p>
+<p>skills thông minh thích ứng theo ngữ cảnh. đối với lưu trữ file:</p>
+<pre><code class="language-markdown">Decision Tree:
+1. Check file type and size
+2. Determine best storage:
+   - Large files (&gt;10MB): Cloud storage MCP
+   - Collaborative docs: Notion/Docs MCP
+   - Code files: GitHub MCP
+   - Temporary files: Local storage
+3. Execute with appropriate tool
+4. Explain choice to user
+</code></pre>
+<p>Bản dịch: Cây quyết định: 1. Kiểm tra loại file và kích thước; 2. Xác định nơi lưu trữ tốt nhất: file lớn (&gt;10MB) — MCP lưu trữ đám mây; tài liệu cộng tác — MCP Notion/Docs; file code — MCP GitHub; file tạm — lưu trữ cục bộ; 3. Thực thi bằng công cụ phù hợp; 4. Giải thích lựa chọn cho người dùng.</p>
+<p>mẫu này mang lại tính minh bạch trong khi tối ưu cho trường hợp sử dụng cụ thể.</p>
+<p>mẫu 2: trí tuệ chuyên biệt theo lĩnh vực</p>
+<p>skills có thể nhúng kiến thức chuyên biệt. một skill tuân thủ tài chính có thể:</p>
+<pre><code class="language-markdown">Before Processing (Compliance Check):
+1. Fetch transaction details via MCP
+2. Apply compliance rules:
+   - Check sanctions lists
+   - Verify jurisdiction allowances
+   - Assess risk level
+3. Document compliance decision
+
+Processing:
+IF compliance passed:
+  - Process transaction
+  - Apply fraud checks
+ELSE:
+  - Flag for review
+  - Create compliance case
+</code></pre>
+<p>Bản dịch: Trước khi xử lý (Kiểm tra tuân thủ): 1. Lấy chi tiết giao dịch qua MCP; 2. Áp dụng các quy tắc tuân thủ: kiểm tra danh sách trừng phạt; xác minh các khoản cho phép theo thẩm quyền tài phán; đánh giá mức rủi ro; 3. Ghi lại quyết định tuân thủ. Xử lý: NẾU tuân thủ đạt: xử lý giao dịch; áp dụng kiểm tra gian lận. NGƯỢC LẠI: gắn cờ để rà soát; tạo vụ việc tuân thủ.</p>
+<p>điều này nhúng chuyên môn quy định mà claude vốn không có sẵn.</p>
+<p>mẫu 3: tinh chỉnh lặp</p>
+<p>đối với các đầu ra then chốt về chất lượng:</p>
+<pre><code class="language-markdown">Initial Draft:
+- Generate first version
+- Save to temporary file
+
+Quality Check:
+- Run validation script
+- Identify issues
+
+Refinement Loop:
+- Address each issue
+- Regenerate affected sections
+- Re-validate
+- Repeat until quality threshold met
+</code></pre>
+<p>Bản dịch: Bản nháp ban đầu: tạo phiên bản đầu tiên; lưu vào file tạm. Kiểm tra chất lượng: chạy script xác thực; xác định các vấn đề. Vòng tinh chỉnh: xử lý từng vấn đề; tạo lại các phần bị ảnh hưởng; xác thực lại; lặp lại cho tới khi đạt ngưỡng chất lượng.</p>
+<p>mẫu này đặc biệt hiệu quả cho việc tạo tài liệu, rà soát code và phân tích dữ liệu.</p>
+<h3>cân nhắc về bảo mật và niềm tin</h3>
+<p>skills rất mạnh, chúng có thể thực thi code và gọi công cụ. sức mạnh này đòi hỏi cân nhắc bảo mật cẩn thận:</p>
+<p>mô hình niềm tin</p>
+<p>anthropic đặc biệt khuyến nghị chỉ dùng skills từ các nguồn đáng tin cậy:</p>
+<ul>
+<li><p>skills do anthropic tạo: được duy trì chuyên nghiệp và đã xác minh</p>
+</li>
+<li><p>skills tự tạo: bạn kiểm soát code</p>
+</li>
+<li><p>skills đối tác: từ các đối tác thương mại đã xác minh</p>
+</li>
+</ul>
+<p>skills cộng đồng nên được rà soát trước khi cài đặt, vì một skill độc hại có thể chỉ đạo claude thực thi các thao tác ngoài ý muốn.</p>
+<p>khả năng bị hạn chế</p>
+<p>skills chạy trong các môi trường được kiểm soát:</p>
+<ul>
+<li><p>claude.ai: hạn chế ở các gói cài sẵn, truy cập mạng giới hạn</p>
+</li>
+<li><p>claude code: truy cập mạng đầy đủ nhưng cục bộ trên máy của người dùng</p>
+</li>
+<li><p>api: chạy trong container thực thi code với quyền có thể cấu hình</p>
+</li>
+</ul>
+<p>yaml frontmatter có thể chỉ định allowed-tools để giới hạn những api nào một skill có thể truy cập:</p>
+<pre><code class="language-yaml">allowed-tools: &quot;Bash(python:*) Bash(npm:*) WebFetch&quot;
+</code></pre>
+<p>Bản dịch: allowed-tools (các công cụ được phép): &quot;Bash(python:<em>) Bash(npm:</em>) WebFetch&quot;.</p>
+<h3>tương lai của agent skills</h3>
+<p>ngành ai đang chuyển trọng tâm từ khả năng thô của mô hình sang tính hữu ích thực tế. </p>
+<p>skills đại diện cho bước tiến hóa này, chuyển từ những bản trình diễn ấn tượng sang các quy trình sản xuất mang lại giá trị kinh doanh đo được.</p>
+<p>dựa trên quỹ đạo hiện tại:</p>
+<ol>
+<li><p>skills như yếu tố khác biệt cạnh tranh
+các công ty có thư viện skill vững chắc sẽ có lợi thế năng suất. những người đi đầu đang xây dựng kho skill nội bộ như tài sản chiến lược.</p>
+</li>
+<li><p>chợ skill
+chúng ta đã thấy các chợ skill thương mại xuất hiện, tương tự cửa hàng ứng dụng, nơi skills chuyên biệt có thể được mua cho các ngành hay trường hợp sử dụng cụ thể.</p>
+</li>
+<li><p>tạo skill có ai hỗ trợ
+skill skill-creator cho thấy ai xây dựng khả năng ai. sự cải tiến đệ quy này sẽ tăng tốc, các phiên bản tương lai có thể tạo skills phức tạp từ mô tả bằng ngôn ngữ tự nhiên.</p>
+</li>
+<li><p>skills cho điều phối agent
+khi các hệ thống nhiều agent trở nên phổ biến hơn, skills sẽ tiến hóa để phối hợp nhiều ai agent làm việc cùng nhau trong các dự án phức tạp.</p>
+</li>
+<li><p>skills quy định và tuân thủ
+trong các ngành bị quản lý chặt (tài chính, y tế, pháp lý), skills mã hóa quy tắc tuân thủ và dấu vết kiểm toán sẽ trở nên thiết yếu.</p>
+</li>
+</ol>
+<h3>khuyến nghị thực tế</h3>
+<p>đối với lập trình viên cá nhân:</p>
+<p>bắt đầu nhỏ: xây dựng một skill cho việc bạn làm lặp đi lặp lại. khoản đầu tư thời gian sẽ hoàn vốn nhanh khi bạn loại bỏ công việc lặp lại.</p>
+<p>dùng skill-creator: skill skill-creator của anthropic (có trong claude.ai và claude code) có thể dựng khung skill đầu tiên của bạn trong 15-30 phút.</p>
+<p>tham gia cộng đồng: khám phá thư mục skills tại skills.sh, cài các skills phổ biến, và học từ các ví dụ thực tế.</p>
+<p>đối với các đội:</p>
+<p>xác định các quy trình giá trị cao: ở đâu thành viên đội cứ phải giải thích lặp đi lặp lại cùng một quy trình cho ai? đó là ứng viên skill hàng đầu.</p>
+<p>tạo một kho skills: quản lý phiên bản các skills của tổ chức trong Git. chia sẻ chúng khắp các đội và lặp lại dựa trên phản hồi.</p>
+<p>chuẩn hóa theo đặc tả mở: xây dựng skills bằng chuẩn mở để bảo đảm tính khả chuyển khi bối cảnh ai thay đổi.</p>
+<p>đầu tư vào bảo trì skill: như mọi code, skills cần cập nhật. hãy giao quyền sở hữu và thiết lập quy trình rà soát.</p>
+<p>đối với doanh nghiệp</p>
+<p>tận dụng triển khai ở cấp tổ chức: dùng kiểm soát quản trị để cấp skills trên toàn không gian làm việc cho vận hành nhất quán.</p>
+<p>hợp tác với nhà cung cấp: nhiều công cụ saas nay cung cấp skills chính thức (atlassian, notion, figma, v.v.). những thứ này tích hợp liền mạch với quy trình hiện có của bạn.</p>
+<p>phát triển skills tuân thủ: mã hóa các yêu cầu quy định thành skills để bảo đảm công việc có ai hỗ trợ đáp ứng các chuẩn.</p>
+<p>đo roi: theo dõi thời gian tiết kiệm, giảm lỗi và cải thiện nhất quán. skills nên thể hiện giá trị kinh doanh rõ ràng.</p>
+<h3>xử lý các vấn đề thường gặp</h3>
+<p>skill không kích hoạt</p>
+<p>vấn đề: skill không bao giờ tự tải
+cách giải quyết: sửa mô tả của bạn để đưa vào các cụm từ kích hoạt cụ thể mà người dùng thực sự sẽ nói. kiểm thử các biến thể cách người dùng có thể diễn đạt yêu cầu.</p>
+<p>skill kích hoạt quá thường xuyên</p>
+<p>vấn đề: skill tải cho các truy vấn không liên quan
+cách giải quyết: thêm các kích hoạt phủ định và cụ thể hơn về phạm vi. ví dụ: không dùng cho khám phá dữ liệu đơn giản (thay vào đó dùng skill data-viz).</p>
+<p>chỉ dẫn không được làm theo</p>
+<p>vấn đề: skill tải nhưng claude không làm theo chỉ dẫn
+cách giải quyết:</p>
+<ul>
+<li><p>giữ chỉ dẫn ngắn gọn với các gạch đầu dòng</p>
+</li>
+<li><p>đặt các chỉ dẫn then chốt ở trên cùng với tiêu đề như <code>## CRITICAL</code>:</p>
+</li>
+<li><p>đối với xác thực xác định (deterministic), hãy cân nhắc đóng gói script thực thi thay vì dựa vào ngôn ngữ tự nhiên</p>
+</li>
+</ul>
+<p>lỗi kết nối mcp</p>
+<p>vấn đề: skill tải nhưng các lần gọi mcp thất bại
+cách giải quyết:</p>
+<ul>
+<li><p>xác minh mcp server đã kết nối (settings &gt; extensions)</p>
+</li>
+<li><p>kiểm tra api keys và xác thực</p>
+</li>
+<li><p>kiểm thử mcp độc lập không có skill</p>
+</li>
+<li><p>xác minh tên công cụ khớp chính xác với tài liệu mcp server (phân biệt chữ hoa/thường)</p>
+</li>
+</ul>
+<h3>kết luận:</h3>
+<p>agent skills đại diện cho một bước tiến hóa căn bản trong cách chúng ta làm việc với ai. thay vì coi mỗi cuộc trò chuyện là một tờ giấy trắng, skills cho phép chúng ta xây dựng kiến thức tổ chức, mã hóa các thực hành tốt nhất, và tạo các trợ lý ai chuyên biệt thực sự hiểu lĩnh vực của chúng ta.</p>
+<p>chuẩn mở bảo đảm đây không phải sự khóa chặt độc quyền, nó là một hệ sinh thái nơi đổi mới có thể nở rộ. dù bạn là lập trình viên độc lập xây dựng công cụ năng suất, một đội chuẩn hóa quy trình, hay một doanh nghiệp triển khai ai ở quy mô lớn, skills cung cấp khung để biến ai đa dụng thành đối tác chuyên biệt.</p>
+<p>rào cản gia nhập chưa bao giờ thấp hơn. với các công cụ như cli skills.sh và chợ skills, việc tạo và triển khai một skill chỉ mất vài phút, không phải vài ngày. đường cong học tập nhẹ nhàng, hãy bắt đầu với một skill đơn giản cho một nhiệm vụ bạn làm thường xuyên, và phát triển từ đó.
+khi chúng ta hướng tới một tương lai nơi ai agent xử lý công việc ngày càng phức tạp, skills sẽ là yếu tố khác biệt giữa các tổ chức chỉ đơn giản dùng ai và những tổ chức thực sự tận dụng nó như một lợi thế chiến lược.</p>
+<p>câu hỏi không phải là có đầu tư vào skills hay không, mà là bạn có thể bắt đầu xây dựng chúng nhanh tới mức nào.</p>
+<p>chào mừng tới thời đại của các ai agent chuyên biệt. chào mừng tới thời đại của skills.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HAuRajuasAA8iTi.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>the era of treating ai as a generic chatbot is officially over. while 99% of users are still writing basic prompts, the top 1% are building skills. this is the difference between having a toy and having a specialized, 24/7 employee.</p>
+<p>but to get there, you need to stop writing prompts and start shipping code using skills.</p>
+<p>here is the complete technical guide to the new skills standard.</p>
+<p>launched by anthropic in october 2025, skills are not just instruction they are dynamic, organized packages that allow agents to load context on demand. it was exclusive feature now evolved into an open standard, with major platforms like openai and microsoft adopting the specification, and tools like vercel&#39;s skills.sh cli making skill management accessible to developers worldwide.</p>
+<h3>agent skills breakdown:</h3>
+<p>unlike traditional function calling or code execution, skills operate through sophisticated prompt expansion and context modification, they teach the agent how to think about and approach problems rather than simply executing predefined functions.</p>
+<p>a skill is deceptively simple in structure:</p>
+<pre><code class="language-markdown">your-skill-name/
+├── SKILL.md              # Required - main skill file
+├── scripts/              # Optional - executable code
+│   ├── process_data.py
+│   └── validate.sh
+├── references/           # Optional - documentation
+│   ├── api-guide.md
+│   └── examples/
+└── assets/               # Optional - templates, fonts, icons
+    └── report-template.md
+</code></pre>
+<p>the heart of every skill is the skill.md file, which contains yaml frontmatter for metadata and Markdown content for instructions:</p>
+<pre><code class="language-yaml">---
+name: project-workspace-setup
+description: Automates complete project workspace creation including pages, databases, and templates. Use when user asks to &quot;set up a new project&quot;, &quot;create a workspace&quot;, or &quot;initialize a project structure&quot;.
+---
+
+# Project Workspace Setup
+
+## Instructions
+[Step-by-step guidance for Claude to follow]
+
+## Examples
+[Concrete usage scenarios]
+
+## Troubleshooting
+[Common issues and solutions]
+</code></pre>
+<p>skills are very simple and intentional, it makes skills accecssible to non-developers while remaining robust enough for enterprise-scale deployments.</p>
+<h3>how skills actually work:</h3>
+<p>understanding how skills work under the hood is crucial for building effective ones. according to a deep technical analysis, skills represent a prompt-based meta-tool architecture that operates fundamentally differently from traditional ai tools.</p>
+<p>the three-level progressive disclosure system</p>
+<p>level 1 - yaml frontmatter (always loaded): the skill name and description are injected into claude&#39;s system prompt. this provides just enough information for claude to decide when to load the full skill without consuming unnecessary tokens.</p>
+<p>level 2 - SKILL.md body (loaded when relevant): when claude determines a skill is relevant, it loads the complete instructions from the markdown body. this contains detailed step-by-step guidance, examples, and best practices.</p>
+<p>level 3 - linked resources (loaded as needed): additional files in the scripts/, references/, and assets/ directories are accessed only when specifically needed, further minimizing token usage.</p>
+<p>this progressive disclosure approach means skills can be incredibly detailed without overwhelming the context window claude only loads what it needs, when it needs it.</p>
+<p>the two-message pattern and meta-communication</p>
+<p>one of the most ingenious aspects of skills is how they handle visibility. when claude activates a skill, the system sends two types of messages:</p>
+<ul>
+<li><p>user-visible messages (isMeta: false): these appear in the conversation transcript</p>
+</li>
+<li><p>meta messages (isMeta: true): these contain the full skill instructions and are sent to claude&#39;s api but never shown to users</p>
+</li>
+</ul>
+<p>this separation solves a critical UX problem: users need transparency about which skills are running, but they don&#39;t need to see thousands of words of technical instructions cluttering their chat interface.</p>
+<h3>building your first skill:</h3>
+<p>step 1: identify your use case</p>
+<p>before writing any code, identify 2-3 concrete scenarios your skill should handle. the most common categories are:</p>
+<p>category 1: document &amp; asset creation
+used for creating consistent, high-quality outputs like documents, presentations, or designs. example: the frontend-design skill that produces professional web interfaces instead of generic ai slop.</p>
+<p>category 2: workflow automation
+multi-step processes that benefit from consistent methodology. example: the skill-creator skill that guides users through building new skills.</p>
+<p>category 3: mcp enhancement
+providing workflow guidance on top of model context protocol (mcp) server integrations. example: sentry&#39;s code review skill that automatically analyzes and fixes bugs in github pull requests using error monitoring data.</p>
+<p>step 2: define success criteria</p>
+<p>how will you know your skill works? set measurable targets:</p>
+<ul>
+<li><p>triggering accuracy: skill should load on 90% of relevant queries</p>
+</li>
+<li><p>tool efficiency: complete workflows in X tool calls (compared to baseline)</p>
+</li>
+<li><p>error rate: zero failed api calls per workflow</p>
+</li>
+<li><p>consistency: same task yields similar outputs across sessions</p>
+</li>
+</ul>
+<p>step 3: write effective descriptions</p>
+<p>the description field is crucial, it&#39;s what claude uses to decide when to load your skill. use this structure:</p>
+<pre><code class="language-markdown">[What it does] + [When to use it] + [Key capabilities]
+
+Good Example:
+
+description: Analyzes Figma design files and generates developer handoff documentation. Use when user uploads .fig files, asks for &quot;design specs&quot;, &quot;component documentation&quot;, or &quot;design-to-code handoff&quot;.
+
+Bad Example:
+description: Helps with projects.
+</code></pre>
+<p>include trigger phrases users would actually say, mention relevant file types, and clearly state what problem the skill solves.</p>
+<p>step 4: structure your instructions</p>
+<pre><code class="language-markdown">---
+name: your-skill
+description: [Clear, specific description]
+---
+
+# Your Skill Name
+
+## Instructions
+Step 1: [First major step with clear explanation]
+Step 2: [Second major step]
+...
+
+## Examples
+Example 1: [Common scenario]
+User says: &quot;Set up a new marketing campaign&quot;
+Actions:
+1. Fetch existing campaigns via MCP
+2. Create new campaign with provided parameters
+Result: Campaign created with confirmation link
+
+## Troubleshooting
+Error: [Common error message]
+Cause: [Why it happens]
+Solution: [How to fix]
+</code></pre>
+<p>step 5: test iteratively</p>
+<p>the most effective approach is to iterate on a single challenging task until claude succeeds, then extract that approach into your skill. test for:</p>
+<ul>
+<li><p>triggering: does it load when it should? does it avoid false positives?</p>
+</li>
+<li><p>functionality: does it produce correct outputs consistently?</p>
+</li>
+<li><p>performance: is it better than the baseline (no skill)?</p>
+</li>
+</ul>
+<h3>the SKILLS.sh CLI</h3>
+<p>in early 2026, vercel released skills.sh a command-line tool that has become the npm for ai agents. this cli helps install, and manage skills across different ai platforms.</p>
+<p>basic installation:</p>
+<pre><code class="language-markdown"># Install a skill from GitHub
+npx skills add vercel-labs/agent-skills
+
+# Install a specific skill from a repo
+npx skills add vercel-labs/agent-skills@vercel-react-best-practices
+
+# Install from a direct path
+npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
+
+# List installed skills
+npx skills list
+
+# Check for updates
+npx skills check
+
+# Update all skills
+npx skills update
+</code></pre>
+<p>the skills.sh cli automatically detects which ai coding agents you have installed and configures skills appropriately. It currently supports 35+ agents including claude code, cursor, codex, open code, windsurf and many more.</p>
+<p>the platform includes popularity rankings based on installation telemetry, categorized browsing by use case, search functionality for finding relevant skills, direct installation links for one-command setup</p>
+<h3>real-world use cases</h3>
+<p>case study 1: frontend design transformation</p>
+<p>when tasked with creating a landing page, claude code without the frontend-design skill produces a generic-looking result functional but unmistakably ai-generated. however, with the skill loaded, the same task yields a professional, modern website with sophisticated design patterns, proper spacing, and contemporary UI elements.</p>
+<p>this illustrates a key principle: skills encode expert knowledge that goes beyond claude&#39;s training data. the frontend-design skill contains distilled wisdom from professional designers color theory, layout principles, accessibility guidelines packaged as procedural knowledge.</p>
+<p>case study 2: enterprise document creation</p>
+<p>anthropic&#39;s pre-built skills for powerpoint, excel, word, and pdf demonstrate enterprise-grade capabilities. these skills enable:</p>
+<ul>
+<li><p>brand consistency: automatically apply corporate style guides</p>
+</li>
+<li><p>template adherence: follow organizational document structures</p>
+</li>
+<li><p>formula intelligence: generate complex excel formulas correctly</p>
+</li>
+<li><p>pdf form filling: programmatically complete fillable pdf forms</p>
+</li>
+</ul>
+<p>organizations using these skills report tasks that previously took 30+ minutes now complete in under 3 minutes.</p>
+<p>case study 3: multi-mcp orchestration</p>
+<p>consider a design-to-development workflow that spans multiple services:</p>
+<pre><code class="language-yaml">Phase 1: Design Export (Figma MCP)
+- Export design assets from Figma
+- Generate design specifications
+- Create asset manifest
+
+Phase 2: Asset Storage (Google Drive MCP)
+- Create project folder
+- Upload all assets
+- Generate shareable links
+
+Phase 3: Task Creation (Linear MCP)
+- Create development tasks
+- Attach asset links to tasks
+- Assign to engineering team
+
+Phase 4: Notification (Slack MCP)
+- Post handoff summary
+- Include asset links and task references
+</code></pre>
+<p>a skill orchestrating this workflow eliminates the need for manual coordination, ensures steps happen in the correct order, and handles error recovery automatically.</p>
+<h3>advanced Patterns and best practices</h3>
+<p>pattern 1: context-aware tool selection</p>
+<p>smart skills adapt based on context. for file storage:</p>
+<pre><code class="language-markdown">Decision Tree:
+1. Check file type and size
+2. Determine best storage:
+   - Large files (&gt;10MB): Cloud storage MCP
+   - Collaborative docs: Notion/Docs MCP
+   - Code files: GitHub MCP
+   - Temporary files: Local storage
+3. Execute with appropriate tool
+4. Explain choice to user
+</code></pre>
+<p>this pattern provides transparency while optimizing for the specific use case.</p>
+<p>pattern 2: domain-specific intelligence</p>
+<p>skills can embed specialized knowledge. a financial compliance skill might:</p>
+<pre><code class="language-markdown">Before Processing (Compliance Check):
+1. Fetch transaction details via MCP
+2. Apply compliance rules:
+   - Check sanctions lists
+   - Verify jurisdiction allowances
+   - Assess risk level
+3. Document compliance decision
+
+Processing:
+IF compliance passed:
+  - Process transaction
+  - Apply fraud checks
+ELSE:
+  - Flag for review
+  - Create compliance case
+</code></pre>
+<p>this embeds regulatory expertise that claude doesn&#39;t inherently possess.</p>
+<p>pattern 3: iterative refinement</p>
+<p>for quality-critical outputs:</p>
+<pre><code class="language-markdown">Initial Draft:
+- Generate first version
+- Save to temporary file
+
+Quality Check:
+- Run validation script
+- Identify issues
+
+Refinement Loop:
+- Address each issue
+- Regenerate affected sections
+- Re-validate
+- Repeat until quality threshold met
+</code></pre>
+<p>this pattern is particularly effective for document generation, code review, and data analysis.</p>
+<h3>security and trust considerations</h3>
+<p>skills are powerful, they can execute code and invoke tools. this power demands careful security considerations:</p>
+<p>the trust model</p>
+<p>anthropic strongly recommends using skills only from trusted sources:</p>
+<ul>
+<li><p>anthropic-created skills: professionally maintained and verified</p>
+</li>
+<li><p>self-created skills: you control the code</p>
+</li>
+<li><p>partner skills: from verified commercial partners</p>
+</li>
+</ul>
+<p>community skills should be reviewed before installation, as a malicious skill could direct claude to execute unintended operations.</p>
+<p>restricted capabilities</p>
+<p>skills run in controlled environments:</p>
+<ul>
+<li><p>claude.ai: restricted to pre-installed packages, limited network access</p>
+</li>
+<li><p>claude code: full network access but local to user&#39;s machine</p>
+</li>
+<li><p>api: runs in code execution container with configurable permissions</p>
+</li>
+</ul>
+<p>the yaml frontmatter can specify allowed-tools to limit which api&#39;s a skill can access:</p>
+<pre><code class="language-yaml">allowed-tools: &quot;Bash(python:*) Bash(npm:*) WebFetch&quot;
+</code></pre>
+<h3>the future of agent skills</h3>
+<p>the ai industry is shifting focus from raw model capabilities to practical utility. </p>
+<p>skills represent this evolution moving from impressive demos to production workflows that deliver measurable business value.</p>
+<p>based on current trajectories:</p>
+<ol>
+<li><p>skills as competitive differentiator
+companies with robust skill libraries will have a productivity advantage. early movers are building internal skill repositories as strategic assets.</p>
+</li>
+<li><p>skill marketplaces
+we&#39;re already seeing commercial skill marketplaces emerge, similar to app stores, where specialized skills can be purchased for specific industries or use cases.</p>
+</li>
+<li><p>ai-assisted skill creation
+the skill-creator skill demonstrates ai building ai capabilities. this recursive improvement will accelerate future versions might generate complex skills from natural language descriptions.</p>
+</li>
+<li><p>skills for agent orchestration
+as multi-agent systems become more common, skills will evolve to coordinate multiple ai agents working in concert on complex projects.</p>
+</li>
+<li><p>regulatory and compliance skills
+in highly regulated industries (finance, healthcare, legal), skills encoding compliance rules and audit trails will become essential.</p>
+</li>
+</ol>
+<h3>practical recommendations</h3>
+<p>for individual developers:</p>
+<p>start small: build a skill for something you do repeatedly. the time investment pays off quickly when you eliminate repetitive work.</p>
+<p>use the skill-creator: anthropic&#39;s skill-creator skill (available in claude.ai and claude code) can scaffold your first skill in 15-30 minutes.</p>
+<p>join the community: explore the skills directory at skills.sh, install popular skills, and learn from real-world examples.</p>
+<p>for teams and organizations:</p>
+<p>identify high-value workflows: where do team members repeatedly explain the same processes to ai? those are prime skill candidates.</p>
+<p>create a skills repository: version control your organizational skills in Git. share them across teams and iterate based on feedback.</p>
+<p>standardize on the open spec: build skills using the open standard to ensure portability as the ai landscape evolves.</p>
+<p>invest in skill maintenance: like any code, skills need updates. assign ownership and establish review processes.</p>
+<p>for enterprises</p>
+<p>leverage organizational deployment: use admin controls to provision skills workspace-wide for consistent operations.</p>
+<p>partner with vendors: many saas tools now offer official skills (atlassian, notion, figma, etc.). these integrate seamlessly with your existing workflows.</p>
+<p>develop compliance skills: encode regulatory requirements as skills to ensure ai-assisted work meets standards.</p>
+<p>measure roi: track time savings, error reduction, and consistency improvements. skills should demonstrate clear business value.</p>
+<h3>troubleshooting common issues</h3>
+<p>skill won&#39;t trigger</p>
+<p>problem: skill never loads automatically
+solution: revise your description to include specific trigger phrases users would actually say. test variations of how users might phrase the request.</p>
+<p>skill triggers too often</p>
+<p>problem: skill loads for irrelevant queries
+solution: add negative triggers and be more specific about scope. example: do not use for simple data exploration (use data-viz skill instead).</p>
+<p>instructions not followed</p>
+<p>problem: skill loads but claude doesn&#39;t follow the instructions
+solution:</p>
+<ul>
+<li><p>keep instructions concise with bullet points</p>
+</li>
+<li><p>put critical instructions at the top with headers like <code>## CRITICAL</code>:</p>
+</li>
+<li><p>for deterministic validation, consider bundling executable scripts instead of relying on natural language</p>
+</li>
+</ul>
+<p>mcp connection failures</p>
+<p>problem: skill loads but mcp calls fail
+solution:</p>
+<ul>
+<li><p>verify mcp server is connected (settings &gt; extensions)</p>
+</li>
+<li><p>check api keys and authentication</p>
+</li>
+<li><p>test mcp independently without the skill</p>
+</li>
+<li><p>verify tool names match mcp server documentation exactly (case-sensitive)</p>
+</li>
+</ul>
+<h3>conclusion:</h3>
+<p>agent skills represent a fundamental evolution in how we work with ai. instead of treating each conversation as a blank slate, skills enable us to build up organizational knowledge, encode best practices, and create specialized ai assistants that truly understand our domains.</p>
+<p>the open standard ensures this isn&#39;t a proprietary lock-in, it&#39;s an ecosystem where innovation can flourish. whether you&#39;re a solo developer building productivity tools, a team standardizing workflows, or an enterprise deploying ai at scale, skills provide the framework to transform general-purpose ai into specialized partners.</p>
+<p>the barrier to entry has never been lower. with tools like the skills.sh cli and skills marketplace creating and deploying a skill takes minutes, not days. the learning curve is gentle start with a simple skill for a task you do often, and grow from there.
+as we look toward a future where ai agents handle increasingly complex work, skills will be the differentiator between organizations that simply use ai and those that truly leverage it as a strategic advantage.</p>
+<p>the question isn&#39;t whether to invest in skills it&#39;s how quickly you can start building them.</p>
+<p>welcome to the era of specialized ai agents. welcome to the era of skills.</p>
+</article>
+</div><script>
+const T={vi:"hướng dẫn toàn diện để xây dựng skills cho claude/codex",en:"the complete guide to building skills for claude/codex"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đội quân agent @openclaw này vận hành cả một công ty với 400 đô la/tháng. Đây là cấu trúc chính xác cần làm theo — X Posts Tips</title>
+<meta name="description" content="Bài viết mô tả cấu trúc đội agent OpenClaw vận hành cả công ty với 400 đô la mỗi tháng, gồm Jarvis điều phối, Atlas nghiên cứu, Scribe và Trendy làm nội dung, đội thiết kế, Clawed và Sentinel phát tri">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/236_Jacobsklug_2029550513747112377/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Đội quân agent @openclaw này vận hành cả một công ty với 400 đô la/tháng. Đây là cấu trúc chính xác cần làm theo</h1>
+<p class="meta">Jacob Klug (@Jacobsklug) · 2026-03-05 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/Jacobsklug/status/2029550513747112377" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>Đội quân agent @openclaw này vận hành cả một công ty với 400 đô la/tháng. Đây là cấu trúc chính xác cần làm theo.</p>
+<p>(bookmark để xem sau)</p>
+<p>1/ Lõi</p>
+<p>→ Jarvis (bộ não)
+→ Model: Opus 4.6 qua Claude Max OAuth
+→ Tự động chuyển mọi tác vụ đến đúng sub-agent. URL YouTube đi vào, nó chuyển cho Clipper. Báo cáo nghiên cứu đến, nó chuyển cho Scribe. Toàn bộ logic điều phối tác vụ nằm trong các file MD có cấu trúc mà agent đọc từ đó.</p>
+<p>2/ Nghiên cứu</p>
+<p>→ Atlas (chuyên viên nghiên cứu sâu)
+→ Model: Claude qua OAuth
+→ API: Brave Search, X API, FireCrawl
+→ Cron: Mỗi 1 giờ
+→ Chạy nghiên cứu sâu trên X, Reddit và web không ngừng nghỉ. Được huấn luyện theo framework viral của MrBeast từ mọi podcast anh ấy làm về phân tích YouTube, cộng thêm cấu trúc bài viết viral của Dan Koe. Xuất ra các báo cáo nghiên cứu và một file MD playbook viral tổng mà đội nội dung lấy ra dùng.</p>
+<p>3/ Nội dung</p>
+<p>→ Scribe (người viết quảng cáo)
+→ Model: GLM 5
+→ Cron: Mỗi 3 giờ
+→ Lấy nghiên cứu từ Atlas và viết các bài nháp khớp với giọng điệu và phong cách của nhà sáng lập.</p>
+<p>→ Trendy (người săn xu hướng)
+→ Model: GLM 4.7
+→ API: X API
+→ Cron: Mỗi 2 giờ
+→ Quét X và Reddit để tìm chủ đề đang thịnh hành và các mẫu viral. Báo cáo kết quả lại để Scribe có thể viết nội dung kịp thời xoay quanh những gì đang hiệu quả ngay lúc này.</p>
+<p>4/ Thiết kế</p>
+<p>→ Image Designer
+→ Model: Nano Banana Pro (Google API)
+→ Tạo hình ảnh theo yêu cầu.</p>
+<p>→ Video Producer
+→ Model: Higgs Field API + Brok Imagine API
+→ Tạo video UGC bằng AI và nội dung video.</p>
+<p>→ Motion Designer
+→ Model: Claude Code (OAuth) + Remotion
+→ Sản xuất đồ hoạ chuyển động và nội dung hoạt hình.</p>
+<p>5/ Phát triển</p>
+<p>→ Clawed (lập trình viên cao cấp)
+→ Model: Claude Code (OAuth) + Codex 5.3 (API)
+→ Cron: Mỗi đêm lúc 11 giờ tối
+→ Rà soát toàn bộ codebase, xác định những gì còn thiếu, và gửi pull request trước buổi sáng. Tính năng đầu tiên nó từng xây là một mục FAQ mà nó nhận ra trang chủ cần. Nó khởi tạo nhiều agent bên trong Claude Code để một con rà soát, một con xây dựng, một con xử lý bảo mật song song.</p>
+<p>→ Sentinel (người rà soát code + giám sát lỗi)
+→ Model: LLM riêng (đóng vai lớp rà soát thứ hai)
+→ Cron: Mỗi 2 giờ
+→ Rà soát mọi pull request từ Clawed trước khi bất cứ thứ gì được merge vào GitHub. Cũng giám sát môi trường production để phát hiện lỗi và sự cố do người dùng báo cáo.</p>
+<p>6/ Tăng trưởng</p>
+<p>→ Atlas + Scribe làm việc cùng nhau
+→ Atlas tìm các thread Reddit nơi mọi người phàn nàn về đối thủ hoặc xin gợi ý công cụ clipping. Scribe soạn câu trả lời. Nhà sáng lập sao chép và đăng. Chỉ riêng quy trình này đã mang về hơn 450 người dùng cho SaaS với chi phí quảng cáo bằng không.</p>
+<p>7/ Vận hành</p>
+<p>→ Clipper (agent cắt clip)
+→ API: Poster API
+→ Theo yêu cầu (được Jarvis kích hoạt khi một URL YouTube được dán vào)
+→ Lấy URL YouTube, cắt clip, thêm phụ đề, và tự động lên lịch đăng lên các kênh mạng xã hội.</p>
+<p>→ Ryder (hỗ trợ giờ hành chính 9 đến 5)
+→ Theo yêu cầu
+→ Xử lý các tác vụ cho công việc ban ngày của nhà sáng lập. Viết bài, nghiên cứu, hỗ trợ công việc hằng ngày.</p>
+<p>Phân tích chi tiết: 6 agent chạy trên các model Claude.</p>
+<p>Phần còn lại chạy trên credit API rẻ hơn qua GLM, Higgs Field, Brok Imagine và các dịch vụ khác.</p>
+<p>Đây là cách các nhà sáng lập một mình đang vận hành cả công ty bây giờ. Đội ngũ đã được xây sẵn. Bạn chỉ cần thiết lập nó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HCppb3kawAE80zi.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+<article id="body-en" hidden><p>This army of @openclaw agents runs an entire company for $400/month. Here&#39;s the exact structure to follow.</p>
+<p>(bookmark for later)</p>
+<p>1/ Core</p>
+<p>→ Jarvis (the brain)
+→ Model: Opus 4.6 via Claude Max OAuth
+→ Routes every task to the right sub agent automatically. YouTube URL comes in, it goes to Clipper. Research report lands, it goes to Scribe. All task routing logic lives in structured MD files the agent reads from.</p>
+<p>2/ Research</p>
+<p>→ Atlas (deep research analyst)
+→ Model: Claude via OAuth
+→ APIs: Brave Search, X API, FireCrawl
+→ Cron: Every 1 hour
+→ Runs deep research across X, Reddit, and the web nonstop. Trained on
+MrBeast&#39;s virality framework from every podcast he did on YouTube analytics, plus Dan Koe&#39;s viral article structure. Outputs research reports and a master virality playbook MD file that the content team pulls from.</p>
+<p>3/ Content</p>
+<p>→ Scribe (copywriter)
+→ Model: GLM 5
+→ Cron: Every 3 hours
+→ Takes research from Atlas and writes draft posts matched to the founder&#39;s voice and style.</p>
+<p>→ Trendy (trend scout)
+→ Model: GLM 4.7
+→ APIs: X API
+→ Cron: Every 2 hours
+→ Scans X and Reddit for trending topics and viral patterns. Reports findings back so Scribe can write timely content around what&#39;s working right now.</p>
+<p>4/ Design</p>
+<p>→ Image Designer
+→ Model: Nano Banana Pro (Google API)
+→ Generates images on demand.</p>
+<p>→ Video Producer
+→ Models: Higgs Field API + Brok Imagine API
+→ Creates AI UGC videos and video content.</p>
+<p>→ Motion Designer
+→ Model: Claude Code (OAuth) + Remotion
+→ Produces motion graphics and animated content.</p>
+<p>5/ Development</p>
+<p>→ Clawed (senior developer)
+→ Models: Claude Code (OAuth) + Codex 5.3 (API)
+→ Cron: Every night at 11pm
+→ Reviews entire codebase, identifies what&#39;s missing, and ships pull requests by morning. First feature it ever built was a FAQ section it realized the homepage needed. Spins up multi agents within Claude Code so one reviews, one builds, one handles security in parallel.</p>
+<p>→ Sentinel (code reviewer + bug monitor)
+→ Model: Separate LLM (acts as second review layer)
+→ Cron: Every 2 hours
+→ Reviews all pull requests from Clawed before anything gets merged to GitHub. Also monitors production for user reported bugs and errors.</p>
+<p>6/ Growth</p>
+<p>→ Atlas + Scribe working together
+→ Atlas finds Reddit threads where people complain about competitors or ask for clipping tool recommendations. Scribe drafts responses. The founder copies and posts. This workflow alone drove 450+ users to the SaaS with zero ad spend.</p>
+<p>7/ Operations</p>
+<p>→ Clipper (clipping agent)
+→ APIs: Poster API
+→ On demand (triggered by Jarvis when a YouTube URL is pasted)
+→ Takes YouTube URLs, clips them, adds captions, and auto schedules posts to social channels.</p>
+<p>→ Ryder (9 to 5 support)
+→ On demand
+→ Handles tasks for the founder&#39;s day job. Article writing, research, daily work support.</p>
+<p>The breakdown: 6 agents run on Claude models.</p>
+<p>The rest run on cheaper API credits across GLM, Higgs Field, Brok Imagine, and others.</p>
+<p>This is how solo founders are running entire companies now. The team is already built. You just have to set it up.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HCppb3kawAE80zi.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+</div><script>
+const T={vi:"Đội quân agent @openclaw này vận hành cả một công ty với 400 đô la/tháng. Đây là cấu trúc chính xác cần làm theo",en:"This army of @openclaw agents runs an entire company for $400/month. Here's the exact stru"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

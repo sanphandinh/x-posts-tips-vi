@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài dài vạn chữ｜Gemini 4 + Antigravity, từ 0 đến 1 chạy thông quy trình tự động ra video (kèm chỉ lệnh cho Agent) — X Posts Tips</title>
+<meta name="description" content="Bài dài hướng dẫn nối mảnh còn thiếu &#39;ra video&#39; cho Antigravity (vốn xem hiểu và suy ngược prompt video viral nhưng không tự tạo video được), để trong cùng một cuộc trò chuyện agent xem video tham khả">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/21_leaf_sanren_2122673250778194327/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Bài dài vạn chữ｜Gemini 4 + Antigravity, từ 0 đến 1 chạy thông quy trình tự động ra video (kèm chỉ lệnh cho Agent)</h1>
+<p class="meta">Leaf Yeah! (@leaf_sanren) · 2026-11-17 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/leaf_sanren/status/2122673250778194327" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-b7_bgAAnM6e.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Nhiều người không biết: Antigravity thực ra không thể tạo video.</p>
+<p>Bài trước tôi viết nó có thể suy ngược ra prompt của video viral, cuối bài có than một câu: bộ công cụ nhà Google, chỉ thiếu mảnh cuối cùng là ra video.</p>
+<p>Hai ngày nay tôi đã nối mảnh đó vào.</p>
+<p>Giờ trong cùng một cuộc trò chuyện, nó xem xong video tham khảo, vẽ xong ảnh định trang nhân vật, viết xong prompt, trực tiếp gọi model video để ra video, rồi tải xuống, ghép lại tiếng gốc, trích khung hình cho tôi nghiệm thu. Tôi chỉ việc gật đầu trước khi tiêu tiền và xem video cuối cùng.</p>
+<p>Tổng cộng chạy thông ba con đường, hai con đường đầu dùng toàn hạn mức vốn đã được tặng kèm trong gói hội viên Google AI. Pro, Ultra 5x, Ultra 20x đều dùng được.</p>
+<p>Bản thân tôi là hội viên Pro, hạn mức và hóa đơn bên dưới đều đo thực tế theo Pro; Ultra có hạn mức nhiều hơn, phương pháp hoàn toàn giống nhau.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-SxKaUAEEshi.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Cuối mỗi mục đều có một đoạn chỉ lệnh, sao chép cho Antigravity là chạy được.</p>
+<p>Mục lục nhỏ</p>
+<ul>
+<li><p>Một, mảnh còn thiếu của Antigravity: xem hiểu được, không ra được video</p>
+</li>
+<li><p>Hai, trong gói hội viên của bạn, giấu hai phần hạn mức ra video</p>
+</li>
+<li><p>Ba, con đường thứ nhất · Gemini API: dùng tiền tặng của hội viên xuất thẳng ở hậu trường</p>
+</li>
+<li><p>Bốn, con đường thứ hai · Google Flow: dùng mô hình xám độ sâu để qua kiểm duyệt, tiêu điểm hội viên</p>
+</li>
+<li><p>Năm, con đường thứ ba · dòng lệnh video bên ngoài: LibTV, 即梦, 小云雀 đều nối được</p>
+</li>
+<li><p>Sáu, Pro có đủ dùng không: hóa đơn thật của tôi</p>
+</li>
+<li><p>Viết ở cuối</p>
+</li>
+</ul>
+<p>───</p>
+<h2>Một, mảnh còn thiếu của Antigravity: xem hiểu được, không ra được video</h2>
+<p>Trước hết nói rõ bối cảnh. Bài trước nói là: lướt thấy một video viral, tác giả không cho prompt, cứ ném cho Antigravity xem, nó có thể suy ngược cảnh quay, chuyển động máy, nhịp độ thành prompt.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2118661246434353299" target="_blank" rel="noopener">https://x.com/i/status/2118661246434353299</a></p>
+</blockquote>
+<p>Suy ngược được, là vì bộ não của Antigravity là Gemini. GPT, Claude xem video là trích khung hình xem ảnh chụp màn hình, Gemini là thật sự xem hiểu động tác và nhịp độ. Giờ đổi thành Gemini 4, bước xem video này càng ổn định hơn.</p>
+<p>Nhưng viết xong bài đó tôi rất khó chịu: phía trước xem video, suy ngược, vẽ ảnh định trang, nó đều làm được; vừa đến bước ra video, tôi vẫn phải tự mở trang web, tải ảnh lên, bấm tạo, chờ, tải xuống, rồi ném lại cho nó kiểm tra.</p>
+<p>Phiền nhất không phải bấm mấy cái chuột, mà là vòng khép kín bị đứt.</p>
+<p>Nó không nhìn thấy thành phẩm, thì không có cách đối chiếu với video gốc để bắt lỗi, sửa prompt, chạy lại một bản. Mỗi lần vận chuyển qua lại một lần, tôi lại phải có mặt một lần.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-TSwbcAA9AmX.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sau khi nối vào, phân công trở thành như sau:</p>
+<ul>
+<li><p>Tôi: nói rõ muốn làm video gì, gật đầu trước khi tiêu tiền, xem video mẫu, quyết định cuối.</p>
+</li>
+<li><p>Antigravity: xem video gốc, định nhân vật, viết prompt, chọn kênh, gửi yêu cầu, tải xuống, ghép lại tiếng gốc, trích khung hình so sánh song song với video gốc, không đạt thì tự sửa một bản rồi giao lại.</p>
+</li>
+</ul>
+<p>Bài này nói chính là mảnh &quot;ra video&quot;, nối như thế nào.</p>
+<p>───</p>
+<h2>Hai, trong gói hội viên của bạn, giấu hai phần hạn mức ra video</h2>
+<p>Nhiều người đăng ký Google AI Pro hoặc Ultra, chỉ lấy để trò chuyện trên web. Thực ra trong gói hội viên có hai phần hạn mức có thể ra video, ăn khớp hoàn hảo với Antigravity.</p>
+<p>Phần thứ nhất: tiền tặng Gemini API (đô la Mỹ).</p>
+<p>Từ năm nay, Google đã gộp phúc lợi của chương trình nhà phát triển vào gói hội viên AI, mỗi tháng tặng một khoản tiền tặng Google Cloud, có thể dùng để gọi Gemini API, bao gồm cả model video. Theo FAQ chính thức của chương trình nhà phát triển Google:</p>
+<ul>
+<li><p>Pro: mỗi tháng 10 đô la Mỹ</p>
+</li>
+<li><p>Ultra 5x: mỗi tháng 40 đô la Mỹ</p>
+</li>
+<li><p>Ultra 20x: mỗi tháng 100 đô la Mỹ</p>
+</li>
+</ul>
+<p>Tiền tặng phải tự đi nhận, nhận rồi mới có; mỗi khoản có hiệu lực một năm. Mục ba có bước hướng dẫn bằng hình.</p>
+<p>Phần thứ hai: điểm Google Flow.</p>
+<p>Google Flow là trang web sáng tạo video AI chính thức của Google (flow.google.com). Bạn có thể hiểu nó là phiên bản 即梦 của Google: tải ảnh, tải video, viết một câu, nó giúp bạn ra video.</p>
+<p>Hội viên mỗi tháng được tặng điểm Flow, Pro là 1000 điểm, Ultra nhiều hơn rất nhiều. Ra video trừ theo điểm, tạo ảnh cơ bản không trừ.</p>
+<p>Nhân tiện nói rõ mấy cái tên sẽ xuất hiện lặp lại:</p>
+<ul>
+<li><p>Omni, Veo: hai dòng model video của Google. Omni giỏi &quot;nhìn video tham khảo và ảnh tham khảo để tạo&quot;, bài này chủ yếu dùng nó (Omni 1.2 Flash); Veo thiên về chất lượng hình ảnh điện ảnh.</p>
+</li>
+<li><p>Nano Banana 2 (trong Flow gọi tắt Nano 2): model tạo ảnh của Google, chính là &quot;quả chuối&quot; rất hot trên mạng đó. Trong Flow dùng nó vẽ ảnh nhân vật, đo thực tế không trừ điểm.</p>
+</li>
+<li><p>Antigravity: Agent AI dòng lệnh chính thức của Google, bộ não là Gemini. Đọc được file, chạy được lệnh, mở được trình duyệt, trong bài này nó là tổng đạo diễn.</p>
+</li>
+</ul>
+<p>Ba con đường, một câu nói rõ khác biệt:</p>
+<ul>
+<li><p>Gemini API: ăn tiền tặng, chạy thuần hậu trường, đỡ lo nhất; video tham khảo dài nhất 10 giây.</p>
+</li>
+<li><p>Google Flow: ăn điểm, có thể trực tiếp nạp video tham khảo 15 giây; nhưng nó không có giao diện lập trình, phải để Agent thao tác trang web, kiểm duyệt cũng nghiêm.</p>
+</li>
+<li><p>Dòng lệnh video bên ngoài: ăn điểm tích lũy của nền tảng bên thứ ba; khi hai con đường của Google kẹt thì đỡ đáy, cảnh dài, cảnh phức tạp nhiều người ổn định hơn.</p>
+</li>
+</ul>
+<p>───</p>
+<h2>Ba, con đường thứ nhất · Gemini API: dùng tiền tặng của hội viên xuất thẳng ở hậu trường</h2>
+<h3>Nguyên lý: Agent trực tiếp gửi yêu cầu cho model video của Google</h3>
+<p>API chính là &quot;cửa sổ&quot; giữa các chương trình. Antigravity đóng gói &quot;video tham khảo + ảnh nhân vật + prompt&quot; gửi cho model video của Google, model tạo ở đám mây, Antigravity cách một lúc lại hỏi một lần xong chưa, xong rồi thì tải xuống.</p>
+<p>Toàn bộ quá trình không mở trang web, không chiếm màn hình của bạn. Đây là con đường giống &quot;tự động hoàn toàn&quot; nhất trong ba con đường.</p>
+<h3>Thực thao bước 1: nhận tiền tặng hội viên ra</h3>
+<p>Mở Google AI Studio (aistudio.google.com), góc dưới bên trái có thẻ 「领取免费 API 赠金」 (Nhận tiền tặng API miễn phí), bấm vào.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-UU1aIAAq_3n.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sẽ trực tiếp bật cửa sổ nhận, chọn đúng tài khoản thanh toán, bấm 「兑换并继续」 (Đổi và tiếp tục). Hội viên Ultra ở đây số tiền hiển thị cao hơn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-VEGawAAe6om.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nhận xong, ở trang 「结算 → 赠金」 (Thanh toán → Tiền tặng) của Google Cloud có thể thấy một dòng Google Developer Program premium benefit, trạng thái 「可用」 (Có thể dùng), là đã nhận được.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-Voba4AAjujC.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Thực thao bước 2: nạp trước 5 đô la Mỹ, tiền tặng mới dùng được</h3>
+<p>Tôi nhận xong tiền tặng đi gọi giao diện, trang thanh toán AI Studio bật một thông báo màu vàng: tài khoản này đã chuyển thành phương thức thanh toán trả trước, số dư cần lớn hơn 0 đô la Mỹ mới khôi phục được dịch vụ, tiền tặng GCP đủ điều kiện sẽ được khấu trừ ưu tiên.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-WNZagAAnjE1.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Bước này nhiều người sẽ kẹt: tiền tặng nhận được rồi, giao diện vẫn gọi không thông. Tôi là nạp trước mức tối thiểu 5 đô la Mỹ, dịch vụ mới khôi phục. Nạp xong, phí gọi sẽ ưu tiên trừ từ tiền tặng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-WyPawAE6L20.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Thực thao bước 3: lấy khóa API, giao cho Antigravity</h3>
+<p>Trong 「API 密钥」 (Khóa API) ở phía trái AI Studio tạo mới một khóa, chọn dự án bạn vừa liên kết tiền tặng đó.</p>
+<p>Khóa đừng dán trực tiếp vào cuộc trò chuyện. Lưu thành một file trên máy này (ví dụ ~/.config/video-gen/.env, quyền đặt thành chỉ mình đọc được), rồi nói cho Antigravity file ở đâu.</p>
+<h3>Giới hạn sử dụng: 4 điều này dẫm qua mới biết</h3>
+<p>① Video tham khảo dài nhất 10 giây.</p>
+<p>Model có thể xuất 15 giây, nhưng video gốc bạn nạp cho nó làm tham khảo, vượt quá 10 giây trực tiếp bị trả về.</p>
+<p>Muốn tái hiện video 15 giây, thì cắt thành hai đoạn (ví dụ 0-8 giây, 7-15 giây) chạy riêng, rồi ghép lại. Chỗ nối quần áo, vị trí đứng của nhân vật có thể không khớp, phía sau trong Tips nói cách phòng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-XZAaEAIkCk2.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>② Video tham khảo phải bỏ âm thanh trước.</p>
+<p>Video có track âm thanh tải lên, bị từ chối trong vài giây, ngay cả lý do cũng không nói chi tiết. Bỏ âm thanh trước rồi mới tải, ra video xong lại ghép nhạc của video gốc trở lại. Hai bước này Antigravity dùng ffmpeg một câu lệnh là làm được.</p>
+<p>③ Video tham khảo không thể ngắn hơn thành phẩm bạn muốn.</p>
+<p>Bạn muốn thành phẩm 8 giây, video tham khảo phải ≥ 8 giây, dù ngắn hơn 0.5 giây cũng bị từ chối. Khi cắt để dư thêm 0.1-0.2 giây là ổn nhất.</p>
+<p>④ Không nói độ phân giải, nó mặc định cho bạn 720p, rất đắt.</p>
+<p>Lần đầu tôi không chú ý, hai video 720p 9.5 giây trực tiếp tốn mất 3.16 đô la Mỹ, một video 1.58. Pro một tháng mới 10 đô la Mỹ.</p>
+<p>Trước dùng 360p thử, bố cục, động tác đều đúng rồi mới xuất độ nét cao.</p>
+<h3>Tips: prompt viết thế nào, đổi nhân vật mới không loạn</h3>
+<ul>
+<li><p>Nhận người theo quần áo, đừng nhận người theo vị trí. Sân khấu nhiều người vừa đổi vị trí, &quot;trái một đổi thành A, trái hai đổi thành B&quot; nhất định loạn. Phải viết &quot;vị mặc áo sơ mi trắng tay đen đổi thành A&quot;, model sẽ bám theo quần áo mà đuổi theo.</p>
+</li>
+<li><p>Nói cho nó ảnh nhân vật chỉ quản ngoại hình. Ảnh định trang nhân vật thường là đứng tạo dáng chụp, không nói rõ, trong thành phẩm nhân vật sẽ đứng chôn chân theo tư thế của ảnh định trang. Thêm một câu &quot;ảnh nhân vật chỉ khóa ngoại hình và trang phục, động tác hoàn toàn theo video gốc&quot;.</p>
+</li>
+<li><p>Bối cảnh phải khóa chết. Không viết, model sẽ mang bối cảnh trong ảnh định trang vào. Viết rõ &quot;giữ sân khấu, ánh sáng và vị trí máy của video gốc, chỉ đổi người trên sân khấu&quot;.</p>
+</li>
+<li><p>Prompt ngắn một chút ngược lại tốt. Tôi từng chất một đống &quot;bắt buộc, nghiêm cấm&quot;, kết quả yêu cầu trực tiếp kiểm tra thất bại; xóa đến gọn gàng rõ ràng, một lần qua, động tác còn tự nhiên hơn.</p>
+</li>
+<li><p>Sau khi ra video phải trích khung hình so sánh. Để Antigravity từ video gốc và thành phẩm mỗi bên trích 6 khung hình ghép thành một ảnh xem song song, nhanh hơn bạn tự kéo thanh tiến trình rất nhiều.</p>
+</li>
+</ul>
+<h3>Một cú ném cho Antigravity</h3>
+<pre><code class="language-text">帮我用 Gemini API 的视频模型（先列出可用模型，优先 gemini-omni-1.2-flash）做一段视频：
+参考视频：&lt;原视频路径&gt;，角色图：&lt;定妆照路径们&gt;，API 密钥在 &lt;密钥文件路径&gt;。
+规则：
+1. 参考视频先去掉音轨；超过 10 秒就按镜头切成 ≤10 秒的几段，每段时长 ≥ 要生成的时长；
+2. 先出 360p，确认构图和动作没问题再问我要不要出高清；
+3. 提示词里按服装特征绑定替换角色，写明&quot;角色图只锁长相服装，动作和背景照原片&quot;；
+4. 用异步方式提交，轮询到完成再下载；
+5. 出片后把原视频的音轨配回去，原片和成片各抽 6 帧拼图给我看；
+6. 每次提交前告诉我大概花多少钱。
+</code></pre>
+<p>Bản dịch tiếng Việt của chỉ lệnh trên:</p>
+<blockquote>
+<p>Giúp tôi dùng model video của Gemini API (trước liệt kê các model có thể dùng, ưu tiên gemini-omni-1.2-flash) làm một đoạn video:
+Video tham khảo: &lt;đường dẫn video gốc&gt;, ảnh nhân vật: &lt;các đường dẫn ảnh định trang&gt;, khóa API ở &lt;đường dẫn file khóa&gt;.
+Quy tắc:</p>
+<ol>
+<li>Video tham khảo trước bỏ track âm thanh; vượt quá 10 giây thì theo cảnh quay cắt thành mấy đoạn ≤10 giây, mỗi đoạn thời lượng ≥ thời lượng cần tạo;</li>
+<li>Trước xuất 360p, xác nhận bố cục và động tác không vấn đề rồi hỏi tôi có muốn xuất độ nét cao không;</li>
+<li>Trong prompt theo đặc trưng trang phục liên kết thay thế nhân vật, viết rõ &quot;ảnh nhân vật chỉ khóa ngoại hình trang phục, động tác và bối cảnh theo video gốc&quot;;</li>
+<li>Dùng cách bất đồng bộ gửi yêu cầu, thăm dò đến khi hoàn thành rồi tải xuống;</li>
+<li>Sau khi ra video ghép track âm thanh của video gốc trở lại, video gốc và thành phẩm mỗi bên trích 6 khung hình ghép ảnh cho tôi xem;</li>
+<li>Mỗi lần gửi yêu cầu trước nói cho tôi đại khái tốn bao nhiêu tiền.</li>
+</ol>
+</blockquote>
+<p>───</p>
+<h2>Bốn, con đường thứ hai · Google Flow: dùng mô hình xám độ sâu để qua kiểm duyệt, tiêu điểm hội viên</h2>
+<h3>Nguyên lý: Flow làm được việc, nhưng nó không có cửa</h3>
+<p>Flow có ba chỗ tốt mà API không có:</p>
+<ul>
+<li><p>Có thể trực tiếp nạp video tham khảo 15 giây, không cần cắt đoạn;</p>
+</li>
+<li><p>Trừ là điểm hội viên, không tiêu tiền tặng;</p>
+</li>
+<li><p>Sau khi ra video, khi tải xuống có thể dùng 5 điểm nâng lên 1080p, rẻ hơn rất nhiều so với tạo lại bản độ nét cao.</p>
+</li>
+</ul>
+<p>Trong Flow, Omni 1.2 Flash xuất một video 15 giây: 360p là 20 điểm, 720p là 60 điểm. Ảnh dưới là báo giá khi tôi mở 720p, một lần xuất 2 video.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-YHUbkAAvfjN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Vấn đề là: Flow là trang web cho người dùng, không có giao diện cho chương trình dùng. Agent muốn dùng nó, chỉ có thể như người đi thao tác trang web. Ở đây có ba cái hố:</p>
+<ul>
+<li><p>Không có giao diện chính thức, chỉ có thể mô phỏng thao tác trình duyệt;</p>
+</li>
+<li><p>Có xác minh người-máy, Google sẽ chặn trình duyệt không giao diện &quot;nhìn là biết máy&quot;, phải là cửa sổ Chrome thật;</p>
+</li>
+<li><p>Tải file lên đi qua cửa sổ chọn file gốc của hệ thống, script bấm không vào được, video trên máy không tải lên được.</p>
+</li>
+</ul>
+<h3>Hai cách nối, mỗi cách một ưu điểm</h3>
+<p>Cách nối một: công cụ mã nguồn mở gflow-cli.</p>
+<p>Có người đã đóng gói giao diện phía sau trang web Flow thành dòng lệnh, còn tự mang MCP (giao diện plugin để Agent trực tiếp gọi):</p>
+<p><a href="https://github.com/ffroliva/gflow-cli" target="_blank" rel="noopener">https://github.com/ffroliva/gflow-cli</a></p>
+<ul>
+<li><p>Chỗ tốt: một câu lệnh là có thể tạo ảnh, tạo video, tra điểm, gần như không tốn sức tính toán của Agent;</p>
+</li>
+<li><p>Thiếu sót: chỉ tải được ảnh, không tải được video tham khảo; mặc định chỉ tải xuống 360p; mỗi lần sẽ bật một cửa sổ Chrome độc lập giành màn hình của bạn (tôi viết một script nhỏ để nó tự thu nhỏ);</p>
+</li>
+<li><p>Rủi ro: nó là không chính thức, gọi là giao diện nội bộ của Google, Google bất cứ lúc nào cũng có thể đổi, rủi ro tài khoản tự chịu.</p>
+</li>
+</ul>
+<p>Cách nối hai: loại browser skill như web-access.</p>
+<p>Để Antigravity trực tiếp tiếp quản cái Chrome hằng ngày đã đăng nhập Google của bạn, như người bấm nút.</p>
+<ul>
+<li><p>Chỗ tốt: trên trang web bấm được nó đều bấm được, gắn video, đổi độ phân giải, bấm tải xuống 720p đều được;</p>
+</li>
+<li><p>Thiếu sót: mỗi bước đều phải xem trang, chụp màn hình, phán đoán, rất tốn sức tính toán, cũng chậm; video tham khảo lần đầu vào dự án, vẫn phải bạn tự kéo một lần (chính là cửa sổ chọn file hệ thống nói ở trên).</p>
+</li>
+</ul>
+<p>Kết hợp của tôi: việc nhẹ như tạo ảnh, nạp ảnh nhân vật, tra điểm giao cho gflow; mấy bước gắn video tham khảo, gửi yêu cầu, tải xuống 720p giao cho browser skill. Bạn chỉ cần ở đầu kéo video một lần.</p>
+<h3>Cái hố lớn nhất: video người thật không qua được kiểm duyệt</h3>
+<p>Lần đầu tôi trực tiếp kéo video gốc biểu diễn của nhóm nhạc nữ vào, tiến trình chạy đến 83%, thẻ trực tiếp biến mất. Một video khác ngay cả thẻ cũng không xuất hiện. Không báo lỗi, cũng không trừ điểm.</p>
+<p>Flow đối với khuôn mặt người thật và hình ảnh có bản quyền kiểm duyệt rất nghiêm, sẽ ở hậu trường lặng lẽ hủy.</p>
+<p>Cách giải là mô hình xám độ sâu.</p>
+<p>Mô hình xám độ sâu (trong ngành gọi là bản đồ độ sâu, Depth Map) chính là rửa video màu thành hình bóng xám &quot;gần ống kính thì trắng, xa thì đen&quot;: ngũ quan, hoa văn quần áo, logo đài đều không còn, chỉ còn người ở đâu, động thế nào, ống kính đẩy kéo ra sao.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-YfhboAAWGJT.png?format=jpg&amp;name=large" alt=""></p>
+<p>Kiểm duyệt không nhìn thấy người thật và nội dung bản quyền, thì cho qua; model vẫn đọc ra được vị trí đứng và chuyển động máy. Hai video 15 giây của tôi đều một lần ra video.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-ZFpbQAAGZkK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Bước thực thao</h3>
+<p>① Trên máy chuyển video gốc thành mô hình xám độ sâu.</p>
+<p>Để Antigravity dùng model mã nguồn mở Depth-Anything-V2 chuyển. Chạy trên máy không tốn tiền, chỉ là chậm: video 720p 15 giây, cái Mac cũ này của tôi dùng CPU chạy khoảng 20 phút.</p>
+<p>② Trong Flow tạo mới dự án, kéo video mô hình xám vào.</p>
+<p>Đây là bước duy nhất toàn bộ quy trình cần bạn động tay.</p>
+<p>③ Để Agent nạp ảnh nhân vật vào cùng một dự án.</p>
+<p>Dùng gflow gọi Nano Banana 2, tải ảnh định trang nhân vật vào cùng một dự án. Lần đầu tải ảnh, Flow sẽ bật một cửa sổ &quot;xác nhận bạn có quyền sử dụng ảnh này&quot;, bạn trên trang web bấm xác nhận một lần là được.</p>
+<p>④ Để Agent gắntư liệu, gửi yêu cầu.</p>
+<p>Bấm 「+」 bên trái ô nhập, trước chuyển sang thẻ 「视频」 (Video) gắn mô hình xám, rồi chuyển thẻ 「图片」 (Ảnh) chọn ảnh nhân vật, viết prompt, gửi yêu cầu.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-Zxwa0AAA8iY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>⑤ Sau khi ra video tải xuống, ghép lại tiếng gốc.</p>
+<p>Video hài lòng đó, khi tải xuống chọn 1080p, tốn thêm 5 điểm.</p>
+<h3>Giới hạn sử dụng</h3>
+<ul>
+<li><p>Mô hình xám độ sâu mất đi chi tiết như biểu cảm và ngón tay. Thích hợp sáng tạo lại kiểu &quot;cùng bố cục, cùng nhịp độ&quot;; muốn tái hiện vũ đạo 1:1 từng khung hình, không bằng con đường thứ nhất.</p>
+</li>
+<li><p>Chỉ có thể dùng khi điểm hội viên đủ. Điểm dùng hết, con đường này dừng, tháng sau lại đến.</p>
+</li>
+<li><p>gflow là công cụ không chính thức. Google đổi phiên bản nó có thể mất tác dụng, đừng coi nó là con đường duy nhất.</p>
+</li>
+</ul>
+<h3>Tips: tiết kiệm điểm, ít lật xe</h3>
+<ul>
+<li><p>Trước khi gửi yêu cầu nhìn một cái phía dưới có phải &quot;15 giây&quot; không. Cửa sổ bật 「+」 mặc định dừng ở &quot;Tất cả/Gần đây&quot;, ảnh mới tạo sẽ đẩy video xuống dưới. Tôi chính vì cái này, một nhiệm vụ vốn nên gắn video lại theo 8 giây thuần ảnh gửi đi, bị trừ điểm oan.</p>
+</li>
+<li><p>Đừng đồng thời gắn &quot;ảnh cùng khung tổng hợp nhiều người&quot;. Video mèo đó tôi gắn thêm một ảnh tổng hợp chính diện, kết quả ống kính toàn bộ quá trình chính diện một vị trí máy, cắt cảnh của video gốc mất rồi. Chỉ gắn mô hình xám + ảnh nhân vật một người.</p>
+</li>
+<li><p>Trước dùng 360p thử động tác. 20 điểm một video, động tác đúng rồi mới xuất 720p, hoặc trực tiếp khi tải xuống nâng lên 1080p.</p>
+</li>
+<li><p>Tạo ảnh cố gắng đặt trong Flow làm. Nano Banana 2 tạo ảnh đo thực tế không trừ điểm.</p>
+</li>
+</ul>
+<h3>Một cú ném cho Antigravity</h3>
+<pre><code class="language-text">帮我用 Google Flow 出一条视频（Flow 网址：https://flow.google.com/）。
+1. 先用 Depth-Anything-V2 把 &lt;原视频路径&gt; 转成深度灰模视频，转好告诉我，我来拖进 Flow 新项目；
+2. 用 gflow-cli（https://github.com/ffroliva/gflow-cli）把 &lt;角色图路径们&gt; 注入同一个项目，用 Nano Banana 2，不要扣视频点数；
+3. 用浏览器 skill 打开我的 Chrome：点「+」，先在「视频」标签挂灰模，确认底部显示 15 秒，再在「图片」标签勾单人角色图，不要挂多人合成图；
+4. 先选 360p 跑一条，下载后配回原音轨，抽帧和原片对比给我看；
+5. 每次提交前报一下要扣多少点、还剩多少点。
+</code></pre>
+<p>Bản dịch tiếng Việt của chỉ lệnh trên:</p>
+<blockquote>
+<p>Giúp tôi dùng Google Flow xuất một video (địa chỉ Flow: <a href="https://flow.google.com/" target="_blank" rel="noopener">https://flow.google.com/</a>).</p>
+<ol>
+<li>Trước dùng Depth-Anything-V2 chuyển &lt;đường dẫn video gốc&gt; thành video mô hình xám độ sâu, chuyển xong nói cho tôi, tôi sẽ kéo vào dự án mới của Flow;</li>
+<li>Dùng gflow-cli (<a href="https://github.com/ffroliva/gflow-cli" target="_blank" rel="noopener">https://github.com/ffroliva/gflow-cli</a>) nạp &lt;các đường dẫn ảnh nhân vật&gt; vào cùng một dự án, dùng Nano Banana 2, đừng trừ điểm video;</li>
+<li>Dùng browser skill mở Chrome của tôi: bấm 「+」, trước ở thẻ 「视频」 (Video) gắn mô hình xám, xác nhận phía dưới hiển thị 15 giây, rồi ở thẻ 「图片」 (Ảnh) chọn ảnh nhân vật một người, đừng gắn ảnh tổng hợp nhiều người;</li>
+<li>Trước chọn 360p chạy một video, tải xuống xong ghép lại track âm thanh gốc, trích khung hình so sánh với video gốc cho tôi xem;</li>
+<li>Mỗi lần gửi yêu cầu trước báo một chút phải trừ bao nhiêu điểm, còn lại bao nhiêu điểm.</li>
+</ol>
+</blockquote>
+<p>───</p>
+<h2>Năm, con đường thứ ba · dòng lệnh video bên ngoài: LibTV, 即梦, 小云雀 đều nối được</h2>
+<h3>Nguyên lý: cắm cho Agent một phích cắm mới</h3>
+<p>Hai con đường của Google mỗi con một điểm kẹt: API video tham khảo chỉ 10 giây, Flow kiểm duyệt nghiêm. Gặp cảnh dài trên 15 giây, cảnh phức tạp bốn năm người qua lại đổi vị trí, tôi liền đổi nền tảng bên thứ ba.</p>
+<p>Giờ nhiều nền tảng video đều ra công cụ dòng lệnh (CLI) hoặc MCP, vốn chính là cho Agent dùng. Antigravity chạy được lệnh, bạn ném tài liệu cho nó, nó tự có thể học được cách dùng.</p>
+<p>Con đường này không kén nền tảng. Tôi vừa hay có điểm tích lũy của LibTV, nên lấy nó làm ví dụ; trong tay bạn có điểm của nhà nào, thì nối nhà đó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-afeasAASb8w.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Nối được những cái nào? Tài liệu ở đâu</h3>
+<ul>
+<li><p>LibTV: dòng lệnh chính thức libtv; tài liệu CLI trong nền tảng; cài xong libtv --help</p>
+</li>
+<li><p>即梦 (phiên bản nước ngoài Dreamina): dòng lệnh chính thức dreamina; dreamina.capcut.com/tools/dreamina-cli</p>
+</li>
+<li><p>小云雀 (剪映出品, do Jianying sản xuất): dòng lệnh pippit-tool-cli; gói npm @pippit-dev/cli</p>
+</li>
+<li><p>MiniMax 海螺: MCP chính thức; github.com/MiniMax-AI/MiniMax-MCP</p>
+</li>
+<li><p>可灵: API nền tảng mở chính thức (MCP hiện là phiên bản cộng đồng); tài liệu nhà phát triển nền tảng mở 可灵</p>
+</li>
+</ul>
+<p>Trong cùng một nền tảng, thường còn có thể chọn model khác nhau. Trong LibTV có Seedance 2.5, Seedance 2.0, Wan 3.0 mấy cái.</p>
+<p>Model không có tốt xấu tuyệt đối, xem nhiệm vụ. Nhiệm vụ &quot;bốn nhân vật ảo thay thế thành viên nhóm nhạc nữ&quot; này của tôi:</p>
+<ul>
+<li><p>Seedance 2.5: 25 giây một video, bốn nhân vật từ đầu đến cuối không lẫn, không biến dạng, nhịp độ ổn. Trong nhiệm vụ này mạnh nhất.</p>
+</li>
+<li><p>Wan 3.0: 15 giây, nhiều người thật trong video gốc không bị thay đi, vẫn ở lại trong hình.</p>
+</li>
+</ul>
+<p>Đổi một nhiệm vụ đơn giản hơn, kết luận có thể không giống.</p>
+<h3>Bước thực thao (lấy LibTV làm ví dụ)</h3>
+<p>① Đăng nhập. Để Antigravity chạy libtv login web, trong trang web bật ra đăng nhập một lần, sau đó nó có thể luôn dùng.</p>
+<p>② Xây canvas, tải tư liệu lên. Nó sẽ xây một canvas, tải video tham khảo (trước làm mờ logo đài ở góc) và ảnh nhân vật lên.</p>
+<p>③ Chọn chế độ &quot;tham khảo hỗn hợp&quot; ra video. Video tham khảo + ảnh nhân vật cùng nối đến nút tạo, nhớ mở âm thanh, trước xuất 480p xem hiệu quả.</p>
+<p>④ Hài lòng rồi nâng nét. Trong canvas LibTV chọn video đó, bấm tái tạo độ nét cao là được, bước này tôi tự bấm trên trang web.</p>
+<h3>Giới hạn sử dụng</h3>
+<ul>
+<li><p>Tiêu là điểm tích lũy của bên thứ ba, không phải quyền lợi hội viên Google. Seedance 2.5 480p một video 25 giây, khoảng 500 điểm tích lũy, không rẻ.</p>
+</li>
+<li><p>Mỗi model giới hạn thời lượng khác nhau. Seedance 2.5 một video dài nhất 30 giây; Wan 3.0 tham khảo hỗn hợp dài nhất 15 giây, vượt sẽ thất bại trả lại điểm tích lũy.</p>
+</li>
+<li><p>Tài liệu lấy --help làm chuẩn. Nền tảng cập nhật rất nhanh, hướng dẫn trên mạng có thể đã lỗi thời.</p>
+</li>
+</ul>
+<h3>Tips: video dài nối thế nào mới khớp</h3>
+<p>Viết tiếp bằng khung hình cuối. Điểm tích lũy không đủ chạy xong một lần, hoặc muốn nối tiếp một đoạn về sau, thì cắt khung hình cuối cùng của thành phẩm đoạn trước xuống làm ảnh tham khảo, cùng với đoạn tiếp theo của video gốc nạp vào, lại xuất 10 giây.</p>
+<p>Tôi dùng cách này nối 25 giây đến 34.5 giây, quần áo, ánh sáng bóng, vị trí đứng đều nối khớp, ghép lại nhìn không ra vết nối.</p>
+<p>Âm thanh đừng tắt. Vì tiết kiệm điểm tích lũy tắt âm thanh đi, thành phẩm không có âm thanh thì hỏng một nửa. Giảm chi phí chỉ giảm độ phân giải và thời lượng.</p>
+<h3>Một cú ném cho Antigravity</h3>
+<pre><code class="language-text">我本机装了 &lt;平台&gt; 的视频命令行（或 MCP），文档在 &lt;文档链接或本地路径&gt;。
+请先读文档、跑 --help，确认登录状态和可选模型，再帮我出片：
+1. 参考视频 &lt;路径&gt;（先把四角台标糊掉），角色图 &lt;路径们&gt;；
+2. 用&quot;参考视频 + 参考图&quot;的混合模式，先出 480p、打开声音；
+3. 提交前告诉我要扣多少积分；
+4. 需要接续上一段时，截上一段成片的最后一帧当参考图一起传；
+5. 出片后下载，抽帧和原片对比给我看。
+</code></pre>
+<p>Bản dịch tiếng Việt của chỉ lệnh trên:</p>
+<blockquote>
+<p>Máy này của tôi đã cài dòng lệnh video (hoặc MCP) của &lt;nền tảng&gt;, tài liệu ở &lt;liên kết tài liệu hoặc đường dẫn trên máy&gt;.
+Xin trước đọc tài liệu, chạy --help, xác nhận trạng thái đăng nhập và model có thể chọn, rồi giúp tôi ra video:</p>
+<ol>
+<li>Video tham khảo &lt;đường dẫn&gt; (trước làm mờ logo đài ở bốn góc), ảnh nhân vật &lt;các đường dẫn&gt;;</li>
+<li>Dùng chế độ hỗn hợp &quot;video tham khảo + ảnh tham khảo&quot;, trước xuất 480p, mở âm thanh;</li>
+<li>Trước khi gửi yêu cầu nói cho tôi phải trừ bao nhiêu điểm tích lũy;</li>
+<li>Khi cần nối tiếp đoạn trước, cắt khung hình cuối cùng của thành phẩm đoạn trước làm ảnh tham khảo cùng tải lên;</li>
+<li>Sau khi ra video tải xuống, trích khung hình so sánh với video gốc cho tôi xem.</li>
+</ol>
+</blockquote>
+<p>───</p>
+<h2>Sáu, Pro có đủ dùng không: hóa đơn thật của tôi</h2>
+<p>Trước nói kết luận: chạy thông quy trình, Pro đủ; lấy để sản xuất hàng loạt, Pro không đủ.</p>
+<p>Hai ngày nay tôi chỉ làm hai nhiệm vụ tái hiện (một sân khấu nhóm nhạc nữ, một video ngắn mèo), qua lại chỉnh mười mấy bản. Hóa đơn là như sau:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-bJyaEAEVwlY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tiền tặng Gemini API: 10 đô la Mỹ, vọc xong vòng này chỉ còn 3.95 đô la Mỹ.</p>
+<ul>
+<li><p>Phần lớn là lúc đầu không đặt độ phân giải, hai video 720p đã tốn 3.16 đô la Mỹ;</p>
+</li>
+<li><p>Sau toàn đổi 360p thử, tiêu chậm hơn nhiều, nhưng qua lại mười mấy bản, vẫn tốn mất hơn một nửa;</p>
+</li>
+<li><p>Ngoài ra, hóa đơn có độ trễ: số dư Agent lúc đó tra được nhiều hơn thực tế, đừng tin hết số liệu thời gian thực, cách một ngày lại xem một cái;</p>
+</li>
+<li><p>Theo 720p một video 1.58 đô la Mỹ tính, 10 đô la Mỹ chính là khoảng 6 video. Lấy để gỡ lỗi đủ, lấy để xuất thành phẩm rất chật.</p>
+</li>
+</ul>
+<p>Điểm Flow: từ 1047 điểm dùng đến 779 điểm, dùng mất 268 điểm.</p>
+<ul>
+<li><p>15 giây 720p một video 60 điểm, 1000 điểm tính tối đa 16 video;</p>
+</li>
+<li><p>360p một video 20 điểm, chạy được 50 video, nhưng 360p chỉ xem được động tác, không đăng được;</p>
+</li>
+<li><p>Còn có một lần vì không gắn được video bị trừ điểm oan, phía trước trong Tips đã nói.</p>
+</li>
+</ul>
+<p>Điểm tích lũy bên thứ ba: Seedance 2.5 một video 25 giây 480p, khoảng 500 điểm tích lũy.</p>
+<ul>
+<li>Hiệu quả tốt nhất, cũng đắt nhất; điểm tích lũy của tôi chạy xong ba video 25 giây, 20 giây, 10 giây, chỉ còn hơn 400, còn phải để dành làm độ nét cao.</li>
+</ul>
+<p>Nên phán đoán của tôi:</p>
+<ul>
+<li><p>Muốn trước chạy thông quy trình, thỉnh thoảng làm một hai video cho vui: Pro đủ, năng lực ra video tự mang của Antigravity đều có rồi;</p>
+</li>
+<li><p>Muốn lấy nó cập nhật hằng ngày, xây kênh: hạn mức của Pro chống không nổi. Cùng phương pháp, Ultra 5x mỗi tháng 40 đô la Mỹ tiền tặng, Ultra 20x mỗi tháng 100 đô la Mỹ, điểm Flow cũng nhiều hơn rất nhiều.</p>
+</li>
+</ul>
+<p>Nói thật, chạy xong vòng này, bản thân tôi đều muốn nâng Ultra rồi.</p>
+<p>Muốn nâng Ultra 5x, có thể xem bài này của @xueyu1125, bước đăng ký viết rất rõ:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2122303422984863860" target="_blank" rel="noopener">https://x.com/i/status/2122303422984863860</a></p>
+</blockquote>
+<p>───</p>
+<h2>Viết ở cuối</h2>
+<p>Cuối bài trước tôi nói, bộ công cụ nhà Google chỉ thiếu mảnh ra video này.</p>
+<p>Giờ mảnh này bổ sung rồi: Gemini 4 phụ trách xem hiểu video, Antigravity phụ trách điều phối, ba kênh ra video phụ trách làm việc. Tiền tặng, điểm Flow, điểm tích lũy bên thứ ba, cái nào dùng hết trước thì chuyển con đường tiếp theo.</p>
+<p>Nếu bạn cũng là hội viên Google, hạn mức ra video trong gói hội viên khả năng lớn vẫn chưa nhận. Theo mục ba nhận ra, ném ba đoạn chỉ lệnh ở trên cho Antigravity, tối nay là có thể xuất video đầu tiên.</p>
+<p>Thấy hữu ích, hoan nghênh chuyển tiếp cho bạn bè cũng đăng ký hội viên Google 🙏</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-b7_bgAAnM6e.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>很多人不知道：Antigravity 其实不能生成视频。</p>
+<p>上一篇我写它能把爆款视频的提示词反推出来，文末吐槽了一句：谷歌全家桶，就差出片这最后一块。</p>
+<p>这两天我把这块接上了。</p>
+<p>现在同一个对话里，它看完参考视频、画好角色定妆照、写完提示词，直接调视频模型出片，再下载、配回原声、抽帧给我验收。我只管花钱前点头和最后看片。</p>
+<p>一共跑通三条路，前两条用的全是 Google AI 会员本来就送的额度。 Pro、Ultra 5x、Ultra 20x 都能用。</p>
+<p>我自己是 Pro 会员，下文的额度和账单都按 Pro 实测；Ultra 的额度更多，方法完全一样。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-SxKaUAEEshi.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>每节末尾都有一段指令，复制给 Antigravity 就能跑。</p>
+<p>小目录</p>
+<ul>
+<li><p>一、Antigravity 缺的那一块：看得懂，出不了片</p>
+</li>
+<li><p>二、你的会员里，藏着两份出片额度</p>
+</li>
+<li><p>三、第一条路 · Gemini API：用会员赠金后台直出</p>
+</li>
+<li><p>四、第二条路 · Google Flow：用深度灰模过审，花会员点数</p>
+</li>
+<li><p>五、第三条路 · 外部视频命令行：LibTV、即梦、小云雀都能接</p>
+</li>
+<li><p>六、Pro 够不够用：我的真实账单</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>───</p>
+<h2>一、Antigravity 缺的那一块：看得懂，出不了片</h2>
+<p>先交代前情。上一篇讲的是：刷到一条爆款视频，作者不给提示词，就丢给 Antigravity 让它看，它能把镜头、运镜、节奏反推成提示词。</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2118661246434353299" target="_blank" rel="noopener">https://x.com/i/status/2118661246434353299</a></p>
+</blockquote>
+<p>能反推，是因为 Antigravity 的大脑是 Gemini。GPT、Claude 看视频是抽帧看截图，Gemini 是真的看懂了动作和节奏。 现在换成 Gemini 4，看片这一步更稳。</p>
+<p>但那篇写完我很别扭：前面看片、反推、画定妆照，它全能干；一到出片，我还得自己打开网页、传图、点生成、等、下载，再丢回给它检查。</p>
+<p>最麻烦的不是点几下鼠标，是闭环断了。</p>
+<p>它看不到成片，就没法对着原片挑错、改提示词、再跑一版。来回搬运一次，我就得在场一次。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-TSwbcAA9AmX.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>接上以后，分工变成这样：</p>
+<ul>
+<li><p>我：说清要做什么片子，花钱前点头，看样片，拍板。</p>
+</li>
+<li><p>Antigravity：看原片、定角色、写提示词、选通道、提交、下载、配回原声、抽帧和原片并排对比，不合格自己改一版再交。</p>
+</li>
+</ul>
+<p>这篇讲的就是&quot;出片&quot;这一块，怎么接。</p>
+<p>───</p>
+<h2>二、你的会员里，藏着两份出片额度</h2>
+<p>很多人订了 Google AI Pro 或 Ultra，只拿来在网页上聊天。其实会员里有两份能出视频的额度，跟 Antigravity 一拍即合。</p>
+<p>第一份：Gemini API 赠金（美元）。</p>
+<p>今年起，Google 把开发者计划的福利并进了 AI 会员，每个月送一笔 Google Cloud 赠金，可以拿来调 Gemini API，包括视频模型。按 Google 开发者计划的官方 FAQ：</p>
+<ul>
+<li><p>Pro：每月 10 美元</p>
+</li>
+<li><p>Ultra 5x：每月 40 美元</p>
+</li>
+<li><p>Ultra 20x：每月 100 美元</p>
+</li>
+</ul>
+<p>赠金要自己去领，领了才有；每笔有效期一年。第三节有图文步骤。</p>
+<p>第二份：Google Flow 点数。</p>
+<p>Google Flow 是谷歌官方的 AI 视频创作网页（flow.google.com）。你可以把它理解成谷歌版的即梦：传图、传视频、写一句话，它帮你出视频。</p>
+<p>会员每个月送 Flow 点数，Pro 是 1000 点，Ultra 多得多。出视频按点数扣，生图基本不扣。</p>
+<p>顺手把几个会反复出现的名字讲清楚：</p>
+<ul>
+<li><p>Omni、Veo：谷歌的两个视频模型系列。Omni 擅长&quot;看着参考视频和参考图来生成&quot;，这篇主要用它（Omni 1.2 Flash）；Veo 偏电影感画质。</p>
+</li>
+<li><p>Nano Banana 2（Flow 里简称 Nano 2）：谷歌的生图模型，就是网上很火那个&quot;香蕉&quot;。在 Flow 里用它画角色图，实测不扣点数。</p>
+</li>
+<li><p>Antigravity：谷歌官方的命令行 AI Agent，大脑是 Gemini。能读文件、跑命令、开浏览器，这篇里它是总导演。</p>
+</li>
+</ul>
+<p>三条路，一句话说清区别：</p>
+<ul>
+<li><p>Gemini API：吃赠金，纯后台跑，最省心；参考视频最长 10 秒。</p>
+</li>
+<li><p>Google Flow：吃点数，能直接喂 15 秒参考视频；但它没有接口，得让 Agent 操作网页，审核也严。</p>
+</li>
+<li><p>外部视频命令行：吃第三方平台的积分；谷歌这两条卡住时兜底，长镜头、多人复杂场面更稳。</p>
+</li>
+</ul>
+<p>───</p>
+<h2>三、第一条路 · Gemini API：用会员赠金后台直出</h2>
+<h3>原理：Agent 直接给谷歌的视频模型发请求</h3>
+<p>API 就是程序之间的&quot;窗口&quot;。Antigravity 把&quot;参考视频 + 角色图 + 提示词&quot;打包发给谷歌的视频模型，模型在云端生成，Antigravity 每隔一会儿去问一次好了没，好了就下载。</p>
+<p>全程不开网页、不占你的屏幕。 这是三条路里最像&quot;全自动&quot;的一条。</p>
+<h3>实操第 1 步：把会员赠金领出来</h3>
+<p>打开 Google AI Studio（aistudio.google.com），左下角有「领取免费 API 赠金」的卡片，点进去。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-UU1aIAAq_3n.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>会直接弹出领取窗口，选好结算账号，点「兑换并继续」。Ultra 会员这里显示的金额更高。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-VEGawAAe6om.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>领完以后，在 Google Cloud 的「结算 → 赠金」页能看到一行 Google Developer Program premium benefit、状态「可用」，就是领到了。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-Voba4AAjujC.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>实操第 2 步：先预充 5 美元，赠金才用得上</h3>
+<p>我领完赠金去调接口，AI Studio 结算页弹了一条黄色提示：此账号已转为预付款结算方式，余额需大于 0 美元方可恢复服务，符合条件的 GCP 赠金会优先抵扣。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-WNZagAAnjE1.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>这一步很多人会卡住： 赠金领到了，接口还是调不通。我是先预充了最低的 5 美元，服务才恢复。充完以后，调用费用会优先从赠金里扣。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-WyPawAE6L20.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>实操第 3 步：拿 API 密钥，交给 Antigravity</h3>
+<p>在 AI Studio 左侧「API 密钥」里新建一把密钥，选你刚绑定赠金的那个项目。</p>
+<p>密钥别直接贴进对话里。 存成本机的一个文件（比如 ~/.config/video-gen/.env，权限设成只有自己能读），然后告诉 Antigravity 文件在哪。</p>
+<h3>使用边界：这 4 条踩过才知道</h3>
+<p>① 参考视频最长 10 秒。</p>
+<p>模型能输出 15 秒，但你喂给它当参考的原视频，超过 10 秒直接被退回。</p>
+<p>想复刻 15 秒的片子，就切成两段（比如 0-8 秒、7-15 秒）分别跑，再拼起来。拼接处人物衣服、站位可能对不上，后面 Tips 里说怎么防。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-XZAaEAIkCk2.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>② 参考视频要先去掉声音。</p>
+<p>带音轨的视频传上去，秒拒，连原因都不细说。先把声音去掉再传，出片以后再把原视频的音乐配回去。这两步 Antigravity 用 ffmpeg 一句命令就能做。</p>
+<p>③ 参考视频不能比你要的成片短。</p>
+<p>你要 8 秒成片，参考视频就得 ≥ 8 秒，哪怕短 0.5 秒也会被拒。剪的时候多留 0.1-0.2 秒最稳。</p>
+<p>④ 不说分辨率，它默认给你 720p，很贵。</p>
+<p>我第一次没注意，两条 9.5 秒的 720p 直接花掉 3.16 美元，一条 1.58。Pro 一个月才 10 美元。</p>
+<p>先用 360p 试，构图、动作都对了再出高清。</p>
+<h3>Tips：提示词怎么写，换角色才不乱</h3>
+<ul>
+<li><p>按衣服认人，别按位置认人。 多人舞台一换位，&quot;左一换成 A、左二换成 B&quot;必乱。要写&quot;穿黑袖白衬衣的那位换成 A&quot;，模型会跟着衣服追。</p>
+</li>
+<li><p>告诉它角色图只管长相。 角色定妆照一般是站着摆拍，不说清楚，成片里人物会照着定妆照的姿势站桩。加一句&quot;角色图只锁长相和服装，动作完全照原片&quot;。</p>
+</li>
+<li><p>背景要锁死。 不写的话，模型会把定妆照里的背景搬进来。写清&quot;保留原片的舞台、灯光和机位，只换台上的人&quot;。</p>
+</li>
+<li><p>提示词短一点反而好。 我堆过一大串&quot;必须、严禁&quot;，结果请求直接校验失败；删到简洁清楚，一次过，动作还更自然。</p>
+</li>
+<li><p>出片后要抽帧对比。 让 Antigravity 从原片和成片各抽 6 帧拼成一张图并排看，比你自己拖进度条快得多。</p>
+</li>
+</ul>
+<h3>一键甩给 Antigravity</h3>
+<pre><code class="language-text">帮我用 Gemini API 的视频模型（先列出可用模型，优先 gemini-omni-1.2-flash）做一段视频：
+参考视频：&lt;原视频路径&gt;，角色图：&lt;定妆照路径们&gt;，API 密钥在 &lt;密钥文件路径&gt;。
+规则：
+1. 参考视频先去掉音轨；超过 10 秒就按镜头切成 ≤10 秒的几段，每段时长 ≥ 要生成的时长；
+2. 先出 360p，确认构图和动作没问题再问我要不要出高清；
+3. 提示词里按服装特征绑定替换角色，写明&quot;角色图只锁长相服装，动作和背景照原片&quot;；
+4. 用异步方式提交，轮询到完成再下载；
+5. 出片后把原视频的音轨配回去，原片和成片各抽 6 帧拼图给我看；
+6. 每次提交前告诉我大概花多少钱。
+</code></pre>
+<p>───</p>
+<h2>四、第二条路 · Google Flow：用深度灰模过审，花会员点数</h2>
+<h3>原理：Flow 能干活，但它没有门</h3>
+<p>Flow 有三个 API 没有的好处：</p>
+<ul>
+<li><p>能直接喂 15 秒参考视频，不用切段；</p>
+</li>
+<li><p>扣的是会员点数，不花赠金；</p>
+</li>
+<li><p>出片后下载时可以 5 点升到 1080p，比重新生成高清便宜得多。</p>
+</li>
+</ul>
+<p>在 Flow 里，Omni 1.2 Flash 出一条 15 秒：360p 是 20 点，720p 是 60 点。下面这张是我开着 720p、一次出 2 条时的报价。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-YHUbkAAvfjN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>问题是：Flow 是给人用的网页，没有给程序用的接口。 Agent 想用它，只能像人一样去操作网页。这里有三道坎：</p>
+<ul>
+<li><p>没有官方接口，只能模拟浏览器操作；</p>
+</li>
+<li><p>有人机验证，谷歌会拦&quot;一看就是机器&quot;的无头浏览器，必须是真的 Chrome 窗口；</p>
+</li>
+<li><p>上传文件走的是系统原生的选文件窗口，脚本点不进去，本地视频传不上去。</p>
+</li>
+</ul>
+<h3>两种接法，各有千秋</h3>
+<p>接法一：开源工具 gflow-cli。</p>
+<p>有人把 Flow 网页背后的接口包成了命令行，还自带 MCP（让 Agent 直接调用的插件接口）：</p>
+<p><a href="https://github.com/ffroliva/gflow-cli" target="_blank" rel="noopener">https://github.com/ffroliva/gflow-cli</a></p>
+<ul>
+<li><p>好处：一句命令就能生图、生视频、查点数，几乎不费 Agent 的算力；</p>
+</li>
+<li><p>不足：只能传图片，不能传参考视频；默认只下载 360p；每次会弹出一个独立的 Chrome 窗口抢你屏幕（我写了个小脚本让它自动最小化）；</p>
+</li>
+<li><p>风险：它是非官方的，调的是谷歌的内部接口，谷歌随时可能改，账号风险自担。</p>
+</li>
+</ul>
+<p>接法二：web-access 这类浏览器 skill。</p>
+<p>让 Antigravity 直接接管你日常那个已登录 Google 的 Chrome，像人一样点按钮。</p>
+<ul>
+<li><p>好处：网页上能点的它都能点，挂视频、切分辨率、点 720p 下载都行；</p>
+</li>
+<li><p>不足：每一步都要看页面、截图、判断，非常费算力，也慢；参考视频第一次进项目，还是要你手动拖一下（就是上面说的那个系统选文件窗口）。</p>
+</li>
+</ul>
+<p>我的组合： 生图、注入角色图、查点数这种轻活交给 gflow；挂参考视频、提交、下载 720p 这几步交给浏览器 skill。你只需要在开头拖一次视频。</p>
+<h3>最大的坎：真人视频过不了审</h3>
+<p>我第一次直接把女团的打歌原片拖进去，进度跑到 83%，卡片直接消失了。另一条连卡片都没出。没报错，也没扣点。</p>
+<p>Flow 对真人脸和有版权的画面审核很严，会在后台静默取消。</p>
+<p>解法是深度灰模。</p>
+<p>深度灰模（行业里叫深度图，Depth Map）就是把彩色视频洗成&quot;离镜头近的发白、远的发黑&quot;的灰色剪影：五官、衣服花纹、台标全没了，只剩人在哪、怎么动、镜头怎么推拉。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-YfhboAAWGJT.png?format=jpg&amp;name=large" alt=""></p>
+<p>审核看不到真人和版权内容，就放行了；模型照样能读出站位和运镜。我两条 15 秒都是一次出片。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-ZFpbQAAGZkK.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>实操步骤</h3>
+<p>① 本地把原片转成深度灰模。</p>
+<p>让 Antigravity 用开源的 Depth-Anything-V2 模型转。本地跑不用钱，就是慢：15 秒 720p 的视频，我这台老 Mac 用 CPU 跑了 20 分钟左右。</p>
+<p>② 在 Flow 里新建项目，把灰模视频拖进去。</p>
+<p>这是全流程唯一要你动手的一步。</p>
+<p>③ 让 Agent 把角色图注入同一个项目。</p>
+<p>用 gflow 调 Nano Banana 2，把角色定妆照传进同一个项目。第一次传图，Flow 会弹一个&quot;确认你有权使用这张图&quot;的窗口，你在网页上点一次确认就行。</p>
+<p>④ 让 Agent 挂素材、提交。</p>
+<p>点输入框左边的「+」，先切到「视频」标签挂灰模，再切「图片」标签勾角色图，写提示词，提交。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-Zxwa0AAA8iY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>⑤ 出片后下载，配回原声。</p>
+<p>满意的那条，下载时选 1080p，多花 5 点。</p>
+<h3>使用边界</h3>
+<ul>
+<li><p>深度灰模丢掉了表情和手指这些细节。 适合&quot;同构图、同节奏&quot;的二创；要逐帧 1:1 复刻舞蹈，不如第一条路。</p>
+</li>
+<li><p>只能放在会员点数够的时候用。 点数用完，这条路就停了，下个月再来。</p>
+</li>
+<li><p>gflow 是非官方工具。 谷歌改版它就可能失灵，别把它当唯一的路。</p>
+</li>
+</ul>
+<h3>Tips：省点数、少翻车</h3>
+<ul>
+<li><p>提交前看一眼底部是不是&quot;15 秒&quot;。 「+」弹窗默认停在&quot;全部/最近&quot;，新生成的图片会把视频顶下去。我就因为这个，一次本该挂视频的任务按 8 秒纯图提交了，白扣了点数。</p>
+</li>
+<li><p>别同时挂&quot;多人合成的同框图&quot;。 猫那条我多挂了一张正面合成图，结果镜头全程正面单机位，原片的切镜没了。只挂灰模 + 单人角色图。</p>
+</li>
+<li><p>先 360p 试动作。 20 点一条，动作对了再出 720p，或者直接下载时升 1080p。</p>
+</li>
+<li><p>生图尽量放在 Flow 里做。 Nano Banana 2 生图实测不扣点。</p>
+</li>
+</ul>
+<h3>一键甩给 Antigravity</h3>
+<pre><code class="language-text">帮我用 Google Flow 出一条视频（Flow 网址：https://flow.google.com/）。
+1. 先用 Depth-Anything-V2 把 &lt;原视频路径&gt; 转成深度灰模视频，转好告诉我，我来拖进 Flow 新项目；
+2. 用 gflow-cli（https://github.com/ffroliva/gflow-cli）把 &lt;角色图路径们&gt; 注入同一个项目，用 Nano Banana 2，不要扣视频点数；
+3. 用浏览器 skill 打开我的 Chrome：点「+」，先在「视频」标签挂灰模，确认底部显示 15 秒，再在「图片」标签勾单人角色图，不要挂多人合成图；
+4. 先选 360p 跑一条，下载后配回原音轨，抽帧和原片对比给我看；
+5. 每次提交前报一下要扣多少点、还剩多少点。
+</code></pre>
+<p>───</p>
+<h2>五、第三条路 · 外部视频命令行：LibTV、即梦、小云雀都能接</h2>
+<h3>原理：给 Agent 插一个新插头</h3>
+<p>谷歌两条路各有卡点：API 参考视频只能 10 秒，Flow 审核严。碰到 15 秒以上的长镜头、四五个人来回换位的复杂场面，我就换第三方平台。</p>
+<p>现在很多视频平台都出了命令行工具（CLI）或 MCP，本来就是给 Agent 用的。Antigravity 会跑命令，你把文档丢给它，它自己就能学会怎么用。</p>
+<p>这条路不挑平台。 我恰好有 LibTV 的积分，所以拿它举例；你手里有哪家的积分，就接哪家。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-afeasAASb8w.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>能接哪些？文档在哪</h3>
+<ul>
+<li><p>LibTV：官方命令行 libtv；平台内 CLI 文档；装好后 libtv --help</p>
+</li>
+<li><p>即梦（海外版 Dreamina）：官方命令行 dreamina；dreamina.capcut.com/tools/dreamina-cli</p>
+</li>
+<li><p>小云雀（剪映出品）：命令行 pippit-tool-cli；npm 包 @pippit-dev/cli</p>
+</li>
+<li><p>MiniMax 海螺：官方 MCP；github.com/MiniMax-AI/MiniMax-MCP</p>
+</li>
+<li><p>可灵：官方开放平台 API（MCP 目前是社区版）；可灵开放平台开发者文档</p>
+</li>
+</ul>
+<p>同一个平台里，通常还能选不同模型。LibTV 里就有 Seedance 2.5、Seedance 2.0、Wan 3.0 等好几个。</p>
+<p>模型没有绝对的好坏，看任务。 我这个&quot;四个虚拟角色换掉女团成员&quot;的任务：</p>
+<ul>
+<li><p>Seedance 2.5：25 秒一条，四个角色从头到尾不串、不变形，节奏稳。这个任务里最强。</p>
+</li>
+<li><p>Wan 3.0：15 秒，很多原片真人没被换掉，还留在画面里。</p>
+</li>
+</ul>
+<p>换个简单点的任务，结论可能不一样。</p>
+<h3>实操步骤（以 LibTV 为例）</h3>
+<p>① 登录。 让 Antigravity 跑 libtv login web，在弹出的网页里登录一次，之后它就能一直用。</p>
+<p>② 建画布、传素材。 它会建一张画布，把参考视频（先把角落台标糊掉）和角色图传上去。</p>
+<p>③ 选&quot;混合参考&quot;模式出片。 参考视频 + 角色图一起连到生成节点，记得打开声音，先出 480p 看效果。</p>
+<p>④ 满意再升清。 在 LibTV 画布里选中那条，点高清重塑就行，这一步我自己在网页上点。</p>
+<h3>使用边界</h3>
+<ul>
+<li><p>花的是第三方的积分，不是谷歌会员权益。 Seedance 2.5 480p 一条 25 秒，大约 500 积分，不便宜。</p>
+</li>
+<li><p>每个模型时长上限不同。 Seedance 2.5 单条最长 30 秒；Wan 3.0 混合参考最长 15 秒，超了会失败退积分。</p>
+</li>
+<li><p>文档以 --help 为准。 平台更新很快，网上的教程可能已经过时。</p>
+</li>
+</ul>
+<h3>Tips：长片怎么接得上</h3>
+<p>尾帧续写。 积分不够一次跑完、或者想往后接一段，就把上一段成片的最后一帧截下来当参考图，连同原片接下来那段一起喂进去，再出 10 秒。</p>
+<p>我用这个办法把 25 秒接到了 34.5 秒，衣服、光影、站位都接上了，拼起来看不出接缝。</p>
+<p>声音别关。 为了省积分把声音关掉，成片没声音就废了一半。降成本只降分辨率和时长。</p>
+<h3>一键甩给 Antigravity</h3>
+<pre><code class="language-text">我本机装了 &lt;平台&gt; 的视频命令行（或 MCP），文档在 &lt;文档链接或本地路径&gt;。
+请先读文档、跑 --help，确认登录状态和可选模型，再帮我出片：
+1. 参考视频 &lt;路径&gt;（先把四角台标糊掉），角色图 &lt;路径们&gt;；
+2. 用&quot;参考视频 + 参考图&quot;的混合模式，先出 480p、打开声音；
+3. 提交前告诉我要扣多少积分；
+4. 需要接续上一段时，截上一段成片的最后一帧当参考图一起传；
+5. 出片后下载，抽帧和原片对比给我看。
+</code></pre>
+<p>───</p>
+<h2>六、Pro 够不够用：我的真实账单</h2>
+<p>先说结论：跑通流程，Pro 够；拿来量产，Pro 不够。</p>
+<p>这两天我只做了两个复刻任务（一个女团舞台、一个猫咪短片），来回调了十几版。账单是这样的：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXU-bJyaEAEVwlY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Gemini API 赠金：10 美元，折腾完这一轮只剩 3.95 美元。</p>
+<ul>
+<li><p>大头是一开始没设分辨率，两条 720p 就花了 3.16 美元；</p>
+</li>
+<li><p>后面全改 360p 试，花得慢多了，但来回十几版，还是花掉了一大半；</p>
+</li>
+<li><p>另外，账单有延迟：Agent 当时查到的余额比实际多，别全信实时数字，隔天再看一眼；</p>
+</li>
+<li><p>按 720p 一条 1.58 美元算，10 美元就是 6 条左右。拿来调试够，拿来出成片很紧。</p>
+</li>
+</ul>
+<p>Flow 点数：从 1047 点用到 779 点，用掉 268 点。</p>
+<ul>
+<li><p>15 秒 720p 一条 60 点，1000 点满打满算 16 条；</p>
+</li>
+<li><p>360p 一条 20 点，能跑 50 条，但 360p 只能看动作，不能发；</p>
+</li>
+<li><p>还有一次因为没挂上视频白扣的点数，前面 Tips 里说过。</p>
+</li>
+</ul>
+<p>第三方积分：Seedance 2.5 一条 25 秒 480p，约 500 积分。</p>
+<ul>
+<li>效果最好，也最贵；我的积分跑完 25 秒、20 秒、10 秒三条，就剩 400 多了，还得留着做高清。</li>
+</ul>
+<p>所以我的判断：</p>
+<ul>
+<li><p>想先把流程跑通、偶尔做一两条好玩的：Pro 足够，Antigravity 自带的出片能力就都有了；</p>
+</li>
+<li><p>想拿它日更、起号：Pro 的额度撑不住。同样的方法，Ultra 5x 每月 40 美元赠金、Ultra 20x 每月 100 美元，Flow 点数也多得多。</p>
+</li>
+</ul>
+<p>说实话，跑完这一轮，我自己都想升 Ultra 了。</p>
+<p>想升 Ultra 5x 的，可以看 @xueyu1125 这篇，订阅步骤写得很清楚：</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2122303422984863860" target="_blank" rel="noopener">https://x.com/i/status/2122303422984863860</a></p>
+</blockquote>
+<p>───</p>
+<h2>写在最后</h2>
+<p>上一篇结尾我说，谷歌全家桶就差出片这一块。</p>
+<p>现在这块补上了：Gemini 4 负责看懂视频，Antigravity 负责调度，三条出片通道负责干活。 赠金、Flow 点数、第三方积分，哪个先用完就切下一条。</p>
+<p>如果你也是 Google 会员，会员里的出片额度大概率还没领。照着第三节领出来，把上面三段指令甩给 Antigravity，今晚就能出第一条。</p>
+<p>觉得有用，欢迎转发给同样订了 Google 会员的朋友 🙏</p>
+</article>
+</div><script>
+const T={vi:"Bài dài vạn chữ｜Gemini 4 + Antigravity, từ 0 đến 1 chạy thông quy trình tự động ra video (kèm chỉ lệnh cho Agent)",en:"万字干货｜Gemini 4 + Antigravity，从 0 到 1 跑通全自动出片（附 Agent 指令）"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

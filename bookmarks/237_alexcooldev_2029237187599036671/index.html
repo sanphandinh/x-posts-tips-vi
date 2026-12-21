@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tự động hóa nội dung TikTok, Instargram bằng OpenClaw (Quy trình từng bước) — X Posts Tips</title>
+<meta name="description" content="Bài viết hướng dẫn xây dựng pipeline nội dung TikTok và Instagram bằng cách kết hợp OpenClaw, Arcads AI và Postiz. Nó giới thiệu từng công cụ, cách thiết lập, rồi mô tả quy trình từ tạo kịch bản, sinh">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/237_alexcooldev_2029237187599036671/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Tự động hóa nội dung TikTok, Instargram bằng OpenClaw (Quy trình từng bước)</h1>
+<p class="meta">Alex Nguyen (@alexcooldev) · 2026-03-04 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/alexcooldev/status/2029237187599036671" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HClLPWlbcAAf-S1.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Như bạn đã thấy, Coconote AI và Answer AI vừa được Quizlet mua lại với giá hàng triệu đô la. Điều đó khá điên rồ, và còn điên rồ hơn nữa là cả hai đều phát triển chủ yếu nhờ nội dung tự nhiên (organic) trên TikTok và Instagram bằng AI UGC.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HClIZhlaYAAT0lr.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HClIixoagAAh-gJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Việc tạo nội dung TikTok, IG ở quy mô lớn từng đòi hỏi cả một đội sản xuất đầy đủ: người viết kịch bản, diễn viên, biên tập viên video và quản lý mạng xã hội, tất cả phối hợp với nhau. Năm 2026, một thế hệ công cụ hỗ trợ bởi AI mới đã thay đổi hoàn toàn bài toán. Bằng cách kết hợp OpenClaw (một agent AI tự trị mã nguồn mở), Arcads AI (một nền tảng biến kịch bản văn bản thành các video phong cách UGC chân thực) và Postiz (một công cụ lên lịch mạng xã hội mã nguồn mở), bạn có thể xây dựng một pipeline nội dung từ đầu đến cuối, vận hành với sự can thiệp thủ công tối thiểu.</p>
+<p>Hướng dẫn này sẽ đưa bạn qua toàn bộ quy trình, từ việc thiết lập từng công cụ đến kết nối chúng thành một chuỗi tự động hóa liền mạch. Dù bạn là nhà sáng tạo độc lập muốn đăng bài đều đặn, một marketer chạy chiến dịch cho nhiều thương hiệu, hay một agency mở rộng nội dung cho khách hàng, cách tiếp cận từng bước này sẽ giúp bạn sản xuất, lên lịch và phân tích nội dung TikTok, IG nhanh hơn bao giờ hết.</p>
+<h2>Phần 1: Hiểu các công cụ</h2>
+<h3>OpenClaw là gì?</h3>
+<p>OpenClaw là một agent AI tự trị miễn phí, mã nguồn mở, ban đầu được tạo bởi lập trình viên người Áo Peter Steinberger. Ban đầu được phát hành vào tháng 11 năm 2025 dưới một cái tên khác, nó được đổi thương hiệu thành OpenClaw vào cuối tháng 1 năm 2026 và kể từ đó đã tích lũy hơn 200.000 sao trên GitHub. Dự án trở nên cực kỳ phổ biến nhờ tính mã nguồn mở và các dự án cộng đồng lan truyền mạnh.</p>
+<p>Về cốt lõi, OpenClaw là một giao diện dạng agent chạy cục bộ trên máy của bạn và kết nối tới một mô hình ngôn ngữ lớn như Claude, DeepSeek hoặc GPT. Bạn tương tác với nó qua một nền tảng nhắn tin như Telegram, Signal, Discord hoặc WhatsApp. Nó có thể thực thi các tác vụ một cách tự trị: đọc email, tạo hình ảnh, ghi chép biên bản cuộc họp, duyệt web, và giờ đây là quản lý toàn bộ quy trình mạng xã hội thông qua các &quot;skills&quot; chuyên biệt.</p>
+<p>Hãy nghĩ về OpenClaw như trung tâm điều khiển hỗ trợ bởi AI của bạn. Bạn đưa cho nó một chỉ dẫn bằng ngôn ngữ tự nhiên, và nó tự tìm ra cần gọi API nào, tạo tệp nào và đăng lên nền tảng nào. Riêng với tự động hóa TikTok, OpenClaw có thể điều phối toàn bộ vòng đời nội dung bằng cách kết nối tới các công cụ tạo video và các nền tảng lên lịch thông qua API của chúng.</p>
+<p>Các khả năng chính cho tự động hóa TikTok:</p>
+<p>• Thực thi tác vụ tự trị qua các lệnh bằng ngôn ngữ tự nhiên</p>
+<p>• Tích hợp với các API mạng xã hội thông qua các skills có thể cài đặt</p>
+<p>• Đăng bài đa nền tảng lên TikTok, Instagram, YouTube, Facebook, Pinterest và LinkedIn</p>
+<p>• Lên lịch thông minh dựa trên dữ liệu tương tác</p>
+<p>• Theo dõi phân tích và học hỏi từ hiệu quả</p>
+<p>• Ghi nhớ qua các phiên để giữ giọng điệu thương hiệu nhất quán</p>
+<h3>Arcads AI là gì?</h3>
+<p>Arcads AI là một nền tảng chuyên tạo các quảng cáo video phong cách UGC chân thực, quay thẳng vào camera, bằng các diễn viên AI. Khác với các công cụ avatar AI thông thường, Arcads dùng dữ liệu ghi hình chuyển động (motion capture) từ những người biểu diễn thật, có sự đồng ý, để tạo ra các diễn viên kỹ thuật số có cử chỉ, biểu cảm, ngôn ngữ cơ thể và đồng bộ khẩu hình tự nhiên. Kết quả là nội dung video mô phỏng sát phong cách &quot;talking-head&quot; (nói trước camera) chân thực vốn hoạt động cực kỳ hiệu quả trên TikTok.</p>
+<p>Quy trình rất đơn giản: bạn viết một kịch bản (hoặc dùng trình tạo hook tích hợp sẵn để lấy cảm hứng), chọn một diễn viên từ thư viện hơn 300 avatar AI với đa dạng nhân khẩu học và phong cách, chọn phông nền, rồi bấm tạo. Trong khoảng hai phút, bạn có một đoạn video hoàn chỉnh sẵn sàng để triển khai. Arcads hỗ trợ chuyển văn bản thành giọng nói và chuyển giọng nói thành giọng nói, nghĩa là bạn cũng có thể ghi âm giọng của chính mình và để diễn viên AI đồng bộ khẩu hình theo cách thể hiện của bạn.</p>
+<p>Riêng với TikTok, Arcads có tính năng TikTok Ads Generator chuyên dụng, tạo các video được tối ưu cho thuật toán của nền tảng, bao gồm thời lượng phù hợp và các yếu tố hình ảnh hấp dẫn. Tính năng tạo hàng loạt đặc biệt mạnh mẽ đối với các marketer: bạn có thể tạo hàng chục biến thể video với các diễn viên, hook và kịch bản khác nhau trong một đợt duy nhất, cho phép thử nghiệm A/B nhanh chóng ở quy mô lớn.</p>
+<p>Các khả năng chính:</p>
+<p>• Hơn 300 diễn viên AI siêu chân thực với đa dạng nhân khẩu học</p>
+<p>• Tạo video từ kịch bản trong khoảng 2 phút</p>
+<p>• Tạo hàng loạt để thử nghiệm biến thể ở quy mô lớn</p>
+<p>• Hỗ trợ đa ngôn ngữ với hơn 35 ngôn ngữ</p>
+<p>• Phông nền, cử chỉ và cảm xúc có thể tùy chỉnh</p>
+<p>• Truy cập API trên các gói Pro để tích hợp theo chương trình</p>
+<p>• Video dài tới 90 giây, được tối ưu cho TikTok và Reels</p>
+<p>Tổng quan về giá:</p>
+<p>Arcads cung cấp giá theo cấp bậc. Gói Starter bắt đầu ở mức khoảng €100/tháng cho 10 video, gói Creator/Basic khoảng €200/tháng cho 20 video, và gói Pro có giá tùy chỉnh với cộng tác nhóm, truy cập API và các tính năng nâng cao như tích hợp giọng nói ElevenLabs và nhân bản diễn viên. Lưu ý rằng Arcads hiện không cung cấp bản dùng thử miễn phí, vì vậy bạn sẽ cần cam kết một gói trả phí ngay từ đầu.</p>
+<h3>Postiz là gì?</h3>
+<p>Postiz là một công cụ lên lịch mạng xã hội mã nguồn mở, tự lưu trữ, nhanh chóng trở thành lựa chọn yêu thích của các lập trình viên, các thương hiệu coi trọng quyền riêng tư và các agency. Có sẵn trên GitHub với hàng nghìn sao và hàng triệu lượt tải, Postiz hỗ trợ lên lịch trên hơn 30 nền tảng bao gồm TikTok, X (Twitter), Instagram, LinkedIn, YouTube, Reddit, Bluesky, Mastodon, Discord và nhiều nền tảng khác.</p>
+<p>Điều khiến Postiz khác biệt so với các công cụ lên lịch thương mại như Buffer hay Hootsuite là sự kết hợp giữa tính linh hoạt của mã nguồn mở với các tính năng tích hợp mạnh mẽ. Nó bao gồm một trợ lý AI để tạo ý tưởng bài đăng và viết nội dung, một trình chỉnh sửa thiết kế giống Canva để tạo hình ảnh trực tiếp trong nền tảng, các công cụ cộng tác nhóm, bảng điều khiển phân tích và một marketplace để kết nối với các influencer và thương hiệu.</p>
+<p>Cho mục đích tự động hóa, Postiz cung cấp một API công khai mạnh mẽ và một công cụ CLI chuyên dụng tên là Postiz Agent. CLI này được thiết kế riêng cho các agent AI như OpenClaw và Claude, cho phép chúng lên lịch bài đăng, quản lý việc tải media lên và điều phối các chiến dịch đa nền tảng thông qua các lệnh JSON có cấu trúc. Postiz cũng tích hợp với các nền tảng tự động hóa như n8n, Make.com và Zapier.</p>
+<p>Các khả năng chính:</p>
+<p>• Mã nguồn mở và có thể tự lưu trữ để kiểm soát dữ liệu hoàn toàn</p>
+<p>• Lên lịch trên hơn 30 nền tảng mạng xã hội</p>
+<p>• Trợ lý tạo nội dung hỗ trợ bởi AI</p>
+<p>• Trình chỉnh sửa thiết kế hình ảnh tích hợp sẵn</p>
+<p>• Công cụ CLI (Postiz Agent) được xây dựng để tích hợp với agent AI</p>
+<p>• Phân tích và theo dõi hiệu quả</p>
+<p>• Cộng tác nhóm và quản lý đa tài khoản</p>
+<p>• Tích hợp API với n8n, Make.com và Zapier</p>
+<h2>Phần 2: Thiết lập các công cụ của bạn</h2>
+<h3>Bước 1: Thiết lập OpenClaw</h3>
+<p>OpenClaw chạy cục bộ trên máy của bạn và yêu cầu một máy tính có cấu hình hợp lý. Nhiều người dùng chạy nó trên phần cứng chuyên dụng, ngay cả các PC chơi game được tái sử dụng cũng hoạt động tốt. Đây là cách bắt đầu:</p>
+<p>Điều kiện tiên quyết</p>
+<p>• Một máy tính chạy Ubuntu (khuyến nghị) hoặc một bản phân phối Linux khác, macOS, hoặc Windows với WSL</p>
+<p>• Một API key từ một nhà cung cấp LLM được hỗ trợ (Anthropic/Claude, OpenAI hoặc DeepSeek)</p>
+<p>• Một tài khoản nền tảng nhắn tin (Telegram là lựa chọn phổ biến nhất)</p>
+<p>• Node.js và Python đã được cài đặt trên hệ thống của bạn</p>
+<p>Cài đặt</p>
+<ol>
+<li><p>Clone kho lưu trữ OpenClaw từ GitHub về máy cục bộ của bạn.</p>
+</li>
+<li><p>Cài đặt các thư viện phụ thuộc cần thiết theo tài liệu của dự án.</p>
+</li>
+<li><p>Cấu hình nhà cung cấp LLM của bạn bằng cách thêm API key vào tệp cấu hình.</p>
+</li>
+<li><p>Kết nối nền tảng nhắn tin của bạn (ví dụ: tạo một bot Telegram và dán Bot Token của bạn vào cấu hình của OpenClaw).</p>
+</li>
+<li><p>Khởi chạy OpenClaw và xác minh nó phản hồi tin nhắn trên nền tảng bạn đã chọn.</p>
+</li>
+<li><p>Kiểm tra chức năng cơ bản bằng cách hỏi nó những câu hỏi đơn giản để xác nhận kết nối LLM hoạt động.</p>
+</li>
+</ol>
+<p>Một khi OpenClaw đang chạy, bạn sẽ tương tác với nó bằng cách gửi tin nhắn qua ứng dụng nhắn tin bạn đã chọn. Agent đọc chỉ dẫn của bạn, lên kế hoạch các bước cần thiết và thực thi chúng một cách tự trị.</p>
+<h3>Bước 2: Thiết lập Arcads AI</h3>
+<p>Arcads AI là một nền tảng trên đám mây, vì vậy việc thiết lập đơn giản hơn OpenClaw:</p>
+<ol>
+<li><p>Truy cập arcads.ai và tạo một tài khoản.</p>
+</li>
+<li><p>Chọn một gói giá. Gói Starter (€100/tháng cho 10 video) là đủ để bắt đầu, nhưng nếu bạn dự định thử nghiệm hàng loạt, hãy cân nhắc gói Creator để có khối lượng cao hơn.</p>
+</li>
+<li><p>Làm quen với giao diện: trình chỉnh sửa kịch bản, thư viện diễn viên và các cài đặt tạo video.</p>
+</li>
+<li><p>Tạo một video thử nghiệm để hiểu quy trình: viết một kịch bản ngắn, chọn một diễn viên, chọn một phông nền và bấm tạo.</p>
+</li>
+<li><p>Nếu bạn dùng gói Pro, hãy tìm thông tin xác thực API của bạn trong cài đặt tài khoản để tích hợp với OpenClaw sau này.</p>
+</li>
+</ol>
+<p>Hãy dành chút thời gian khám phá thư viện diễn viên. Lọc theo nhân khẩu học phù hợp với đối tượng mục tiêu của bạn trên TikTok. Ghi lại những diễn viên, phông nền và phong cách nào mang lại cảm giác chân thực nhất cho ngách của bạn.</p>
+<h3>Bước 3: Thiết lập Postiz</h3>
+<p>Bạn có hai lựa chọn cho Postiz: dùng phiên bản lưu trữ tại postiz.com, hoặc tự lưu trữ để kiểm soát hoàn toàn.</p>
+<p>Lựa chọn A: Phiên bản lưu trữ sẵn</p>
+<ol>
+<li><p>Đăng ký tại postiz.com và chọn một gói.</p>
+</li>
+<li><p>Kết nối tài khoản TikTok của bạn (và bất kỳ nền tảng mạng xã hội nào khác) qua luồng OAuth.</p>
+</li>
+<li><p>Tạo một API key từ cài đặt tài khoản của bạn để dùng với OpenClaw và CLI.</p>
+</li>
+</ol>
+<p>Lựa chọn B: Tự lưu trữ (Khuyến nghị cho người dùng kỹ thuật)</p>
+<ol>
+<li><p>Đảm bảo bạn đã cài đặt Docker trên máy chủ hoặc máy cục bộ của mình.</p>
+</li>
+<li><p>Clone kho lưu trữ Postiz từ GitHub.</p>
+</li>
+<li><p>Làm theo hướng dẫn triển khai Docker trong tài liệu.</p>
+</li>
+<li><p>Truy cập giao diện web và kết nối các tài khoản mạng xã hội của bạn.</p>
+</li>
+<li><p>Tạo API key của bạn cho các tích hợp bên ngoài.</p>
+</li>
+</ol>
+<p>Cài đặt Postiz Agent CLI</p>
+<p>Để tích hợp với agent AI, hãy cài đặt Postiz CLI trên toàn hệ thống:</p>
+<p>Chạy:</p>
+<pre><code class="language-bash"> npm install -g postiz
+</code></pre>
+<p>[Bản dịch: cài đặt gói postiz trên toàn hệ thống bằng npm]</p>
+<p>Sau đó đặt API key của bạn làm biến môi trường (POSTIZ_API_KEY) và kiểm tra kết nối bằng cách chạy: postiz integrations:list</p>
+<p>[Bản dịch: lệnh liệt kê các tích hợp của Postiz]</p>
+<p>Lệnh này sẽ hiển thị tất cả các nền tảng mạng xã hội đã kết nối của bạn cùng ID tích hợp của chúng, thứ bạn sẽ cần để lên lịch bài đăng.</p>
+<h2>Phần 3: Quy trình tự động hóa hoàn chỉnh</h2>
+<p>Giờ khi cả ba công cụ đã được cấu hình, đây là cách chúng hoạt động cùng nhau trong một pipeline từ đầu đến cuối:</p>
+<h3>Giai đoạn 1: Chiến lược nội dung &amp; Tạo kịch bản</h3>
+<p>Quá trình tự động hóa bắt đầu với việc lên kế hoạch nội dung. Bạn có thể cung cấp cho OpenClaw một lịch nội dung hoặc để nó tự tạo dựa trên ngách và mục tiêu của bạn.</p>
+<p>Gửi cho OpenClaw một tin nhắn như: “Create a 7-day TikTok content calendar for a fitness supplement brand. Focus on UGC-style testimonials, quick tips, and product benefits. Write a 30-second script for each day.”</p>
+<p>[Bản dịch: &quot;Tạo một lịch nội dung TikTok 7 ngày cho một thương hiệu thực phẩm bổ sung thể hình. Tập trung vào các lời chứng thực phong cách UGC, các mẹo nhanh và lợi ích của sản phẩm. Viết một kịch bản 30 giây cho mỗi ngày.&quot;]</p>
+<p>OpenClaw sẽ dùng LLM đã kết nối của nó để tạo các kịch bản được điều chỉnh cho định dạng ngắn của TikTok. Mỗi kịch bản nên bao gồm một hook mạnh trong 1–3 giây đầu tiên, phần thân giàu giá trị và một lời kêu gọi hành động rõ ràng. Bạn cũng có thể chỉ dẫn OpenClaw nghiên cứu các chủ đề đang thịnh hành trước bằng cách bật các skills tìm kiếm web, để nội dung của bạn luôn phù hợp.</p>
+<p>Để tự động hóa liên tục, bạn có thể thiết lập một chỉ dẫn định kỳ: “Every Monday at 8 AM, generate 7 new TikTok scripts based on what’s trending in [your niche] this week.”</p>
+<p>[Bản dịch: &quot;Mỗi thứ Hai lúc 8 giờ sáng, hãy tạo 7 kịch bản TikTok mới dựa trên những gì đang thịnh hành trong [ngách của bạn] tuần này.&quot;]</p>
+<p>Hệ thống bộ nhớ của OpenClaw lưu giữ giọng điệu thương hiệu, sở thích của đối tượng và dữ liệu hiệu quả trong quá khứ của bạn qua các phiên, vì vậy các kịch bản sẽ cải thiện theo thời gian.</p>
+<h3>Giai đoạn 2: Tạo video bằng Arcads AI</h3>
+<p>Khi các kịch bản đã sẵn sàng, giai đoạn tiếp theo là biến chúng thành video.</p>
+<p>Cách thủ công:</p>
+<ol>
+<li><p>Đăng nhập vào Arcads AI và tạo một dự án mới.</p>
+</li>
+<li><p>Dán kịch bản của bạn vào trình chỉnh sửa kịch bản (hoặc dùng trình tạo hook để lấy cảm hứng).</p>
+</li>
+<li><p>Duyệt thư viện diễn viên và chọn một avatar phù hợp với nhân khẩu học mục tiêu của thương hiệu bạn. Lọc theo độ tuổi, giới tính, tông da và môi trường.</p>
+</li>
+<li><p>Chọn một phông nền phù hợp với nội dung của bạn (phòng gym cho thể hình, nhà bếp cho ẩm thực, văn phòng tại nhà cho năng suất, v.v.).</p>
+</li>
+<li><p>Điều chỉnh cài đặt giọng nói: chọn từ các giọng tích hợp sẵn, dùng chuyển giọng nói thành giọng nói để chuyển phong cách thể hiện của chính bạn, hoặc tải lên âm thanh tùy chỉnh.</p>
+</li>
+<li><p>Bấm tạo và chờ khoảng 2 phút để có video.</p>
+</li>
+<li><p>Xem trước kết quả. Nếu hài lòng, hãy tải video xuống. Nếu không, hãy chỉnh kịch bản hoặc diễn viên và tạo lại.</p>
+</li>
+</ol>
+<p>Cách tự động (gói Pro với API):</p>
+<p>Nếu bạn dùng gói Arcads Pro, bạn có thể kết nối OpenClaw trực tiếp tới Arcads API. Cài đặt skill Arcads cho OpenClaw, cung cấp thông tin xác thực API của bạn, rồi chỉ cần bảo OpenClaw: “Generate TikTok videos for all 7 scripts I created today using [actor name] with a gym background.”</p>
+<p>[Bản dịch: &quot;Tạo video TikTok cho tất cả 7 kịch bản tôi đã tạo hôm nay, dùng [tên diễn viên] với phông nền phòng gym.&quot;]</p>
+<p>OpenClaw sẽ gọi Arcads API cho từng kịch bản, tải các video đã tạo xuống và chuẩn bị chúng cho giai đoạn tiếp theo.</p>
+<p>Để thử nghiệm hàng loạt, bạn có thể chỉ dẫn OpenClaw tạo nhiều biến thể: “For each script, create 3 versions with different actors and 2 versions with different hooks.”</p>
+<p>[Bản dịch: &quot;Với mỗi kịch bản, hãy tạo 3 phiên bản với các diễn viên khác nhau và 2 phiên bản với các hook khác nhau.&quot;]</p>
+<p>Điều này tận dụng khả năng tạo theo đợt của Arcads để sản xuất một khối lượng lớn tài sản sáng tạo cho thử nghiệm A/B.</p>
+<p>Mẹo hậu kỳ:</p>
+<p>Hãy nhớ rằng Arcads tạo đoạn video talking-head, nhưng bạn có thể muốn thêm phụ đề, cảnh B-roll, nhạc hoặc các yếu tố thương hiệu. Bạn có thể dùng CapCut, Premiere Pro hoặc một công cụ chỉnh sửa khác cho những bước hoàn thiện này. Đối với cách tiếp cận tự động hơn, một số skills của OpenClaw tích hợp với các API chỉnh sửa video để thêm phụ đề và lớp phủ theo chương trình.</p>
+<h3>Giai đoạn 3: Lên lịch &amp; Đăng bài bằng Postiz</h3>
+<p>Khi các video của bạn đã được tạo (và tùy chọn đã chỉnh sửa), đã đến lúc lên lịch đăng chúng.</p>
+<p>Dùng OpenClaw với Postiz Agent:</p>
+<p>Postiz Agent CLI tích hợp trực tiếp với OpenClaw. Một khi CLI đã được cài đặt và cấu hình, bạn có thể bảo OpenClaw:</p>
+<p>“Upload today’s TikTok video and schedule it for 6 PM EST today with the caption: ‘This supplement changed my morning routine here’s why. #fitness #morningroutine #supplements’”</p>
+<p>[Bản dịch: &quot;Tải lên video TikTok hôm nay và lên lịch đăng lúc 6 giờ tối EST hôm nay với chú thích: &#39;Thực phẩm bổ sung này đã thay đổi thói quen buổi sáng của tôi, đây là lý do. #fitness #morningroutine #supplements&#39;&quot;]</p>
+<p>OpenClaw sẽ thực thi các lệnh Postiz CLI để tải tệp media lên, tạo bài đăng với chú thích và hashtag của bạn, đặt thời gian đã lên lịch và nhắm tới đúng tích hợp TikTok. Mỗi lệnh trả về JSON có cấu trúc, giúp OpenClaw dễ dàng xác minh thành công và xử lý lỗi.</p>
+<p>Dùng giao diện web của Postiz:</p>
+<p>Nếu bạn thích cách tiếp cận trực quan, hãy đăng nhập vào bảng điều khiển web của Postiz. Dùng lịch trực quan để kéo và thả nội dung của bạn vào các khung giờ. Trợ lý AI có thể gợi ý thời gian đăng tối ưu dựa trên dữ liệu tương tác trong quá khứ của bạn. Bạn cũng có thể dùng trình chỉnh sửa thiết kế tích hợp sẵn để tạo ảnh thumbnail hoặc thẻ story đi kèm các bài đăng TikTok của bạn trên các nền tảng khác.</p>
+<p>Phân phối đa nền tảng:</p>
+<p>Một trong những lợi thế lớn nhất của thiết lập này là đăng chéo. Một video TikTok duy nhất có thể đồng thời được lên lịch cho Instagram Reels, YouTube Shorts, Facebook, LinkedIn và Pinterest. Postiz xử lý các yêu cầu riêng của từng nền tảng (tỷ lệ khung hình, độ dài chú thích, giới hạn hashtag) để bạn có thể tối đa hóa phạm vi tiếp cận từ một nội dung duy nhất.</p>
+<h3>Giai đoạn 4: Phân tích &amp; Tối ưu hóa</h3>
+<p>Vòng lặp tự động hóa không kết thúc ở việc đăng bài. Cả OpenClaw và Postiz đều cung cấp khả năng phân tích, cung cấp dữ liệu ngược lại cho chiến lược nội dung của bạn.</p>
+<p>Postiz theo dõi các chỉ số tương tác trên tất cả các nền tảng: lượt xem, lượt thích, bình luận, lượt chia sẻ và tăng trưởng người theo dõi. Bạn có thể truy cập chúng qua bảng điều khiển web hoặc qua CLI bằng các lệnh phân tích.</p>
+<p>Thiết lập một chỉ dẫn định kỳ cho OpenClaw: “Every Sunday evening, pull analytics from Postiz for the past week. Identify which videos performed best and worst. Summarize the key patterns and adjust next week’s content strategy accordingly.”</p>
+<p>[Bản dịch: &quot;Mỗi tối Chủ nhật, hãy lấy dữ liệu phân tích từ Postiz cho tuần vừa qua. Xác định những video nào hoạt động tốt nhất và tệ nhất. Tóm tắt các mẫu chính và điều chỉnh chiến lược nội dung tuần tới cho phù hợp.&quot;]</p>
+<p>Theo thời gian, điều này tạo ra một vòng lặp phản hồi, trong đó OpenClaw học được hook, diễn viên, chủ đề và thời gian đăng nào thúc đẩy nhiều tương tác nhất. Agent dùng dữ liệu này để viết kịch bản tốt hơn, chọn diễn viên hiệu quả hơn và lên lịch vào thời gian tối ưu, tất cả mà không cần bạn phải tự phân tích bảng điều khiển thủ công.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HClLPWlbcAAf-S1.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>As you’ve seen, Coconote AI and Answer AI were just acquired by Quizlet for millions of dollars. That’s pretty crazy and even crazier is that they both grew mainly through organic content on TikTok and Instagram using AI UGC.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HClIZhlaYAAT0lr.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HClIixoagAAh-gJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Creating TikTok, IG content at scale used to require a full production team: scriptwriters, actors, video editors, and social media managers all working in concert. In 2026, a new generation of AI-powered tools has changed the equation entirely. By combining OpenClaw (an open-source autonomous AI agent), Arcads AI (a platform that turns text scripts into realistic UGC-style videos), and Postiz (an open-source social media scheduler), you can build an end-to-end content pipeline that runs with minimal manual intervention.</p>
+<p>This guide walks you through the complete workflow, from setting up each tool to connecting them into a seamless automation chain. Whether you’re a solo creator looking to post consistently, a marketer running campaigns for multiple brands, or an agency scaling content for clients, this step-by-step approach will help you produce, schedule, and analyze TikTok, IG content faster than ever before.</p>
+<h2>Part 1: Understanding the Tools</h2>
+<h3>What Is OpenClaw?</h3>
+<p>OpenClaw is a free, open-source autonomous AI agent originally created by Austrian developer Peter Steinberger. Initially published in November 2025 under a different name, it was rebranded to OpenClaw in late January 2026 and has since accumulated over 200,000 GitHub stars. The project gained massive popularity thanks to its open-source nature and viral community projects.</p>
+<p>At its core, OpenClaw is an agentic interface that runs locally on your machine and connects to a large language model such as Claude, DeepSeek, or GPT. You interact with it through a messaging platform like Telegram, Signal, Discord, or WhatsApp. It can execute tasks autonomously: reading emails, generating images, transcribing meetings, browsing the web, and now, managing entire social media workflows through specialized “skills.”</p>
+<p>Think of OpenClaw as your AI-powered command center. You give it a natural language instruction, and it figures out which APIs to call, which files to create, and which platforms to post to. For TikTok automation specifically, OpenClaw can orchestrate the entire content lifecycle by connecting to video generation tools and scheduling platforms through their APIs.</p>
+<p>Key capabilities for TikTok automation:</p>
+<p>• Autonomous task execution via natural language commands</p>
+<p>• Integration with social media APIs through installable skills</p>
+<p>• Cross-platform posting to TikTok, Instagram, YouTube, Facebook, Pinterest, and LinkedIn</p>
+<p>• Smart scheduling based on engagement data</p>
+<p>• Analytics tracking and performance learning</p>
+<p>• Memory retention across sessions for consistent brand voice</p>
+<h3>What Is Arcads AI?</h3>
+<p>Arcads AI is a specialized platform for generating realistic, direct-to-camera UGC-style video ads using AI-powered human actors. Unlike generic AI avatar tools, Arcads uses motion capture data from real, consenting performers to create digital actors that feature natural gestures, expressions, body language, and lip synchronization. The result is video content that closely mimics the authentic, talking-head style that performs exceptionally well on TikTok.</p>
+<p>The workflow is straightforward: you write a script (or use the built-in hook generator for inspiration), select an actor from a library of over 300 AI avatars spanning diverse demographics and styles, choose a background, and click generate. Within approximately two minutes, you have a polished video clip ready for deployment. Arcads supports text-to-speech and speech-to-speech, meaning you can also record your own voice and have the AI actor lip-sync to your delivery.</p>
+<p>For TikTok specifically, Arcads includes a dedicated TikTok Ads Generator feature that creates videos optimized for the platform’s algorithm, including appropriate duration and engaging visual elements. The bulk creation feature is particularly powerful for marketers: you can generate dozens of video variations with different actors, hooks, and scripts in a single batch, enabling rapid A/B testing at scale.</p>
+<p>Key capabilities:</p>
+<p>• 300+ hyper-realistic AI actors with diverse demographics</p>
+<p>• Script-to-video generation in approximately 2 minutes</p>
+<p>• Bulk creation for mass variation testing</p>
+<p>• Multilingual support in 35+ languages</p>
+<p>• Customizable backgrounds, gestures, and emotions</p>
+<p>• API access on Pro plans for programmatic integration</p>
+<p>• Videos up to 90 seconds, optimized for TikTok and Reels</p>
+<p>Pricing overview:</p>
+<p>Arcads offers tiered pricing. The Starter plan begins at around €100/month for 10 videos, the Creator/Basic plan at approximately €200/month for 20 videos, and the Pro plan offers custom pricing with team collaboration, API access, and advanced features like ElevenLabs voice integration and actor cloning. Note that Arcads does not currently offer a free trial, so you’ll need to commit to a paid plan from the start.</p>
+<h3>What Is Postiz?</h3>
+<p>Postiz is an open-source, self-hosted social media scheduling tool that has quickly become a favorite among developers, privacy-conscious brands, and agencies. Available on GitHub with thousands of stars and millions of downloads, Postiz supports scheduling across 30+ platforms including TikTok, X (Twitter), Instagram, LinkedIn, YouTube, Reddit, Bluesky, Mastodon, Discord, and more.</p>
+<p>What sets Postiz apart from commercial schedulers like Buffer or Hootsuite is its combination of open-source flexibility with powerful built-in features. It includes an AI assistant for generating post ideas and writing copy, a Canva-like design editor for creating visuals directly within the platform, team collaboration tools, analytics dashboards, and a marketplace for connecting with influencers and brands.</p>
+<p>For automation purposes, Postiz offers a robust public API and a dedicated CLI tool called Postiz Agent. The CLI is specifically designed for AI agents like OpenClaw and Claude, allowing them to schedule posts, manage media uploads, and orchestrate multi-platform campaigns through structured JSON commands. Postiz also integrates with automation platforms like n8n, Make.com, and Zapier.</p>
+<p>Key capabilities:</p>
+<p>• Open-source and self-hostable for full data control</p>
+<p>• Scheduling across 30+ social media platforms</p>
+<p>• AI-powered content creation assistant</p>
+<p>• Built-in visual design editor</p>
+<p>• CLI tool (Postiz Agent) built for AI agent integration</p>
+<p>• Analytics and performance tracking</p>
+<p>• Team collaboration and multi-account management</p>
+<p>• API integration with n8n, Make.com, and Zapier</p>
+<h2>Part 2: Setting Up Your Tools</h2>
+<h3>Step 1: Setting Up OpenClaw</h3>
+<p>OpenClaw runs locally on your machine and requires a computer with reasonable specs. Many users run it on dedicated hardware even repurposed gaming PCs work well. Here’s how to get started:</p>
+<p>Prerequisites</p>
+<p>• A computer running Ubuntu (recommended) or another Linux distribution, macOS, or Windows with WSL</p>
+<p>• An API key from a supported LLM provider (Anthropic/Claude, OpenAI, or DeepSeek)</p>
+<p>• A messaging platform account (Telegram is the most common choice)</p>
+<p>• Node.js and Python installed on your system</p>
+<p>Installation</p>
+<ol>
+<li><p>Clone the OpenClaw repository from GitHub to your local machine.</p>
+</li>
+<li><p>Install the required dependencies following the project’s documentation.</p>
+</li>
+<li><p>Configure your LLM provider by adding your API key to the configuration file.</p>
+</li>
+<li><p>Connect your messaging platform (e.g., create a Telegram bot and paste your Bot Token into OpenClaw’s config).</p>
+</li>
+<li><p>Launch OpenClaw and verify it responds to messages on your chosen platform.</p>
+</li>
+<li><p>Test basic functionality by asking it simple questions to confirm the LLM connection works.</p>
+</li>
+</ol>
+<p>Once OpenClaw is running, you’ll interact with it by sending messages through your chosen messaging app. The agent reads your instructions, plans the necessary steps, and executes them autonomously.</p>
+<h3>Step 2: Setting Up Arcads AI</h3>
+<p>Arcads AI is a cloud-based platform, so setup is simpler than OpenClaw:</p>
+<ol>
+<li><p>Go to arcads.ai and create an account.</p>
+</li>
+<li><p>Choose a pricing plan. The Starter plan (€100/month for 10 videos) is sufficient for getting started, but if you plan to do bulk testing, consider the Creator plan for higher volume.</p>
+</li>
+<li><p>Familiarize yourself with the interface: the script editor, actor library, and generation settings.</p>
+</li>
+<li><p>Generate a test video to understand the workflow: write a short script, pick an actor, select a background, and hit generate.</p>
+</li>
+<li><p>If you’re on the Pro plan, locate your API credentials in the account settings for later integration with OpenClaw.</p>
+</li>
+</ol>
+<p>Take some time to explore the actor library. Filter by demographics that match your target audience on TikTok. Note which actors, backgrounds, and styles feel most authentic for your niche.</p>
+<h3>Step 3: Setting Up Postiz</h3>
+<p>You have two options for Postiz: use the hosted version at postiz.com, or self-host it for full control.</p>
+<p>Option A: Hosted Version</p>
+<ol>
+<li><p>Sign up at postiz.com and choose a plan.</p>
+</li>
+<li><p>Connect your TikTok account (and any other social platforms) through the OAuth flow.</p>
+</li>
+<li><p>Generate an API key from your account settings for use with OpenClaw and the CLI.</p>
+</li>
+</ol>
+<p>Option B: Self-Hosted (Recommended for Technical Users)</p>
+<ol>
+<li><p>Ensure you have Docker installed on your server or local machine.</p>
+</li>
+<li><p>Clone the Postiz repository from GitHub.</p>
+</li>
+<li><p>Follow the Docker deployment instructions in the documentation.</p>
+</li>
+<li><p>Access the web interface and connect your social media accounts.</p>
+</li>
+<li><p>Generate your API key for external integrations.</p>
+</li>
+</ol>
+<p>Installing the Postiz Agent CLI</p>
+<p>For AI agent integration, install the Postiz CLI globally:</p>
+<p>Run: </p>
+<pre><code class="language-bash"> npm install -g postiz
+</code></pre>
+<p>Then set your API key as an environment variable (POSTIZ_API_KEY) and test the connection by running: postiz integrations:list</p>
+<p>This should display all your connected social media platforms with their integration IDs, which you’ll need for scheduling posts.</p>
+<h2>Part 3: The Complete Automation Workflow</h2>
+<p>Now that all three tools are configured, here’s how they work together in an end-to-end pipeline:</p>
+<h3>Phase 1: Content Strategy &amp; Script Generation</h3>
+<p>The automation begins with content planning. You can either provide OpenClaw with a content calendar or let it generate one based on your niche and goals.</p>
+<p>Send OpenClaw a message like: “Create a 7-day TikTok content calendar for a fitness supplement brand. Focus on UGC-style testimonials, quick tips, and product benefits. Write a 30-second script for each day.”</p>
+<p>OpenClaw will use its connected LLM to generate scripts tailored for TikTok’s short-form format. Each script should include a strong hook in the first 1–3 seconds, a value-driven body, and a clear call to action. You can also instruct OpenClaw to research trending topics first by enabling web search skills, so your content stays relevant.</p>
+<p>For ongoing automation, you can set up a recurring instruction: “Every Monday at 8 AM, generate 7 new TikTok scripts based on what’s trending in [your niche] this week.” OpenClaw’s memory system retains your brand voice, audience preferences, and past performance data across sessions, so the scripts improve over time.</p>
+<h3>Phase 2: Video Generation with Arcads AI</h3>
+<p>With scripts ready, the next phase is turning them into videos.</p>
+<p>Manual approach:</p>
+<ol>
+<li><p>Log into Arcads AI and create a new project.</p>
+</li>
+<li><p>Paste your script into the script editor (or use the hook generator for inspiration).</p>
+</li>
+<li><p>Browse the actor library and select an avatar that matches your brand’s target demographic. Filter by age, gender, skin tone, and environment.</p>
+</li>
+<li><p>Choose a background setting that fits your content (gym for fitness, kitchen for food, home office for productivity, etc.).</p>
+</li>
+<li><p>Adjust voice settings: select from built-in voices, use speech-to-speech to transfer your own delivery style, or upload custom audio.</p>
+</li>
+<li><p>Click generate and wait approximately 2 minutes for the video.</p>
+</li>
+<li><p>Preview the result. If satisfied, download the video. If not, tweak the script or actor and regenerate.</p>
+</li>
+</ol>
+<p>Automated approach (Pro plan with API):</p>
+<p>If you’re on the Arcads Pro plan, you can connect OpenClaw directly to the Arcads API. Install the Arcads skill for OpenClaw, provide your API credentials, and then simply tell OpenClaw: “Generate TikTok videos for all 7 scripts I created today using [actor name] with a gym background.” OpenClaw will call the Arcads API for each script, download the generated videos, and prepare them for the next phase.</p>
+<p>For bulk testing, you can instruct OpenClaw to generate multiple variations: “For each script, create 3 versions with different actors and 2 versions with different hooks.” This leverages Arcads’ batch creation capability to produce a large volume of creative assets for A/B testing.</p>
+<p>Post-production tips:</p>
+<p>Keep in mind that Arcads generates the talking-head video clip, but you may want to add captions, B-roll footage, music, or branded elements. You can use CapCut, Premiere Pro, or another editing tool for these finishing touches. For a more automated approach, some OpenClaw skills integrate with video editing APIs to add captions and overlays programmatically.</p>
+<h3>Phase 3: Scheduling &amp; Publishing with Postiz</h3>
+<p>With your videos created (and optionally edited), it’s time to schedule them for posting.</p>
+<p>Using OpenClaw with Postiz Agent:</p>
+<p>The Postiz Agent CLI integrates directly with OpenClaw. Once the CLI is installed and configured, you can tell OpenClaw:</p>
+<p>“Upload today’s TikTok video and schedule it for 6 PM EST today with the caption: ‘This supplement changed my morning routine here’s why. #fitness #morningroutine #supplements’”</p>
+<p>OpenClaw will execute the Postiz CLI commands to upload the media file, create the post with your caption and hashtags, set the scheduled time, and target the correct TikTok integration. Every command returns structured JSON, making it easy for OpenClaw to verify success and handle errors.</p>
+<p>Using the Postiz web interface:</p>
+<p>If you prefer a visual approach, log into Postiz’s web dashboard. Use the visual calendar to drag and drop your content into time slots. The AI assistant can suggest optimal posting times based on your historical engagement data. You can also use the built-in design editor to create thumbnail images or story cards to accompany your TikTok posts on other platforms.</p>
+<p>Cross-platform distribution:</p>
+<p>One of the biggest advantages of this setup is cross-posting. A single TikTok video can be simultaneously scheduled for Instagram Reels, YouTube Shorts, Facebook, LinkedIn, and Pinterest. Postiz handles platform-specific requirements (aspect ratios, caption lengths, hashtag limits) so you can maximize reach from a single piece of content.</p>
+<h3>Phase 4: Analytics &amp; Optimization</h3>
+<p>The automation loop doesn’t end at publishing. Both OpenClaw and Postiz provide analytics capabilities that feed back into your content strategy.</p>
+<p>Postiz tracks engagement metrics across all platforms: views, likes, comments, shares, and follower growth. You can access these through the web dashboard or via the CLI with the analytics commands.</p>
+<p>Set up a recurring OpenClaw instruction: “Every Sunday evening, pull analytics from Postiz for the past week. Identify which videos performed best and worst. Summarize the key patterns and adjust next week’s content strategy accordingly.”</p>
+<p>Over time, this creates a feedback loop where OpenClaw learns which hooks, actors, topics, and posting times drive the most engagement. The agent uses this data to write better scripts, select more effective actors, and schedule at optimal times, all without you having to manually analyze dashboards.</p>
+</article>
+</div><script>
+const T={vi:"Tự động hóa nội dung TikTok, Instargram bằng OpenClaw (Quy trình từng bước)",en:"Automating TikTok, Instargram Content with OpenClaw (A Step-by-Step Workflow)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

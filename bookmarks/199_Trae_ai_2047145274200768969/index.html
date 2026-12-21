@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cẩm nang đầy đủ về Harness Engineering — X Posts Tips</title>
+<meta name="description" content="Bài viết giới thiệu Harness Engineering như hệ thống hạ tầng và ràng buộc quanh LLM để biến agent thành hệ thống đáng tin cậy, hiệu quả, an toàn và truy vết được. Bài phân tích vòng lặp nhận thức-lập ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/199_Trae_ai_2047145274200768969/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cẩm nang đầy đủ về Harness Engineering</h1>
+<p class="meta">TRAE (@Trae_ai) · 2026-04-23 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/Trae_ai/status/2047145274200768969" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGeofsbb0AA2IA2.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<blockquote>
+<p>Harness Engineering đơn giản là một cách gọi gợi hình hơn, trực quan hơn để tóm tắt và đặt tên một cách có hệ thống cho những thực hành AI hiện có này.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGemmvSbkAAgLFr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>1. Harness Engineering là gì?</h2>
+<p>Năm 2026 đánh dấu sự trỗi dậy của một trụ cột mới trong kỹ thuật phần mềm: Harness Engineering. Tiếp nối Prompt Engineering và Context Engineering, cái tên này được Mitchell Hashimoto, đồng sáng lập HashiCorp, giới thiệu và lan rộng sau một báo cáo quan trọng của OpenAI.</p>
+<p>Cốt lõi của nó là phép ẩn dụ &quot;Ngựa và Dây cương&quot;. Hãy nghĩ về một agent AI, hay bất kỳ hệ thống phần mềm phức tạp nào, như một &quot;con ngựa hoang&quot; mạnh mẽ nhưng không có phương hướng. &quot;Harness&quot; (bộ dây cương) tượng trưng cho dây cương dùng để kiềm chế, dẫn dắt và sửa hành vi của nó, bảo đảm nó đi đúng đường một cách ổn định và đáng tin cậy.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGeok6haYAAXOFd.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Đưa vào một phương trình đơn giản:</p>
+<blockquote>
+<p>Agent AI = Model SOTA (Ngựa hoang) + Harness (Hệ thống kiểm soát) = Một người thực thi xuất sắc</p>
+</blockquote>
+<p>Một agent AI là một &quot;con ngựa hoang&quot; với tiềm năng vô hạn, và Harness Engineering là hệ thống hoàn chỉnh thuần hóa nó. Bạn không thay đổi DNA của con ngựa (chính model), bạn thiết kế bộ trang bị chuyên nghiệp và quy trình huấn luyện cần thiết để khiến nó làm việc cho bạn.</p>
+<blockquote>
+<p>💬 Harness về bản chất là mọi phần hạ tầng ngoài LLM giúp một agent thực sự tạo ra kết quả. Nó không phải về &quot;prompt tốt hơn&quot; hay &quot;model mạnh hơn&quot;. Nó là về tối ưu môi trường và cơ chế mà model vận hành trong đó. Nó là một triết lý và khung kỹ thuật được thiết kế để biến trí tuệ AI thô thành năng suất đáng tin cậy, kiểm soát được và mở rộng được.</p>
+</blockquote>
+<p>Hãy nói rõ: Harness Engineering không phải một món đồ chơi bóng bẩy mới để kích hoạt FOMO của bạn. Nó giống một khung &quot;thuần hóa&quot; cho kỹ thuật AI hơn, được thiết kế để xử lý một vấn đề cốt lõi.</p>
+<p>Vấn đề cốt lõi nó giải quyết rất đơn giản: giờ AI đã tham gia quy trình làm việc của bạn, chúng ta thực sự quản lý &quot;thực tập sinh siêu cấp&quot; này như thế nào?</p>
+<h2>2. Vì sao chúng ta cần Harness Engineering?</h2>
+<p>Khi AI tiến hóa từ những &quot;máy trả lời&quot; đơn giản thành các agent tự chủ có khả năng lập kế hoạch và thực thi nhiệm vụ phức tạp, vai trò của kỹ sư đang trải qua một sự thay đổi mô hình căn bản.</p>
+<p>Harness Engineering ra đời chính để xử lý những thách thức mới do sự tiến hóa này mang lại.</p>
+<h3>2.1 Xây dựng một hệ thống Agent đáng tin cậy hơn</h3>
+<p>Để đưa agent vượt qua giai đoạn đồ chơi và vào lĩnh vực kỹ thuật sẵn sàng cho production, chúng phải neo vào bốn mục tiêu cốt lõi: khung R.E.S.T.</p>
+<p>2.1.1 Reliability (Độ tin cậy)</p>
+<p>Định nghĩa</p>
+<p>Khả năng của hệ thống trong việc cung cấp dịch vụ ổn định, liên tục và hoàn thành các nhiệm vụ được giao khi đối mặt với đầu vào dự kiến hoặc không dự kiến, thay đổi môi trường và lỗi nội bộ.</p>
+<p>Yêu cầu chính</p>
+<ul>
+<li><p>Khôi phục lỗi: Khả năng tự động tiếp tục từ các checkpoint sau khi một nhiệm vụ bị gián đoạn</p>
+</li>
+<li><p>Tính lũy đẳng của thao tác (Operation Idempotency): Bảo đảm các thao tác ghi quan trọng có thể thử lại an toàn mà không làm hỏng trạng thái hệ thống</p>
+</li>
+<li><p>Tính nhất quán hành vi: Bảo đảm hành vi vẫn dự đoán được với cùng một tập đầu vào</p>
+</li>
+</ul>
+<p>2.1.2 Efficiency (Hiệu quả)</p>
+<p>Định nghĩa</p>
+<p>Việc sử dụng hiệu quả tài nguyên tính toán, lưu trữ và mạng trong khi đáp ứng nhu cầu chức năng và độ tin cậy. Điều này ảnh hưởng trực tiếp đến chi phí dịch vụ và khả năng mở rộng.</p>
+<p>Yêu cầu chính</p>
+<ul>
+<li><p>Kiểm soát tài nguyên: Quản lý ngân sách chính xác cho lượng token tiêu thụ, lệnh gọi API và thời gian tính toán</p>
+</li>
+<li><p>Phản hồi độ trễ thấp: Cung cấp phản hồi có ý nghĩa nhanh chóng trong các tình huống tương tác</p>
+</li>
+<li><p>Thông lượng cao: Khả năng xử lý nhiều nhiệm vụ hơn trên mỗi đơn vị thời gian trong các tình huống xử lý theo lô</p>
+</li>
+</ul>
+<p>2.1.3 Security (Bảo mật)</p>
+<p>Định nghĩa</p>
+<p>Bảo vệ hệ thống và dữ liệu của nó khỏi truy cập, sử dụng hoặc phá hủy trái phép. Đối với agent tự chủ, bảo mật là một lằn ranh đỏ không thể thương lượng.</p>
+<p>Yêu cầu chính</p>
+<ul>
+<li><p>Đặc quyền tối thiểu: Chỉ cấp quyền tối thiểu cần thiết để hoàn thành một nhiệm vụ con cụ thể</p>
+</li>
+<li><p>Thực thi trong sandbox: Thực thi mọi mã hoặc chỉ thị không tin cậy trong một môi trường sandbox cách ly nghiêm ngặt</p>
+</li>
+<li><p>Lọc đầu vào/đầu ra: Ngăn chặn prompt injection, rò rỉ dữ liệu nhạy cảm và việc tạo nội dung có hại</p>
+</li>
+</ul>
+<p>2.1.4 Traceability (Khả năng truy vết)</p>
+<p>Định nghĩa</p>
+<p>Cung cấp đủ dữ liệu (log, metric và trace) để nhà phát triển và người vận hành có thể hiểu trạng thái nội bộ, quá trình ra quyết định và lịch sử hành vi của agent.</p>
+<p>Yêu cầu chính</p>
+<ul>
+<li><p>Truy vết đầu-cuối: Duy trì một chuỗi gọi rõ ràng, truy vết được cho mọi bước từ yêu cầu ban đầu đến kết quả cuối cùng</p>
+</li>
+<li><p>Quyết định giải thích được: Bảo đảm mọi quyết định quan trọng đều có bản ghi quy trách nhiệm rõ ràng</p>
+</li>
+<li><p>Trạng thái kiểm toán được: Bảo đảm trạng thái đầy đủ của hệ thống tại bất kỳ thời điểm nào trong lịch sử đều có thể truy vấn và kiểm toán</p>
+</li>
+</ul>
+<h3>2.2 Yêu cầu kỹ thuật trong kỷ nguyên Agent-First</h3>
+<p>2.2.1 Độ phức tạp kỹ thuật đang chạm tới tầm cao mới</p>
+<p>Khi khả năng của AI mở rộng, kỳ vọng của chúng ta về những gì có thể xây dựng cũng vậy. Chúng ta đã đi xa hơn nhiều so với &quot;Vibe Coding&quot; (các bản demo nhanh của game Snake hay Tetris) và chuyển sang lĩnh vực kỹ thuật nghiêm túc, cấp production.</p>
+<p>2.2.2 Từ &quot;Người thực thi&quot; đến &quot;Kiến trúc sư&quot;</p>
+<p>Khi AI đảm nhận phần việc nặng nhọc viết từng dòng mã cụ thể, giá trị cốt lõi của một kỹ sư con người dịch chuyển lên tầng cao hơn, tới thiết kế hệ thống. Chúng ta không còn là lao động xây từng viên gạch từng dòng nữa, chúng ta là kiến trúc sư vẽ bản thiết kế, định nghĩa quy tắc và ký duyệt đầu ra cuối cùng: một khái niệm chúng tôi gọi là Spec Coding.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGemtMebUAAA2dA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Thực hành này là một bằng chứng khái niệm mạnh mẽ: khi AI trở thành động cơ năng suất chính, các mô hình quản lý kỹ thuật truyền thống không còn hiệu quả. Chỉ thị AI qua prompt là một &quot;ràng buộc mềm&quot;, và nó đơn giản là không đủ để bảo đảm chất lượng, độ tin cậy hay khả năng bảo trì.</p>
+<p>Chúng ta cần một hệ thống &quot;ràng buộc cứng&quot;, một khung kỹ thuật vững chắc để neo hiệu năng của agent. Đây chính là nơi Harness Engineering xuất hiện.</p>
+<p>Triết lý cốt lõi của Harness Engineering là khi một model đâm vào tường, chúng ta triển khai một cơ chế kỹ thuật để bảo đảm cùng một loại thất bại không bao giờ xảy ra nữa.</p>
+<p>Nó là một hệ thống sống. Khi model tiếp tục lặp cải tiến, nhiều khả năng nền tảng cuối cùng sẽ được chính model nội tại hóa, cho phép một số thực hành Harness nghỉ hưu. Đồng thời, khi các tình huống ứng dụng mới xuất hiện, chúng tất yếu sẽ sinh ra những đổi mới Harness mới.</p>
+<p>Vậy hãy đi sâu vào Harness Engineering thực sự trông như thế nào.</p>
+<h2>3. Mổ xẻ Harness Engineering</h2>
+<p>Bên dưới các kiến trúc LLM dựa trên Transformer và tự hồi quy hiện nay, đầu ra thô vốn mang tính ngẫu nhiên và hỗn loạn.</p>
+<p>Harness Engineering là thực hành áp đặt các ràng buộc tất định lên lượng tính toán thô đó để cho phép các quy trình kỹ thuật phức tạp.</p>
+<p>Để hiểu &quot;cái gì&quot;, chúng ta phải xem một agent thực sự hoạt động ra sao. Một agent sẵn sàng cho production vận hành trên một vòng lặp liên tục bốn giai đoạn: Perception (Nhận thức), Planning (Lập kế hoạch), Action (Hành động) và Feedback/Reflection (Phản hồi/Phản tư) (PPAF).</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGem4P8awAANQcI.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Chúng tôi mổ xẻ chồng agent thành bốn chiều cốt lõi, mỗi chiều ánh xạ trực tiếp tới chu trình PPAF. Hãy nghĩ về chúng như &#39;bộ dây cương&#39; — cấu trúc cần thiết để dẫn dắt, kiềm chế và giải phóng tiềm năng thực sự của model.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGem-neaQAAAkRY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Để ánh xạ ranh giới khả năng và rào cản kỹ thuật của các agent khác nhau, chúng tôi dùng một ma trận hai chiều dựa trên Vòng lặp Nhận thức và Hiệu quả Ngữ cảnh.</p>
+<p>Trục ngang: Vòng lặp Nhận thức AI</p>
+<ul>
+<li><p>React (Phản ứng thụ động): Hành vi được điều khiển bởi các kích hoạt bên ngoài đơn lẻ. Agent thực thi các nhiệm vụ tất định được định sẵn nhưng thiếu lập kế hoạch tự chủ hay phản tư.</p>
+</li>
+<li><p>Proactive Plan &amp; Reflect (Chủ động lập kế hoạch &amp; phản tư): Agent theo đuổi các mục tiêu dài hạn, tự chủ quản lý việc lập kế hoạch nhiều bước, thực thi và điều chỉnh động dựa trên kết quả.</p>
+</li>
+</ul>
+<p>Trục dọc: Hiệu quả Ngữ cảnh</p>
+<ul>
+<li><p>Inefficient (Không hiệu quả) (Thủ công/Cho ăn từng điểm): Hầu hết ngữ cảnh được con người cung cấp thủ công hoặc kéo qua các giao diện hạn chế, hiệu quả thấp.</p>
+</li>
+<li><p>Efficient (Hiệu quả) (Sandbox/Tiêm tự động): Agent vận hành trong một môi trường tích hợp cao, nơi ngữ cảnh được tự động thu thập và tiêm qua các giao diện cấp hệ thống như hệ thống tệp, cổng API hoặc động cơ trạng thái.</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenDQZb0AAlAth.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Ma trận này tiết lộ giá trị cốt lõi của Harness Engineering: độ trưởng thành của bộ dây cương của bạn trực tiếp quyết định khả năng của một agent nhảy từ các góc phần tư dưới thụ động, không hiệu quả lên các tầng trên chủ động, hiệu quả cao.</p>
+<h2>4. Kiến trúc của một Hệ thống Harness</h2>
+<p>Với khung đã thiết lập, đã đến lúc đi từ khái niệm tới hành động. Hãy mở ra cách xây dựng một hệ thống Harness vững chắc từng lớp một.</p>
+<h3>4.1 Trừu tượng hóa cấp cao: Harness như một Container REPL được quản lý</h3>
+<p>Ở cấp kiến trúc, một Harness về bản chất là một container REPL (Read-Eval-Print Loop — Vòng lặp Đọc-Đánh giá-In) được trang bị kiểm soát ranh giới, định tuyến công cụ và phản hồi tất định.</p>
+<p>Hãy nghĩ về nó như một lớp vỏ tất định bọc lấy &quot;bộ não&quot; bất định của LLM. Công việc của nó là quản lý toàn bộ vòng đời từ nhận thức tới hành động tới phản tư, thực sự cắm suy luận của LLM vào thế giới dự đoán được của kỹ thuật phần mềm.</p>
+<blockquote>
+<p>💬 Logic cốt lõi của REPL Harness</p>
+</blockquote>
+<blockquote>
+<p>Read (Đọc): Harness dùng một Context Manager (Trình quản lý Ngữ cảnh) để dịch thế giới bên ngoài (như đầu vào người dùng hay trạng thái API) và bộ nhớ nội bộ thành các prompt có cấu trúc cao mà LLM thực sự có thể tiêu hóa. Đây là cách chúng ta mang sự nghiêm ngặt kỹ thuật vào giai đoạn &quot;nhận thức&quot;.</p>
+</blockquote>
+<blockquote>
+<p>Eval (Đánh giá): Khi LLM tạo ra một kế hoạch (ví dụ một Function Call), Call Interceptor (Bộ chặn Lệnh gọi) bắt lấy ý định đó và định tuyến nó tới trình thực thi công cụ phù hợp. Mọi lần thực thi đều được giám sát nghiêm ngặt về thời gian chờ, hạn ngạch tài nguyên và xử lý lỗi.</p>
+</blockquote>
+<blockquote>
+<p>Print (In): Đầu ra của công cụ (dù là dữ liệu thành công hay một ngoại lệ) được Feedback Assembler (Bộ lắp ráp Phản hồi) thu thập. Sau đó nó được đóng gói lại thành một &quot;quan sát&quot; có cấu trúc và tiêm lại vào ngữ cảnh, cung cấp cho LLM nguyên liệu thô cho vòng phản tư và lập kế hoạch tiếp theo.</p>
+</blockquote>
+<blockquote>
+<p>Loop (Vòng lặp): Chu trình &quot;Read-Eval-Print&quot; này lặp lại liên tục cho tới khi agent đạt mục tiêu hoặc kích hoạt một điều kiện kết thúc. Vòng lặp này là động cơ nền tảng điều khiển quá trình PPAF.</p>
+</blockquote>
+<h3>4.2 Cơ chế biến đổi nền tảng: Bắc cầu giữa Trạng thái Vô hạn và Token Hữu hạn</h3>
+<p>Trí tuệ nảy sinh của một agent dựa vào khả năng tiêu hóa lượng thông tin trạng thái khổng lồ. Tuy nhiên, kiến trúc Transformer nền tảng vận hành trên một chuỗi token tuyến tính, hữu hạn về căn bản.</p>
+<p>Do đó, một thách thức trung tâm của một Harness là thiết lập một ánh xạ hai chiều hiệu quả, đáng tin cậy giữa trạng thái &quot;vô hạn&quot; của thế giới bên ngoài và ngữ cảnh token &quot;hữu hạn&quot; của LLM.</p>
+<p>4.2.1 Quản lý Ngữ cảnh: Từ &quot;Trạng thái Vô hạn&quot; tới &quot;Token Hữu hạn&quot;</p>
+<p>Ngữ cảnh của một agent là sự thật nền cho nhận thức của nó, bao gồm mọi thứ từ mục tiêu nhiệm vụ và lịch sử tương tác tới định nghĩa công cụ và trạng thái thời gian thực. Khả năng chưng cất luồng dữ liệu khổng lồ này thành một cửa sổ token hữu hạn là nút thắt cổ chai tối thượng cho chất lượng lập kế hoạch.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenIt4bgAAIDqN.jpg?format=jpg&amp;name=large" alt=""></p>
+<blockquote>
+<p>💬 Quyết định Kỹ thuật: Quy tắc Giảm thiểu và Ranh giới Tiêm</p>
+</blockquote>
+<blockquote>
+<p>Ở cốt lõi, quản lý ngữ cảnh là một tập hợp Quy tắc Giảm thiểu (Reduction Rules).</p>
+</blockquote>
+<blockquote>
+<p>Harness phải định nghĩa các quy tắc rõ ràng để quyết định thông tin nào ưu tiên và thông tin nào cắt bỏ khi ngân sách token eo hẹp. Hơn nữa, Ranh giới Tiêm (Injection Boundary) là thiết yếu. Nó quy định chính xác dữ liệu bên ngoài (như kết quả RAG) được chèn vào đâu trong prompt để tối đa hóa hiệu năng và tránh hiện tượng &quot;Lost in the Middle&quot; (Lạc ở giữa).</p>
+</blockquote>
+<p>4.2.2 Function Calling: Từ &quot;Dự đoán Văn bản&quot; tới &quot;Thực thi Vật lý&quot;</p>
+<p>Function Calling (FC) đóng vai trò cầu nối giữa lập kế hoạch của LLM và hành động trong thế giới thực. Dù có vẻ đơn giản, nó liên quan tới một vòng đời nghiêm ngặt, và thường mong manh:</p>
+<ul>
+<li><p>Tuần tự hóa Schema: Harness tuần tự hóa các công cụ khả dụng và tham số của chúng (JSON Schema) thành một định dạng văn bản cụ thể và tiêm vào prompt. Đây là cách duy nhất LLM hiểu &quot;ranh giới khả năng&quot; của nó.</p>
+</li>
+<li><p>Tạo kích hoạt: Qua khớp mẫu trên không gian tham số khổng lồ, LLM tạo văn bản theo một cú pháp cụ thể (bao gồm tên công cụ và giá trị đối số) khi nó xác định cần một công cụ cho kế hoạch.</p>
+</li>
+<li><p>Giải tuần tự hóa tất định: Harness chặn văn bản này và cố giải tuần tự hóa nó thành một yêu cầu có cấu trúc. Đây là giai đoạn dễ vỡ nhất, vì đầu ra của LLM có thể vi phạm quy tắc cú pháp, như JSON hỏng hoặc không khớp kiểu.</p>
+</li>
+<li><p>Tiêm quan sát: Harness thực thi lệnh gọi và bọc kết quả (thành công hay thất bại) thành một khối văn bản &quot;quan sát&quot;, được tiêm lại vào prompt để khép vòng lặp.</p>
+</li>
+</ul>
+<p>a) Bề mặt Thất bại và Đường dự phòng</p>
+<p>Với bản chất bất định của đầu ra LLM, mọi bước của Function Calling đều là một điểm thất bại tiềm tàng. Một Harness vững chắc phải triển khai các đường dự phòng mạnh mẽ:</p>
+<p>Thất bại Giải tuần tự hóa</p>
+<ul>
+<li><p>Thử lại: Cung cấp cho LLM lỗi cụ thể (ví dụ &quot;Invalid JSON format&quot;)
+[Bản dịch: &quot;Định dạng JSON không hợp lệ&quot;]
+để kích hoạt việc tạo lại.</p>
+</li>
+<li><p>Dự phòng sang Văn bản: Yêu cầu chỉ thị bằng ngôn ngữ tự nhiên cho một trình phân tích truyền thống thay thế.</p>
+</li>
+</ul>
+<p>Thất bại Thực thi</p>
+<ul>
+<li><p>Làm rõ tương tác: Yêu cầu trực tiếp các tham số còn thiếu từ người dùng.</p>
+</li>
+<li><p>Phản tư và Lập lại kế hoạch: Tiêm log lỗi chi tiết vào ngữ cảnh để dẫn agent tới một đường thay thế trong vòng tiếp theo.</p>
+</li>
+</ul>
+<p>b) Quyết định Kiến trúc Cốt lõi: Nguyên tắc Tách Trạng thái</p>
+<ul>
+<li><p>Bạn phải đối xử với LLM nghiêm ngặt như một đơn vị tính toán không trạng thái (một &quot;CPU&quot;). Mọi trạng thái cần tính nhất quán xuyên lượt như phiên người dùng hay tiến độ nhiệm vụ phải được chuyển ra một Context State Manager (Trình quản lý Trạng thái Ngữ cảnh) bên ngoài hoặc động cơ lưu trữ bền vững (Memory/Disk) do Harness kiểm soát.</p>
+</li>
+<li><p>Mẫu phản-pattern: Cố ép LLM duy trì trạng thái phức tạp qua prompt engineering dẫn tới hành vi hệ thống hỗn loạn, không dự đoán được và không truy vết được.</p>
+</li>
+</ul>
+<p>4.2.3 Ràng buộc Cốt lõi và Nguyên tắc Thiết kế</p>
+<p>Khi xây dựng một Harness, chúng ta phải đối mặt ba ràng buộc nền tảng và xử lý chúng qua sáu nguyên tắc thiết kế cốt lõi.</p>
+<p>Ba Ràng buộc Cốt lõi</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenOhHaMAAizBw.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sáu Nguyên tắc Thiết kế</p>
+<ol>
+<li><p>Design for Failure (Thiết kế cho Thất bại): Đối xử ngoại lệ và thất bại như chuẩn mực, không phải ngoại lệ hiếm. Mọi thành phần phải hỗ trợ chịu lỗi, thử lại và suy giảm nhẹ nhàng.</p>
+</li>
+<li><p>Contract-First (Hợp đồng trước): Định nghĩa mọi tương tác qua các hợp đồng rõ ràng, máy đọc được (Schema, API, Event). Đây là nền tảng cho tính mô-đun và tiến hóa hệ thống.</p>
+</li>
+<li><p>Secure by Default (Bảo mật theo mặc định): Bảo mật không phải thứ gắn thêm. Nó nên là điểm khởi đầu. Chúng ta tuân theo các nguyên tắc đặc quyền tối thiểu, zero trust và phòng thủ theo chiều sâu.</p>
+</li>
+<li><p>Separation of Concerns (Tách mối quan tâm) (Quyết định vs. Thực thi): Tách &quot;quyết định làm gì&quot; (lập kế hoạch) khỏi &quot;làm thế nào&quot; (thực thi) cả về logic lẫn vật lý để tăng tính linh hoạt của hệ thống.</p>
+</li>
+<li><p>Everything is Measurable (Mọi thứ đều đo được): Mọi hành vi, quyết định và tài nguyên dùng đều phải định lượng được. Không đo lường, không có đường tới tối ưu.</p>
+</li>
+<li><p>Data-Driven Evolution (Tiến hóa dựa trên dữ liệu): Đối xử mỗi lần chạy agent như một cơ hội học. Xây dựng một vòng khép kín thu thập dữ liệu, gán nhãn và phản hồi là cách duy nhất đạt tăng trưởng thông minh dài hạn.</p>
+</li>
+</ol>
+<p>4.2.4 Các Mốc Kỹ thuật Quan trọng</p>
+<p>Để điều khiển vòng lặp REPL và neo các nguyên tắc thiết kế này, một Harness cần vài thành phần quan trọng hay &quot;Mốc Kỹ thuật&quot; được triển khai khắp kiến trúc.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenYhVaMAEPXKl.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Harness Engineering chỉ là tên gọi chung cho cách chúng ta điều phối LLM. Dù là một SDK, một agent hay một plugin tùy chỉnh, sứ mệnh luôn như nhau: ngăn model mắc cùng một lỗi hai lần.</p>
+<p>Những &#39;bộ dây cương&#39; này không tĩnh. Khi model tiến hóa, các rào chắn bên ngoài hôm nay cuối cùng sẽ được tích hợp trực tiếp vào chính model.</p>
+<h2>5. Triển khai Harness Engineering</h2>
+<p>Khung khái niệm là điểm khởi đầu tuyệt vời, nhưng đối với các kỹ sư xây dựng nền tảng và hạ tầng, một Harness phải được xem như một hệ thống sống, vận hành được. Để thực sự hiểu nó hoạt động ra sao, chúng ta cần xem xét nó qua bốn lăng kính quan trọng: phân lớp kiến trúc, cơ chế cốt lõi, quản trị vận hành và tiến hóa dựa trên dữ liệu.</p>
+<h3>5.1 Tổng quan Kiến trúc: Mặt phẳng Kiểm soát và Mặt phẳng Dữ liệu</h3>
+<p>Một Harness cấp production thường được tách thành Mặt phẳng Kiểm soát (Control Plane) và Mặt phẳng Dữ liệu (Data Plane):</p>
+<ul>
+<li><p>Control Plane (Mặt phẳng Kiểm soát) (&quot;Cái gì&quot;): Quản lý logic cấp cao, bao gồm lập lịch nhiệm vụ, hạn ngạch tài nguyên, lập kế hoạch hành vi và thực thi chính sách.</p>
+</li>
+<li><p>Data Plane (Mặt phẳng Dữ liệu) (&quot;Như thế nào&quot;): Xử lý phần việc nặng, như các thể hiện runtime agent thực tế, lưu trữ trạng thái và bộ nhớ, và môi trường thực thi sandbox.</p>
+</li>
+</ul>
+<p>Chúng tôi trừu tượng hóa thêm thành bốn lớp chức năng:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenkdeaYAAopNA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Trong thực tế, hãy nghĩ về Harness như &quot;keo thông minh&quot;. Nó nằm giữa API Gateway của model của bạn và các dịch vụ của bạn, dùng sự nghiêm ngặt kỹ thuật để khâu hạ tầng rời rạc thành một hệ thống gắn kết.</p>
+<h3>5.2 Cơ chế Cốt lõi: Vòng lặp, Bộ nhớ và Đường ống Token</h3>
+<p>5.2.1 Vòng lặp Cốt lõi của Agent</p>
+<p>Chúng tôi trừu tượng hóa hành vi agent thành một chu trình liên tục Observe → Think → Act (Quan sát → Suy nghĩ → Hành động):</p>
+<ul>
+<li><p>Observe (Quan sát): Nhận thức trạng thái hiện tại của thế giới, bao gồm đầu vào người dùng, đầu ra công cụ, lịch sử tương tác và tiến độ nhiệm vụ.</p>
+</li>
+<li><p>Think (Suy nghĩ): Dùng nhận thức đó để cập nhật mục tiêu, phân rã nhiệm vụ và quyết định nước đi tiếp theo.</p>
+</li>
+<li><p>Act (Hành động): Thực thi các thao tác dù nội bộ (cập nhật bộ nhớ) hay bên ngoài (gọi một công cụ hoặc trả lời), kết quả của chúng phản hồi vào lần quan sát tiếp theo.</p>
+</li>
+</ul>
+<blockquote>
+<p>💬 Ghi chú Kỹ thuật: Nó không phải một vòng lặp <code>while (true)</code> đơn giản</p>
+<p>[Bản dịch: <code>while (true)</code> = vòng lặp &quot;trong khi (đúng)&quot;, tức lặp vô hạn]</p>
+</blockquote>
+<blockquote>
+<p>Trong production, vòng lặp này phải tích hợp với động cơ workflow hoặc khung máy trạng thái. Nó cần hỗ trợ chức năng tạm dừng/tiếp tục, thử lại lũy đẳng và xử lý sự kiện đồng thời để giải quyết &quot;lo âu ngữ cảnh&quot; trong các nhiệm vụ chạy dài.</p>
+</blockquote>
+<p>5.2.2 Bộ nhớ Phân tầng &amp; Đường ống Token</p>
+<p>Để nhồi tín hiệu tối đa vào một cửa sổ ngữ cảnh hữu hạn, hầu hết agent dựa vào bộ nhớ bên ngoài.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenqeZbUAAP539.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Trên nền đó, Harness chạy một Đường ống Biến đổi Token (Token Transformation Pipeline) để chưng cất thông tin đa nguồn thành một prompt được kiểm soát trước mỗi lệnh gọi:</p>
+<ol>
+<li><p>Collection (Thu thập): Tổng hợp yêu cầu người dùng, bộ nhớ ngắn hạn và truy xuất tri thức dài hạn.</p>
+</li>
+<li><p>Ranking (Xếp hạng): Chấm điểm thông tin dựa trên độ mới và độ liên quan ngữ nghĩa.</p>
+</li>
+<li><p>Compression (Nén): Tóm tắt hoặc tinh chỉnh có cấu trúc nội dung khối lượng lớn, mật độ thấp.</p>
+</li>
+<li><p>Budgeting (Lập ngân sách): Phân bổ giới hạn token cho các loại thông tin khác nhau.</p>
+</li>
+<li><p>Assembly (Lắp ráp): Ghép prompt cuối cùng bằng các mẫu có cấu trúc (ví dụ các khối rõ ràng <code>[user_request]</code> hoặc <code>[tool_output]</code>).
+[Bản dịch: <code>[user_request]</code> = [yêu_cầu_người_dùng]; <code>[tool_output]</code> = [đầu_ra_công_cụ]]</p>
+</li>
+</ol>
+<blockquote>
+<p>💬 Điểm mấu chốt: Chuyển việc quản lý sự chú ý cho kỹ thuật</p>
+</blockquote>
+<blockquote>
+<p>Thay vì hy vọng model &quot;tự hiểu ra&quot; cần tập trung vào đâu, hãy dùng Đường ống Biến đổi Token để chủ động xây dựng ngữ cảnh. Dành cửa sổ quý giá đó cho thông tin thực sự quan trọng.</p>
+</blockquote>
+<p>5.2.3 Mô hình Lập kế hoạch và Chiến lược Thực thi</p>
+<p>Ở lớp Planner (Bộ lập kế hoạch), chúng tôi thường phân loại các mẫu dựa trên độ phức tạp của nhiệm vụ:</p>
+<blockquote>
+<p>💬 Khuyến nghị</p>
+</blockquote>
+<blockquote>
+<p>Mặc định dùng Plan-and-Execute (Lập kế hoạch-rồi-Thực thi), và chỉ xếp lớp thêm việc lập lại kế hoạch hoặc điều phối đa agent khi cần.</p>
+</blockquote>
+<blockquote>
+<p>Đối với hầu hết tình huống doanh nghiệp, một kế hoạch có cấu trúc kết hợp với &quot;lập lại kế hoạch kích hoạt bởi ngoại lệ&quot; là đủ vững chắc.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenzw2bIAAZ__A.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>5.2.4 Runtime và Quản trị: Sandbox, Bảo mật và Chi phí</p>
+<p>Khung Thực thi Sandbox</p>
+<p>Để cho agent &quot;làm xong việc&quot; mà không phá hỏng hệ thống của bạn, bạn phải cung cấp một runtime an toàn, cách ly.</p>
+<ul>
+<li><p>Level 1: Cách ly cấp tiến trình: Dùng chroot, Linux namespaces hoặc seccomp-bpf. Nó nhanh nhưng chia sẻ kernel; tốt nhất cho công cụ nội bộ tin cậy.</p>
+</li>
+<li><p>Level 2: Cách ly container: Docker hoặc containerd. Đây là lựa chọn trưởng thành, tiêu chuẩn ngành cho hầu hết việc thực thi công cụ.</p>
+</li>
+<li><p>Level 3: MicroVM: Firecracker. Cung cấp kernel ảo độc lập, khiến nó lý tưởng cho môi trường đa khách thuê hoặc thực thi mã không tin cậy.</p>
+</li>
+<li><p>Level 4: VM đầy đủ: KVM/QEMU. Bảo mật tối đa với chi phí cao nhất; dành cho các nhiệm vụ nhạy cảm nhất.</p>
+</li>
+</ul>
+<blockquote>
+<p>💬 Chiến lược</p>
+</blockquote>
+<blockquote>
+<p>Mặc định dùng Level 2 (Container) kết hợp với kernel được tăng cường và hệ thống tệp gốc chỉ đọc. Giới thiệu Level 3 (MicroVM) như một sandbox tăng cường cho mã không tin cậy hoặc dữ liệu nhạy cảm cao.</p>
+</blockquote>
+<p>Quản lý Tài nguyên và Khả năng Phục hồi</p>
+<p>Kiểm soát chi phí và bảo đảm ổn định cần vài rào chắn kỹ thuật quan trọng:</p>
+<ul>
+<li><p>Ngân sách và Hạn ngạch: Đặt giới hạn cho token, lệnh gọi API và thời gian CPU trên các nền tảng, khách thuê hoặc nhiệm vụ riêng lẻ.</p>
+</li>
+<li><p>Kiểm soát thời gian chờ: Thực thi thời gian chờ nghiêm ngặt trên mọi yêu cầu mạng và thực thi công cụ để ngăn một dịch vụ hạ nguồn bị treo kéo sập toàn bộ Agent.</p>
+</li>
+<li><p>Chiến lược thử lại: Dùng thử lại với backoff cho lỗi thoáng qua, khôi phục được, nhưng thất bại nhanh với lỗi vĩnh viễn.</p>
+</li>
+<li><p>Bộ ngắt mạch (Circuit Breaker): Tạm thời ngắt mạch nếu một phụ thuộc thất bại lặp lại để ngăn thất bại dây chuyền.</p>
+</li>
+<li><p>Suy giảm nhẹ nhàng: Nếu khả năng quan trọng ngừng hoạt động, tự động hạ xuống chế độ &quot;yếu nhưng an toàn&quot; (ví dụ chuyển từ &quot;mã thực thi được&quot; sang &quot;gợi ý chỉ đọc&quot;).</p>
+</li>
+</ul>
+<p>Bảo mật và Tuân thủ: Cổng Chính sách (Policy Gateway)</p>
+<p>Ngoài sandbox, bạn cần một Cổng Chính sách nằm giữa lớp Planner và lớp Thực thi để xác thực mọi hành động:</p>
+<ul>
+<li><p>Quyền: Kiểm tra RBAC/ABAC để xác minh một Agent có được phép truy cập một tài nguyên cụ thể hay không.</p>
+</li>
+<li><p>Lọc dữ liệu: Phát hiện PII và bí mật cho cả tham số đầu vào lẫn giá trị trả về.</p>
+</li>
+<li><p>Phòng thủ tiêm nhiễm: Nhận diện các mẫu prompt độc hại hoặc nối lệnh trước khi chúng chạm tới lớp thực thi.</p>
+</li>
+<li><p>Ghi log kiểm toán: Ghi lại &quot;ai làm gì, khi nào, và kết quả&quot; cho việc mổ xẻ sau sự cố và kiểm toán tuân thủ.</p>
+</li>
+</ul>
+<p>Metric và Tiến hóa: Trưởng thành qua Dữ liệu</p>
+<p>Cuối cùng, bạn cần một bộ đánh giá vững chắc để bảo đảm hệ thống Agent của bạn đi đúng đường:</p>
+<ul>
+<li><p>Hiệu quả nhiệm vụ: Tỷ lệ thành công, tỷ lệ tuân theo chỉ thị và hiệu quả dùng công cụ.</p>
+</li>
+<li><p>Chất lượng Dịch vụ (QoS): Độ trễ đầu-cuối, thời gian tới hành động đầu tiên và tỷ lệ lỗi tổng thể.</p>
+</li>
+<li><p>Hiệu quả tài nguyên: Lượng token tiêu thụ trung bình và số lệnh gọi công cụ trung bình.</p>
+</li>
+<li><p>Bảo mật và tuân thủ: Tỷ lệ từ chối chính sách và số sự cố bảo mật.</p>
+</li>
+</ul>
+<p>Những metric này không chỉ là metric phù phiếm hay thứ lấp đầy bảng điều khiển; chúng là vòng phản hồi điều khiển sự tiến hóa của Harness của bạn. Khi tỷ lệ thành công chạm trần, đó là tín hiệu xem lại bộ lập kế hoạch hoặc chiến lược ngữ cảnh của bạn. Nếu tỷ lệ lỗi hoặc chi phí tăng vọt, bạn có thể cần khắc phục sự cố sandbox, hạn ngạch tài nguyên hoặc logic bộ ngắt mạch.</p>
+<h2>6. Lời cuối</h2>
+<p>Harness Engineering không phải một &quot;viên đạn bạc&quot; để đặt lên bệ thờ. Nó là một triết lý kỹ thuật được rèn trong và xây cho thế giới thực.</p>
+<p>Trong khi ngành công nghiệp ám ảnh với sự &quot;phá vỡ&quot; và &quot;thay thế&quot; nhà phát triển bởi AI tạo sinh, phương pháp luận này đóng vai trò một lời nhắc neo giữ: vai trò của kỹ sư không biến mất. Nó đang tiến hóa. Chúng ta đang chuyển từ người tạo mã thành người bảo vệ quá trình sáng tạo.</p>
+<p>Kiến trúc một Harness đáng tin cậy cuối cùng là một bài tập cân bằng hỗn loạn và trật tự. Chúng ta không kỳ vọng AI hoàn hảo hơn kỳ vọng con người không bao giờ sai. Trí tuệ kỹ thuật thực sự nằm ở việc xây dựng hệ thống có thể học từ thất bại và điều hướng bất định với khả năng phục hồi.</p>
+<p>Mục tiêu tối thượng của những &quot;dây cương&quot; này chưa bao giờ là hạn chế, mà là cho phép giải phóng tiềm năng an toàn hơn, đầy đủ hơn. Và có lẽ, trong tương lai gần, model sẽ bắt đầu vượt qua hoàn toàn những ràng buộc nền tảng này.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGeofsbb0AA2IA2.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<blockquote>
+<p>Harness Engineering is simply a more evocative, intuitive way to systematically summarize and name these existing AI practices.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGemmvSbkAAgLFr.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>1. What is Harness Engineering?</h2>
+<p>2026 marks the rise of a new pillar in software engineering: Harness Engineering. Following in the footsteps of Prompt and Context Engineering, the name was introduced by Mitchell Hashimoto, Co-Founder of HashiCorp and gained widespread traction after a pivotal OpenAI report.</p>
+<p>At its core lies the &quot;Horse and Reins&quot; metaphor. Think of an AI agent or any complex software system as a powerful but directionless &quot;wild horse&quot;. The &quot;Harness&quot; represents the reins used to constrain, guide, and correct its behavior, ensuring it stays on track with stability and reliability.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGeok6haYAAXOFd.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>To put it into a simple equation:</p>
+<blockquote>
+<p>AI Agent = SOTA Model (Wild Horse) + Harness (Control System) = An Elite Performer</p>
+</blockquote>
+<p>An AI agent is a &quot;wild horse&quot; with limitless potential, and Harness Engineering is the complete system that domesticates it. You aren&#39;t changing the horse&#39;s DNA (the model itself), you&#39;re designing the professional gear and training protocols required to make it work for you.</p>
+<blockquote>
+<p>💬 The Harness is essentially every piece of infrastructure other than the LLM that enables an agent to actually deliver results. It isn&#39;t about &quot;better prompts&quot; or &quot;more capable models&quot;. It&#39;s about optimizing the environment and mechanisms the model operates within. It is an engineering philosophy and framework designed to transform raw AI intelligence into reliable, controllable, and scalable productivity.</p>
+</blockquote>
+<p>Let&#39;s be clear: Harness Engineering isn&#39;t some shiny new toy to trigger your FOMO. It&#39;s more of a harnessing framework for AI engineering, designed to tackle one core problem.</p>
+<p>The core problem it solves is simple: now that AI has joined your workflow, how do we actually manage this &quot;super intern&quot;?</p>
+<h2>2. Why Do We Need Harness Engineering?</h2>
+<p>As AI evolves from simple &quot;answering machines&quot; to autonomous agents capable of planning and executing complex tasks, the role of the engineer is undergoing a fundamental paradigm shift.</p>
+<p>Harness Engineering has emerged specifically to tackle the new challenges brought on by this evolution.</p>
+<h3>2.1 Building a more reliable Agent system</h3>
+<p>To move agents beyond the toy stage and into the realm of production-ready engineering, they must anchor on four core objectives: the R.E.S.T framework.</p>
+<p>2.1.1 Reliability</p>
+<p>Definition</p>
+<p>The system&#39;s ability to provide stable, continuous service and complete designated tasks when faced with expected or unexpected inputs, environmental shifts, and internal faults.</p>
+<p>Key Requirements</p>
+<ul>
+<li><p>Fault Recovery: The ability to automatically resume from checkpoints after a task is interrupted</p>
+</li>
+<li><p>Operation Idempotency: Ensuring critical write operations can be safely retried without corrupting the system state</p>
+</li>
+<li><p>Behavioral Consistency: Ensuring behavior remains predictable under the same set of inputs</p>
+</li>
+</ul>
+<p>2.1.2 Efficiency</p>
+<p>Definition</p>
+<p>The effective use of compute, storage, and network resources while meeting functional and reliability needs. This directly impacts service cost and scalability.</p>
+<p>Key Requirements</p>
+<ul>
+<li><p>Resource Control: Precise budget management for token consumption, API calls, and compute time</p>
+</li>
+<li><p>Low-Latency Response: Providing meaningful feedback quickly in interactive scenarios</p>
+</li>
+<li><p>High Throughput: The ability to process more tasks per unit of time in batch scenarios</p>
+</li>
+</ul>
+<p>2.1.3 Security</p>
+<p>Definition</p>
+<p>Protecting the system and its data from unauthorized access, use, or destruction. For autonomous agents, security is a non-negotiable red line.</p>
+<p>Key Requirements</p>
+<ul>
+<li><p>Least Privilege: Granting only the minimum permissions necessary to complete a specific sub-task</p>
+</li>
+<li><p>Sandboxed Execution: Executing all untrusted code or instructions within a strictly isolated sandbox environment</p>
+</li>
+<li><p>I/O Filtering: Preventing prompt injection, sensitive data leaks, and the generation of harmful content</p>
+</li>
+</ul>
+<p>2.1.4 Traceability</p>
+<p>Definition</p>
+<p>Providing sufficient data (logs, metrics, and traces) so that developers and operators can understand the internal state, decision-making process, and behavioral history of the agent.</p>
+<p>Key Requirements</p>
+<ul>
+<li><p>End-to-End Tracing: Maintaining a clear, traceable call chain for every step from the initial request to the final result</p>
+</li>
+<li><p>Explainable Decisions: Ensuring every critical decision has a clear attribution record</p>
+</li>
+<li><p>Auditable State: Ensuring the complete state of the system at any point in its history can be queried and audited</p>
+</li>
+</ul>
+<h3>2.2 The Engineering Imperative in the Agent-First Era</h3>
+<p>2.2.1 Engineering complexity is hitting new heights</p>
+<p>As AI capabilities expand, so do our expectations for what we can build. We&#39;ve moved far beyond &quot;Vibe Coding&quot; (quick demos of Snake or Tetris clones) and transitioned into the realm of serious, production-grade engineering.</p>
+<p>2.2.2 From &quot;Executor&quot; to &quot;Architect&quot;</p>
+<p>As AI takes over the heavy lifting of writing specific lines of code, the core value of a human engineer moves up the stack to system design. We are no longer laborers laying bricks line-by-line, we are architects drafting the blueprints, defining the rules, and signing off on the final output: a concept we call Spec Coding.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGemtMebUAAA2dA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>This practice is a powerful proof of concept: when AI becomes the primary engine of productivity, traditional engineering management models no longer work. Instructing an AI via prompts is a &quot;soft constraint,&quot; and it simply isn&#39;t enough to guarantee quality, reliability, or maintainability.</p>
+<p>We need a system of &quot;hard constraints&quot;, a robust engineering framework to anchor the agent performance. This is exactly where Harness Engineering comes in.</p>
+<p>The core philosophy of Harness Engineering is that when a model hits a wall, we implement an engineered mechanism to ensure that the same class of failure never happens again.</p>
+<p>It is a living system. As models continue to iterate, many foundational capabilities will eventually be internalized by the models themselves, allowing certain Harness practices to retire. Simultaneously, as new application scenarios emerge, they will inevitably birth new Harness innovations.</p>
+<p>Let&#39;s then dive into what Harness Engineering actually looks like.</p>
+<h2>3. Deconstructing Harness Engineering</h2>
+<p>Under the hood of current Transformer-based and autoregressive LLM architectures, raw output is inherently stochastic and disordered.</p>
+<p>Harness Engineering is the practice of imposing deterministic constraints on that raw compute to enable complex engineering workflows.</p>
+<p>To understand the &quot;what,&quot; we have to look at how an agent actually functions. A production-ready agent operates on a continuous, four-stage loop: Perception, Planning, Action, and Feedback/Reflection (PPAF).</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGem4P8awAANQcI.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>We deconstruct the agent stack into four core dimensions, each mapped directly to the PPAF cycle. Think of these as the &#39;harness&#39;—the necessary structure to guide, constrain, and unleash the model&#39;s true potential.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGem-neaQAAAkRY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>To map the capability boundaries and engineering hurdles of different agents, we use a two-dimensional matrix based on the Cognitive Loop and Context Efficiency.</p>
+<p>Horizontal Axis: AI Cognitive Loop</p>
+<ul>
+<li><p>React (Passive Response): Behavior is driven by single external triggers. The agent executes predefined, deterministic tasks but lacks autonomous planning or reflection.</p>
+</li>
+<li><p>Proactive Plan &amp; Reflect: The agent pursues long-term goals, autonomously managing multi-step planning, execution, and dynamic adjustments based on outcomes.</p>
+</li>
+</ul>
+<p>Vertical Axis: Context Efficiency</p>
+<ul>
+<li><p>Inefficient (Manual/Point-fed): Most context is manually provided by humans or pulled through limited, low-efficiency interfaces.</p>
+</li>
+<li><p>Efficient (Sandboxed/Automated Injection): The agent operates in a highly integrated environment where context is automatically captured and injected via system-level interfaces like file systems, API gateways, or state engines.</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenDQZb0AAlAth.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>This matrix reveals the core value of Harness Engineering: the maturity of your harness directly determines an agent&#39;s ability to leap from the inefficient, passive lower quadrants into the high-efficiency, proactive upper tiers.</p>
+<h2>4. The Architecture of a Harness System</h2>
+<p>With the framework established, it&#39;s time to move from concept to action. Let&#39;s unpack how to build a resilient Harness system layer by layer.</p>
+<h3>4.1 High-Level Abstraction: The Harness as a Managed REPL Container</h3>
+<p>At the architectural level, a Harness is essentially a REPL (Read-Eval-Print Loop) container equipped with boundary controls, tool routing, and deterministic feedback.</p>
+<p>Think of it as a deterministic shell wrapping the non-deterministic &quot;brain&quot; of the LLM. Its job is to manage the entire lifecycle from perception to action to reflection, effectively plugging LLM reasoning into the predictable world of software engineering.</p>
+<blockquote>
+<p>💬 The Core Logic of the REPL Harness</p>
+</blockquote>
+<blockquote>
+<p>Read: The Harness uses a Context Manager to translate the external world (such as user input or API states) and internal memory into highly structured prompts that the LLM can actually digest. This is how we bring engineering rigor to the &quot;perception&quot; phase.</p>
+</blockquote>
+<blockquote>
+<p>Eval: When the LLM generates a plan (e.g., a Function Call), the Call Interceptor catches that intent and routes it to the appropriate tool executor. Every execution is strictly monitored for timeouts, resource quotas, and error handling.</p>
+</blockquote>
+<blockquote>
+<p>Print: The output of the tool (whether it&#39;s successful data or an exception) is captured by the Feedback Assembler. This is then repackaged as a structured &quot;observation&quot; and re-injected into the context, providing the LLM with the raw material for its next round of reflection and planning.</p>
+</blockquote>
+<blockquote>
+<p>Loop: This &quot;Read-Eval-Print&quot; cycle repeats continuously until the agent hits its goal or triggers a termination condition. This loop is the fundamental engine driving the PPAF process.</p>
+</blockquote>
+<h3>4.2 The Underlying Transformation Mechanism: Bridging Infinite State and Finite Tokens</h3>
+<p>An agent&#39;s emergent intelligence relies on its ability to digest massive amounts of state information. However, the underlying Transformer architecture operates on a fundamentally finite, linear token sequence.</p>
+<p>Consequently, a central challenge of a Harness is establishing an efficient, reliable, bidirectional mapping between the &quot;infinite&quot; state of the external world and the &quot;finite&quot; token context of the LLM.</p>
+<p>4.2.1 Context Management: From &quot;Infinite State&quot; to &quot;Finite Tokens&quot;</p>
+<p>An agent&#39;s context is the ground truth for its perception, encompassing everything from task goals and interaction history to tool definitions and real-time state. The ability to distill this massive data stream into a finite token window is the ultimate bottleneck for planning quality.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenIt4bgAAIDqN.jpg?format=jpg&amp;name=large" alt=""></p>
+<blockquote>
+<p>💬 Engineering Decisions: Reduction Rules and Injection Boundaries</p>
+</blockquote>
+<blockquote>
+<p>At its core, context management is a set of Reduction Rules.</p>
+</blockquote>
+<blockquote>
+<p>The Harness must define explicit rules to determine which information to prioritize and which to prune when the token budget is tight. Furthermore, the Injection Boundary is vital. It dictates exactly where external data (such as RAG results) is inserted within the prompt to maximize performance and avoid the &quot;Lost in the Middle&quot; phenomenon.</p>
+</blockquote>
+<p>4.2.2 Function Calling: From &quot;Text Prediction&quot; to &quot;Physical Execution&quot;</p>
+<p>Function Calling (FC) serves as the bridge between LLM planning and real-world action. While it seems straightforward, it involves a rigorous, and often fragile lifecycle loop:</p>
+<ul>
+<li><p>Schema Serialization: The Harness serializes available tools and their parameters (JSON Schema) into a specific text format and injects it into the prompt. This is the only way an LLM understands its &quot;capability boundaries&quot;.</p>
+</li>
+<li><p>Trigger Generation: Through pattern matching across its vast parameter space, the LLM generates text following a specific syntax (including the tool name and argument values) when it determines a tool is needed for the plan.</p>
+</li>
+<li><p>Deterministic Deserialization: The Harness intercepts this text and attempts to deserialize it into a structured request. This is the most brittle stage, as LLM output may violate syntax rules, such as malformed JSON or type mismatches.</p>
+</li>
+<li><p>Observation Injection: The Harness executes the call and wraps the result (success or failure) into an &quot;observation&quot; text block, which is re-injected into the prompt to close the loop.</p>
+</li>
+</ul>
+<p>a) Failure Surfaces and Fallback Paths</p>
+<p>Given the non-deterministic nature of LLM output, every step of Function Calling is a potential point of failure. A resilient Harness must implement robust fallback paths:</p>
+<p>Deserialization Failure</p>
+<ul>
+<li><p>Retry: Provide the LLM with the specific error (e.g., &quot;Invalid JSON format&quot;) to trigger a re-generation.</p>
+</li>
+<li><p>Fallback to Text: Request natural language instructions for a traditional parser instead.</p>
+</li>
+</ul>
+<p>Execution Failure</p>
+<ul>
+<li><p>Interactive Clarification: Request missing parameters directly from the user.</p>
+</li>
+<li><p>Reflection and Re-planning: Inject detailed error logs into the context to guide the agent toward an alternative path in the next round.</p>
+</li>
+</ul>
+<p>b) Core Architectural Decision: The State Separation Principle</p>
+<ul>
+<li><p>You must treat the LLM strictly as a stateless compute unit (a &quot;CPU&quot;). All state requiring cross-turn consistency such as user sessions or task progress must be offloaded to an external Context State Manager or persistence engine (Memory/Disk) controlled by the Harness.</p>
+</li>
+<li><p>The Anti-Pattern: Attempting to force the LLM to maintain complex state via prompt engineering leads to chaotic, unpredictable, and untraceable system behavior.</p>
+</li>
+</ul>
+<p>4.2.3 Core Constraints and Design Principles</p>
+<p>When building a Harness, we must confront three fundamental constraints and address them through six core design principles.</p>
+<p>The Three Core Constraints</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenOhHaMAAizBw.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The Six Design Principles</p>
+<ol>
+<li><p>Design for Failure: Treat exceptions and failures as the norm, not the outlier. Every component must support fault tolerance, retries, and graceful degradation.</p>
+</li>
+<li><p>Contract-First: Define all interactions through explicit, machine-readable contracts (Schemas, APIs, Events). This is the foundation for modularity and system evolution.</p>
+</li>
+<li><p>Secure by Default: Security isn&#39;t a bolt-on. It should be the starting point. We follow the principles of least privilege, zero trust, and defense-in-depth.</p>
+</li>
+<li><p>Separation of Concerns (Decision vs. Execution): Decouple &quot;deciding what to do&quot; (planning) from &quot;how to do it&quot; (execution) both logically and physically to increase system flexibility.</p>
+</li>
+<li><p>Everything is Measurable: Every behavior, decision, and resource used must be quantifiable. Without measurement, there is no path to optimization.</p>
+</li>
+<li><p>Data-Driven Evolution: Treat every agent run as a learning opportunity. Building a closed loop of data collection, labeling, and feedback is the only way to achieve long-term intelligent growth.</p>
+</li>
+</ol>
+<p>4.2.4 Key Engineering Landmarks</p>
+<p>To drive the REPL loop and ground these design principles, a Harness requires several critical components or &quot;Engineering Landmarks&quot; deployed throughout the architecture.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenYhVaMAEPXKl.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Harness Engineering is just the collective name for how we orchestrate LLMs. Whether it&#39;s an SDK, an agent, or a custom plugin, the mission is always the same: stopping the model from making the same mistake twice.</p>
+<p>These &#39;harnesses&#39; aren&#39;t static. As models evolve, today&#39;s external guardrails will eventually be baked directly into the models themselves.</p>
+<h2>5. Implementing Harness Engineering</h2>
+<p>Conceptual frameworks are a great starting point, but for the engineers building platforms and infrastructure, a Harness must be viewed as a living, operational system. To truly understand how it works, we need to examine it through four critical lenses: architectural layering, core mechanisms, operational governance, and data-driven evolution.</p>
+<h3>5.1 Architecture Overview: Control Plane and Data Plane</h3>
+<p>A production-grade Harness is typically decoupled into a Control Plane and a Data Plane:</p>
+<ul>
+<li><p>Control Plane (The &quot;What&quot;): Manages the high-level logic, including task scheduling, resource quotas, behavioral planning, and policy enforcement.</p>
+</li>
+<li><p>Data Plane (The &quot;How&quot;): Handles the heavy lifting, such as actual agent runtime instances, state and memory storage, and the sandboxed execution environment.</p>
+</li>
+</ul>
+<p>We further abstract this into four functional layers:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenkdeaYAAopNA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>In practice, think of the Harness as &quot;intelligent glue.&quot; It sits between your model&#39;s API Gateway and your services, using engineering rigor to stitch disparate infrastructure into a cohesive system.</p>
+<h3>5.2 Core Mechanisms: The Loop, Memory, and Token Pipelines</h3>
+<p>5.2.1 The Agent Core Loop</p>
+<p>We abstract agent behavior into a continuous Observe → Think → Act cycle:</p>
+<ul>
+<li><p>Observe: Perceiving the current state of the world, including user inputs, tool outputs, interaction history, and task progress.</p>
+</li>
+<li><p>Think: Using that perception to update goals, decompose tasks, and decide on the next move.</p>
+</li>
+<li><p>Act: Executing operations whether internal (updating memory) or external (calling a tool or replying), the results of which feed back into the next observation.</p>
+</li>
+</ul>
+<blockquote>
+<p>💬 Engineering Note: It’s not a simple while (true) loop</p>
+</blockquote>
+<blockquote>
+<p>In production, this loop must integrate with workflow engines or state machine frameworks. It needs to support pause/resume functionality, idempotent retries, and concurrent event handling to solve &quot;context anxiety&quot; in long-running tasks.</p>
+</blockquote>
+<p>5.2.2 Tiered Memory &amp; the Token Pipeline</p>
+<p>To pack maximum signal into a finite context window, most agents rely on external memory.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenqeZbUAAP539.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>On top of this, the Harness runs a Token Transformation Pipeline to distill multi-source information into a controlled prompt before every call:</p>
+<ol>
+<li><p>Collection: Aggregating user requests, short-term memory, and long-term knowledge retrievals.</p>
+</li>
+<li><p>Ranking: Scoring information based on recency and semantic relevance.</p>
+</li>
+<li><p>Compression: Summarizing or structurally refining high-volume, low-density content.</p>
+</li>
+<li><p>Budgeting: Allocating token limits to different information categories.</p>
+</li>
+<li><p>Assembly: Piecing together the final prompt using structured templates (e.g., explicit [user_request] or [tool_output] blocks).</p>
+</li>
+</ol>
+<blockquote>
+<p>💬 The Bottom Line: Offload attention management to engineering</p>
+</blockquote>
+<blockquote>
+<p>Rather than hoping the model &quot;figures out&quot; what to focus on, use the Token Transformation Pipeline to actively build the context. Save that precious window for the information that actually matters.</p>
+</blockquote>
+<p>5.2.3 Planning Models and Execution Strategies</p>
+<p>At the Planner layer, we typically categorize patterns based on the complexity of the task:</p>
+<blockquote>
+<p>💬 The Recommendation</p>
+</blockquote>
+<blockquote>
+<p>Default to Plan-and-Execute, and layer in re-planning or multi-agent orchestration only as needed.</p>
+</blockquote>
+<blockquote>
+<p>For most enterprise scenarios, a structured plan paired with &quot;exception-triggered re-planning&quot; is robust enough.</p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HGenzw2bIAAZ__A.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>5.2.4 Runtime and Governance: Sandboxing, Security, and Cost</p>
+<p>Sandboxed Execution Frameworks</p>
+<p>To let agents &quot;get things done&quot; without wrecking your system, you must provide a secure, isolated runtime.</p>
+<ul>
+<li><p>Level 1: Process-level Isolation: Uses chroot, Linux namespaces, or seccomp-bpf. It’s fast but shares the kernel; best for trusted internal tools.</p>
+</li>
+<li><p>Level 2: Container Isolation: Docker or containerd. This is the mature, industry-standard choice for most tool execution.</p>
+</li>
+<li><p>Level 3: MicroVMs: Firecracker. Provides independent virtual kernels, making it ideal for multi-tenant environments or executing untrusted code.</p>
+</li>
+<li><p>Level 4: Full VMs: KVM/QEMU. Maximum security at the highest cost; reserved for the most sensitive tasks.</p>
+</li>
+</ul>
+<blockquote>
+<p>💬 The Strategy</p>
+</blockquote>
+<blockquote>
+<p>Default to Level 2 (Containers) paired with a hardened kernel and a read-only root filesystem. Introduce Level 3 (MicroVMs) as a bolstered sandbox for untrusted code or high-sensitivity data.</p>
+</blockquote>
+<p>Resource Management and Resilience</p>
+<p>Controlling costs and ensuring stability requires a few critical engineering guardrails:</p>
+<ul>
+<li><p>Budgets and Quotas: Set limits for tokens, API calls, and CPU time across platforms, tenants, or individual tasks.</p>
+</li>
+<li><p>Timeout Control: Enforce strict timeouts on all network requests and tool executions to prevent a hanging downstream service from dragging down the entire Agent.</p>
+</li>
+<li><p>Retry Strategies: Use retries with backoff for transient, recoverable errors, but fail fast on permanent ones.</p>
+</li>
+<li><p>Circuit Breakers: Temporarily trip the circuit if a dependency fails repeatedly to prevent cascading failures.</p>
+</li>
+<li><p>Graceful Degradation: If critical capabilities go offline, automatically downshift to a &quot;weak but safe&quot; mode (e.g., moving from &quot;executable code&quot; to &quot;read-only suggestions&quot;).</p>
+</li>
+</ul>
+<p>Security and Compliance: The Policy Gateway</p>
+<p>Beyond the sandbox, you need a Policy Gateway sitting between the Planner and the Execution layer to validate every action:</p>
+<ul>
+<li><p>Permissions: RBAC/ABAC checks to verify if an Agent is authorized to access a specific resource.</p>
+</li>
+<li><p>Data Filtering: PII and secret detection for both input parameters and return values.</p>
+</li>
+<li><p>Injection Defense: Identifying malicious prompt patterns or command stitching before they hit the execution layer.</p>
+</li>
+<li><p>Audit Logging: Recording &quot;who did what, when, and the result&quot; for post-mortems and compliance audits.</p>
+</li>
+</ul>
+<p>Metrics and Evolution: Growing Through Data</p>
+<p>Finally, you need a robust evaluation suite to ensure your Agent system stays on the right track:</p>
+<ul>
+<li><p>Task Effectiveness: Success rate, instruction-following rate, and tool-use efficacy.</p>
+</li>
+<li><p>Quality of Service (QoS): End-to-end latency, time-to-first-action, and overall error rates.</p>
+</li>
+<li><p>Resource Efficiency: Average token consumption and Average tool calls.</p>
+</li>
+<li><p>Security and Compliance: Policy denial rates and number of security incidents.</p>
+</li>
+</ul>
+<p>These metrics aren&#39;t just vanity metrics or dashboard filler; they are the feedback loop that drives your Harness&#39;s evolution. When success rates hit a ceiling, it’s a signal to revisit your planner or context strategy. If error rates or costs spike, you likely need to troubleshoot your sandboxing, resource quotas, or circuit breaker logic.</p>
+<h2>6. Final Words</h2>
+<p>Harness Engineering isn&#39;t some &quot;silver bullet&quot; to be put on a pedestal. It&#39;s an engineering philosophy forged in and built for the real world.</p>
+<p>While the industry fixates on the &quot;disruption&quot; and &quot;replacement&quot; of developers by generative AI, this methodology serves as a grounding reminder: the role of the engineer isn&#39;t disappearing. It&#39;s evolving. We are shifting from being the creators of code to becoming the guardians of the creation process.</p>
+<p>Architecting a reliable Harness is ultimately an exercise in balancing chaos and order. We don&#39;t expect AI to be perfect any more than we expect humans to be infallible. True engineering wisdom lies in building systems that can learn from failure and navigate uncertainty with resilience.</p>
+<p>The ultimate goal of these &quot;reins&quot; was never to restrict, but to enable a safer, more complete release of potential. And perhaps, in the near future, models will begin to outgrow these foundational constraints entirely.</p>
+</article>
+</div><script>
+const T={vi:"Cẩm nang đầy đủ về Harness Engineering",en:"The Definitive Guide to Harness Engineering"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

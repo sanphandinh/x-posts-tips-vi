@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thuật toán đằng sau mọi bài đăng viral, bản hit và startup tỷ đô - đều là cùng một công thức — X Posts Tips</title>
+<meta name="description" content="Tác giả giải thích power law: một số rất ít bài đăng, bài hát và startup chiếm gần như toàn bộ giá trị, trong khi 99% còn lại gần như biến mất. Chiến lược là sản xuất đủ số lượng, đầu tư mạnh vào vài ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/225_zodchiii_2032388192100298931/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Thuật toán đằng sau mọi bài đăng viral, bản hit và startup tỷ đô - đều là cùng một công thức</h1>
+<p class="meta">darkzodchi (@zodchiii) · 2026-03-13 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/zodchiii/status/2032388192100298931" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDR-L_lXEAEexP5.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hồi năm 2020 trên X, meme của tôi đạt 17 triệu lượt xem.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRo3l3bIAAEJTF.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Không phải thread. Không phải bài nghiên cứu 40 giờ nào cả. Một cái meme tôi làm vội trong 4 phút khi đang ngồi trong nhà vệ sinh, lmao. Xin lỗi vì hình ảnh này nhưng đó là sự thật.</p>
+<p>Trong khi đó vào tháng 2 năm 2026, tôi dành 2 tuần cho một bài viết và nó được 200 lượt xem. Hai tuần nghiên cứu, biên tập, viết lại. 200 lượt xem.</p>
+<p>Tôi đã tin trong nhiều năm rằng viral hoàn toàn là may mắn. Như trúng vé số cào vậy. May mắn. &quot;Thuật toán.&quot; Hoặc bạn trúng, hoặc không, và không ai biết vì sao.</p>
+<p>Hoá ra có toán học thật sự đằng sau chuyện này. Không phải mấy lời vớ vẩn của guru - là toán thật, giải thích vì sao một số bài hát thành hit, vì sao một số startup thành công ty tỷ đô, và vì sao 99% mọi thứ còn lại biến mất vào hư không.</p>
+<p>Nó gọi là power law (quy luật luỹ thừa). Và một khi bạn nhìn thấy nó, bạn sẽ không bao giờ nhìn thế giới như cũ nữa.</p>
+<p>Trước khi đi sâu vào, thêm nhiều bài viết, giao dịch và thống kê thú vị trong kênh Telegram của tôi: <a href="https://t.me/zodchixquant%F0%9F%A7%A0" target="_blank" rel="noopener">https://t.me/zodchixquant🧠</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRpkMObcAAV32m.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Power law là gì và vì sao bạn nên quan tâm</h3>
+<p>Đây là cách hầu hết mọi người nghĩ thế giới vận hành:</p>
+<p>Bạn làm việc chăm gấp đôi → bạn nhận kết quả gấp đôi.</p>
+<p>Bạn đăng bài nhiều gấp đôi → bạn có follower gấp đôi.</p>
+<p>Bạn học lâu gấp đôi → bạn học được nhiều gấp đôi.</p>
+<p>Nghe công bằng đúng không? Làm chăm hơn = nhận nhiều hơn. Mọi thứ không vận hành như vậy, và tôi mất một khoảng thời gian dài đến xấu hổ mới hiểu ra.</p>
+<p>Nó hoàn toàn sai đối với bất cứ điều gì quan trọng.</p>
+<p>Thế giới thật vận hành theo power law:</p>
+<blockquote>
+<p>y = C × x^(-α)</p>
+<p>Dịch ra là: một số lượng rất nhỏ các sự kiện chiếm
+gần như TOÀN BỘ giá trị.</p>
+</blockquote>
+<p>Trong nội dung: 1% bài đăng nhận 90% toàn bộ tương tác. 99% còn lại chia nhau 10% còn lại.</p>
+<p>Trong âm nhạc: 1% bài hát trên Spotify nhận 90% toàn bộ lượt stream. 90.000 bài hát được tải lên mỗi ngày. Bài hát ở mức trung vị (median) nhận tổng cộng 30 lượt nghe. Mãi mãi.</p>
+<p>Trong startup: 0,00006% startup trở thành unicorn. Một công ty duy nhất trong danh mục của một quỹ VC thường mang lại nhiều hơn tất cả các khoản đầu tư còn lại cộng lại.</p>
+<p>Trong tài sản: top 1% sở hữu nhiều hơn 50% ở dưới cộng lại.</p>
+<p>Đây không phải lỗi. Đây là cấu trúc nền tảng của cách mạng lưới, sự chú ý và tiền bạc vận hành. Và nếu bạn không hiểu nó, bạn đang chơi sai trò chơi.</p>
+<h3>Vì sao tôi mất 8 năm không hiểu điều này</h3>
+<p>Tôi sẽ thành thật về một điều xấu hổ.</p>
+<p>Từ năm 14 tuổi đến khoảng 22 tuổi, tôi cày nội dung. Nhóm Telegram, bài Reddit, thread X. Mỗi ngày. Đăng, đăng, đăng.</p>
+<p>Chiến lược của tôi là: sản lượng nhiều hơn = kết quả nhiều hơn. Tư duy tuyến tính kinh điển.</p>
+<p>Và nó cũng có tác dụng phần nào - theo nghĩa là tôi đang tăng trưởng. Chậm. Chậm đến đau đớn. Vài trăm follower ở đây, một nghìn ở kia. Tôi tự hào về sự đều đặn đó.</p>
+<p>Nhưng tôi đang chơi sai trò chơi hoàn toàn.</p>
+<p>Bởi vì trong thế giới power law, 100 bài đăng trung bình có giá trị kém hơn 1 bài đăng xuất sắc. Không phải kém hơn một chút - kém hơn theo cấp số mũ (EXPONENTIALLY).</p>
+<p>Meme 17 triệu lượt xem của tôi làm được cho sự tăng trưởng của tôi trong một ngày nhiều hơn 3 tháng đăng bài hằng ngày trước đó cộng lại.</p>
+<p>Khi tôi thật sự tính toán số liệu trên nội dung của chính mình, dữ liệu thật tàn nhẫn:</p>
+<p>Top 3 bài đăng của tôi (trong hàng trăm bài): 85% tổng lượt hiển thị.</p>
+<p>Nhìn bây giờ này, bài viết đứng đầu (&quot;Hidden Math&quot;): nhiều lượt xem hơn mọi thứ khác tôi từng viết cộng lại.</p>
+<p>Ngày tăng trưởng Telegram cao nhất: nhiều người đăng ký hơn 12 tháng trước đó.</p>
+<p>Đó không phải tình cờ. Đó là power law.</p>
+<blockquote>
+<p>Phân phối nội dung:</p>
+<p>Top 1% bài đăng:  ~ 85% tổng độ phủ
+9% tiếp theo:          ~ 10% tổng độ phủ
+90% ở dưới:       ~ 5% tổng độ phủ</p>
+</blockquote>
+<p>Toán học vẫn luôn ở đó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRq_Q0WcAA7cWT.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Cùng một công thức vận hành âm nhạc</h3>
+<p>Ok nội dung thì tôi hiểu - tôi đã sống qua nó. Nhưng cùng một toán học có áp dụng cho những lĩnh vực hoàn toàn khác không?</p>
+<p>Có.</p>
+<p>Spotify có hơn 100 triệu bài hát. Đây là cách lượt stream phân phối:</p>
+<p>Top 1% nghệ sĩ lấy ~90% toàn bộ doanh thu streaming. Top 0,1% lấy hơn 50%. Bài hát trung bình tải lên Spotify kiếm từ $0,003 đến $0,005 mỗi lượt stream - và bài hát ở mức trung vị thậm chí không có đủ lượt stream để mua một ly cà phê.</p>
+<p>Đây là lý do các hãng đĩa không cố làm 100 bài hát &quot;khá hay&quot;.</p>
+<p>Họ dồn nguồn lực khổng lồ vào 2-3 bản hit tiềm năng mỗi quý và coi mọi thứ còn lại như vé số.</p>
+<p>Tương tự trong phim ảnh. Disney không làm 50 phim ngân sách trung bình. Họ đặt 5-8 canh bạc khổng lồ mỗi năm. Hầu hết làm ăn ổn. Một hoặc hai phim trở thành thương hiệu tỷ đô tài trợ cho mọi thứ còn lại.</p>
+<p>Công thức luôn giống nhau:</p>
+<blockquote>
+<p>Giá trị kỳ vọng của danh mục = Σ (xác suất có mega-hit × phần thưởng của mega-hit)</p>
+<p>Các kết quả &quot;trung bình&quot; gần như không quan trọng.
+Chỉ những outlier (giá trị ngoại lệ) mới thúc đẩy tổng lợi nhuận.</p>
+</blockquote>
+<p>Đây là lý do các nhà sản xuất âm nhạc, VC và nhà sáng tạo nội dung hiểu power law hành xử hoàn toàn khác những người không hiểu.</p>
+<p>Những người không hiểu: tối ưu mọi bài đăng, mọi bài hát, mọi bài thuyết trình để trở nên &quot;tốt&quot;. Đều đặn. Chuyên nghiệp. Trung bình.</p>
+<p>Những người hiểu: vung gậy thật mạnh để đánh xa [Ghi chú dịch: &quot;swing for the fences&quot; là thành ngữ bóng chày, nghĩa là mạo hiểm lớn để đạt kết quả lớn]. Chấp nhận rủi ro sáng tạo lớn. Chấp nhận rằng 90% nỗ lực sẽ thất bại - vì 10% thành công sẽ làm lu mờ mọi thứ còn lại.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRsEWGbQAshjYF.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Và cùng một công thức vận hành startup</h3>
+<p>Đây là lúc mọi thứ thật sự điên rồ.</p>
+<p>Y Combinator đã tài trợ hơn 4.000 công ty.</p>
+<p>Tổng giá trị của họ? Hơn $600 tỷ.</p>
+<p>Nhưng vấn đề là - một phần RẤT LỚN giá trị đó đến từ có lẽ 5-10 công ty. Airbnb, Stripe, Coinbase, Dropbox, Doordash.</p>
+<p>Top ~0,25% danh mục của họ = phần lớn tổng lợi nhuận.</p>
+<p>Mọi VC đều biết điều này. Nó gọi là &quot;hiệu ứng Babe Ruth&quot; - bạn không cần tỷ lệ đánh trúng cao. Bạn cần vài cú home run.</p>
+<p><em>[media 2032368559897096192 không tải được]</em></p>
+<p>Khoản đầu tư $500K của Peter Thiel vào Facebook mang lại hơn $1 tỷ. Một canh bạc. Lợi nhuận 2000x. Toàn bộ sự nghiệp nhà đầu tư của ông về cơ bản là quyết định duy nhất đó.</p>
+<p>Và đây chính là lý do VC hành xử theo cách trông có vẻ phi lý với người bình thường:</p>
+<ul>
+<li><p>Họ thà đầu tư vào một công ty có 5% cơ hội trị giá $10B còn hơn một công ty có 80% cơ hội trị giá $50M</p>
+</li>
+<li><p>Họ khuyến khích founder &quot;go big or go home&quot; (chơi lớn hoặc về nhà) vì một vụ thoái vốn $50M không tạo ra khác biệt đáng kể</p>
+</li>
+<li><p>Họ đầu tư vào 30-50 công ty, biết rằng hầu hết sẽ thất bại, vì một Stripe là đủ trả cho mọi thứ</p>
+</li>
+</ul>
+<p>Để tôi tính EV (giá trị kỳ vọng):</p>
+<blockquote>
+<p>Lựa chọn A: 80% × $50M = $40M giá trị kỳ vọng
+Lựa chọn B: 5% × $10B = $500M giá trị kỳ vọng</p>
+<p>Lựa chọn B tốt hơn 12,5 lần dù khả năng thất bại cao hơn nhiều.</p>
+</blockquote>
+<p>Đây là lý do những ý tưởng startup &quot;an toàn&quot; thật ra là chiến lược rủi ro nhất xét từ góc độ danh mục. Nếu bạn đã chấp nhận rủi ro khởi nghiệp, toán học nói hãy theo đuổi kết quả lớn nhất có thể.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRs485W8AADjgq.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Điều này có ý nghĩa gì với BẠN (phần hành động)</h3>
+<p>Ok vậy power law vận hành nội dung, âm nhạc, startup và tài sản. Hay đấy. Bạn thật sự làm gì với điều này?</p>
+<p>Đây là những gì đã thay đổi với tôi:</p>
+<ol>
+<li>Ngừng tối ưu mức trung bình. Bắt đầu săn outlier.</li>
+</ol>
+<p>Tôi từng dành thời gian như nhau cho mọi bài đăng. Biên tập mọi thứ giống nhau theo một &quot;cấu trúc&quot; mà tôi gọi như vậy.</p>
+<p>Giờ tôi làm theo lô khác đi. 80% nội dung của tôi là &quot;đủ tốt&quot; - đăng nhanh, biên tập tối thiểu, chỉ để duy trì hiện diện.</p>
+<p>20% nội dung của tôi nhận TOÀN BỘ năng lượng sáng tạo - nghiên cứu, câu chuyện cá nhân, toán học, hình ảnh. Đó là những canh bạc power law của tôi.</p>
+<p>Bài viết &quot;Hidden Math&quot; mất nhiều thời gian hơn hẳn một bài đăng bình thường. Nhưng nó tạo ra nhiều giá trị hơn 100 tweet gần nhất của tôi cộng lại.</p>
+<p>Đó không phải trùng hợp - đó là cuối cùng đã hiểu phân phối.</p>
+<ol start="2">
+<li>Số lượng vẫn quan trọng - nhưng không phải vì lý do bạn nghĩ.</li>
+</ol>
+<p>&quot;Cứ đăng nhiều hơn&quot; là lời khuyên tệ hại nếu bạn nghĩ mỗi bài đóng góp như nhau.</p>
+<p>&quot;Đăng nhiều hơn&quot; là lời khuyên TUYỆT VỜI nếu bạn hiểu mỗi bài là một vé số, và bạn cần mua đủ vé để power law nghiêng về phía bạn.</p>
+<p>Toán học:</p>
+<blockquote>
+<p>Nếu P(viral) = 0,5% mỗi bài:</p>
+<p>Sau 10 bài:  1 - (0,995)^10  = 4,9% cơ hội có ít nhất một hit
+Sau 100 bài: 1 - (0,995)^100 = 39,4% cơ hội
+Sau 500 bài: 1 - (0,995)^500 = 91,8% cơ hội</p>
+</blockquote>
+<p>Ở mức 500 bài, bạn gần như chắc chắn có ít nhất một hit. Nhưng bạn không thể dự đoán bài NÀO. Vì vậy bạn cần số lượng để power law làm việc của nó.</p>
+<ol start="3">
+<li>Khi bạn tìm thấy một hit, hãy NHÂN ĐÔI đặt cược (DOUBLE DOWN). Đừng chuyển sang việc khác.</li>
+</ol>
+<p>Đây là chỗ hầu hết mọi người làm hỏng!!!</p>
+<p>Bạn đăng một thứ viral. Bạn thấy vui một ngày. Rồi bạn chuyển sang thứ ngẫu nhiên tiếp theo.</p>
+<p>SAI. Một bài viral là tín hiệu giá trị nhất bạn TỪNG nhận được. Nó cho bạn biết chính xác thị trường muốn gì lúc này.</p>
+<p>Phản ứng đúng là khai thác nó thật mạnh:</p>
+<ul>
+<li><p>Viết một bài tiếp nối đi sâu hơn</p>
+</li>
+<li><p>Tạo một thread mở rộng chủ đề</p>
+</li>
+<li><p>Xây dựng một sản phẩm xoay quanh sự quan tâm đó (đây đúng nghĩa là cách @PolymarketEye bắt đầu)</p>
+</li>
+<li><p>Biến một hit thành một series</p>
+</li>
+</ul>
+<ol start="4">
+<li>Áp dụng điều này vào sự nghiệp của bạn, không chỉ nội dung.</li>
+</ol>
+<p>Power law không chỉ áp dụng cho bài đăng và startup. Nó áp dụng cho kỹ năng, mối quan hệ và bước đi sự nghiệp.</p>
+<p>Một kỹ năng tốt hơn mức trung bình 10 lần có giá trị hơn 10 kỹ năng trên trung bình 2 lần. Đây là lý do những người &quot;hình chữ T&quot; chiến thắng - chuyên môn sâu trong một lĩnh vực cộng với năng lực cơ bản ở các lĩnh vực khác.</p>
+<p>Một mối quan hệ với đúng người có thể thay đổi toàn bộ quỹ đạo của bạn. Không phải networking rộng - mà là xây dựng 1 kết nối thật với người đi trước bạn 2-3 bước.</p>
+<p>Một canh bạc sự nghiệp - đúng công ty vào đúng thời điểm - có thể nén 10 năm tăng trưởng tuyến tính thành 2 năm tăng trưởng theo cấp số mũ.</p>
+<blockquote>
+<p>Sự nghiệp tuyến tính:    $50K → $60K → $70K → $80K → $90K (5 năm)
+Sự nghiệp power law: $50K → $50K → $50K → $200K (canh bạc đúng trúng đích)</p>
+</blockquote>
+<p>Con đường tuyến tính cảm giác an toàn hơn. Con đường power law có giá trị kỳ vọng cao hơn - nhưng chỉ khi bạn sống sót qua những năm phẳng lặng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRtj7yWMAE7hJo.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Mặt tối của power law (mà không ai nói đến)</h3>
+<p>Mọi điều tôi vừa nói có một hệ quả gây chán nản.</p>
+<p>Nếu 1% nỗ lực chiếm 90% kết quả... thì 99% nỗ lực về cơ bản là lãng phí. Không hoàn toàn lãng phí - chúng xây dựng kỹ năng, kinh nghiệm, danh tiếng. Nhưng xét về kết quả trực tiếp? Gần như bằng không.</p>
+<p>Điều này có nghĩa là:</p>
+<ul>
+<li><p>Hầu hết những gì bạn đăng sẽ gần như không ai thấy. Đó không phải thất bại - đó là toán học.</p>
+</li>
+<li><p>Hầu hết ý tưởng startup sẽ chết. Không phải vì chúng tệ - vì phân phối power law theo định nghĩa có rất ít người thắng.</p>
+</li>
+<li><p>Hầu hết bài hát sẽ không bao giờ được nghe. Hầu hết sách sẽ không bao giờ được đọc. Hầu hết sản phẩm sẽ không bao giờ tìm thấy sự phù hợp với thị trường.</p>
+</li>
+</ul>
+<p>Và đây là phần thật sự khó chịu: bạn không thể biết trước nỗ lực nào sẽ thuộc 1%. Nhưng power law là ở chỗ thành công outlier về cơ bản không thể dự đoán ở cấp độ cá nhân - chỉ là điều tất yếu về mặt thống kê ở quy mô lớn. [Ghi chú dịch: câu gốc hơi lủng củng: &quot;But power laws is that outlier success is fundamentally not predictable...&quot;]</p>
+<p>Đây là lý do chiến lược DUY NHẤT là:</p>
+<ol>
+<li><p>Sản xuất với số lượng lớn (mua đủ vé số)</p>
+</li>
+<li><p>Đầu tư không cân xứng vào chất lượng cho những cú vung gậy lớn (tăng cơ hội của mỗi vé)</p>
+</li>
+<li><p>Khi thứ gì đó trúng đích, nhân lên thật mạnh (đừng lãng phí tín hiệu)</p>
+</li>
+<li><p>Có đủ runway (thời gian/nguồn lực dự trữ) để sống sót qua 99% không hiệu quả (đừng cháy sạch trước khi hit của bạn đến)</p>
+</li>
+</ol>
+<p>Cùng một khung từ ba bài viết gần nhất của tôi - EV, Kelly sizing (định cỡ theo Kelly), quá trình hơn kết quả, lợi thế sẽ hết hạn.</p>
+<p>Mọi thứ kết nối với nhau!!</p>
+<h3>Một điều cuối cùng</h3>
+<p>Tôi bắt đầu viết bài về toán học và ra quyết định vì tôi thấy chủ đề thú vị. Tôi không lên kế hoạch để nó trở thành một &quot;thứ gì đó&quot;. Tôi chắc chắn không kỳ vọng 5M+ lượt xem cho một bài viết duy nhất.</p>
+<p>Nhưng nhìn lại qua lăng kính power law - nó hoàn toàn hợp lý. Tôi đã đăng hàng trăm thứ qua nhiều năm. Hầu hết biến mất. Một vài cái trúng đích. Tôi nhân đôi đặt cược vào những gì hiệu quả. Và chúng ta ở đây.</p>
+<p>Thành thật mà nói, toán học này hơi gây chán nản nếu bạn nghĩ về nó quá lâu. Nhưng nó cũng giải phóng theo một cách kỳ lạ. Ngừng tự trách mình khi 9 trong 10 thứ thất bại. Đó không phải thất bại. Đó đúng nghĩa là phân phối đang vận hành như kỳ vọng. Bạn không làm sai. Bạn chỉ chưa trúng outlier của mình thôi.</p>
+<p>Ngừng cố làm cho mọi cú bắn đều có ý nghĩa. Bắt đầu bắn nhiều hơn, làm cho một vài cú thật sự có ý nghĩa, và khai thác không thương tiếc những cú trúng đích.</p>
+<p>Power law không quan tâm đến cảm xúc của bạn. Nhưng nếu bạn làm việc CÙNG với nó thay vì chống lại nó, kết quả thật vô lý.</p>
+<p>Thêm nhiều bài viết, thử nghiệm và ghi chú thô trong TG của tôi: <a href="https://t.me/zodchixquant" target="_blank" rel="noopener">https://t.me/zodchixquant</a></p>
+<p>Toán học không bao giờ dừng lại 🙏🏼</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDR-L_lXEAEexP5.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Back in 2020 days of X my meme got 17 million views.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRo3l3bIAAEJTF.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Not a thread. Not some 40-hour research piece. A meme I threw together in 4 minutes while sitting on the toilet lmao. Sorry for the visual but it&#39;s true.</p>
+<p>Meanwhile in February 2026 I spent 2 weeks on an article that got 200 views. Two weeks of research, editing, rewriting. 200 views. </p>
+<p>I believed for years that going viral was pure luck. Like winning a scratch ticket. Luck. &quot;The algorithm.&quot; You either hit or you don&#39;t, and nobody knows why.</p>
+<p>Turns out there&#39;s actual math behind why this happens. Not some guru BS - real math, explaining why certain songs become hits, why certain startups become billion-dollar companies, and why 99% of everything else disappears into nothing.</p>
+<p>It&#39;s called a power law. And once you see it, you&#39;ll never look at the world the same way.</p>
+<p>Before we dive in, more articles, trading and interesting statistics in my Telegram channel: <a href="https://t.me/zodchixquant%F0%9F%A7%A0" target="_blank" rel="noopener">https://t.me/zodchixquant🧠</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRpkMObcAAV32m.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>What is a power law and why should you care</h3>
+<p>Here is how most people think the world works:</p>
+<p>You work twice as hard → you get twice the results. </p>
+<p>You post twice as much → you get twice the followers. </p>
+<p>You study twice as long → you learn twice as much.</p>
+<p>Sounds fair right? Work harder = get more. That&#39;s not how any of this works and it took me embarrassingly long to figure that out.</p>
+<p>It&#39;s completely wrong for anything that matters.</p>
+<p>The real world runs on power laws:</p>
+<blockquote>
+<p>y = C × x^(-α)</p>
+<p>Translation: a tiny number of events capture 
+almost ALL of the value.</p>
+</blockquote>
+<p>In content: 1% of posts get 90% of all engagement. The other 99% split the remaining 10%.</p>
+<p>In music: 1% of songs on Spotify get 90% of all streams. 90,000 songs are uploaded every single day. The median song gets 30 total plays. Ever.</p>
+<p>In startups: 0.00006% of startups become unicorns. A single company in a VC portfolio often returns more than all other investments combined.</p>
+<p>In wealth: the top 1% owns more than the bottom 50% combined.</p>
+<p>This isn&#39;t a bug. It&#39;s the fundamental structure of how networks, attention, and money work. And if you don&#39;t understand it, you&#39;re playing the wrong game.</p>
+<h3>Why I spent 8 years not understanding this</h3>
+<p>I&#39;m going to be honest about something embarrassing.</p>
+<p>From age 14 to about 22, I was grinding content. Telegram groups, Reddit posts, X threads. Every single day. Posting, posting, posting.</p>
+<p>My strategy was: more output = more results. Classic linear thinking.</p>
+<p>And it kind of worked - in the sense that I was growing. Slowly. Painfully slowly. A few hundred followers here, a thousand there. I was proud of the consistency.</p>
+<p>But I was playing the wrong game entirely.</p>
+<p>Because in a power law world, 100 average posts are worth less than 1 exceptional post. Not slightly less - EXPONENTIALLY less. </p>
+<p>My 17M view meme did more for my growth in one day than the previous 3 months of daily posting combined.</p>
+<p>Once I actually ran the numbers on my own content, the data was brutal:</p>
+<p>My top 3 posts (out of hundreds): 85% of total impressions. </p>
+<p>Look now, top article (&quot;Hidden Math&quot;): more views than everything else I&#39;ve ever written combined. </p>
+<p>Top Telegram growth day: more subs than the previous 12 months.</p>
+<p>That&#39;s not an accident. That&#39;s a power law.</p>
+<blockquote>
+<p>Content distribution:</p>
+<p>Top 1% of posts:  ~ 85% of total reach
+Next 9%:          ~ 10% of total reach<br>Bottom 90%:       ~ 5% of total reach</p>
+</blockquote>
+<p>The math was always there.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRq_Q0WcAA7cWT.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>The same formula runs music</h3>
+<p>Ok so content I get - I&#39;ve lived it. But does the same math apply to completely different fields?</p>
+<p>Yes. </p>
+<p>Spotify has over 100 million songs. Here is how streams distribute:</p>
+<p>The top 1% of artists take ~90% of all streaming revenue. The top 0.1% take over 50%. The average song uploaded to Spotify makes between $0.003 and $0.005 per stream - and the median song doesn&#39;t even get enough streams to buy a coffee.</p>
+<p>This is why record labels don&#39;t try to make 100 &quot;pretty good&quot; songs. </p>
+<p>They throw massive resources behind 2-3 potential hits per quarter and treat everything else as lottery tickets.</p>
+<p>Same in movies. Disney doesn&#39;t make 50 medium-budget films. They make 5-8 massive bets per year. Most of them do fine. One or two become billion-dollar franchises that fund everything else.</p>
+<p>The formula is always the same:</p>
+<blockquote>
+<p>Expected portfolio value = Σ (probability of mega-hit × mega-hit payoff)</p>
+<p>The &quot;average&quot; outcomes barely matter.
+Only the outliers drive total returns.</p>
+</blockquote>
+<p>This is why music producers, VCs, and content creators who understand power laws behave completely differently from those who don&#39;t.</p>
+<p>The ones who don&#39;t understand it: optimize every post, every song, every pitch to be &quot;good.&quot; Consistent. Professional. Average.</p>
+<p>The ones who do understand it: swing for the fences. Take big creative risks. Accept that 90% of attempts will fail - because the 10% that hit will dwarf everything else.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRsEWGbQAshjYF.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>And the same formula runs startups</h3>
+<p>This is where it gets really crazy.</p>
+<p>Y Combinator has funded over 4,000 companies. </p>
+<p>Their total value? Over $600 billion. </p>
+<p>But here is the thing - a HUGE chunk of that value comes from maybe 5-10 companies. Airbnb, Stripe, Coinbase, Dropbox, Doordash.</p>
+<p>The top ~0.25% of their portfolio = the majority of total returns.</p>
+<p>Every VC knows this. It&#39;s called the &quot;Babe Ruth effect&quot; - you don&#39;t need a high batting average. You need a few home runs.</p>
+<p><em>[media 2032368559897096192 không tải được]</em></p>
+<p>Peter Thiel&#39;s $500K investment in Facebook returned over $1 billion. One bet. 2000x return. His entire career as an investor is basically that one decision.</p>
+<p>And this is exactly why VCs behave in ways that seem irrational to normal people:</p>
+<ul>
+<li><p>They&#39;d rather invest in a company with a 5% chance of becoming worth $10B than a company with an 80% chance of becoming worth $50M</p>
+</li>
+<li><p>They encourage founders to &quot;go big or go home&quot; because a $50M exit doesn&#39;t move the needle</p>
+</li>
+<li><p>They invest in 30-50 companies knowing most will fail, because one Stripe pays for everything</p>
+</li>
+</ul>
+<p>Let me run the EV:</p>
+<blockquote>
+<p>Option A: 80% × $50M = $40M expected value
+Option B: 5% × $10B = $500M expected value</p>
+<p>Option B is 12.5x better despite being far more likely to fail.</p>
+</blockquote>
+<p>This is why &quot;safe&quot; startup ideas are actually the riskiest strategy from a portfolio perspective. If you&#39;re going to take the risk of starting a company at all, the math says go after the biggest possible outcome.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRs485W8AADjgq.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>What this means for YOU (the action part)</h3>
+<p>Ok so power laws run content, music, startups, and wealth. Cool. What do you actually do with this?</p>
+<p>Here&#39;s what changed for me:</p>
+<ol>
+<li>Stop optimizing the average. Start hunting for outliers.</li>
+</ol>
+<p>I used to spend equal time on every post. Edit everything the same to one &quot;structure&quot; I called it.</p>
+<p>Now I batch differently. 80% of my content is &quot;good enough&quot; - posted fast, minimal editing, just to stay visible. </p>
+<p>20% of my content gets ALL of my creative energy - research, personal stories, math, visuals. Those are my power law bets.</p>
+<p>The &quot;Hidden Math&quot; article took me way longer than a normal post. But it generated more value than my last 100 tweets combined. </p>
+<p>That&#39;s not a coincidence - that&#39;s finally understanding the distribution.</p>
+<ol start="2">
+<li>Volume still matters - but not for the reason you think.</li>
+</ol>
+<p>&quot;Just post more&quot; is shitty advice if you think each post contributes equally.</p>
+<p>&quot;Post more&quot; is GREAT advice if you understand that each post is a lottery ticket, and you need to buy enough tickets for the power law to work in your favor.</p>
+<p>The math:</p>
+<blockquote>
+<p>If P(viral) = 0.5% per post:</p>
+<p>After 10 posts:  1 - (0.995)^10  = 4.9% chance of at least one hit
+After 100 posts: 1 - (0.995)^100 = 39.4% chance
+After 500 posts: 1 - (0.995)^500 = 91.8% chance</p>
+</blockquote>
+<p>At 500 posts you&#39;re almost guaranteed at least one hit. But you can&#39;t predict WHICH one. So you need volume to let the power law do its thing.</p>
+<ol start="3">
+<li>When you find a hit, DOUBLE DOWN. Don&#39;t move on.</li>
+</ol>
+<p>This is where most people screw up!!!</p>
+<p>You post something that goes viral. You feel good for a day. Then you move on to the next random thing.</p>
+<p>WRONG. A viral post is the most valuable signal you will EVER get . It tells you exactly what the market wants rn. </p>
+<p>The correct response is to milk it aggressively:</p>
+<ul>
+<li><p>Write a follow-up article diving deeper</p>
+</li>
+<li><p>Create a thread expanding on the topic</p>
+</li>
+<li><p>Build a product around the interest (this is literally how @PolymarketEye started)</p>
+</li>
+<li><p>Turn one hit into a series</p>
+</li>
+</ul>
+<ol start="4">
+<li>Apply this to your career, not just content.</li>
+</ol>
+<p>Power laws don&#39;t only apply to posts and startups. They apply to skills, relationships, and career moves.</p>
+<p>One skill that&#39;s 10x better than average is worth more than 10 skills that are 2x above average. This is why &quot;T-shaped&quot; people win - deep expertise in one area plus basic competence in others.</p>
+<p>One relationship with the right person can change your entire trajectory. Not networking broadly - building 1 real connection with someone who&#39;s 2-3 steps ahead of you.</p>
+<p>One career bet - the right company at the right time - can compress 10 years of linear growth into 2 years of exponential growth.</p>
+<blockquote>
+<p>Linear career:    $50K → $60K → $70K → $80K → $90K (5 years)
+Power law career: $50K → $50K → $50K → $200K (right bet hits)</p>
+</blockquote>
+<p>The linear path feels safer. The power law path has higher expected value - but only if you can survive the flat years.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDRtj7yWMAE7hJo.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>The dark side of power laws (that nobody talks about)</h3>
+<p>Everything I just said has a depressing corollary.</p>
+<p>If 1% of efforts capture 90% of results... then 99% of efforts are essentially wasted. Not completely wasted - they build skill, experience, reputation. But in terms of direct results? Near zero.</p>
+<p>This means:</p>
+<ul>
+<li><p>Most of what you post will be seen by almost nobody. That&#39;s not a failure - that&#39;s the math.</p>
+</li>
+<li><p>Most startup ideas will die. Not because they&#39;re bad - because power law distributions have very few winners by definition.</p>
+</li>
+<li><p>Most songs will never be heard. Most books will never be read. Most products will never find market fit.</p>
+</li>
+</ul>
+<p>And here&#39;s the really uncomfortable part: you can&#39;t tell in advance which efforts will be the 1%. But power laws is that outlier success is fundamentally not predictable at the individual level - only statistically inevitable at scale.</p>
+<p>This is why the ONLY strategy is:</p>
+<ol>
+<li><p>Produce at volume (buy enough lottery tickets)</p>
+</li>
+<li><p>Invest disproportionately in quality on your big swings (increase each ticket&#39;s odds)</p>
+</li>
+<li><p>When something hits, compound it aggressively (don&#39;t waste the signal)</p>
+</li>
+<li><p>Have enough runway to survive the 99% that doesn&#39;t work (don&#39;t blow up before your hit arrives)</p>
+</li>
+</ol>
+<p>Same framework from my last three articles - EV, Kelly sizing, process over outcome, edges expire.</p>
+<p>Everything connects!!</p>
+<h3>One last thing</h3>
+<p>I started writing articles about math and decision-making because I found the topic interesting. I didn&#39;t plan for it to become a &quot;thing.&quot; I definitely didn&#39;t expect 5M+ views on a single article.</p>
+<p>But looking back through the power law lens - it makes perfect sense. I posted hundreds of things over the years. Most of them disappeared. A few hit. I doubled down on what worked. And here we are.</p>
+<p>Honestly this math is kind of depressing if you think about it too long. But it&#39;s also freeing in a weird way. Stop beating yourself up when 9 out of 10 things flop. That&#39;s not failure. That&#39;s literally the distribution working as expected. You&#39;re not doing it wrong. You just haven&#39;t hit your outlier yet.</p>
+<p>Stop trying to make every shot count. Start taking more shots, making a few of them really count, and ruthlessly exploiting the ones that land.</p>
+<p>The power law doesn&#39;t care about your feelings. But if you work WITH it instead of against it, the results are absurd.</p>
+<p>More articles, experiments, and raw notes in my TG: <a href="https://t.me/zodchixquant" target="_blank" rel="noopener">https://t.me/zodchixquant</a></p>
+<p>The math never stops 🙏🏼</p>
+</article>
+</div><script>
+const T={vi:"Thuật toán đằng sau mọi bài đăng viral, bản hit và startup tỷ đô - đều là cùng một công thức",en:"The Algorithm Behind Every Viral Post, Hit Song, and Billion-Dollar Startup - It's the Same Formula"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

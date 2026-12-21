@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nếu bạn từng nghe: &quot;Đừng bận tâm học code, AI sẽ làm tất cả.&quot; — X Posts Tips</title>
+<meta name="description" content="Matteo Collina phản bác quan điểm không cần học code vì AI sẽ làm tất cả, cho rằng AI chỉ chuyển điểm nghẽn từ viết code sang review và người review phải hiểu code. Ông khuyên học nền tảng sâu hơn trư">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/243_matteocollina_2024418625839300726/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Nếu bạn từng nghe: &quot;Đừng bận tâm học code, AI sẽ làm tất cả.&quot;</h1>
+<p class="meta">Matteo Collina (@matteocollina) · 2026-02-19 · thread · Bookmark @sanphandinh
+ · <a href="https://x.com/matteocollina/status/2024418625839300726" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/8</h2>
+<p>Nếu bạn từng nghe: &quot;Đừng bận tâm học code, AI sẽ làm tất cả.&quot;</p>
+<p>Họ sai rồi. Đây là lý do.</p>
+<p><a href="https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/" target="_blank" rel="noopener">https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/</a> <a href="https://x.com/matteocollina/status/2024418625839300726/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/2024418625839300726/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HBguAvIW8AEmoHJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/8</h2>
+<p>AI đã chuyển điểm nghẽn từ viết code sang review.</p>
+<p>Quy trình hằng ngày của tôi bây giờ: issue đến, AI xử lý phần triển khai.</p>
+<p>Nhưng tôi review mọi thay đổi, mọi cập nhật hành vi, mọi dòng code được đưa lên live.</p>
+<p>Tôi học cách làm việc đó như thế nào? Bằng cách viết code. Trong nhiều năm. Không có đường tắt nào cả.</p>
+<h2>Bài 3/8</h2>
+<p>Bạn không thể review thứ mình không hiểu.</p>
+<p>Khi AI đề xuất một lớp caching, tôi hiểu các đánh đổi vì tôi đã sửa bug cache vào giữa đêm.</p>
+<p>Khi nó thiết kế một hệ thống phân tán, tôi có thể phát hiện vấn đề vì tôi đã từng đối mặt với chúng trước đây.</p>
+<h2>Bài 4/8</h2>
+<p>&quot;Xe hơi tồn tại rồi, nên đừng học đi bộ.&quot;</p>
+<p>Đó là điều tôi nghe thấy từ câu &quot;đừng học code&quot;.</p>
+<p>Đi bộ xây dựng khả năng giữ thăng bằng mà bạn cần để lái xe.</p>
+<p>Viết code xây dựng các mô hình tư duy mà bạn cần để review, thiết kế kiến trúc và dẫn dắt.</p>
+<h2>Bài 5/8</h2>
+<p>Khi tôi nói con đường bootcamp đang khép lại, một số người nghe thành &quot;đừng học code&quot;. Đó không phải ý tôi.</p>
+<p>Câu trả lời không phải là ngừng học. Câu trả lời là học theo cách khác.</p>
+<p>Đi sâu hơn. Kiến thức nền tảng, không chỉ framework. Vì sao mọi thứ hoạt động, không chỉ cách dùng chúng.</p>
+<h2>Bài 6/8</h2>
+<p>&quot;Thợ sửa ống nước phần mềm&quot; phục vụ các doanh nghiệp địa phương? Người đó cũng cần biết code.</p>
+<p>Phiên bản đầu tiên có thể chạy được bằng vibe coding.</p>
+<p>Nhưng ai sẽ bảo trì nó khi doanh nghiệp thay đổi? Ai sẽ sửa nó khi nó hỏng vào cuối tuần bận rộn nhất?</p>
+<h2>Bài 7/8</h2>
+<p>Tôi từng đóng góp cho open source những thứ mình không hiểu hết.</p>
+<p>Mọi maintainer đều đã làm vậy. Nó luôn gây ra vấn đề về sau.</p>
+<p>Bug khó sửa hơn, nợ kỹ thuật tăng lên.</p>
+<p>Giờ hãy tưởng tượng điều đó ở quy mô lớn. Toàn bộ hệ thống mà không ai đọc hay debug được.</p>
+<h2>Bài 8/8</h2>
+<p>Con người trong vòng lặp không phải là một giới hạn. Đó là một tính năng cần bảo vệ. Và con người cần hiểu thứ mình đang nhìn vào.</p>
+<p>Hãy học code trước. Rồi dùng AI để tăng tốc công việc. Làm theo thứ tự đó. Hãy biến sự tò mò thành commit đầu tiên của bạn.</p>
+<p><a href="https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/" target="_blank" rel="noopener">https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/</a></p>
+<p>🔗 <a href="https://t.co/CMkANK1RLZ" target="_blank" rel="noopener">Đúng vậy, học code vẫn còn giá trị</a></p>
+<blockquote>
+<p>Cứ vài tuần, lại có ai đó chia sẻ một ý kiến táo bạo: &quot;Đừng bận tâm học code, AI sẽ làm tất cả.&quot; Tôi đã thấy điều này từ các VC, influencer, và những người đã...</p>
+</blockquote>
+</article>
+<article id="body-en" hidden><h2>Bài 1/8</h2>
+<p>If you heard: &quot;Don&#39;t bother learning to code, AI will do it all.&quot;</p>
+<p>They&#39;re wrong. Here&#39;s why.</p>
+<p><a href="https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/" target="_blank" rel="noopener">https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/</a> <a href="https://x.com/matteocollina/status/2024418625839300726/photo/1" target="_blank" rel="noopener">https://x.com/matteocollina/status/2024418625839300726/photo/1</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HBguAvIW8AEmoHJ.jpg?format=jpg&amp;name=large" alt=""></p>
+<h2>Bài 2/8</h2>
+<p>AI moved the bottleneck from coding to review.</p>
+<p>My daily workflow now: issue comes in, AI handles the implementation.</p>
+<p>But I review every change, every behavior update, every line that goes live.</p>
+<p>How did I learn to do that? By writing code. For years. There&#39;s no shortcut.</p>
+<h2>Bài 3/8</h2>
+<p>You can&#39;t review what you don&#39;t understand.</p>
+<p>When AI suggests a caching layer, I understand the tradeoffs because I&#39;ve fixed cache bugs in the middle of the night.</p>
+<p>When it designs a distributed system, I can spot problems because I&#39;ve faced them before.</p>
+<h2>Bài 4/8</h2>
+<p>&quot;Cars exist, so don&#39;t learn to walk.&quot;</p>
+<p>That&#39;s what &quot;don&#39;t learn to code&quot; sounds like to me.</p>
+<p>Walking builds the balance you need to drive.</p>
+<p>Coding builds the mental models you need to review, architect, and lead.</p>
+<h2>Bài 5/8</h2>
+<p>When I said the bootcamp path is closing, some people heard &quot;don&#39;t learn to code.&quot; That&#39;s not what I meant.</p>
+<p>The answer isn&#39;t to stop learning. The answer is to learn differently. </p>
+<p>Go deeper. Fundamentals, not just frameworks. Why things work, not just how to use them.</p>
+<h2>Bài 6/8</h2>
+<p>The &quot;software plumber&quot; serving local businesses? That person needs to code too.</p>
+<p>The first version might work with vibe coding.</p>
+<p>But who maintains it when the business changes? Who fixes it when it breaks on the busiest weekend?</p>
+<h2>Bài 7/8</h2>
+<p>I&#39;ve made open source contributions I didn&#39;t fully understand.</p>
+<p>Every maintainer has done this. It always causes problems later.</p>
+<p>The bugs are harder to fix, the technical debt grows.</p>
+<p>Now imagine that at scale. Entire systems nobody can read or debug.</p>
+<h2>Bài 8/8</h2>
+<p>The human in the loop isn&#39;t a limitation. It&#39;s a feature to protect. And humans need to understand what they&#39;re looking at.</p>
+<p>Learn to code first. Then use AI to speed up your work. Do it in that order. Make curiosity your first commit.</p>
+<p><a href="https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/" target="_blank" rel="noopener">https://adventures.nodeland.dev/archive/yes-learning-to-code-is-still-valuable/</a></p>
+<p>🔗 <a href="https://t.co/CMkANK1RLZ" target="_blank" rel="noopener">Yes, Learning to Code Is Still Valuable</a></p>
+<blockquote>
+<p>Every few weeks, someone shares a bold opinion: &quot;Don&#39;t bother learning to code, AI will do it all.&quot; I&#39;ve seen this from VCs, influencers, and people who have...</p>
+</blockquote>
+</article>
+</div><script>
+const T={vi:"Nếu bạn từng nghe: \"Đừng bận tâm học code, AI sẽ làm tất cả.\"",en:"If you heard: \"Don't bother learning to code, AI will do it all.\""};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

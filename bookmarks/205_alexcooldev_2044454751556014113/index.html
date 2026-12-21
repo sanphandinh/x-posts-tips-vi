@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 ứng dụng của tôi có 390K người dùng nhờ AI và tổng hóa đơn chỉ $1,679/tháng. Đây là toàn bộ playbook của tôi. — X Posts Tips</title>
+<meta name="description" content="Tác giả chia sẻ hệ thống giữ chi phí AI ở mức $703/tháng cho 14K DAU: định tuyến tác vụ theo độ phức tạp sang model rẻ như Nano/Haiku thay vì GPT-5/Opus, cache mạnh tay, tự host Llama, stack Railway +">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/205_alexcooldev_2044454751556014113/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">2 ứng dụng của tôi có 390K người dùng nhờ AI và tổng hóa đơn chỉ $1,679/tháng. Đây là toàn bộ playbook của tôi.</h1>
+<p class="meta">Alex Nguyen (@alexcooldev) · 2026-04-15 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/alexcooldev/status/2044454751556014113" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HF7c8BAasAE2GUD.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Tôi đã chia sẻ hóa đơn vận hành của mình: $1,679/tháng để chạy các ứng dụng phục vụ 390K người dùng và tạo ra doanh thu $30K/tháng.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2044072432814960863" target="_blank" rel="noopener">https://x.com/i/status/2044072432814960863</a></p>
+</blockquote>
+<p>Mọi người phát điên.</p>
+<p>&quot;Sao chi phí AI của bạn thấp vậy?&quot;</p>
+<p>&quot;Bạn chạy OpenAI + Claude + Llama với chưa tới $900?&quot;</p>
+<p>&quot;Mẹo là gì?&quot;</p>
+<p>Không có một mẹo duy nhất nào cả. Đó là một hệ thống. Và tôi học được phần lớn trong số đó theo cách khó khăn nhất - bằng cách đốt tiền trước.</p>
+<p>Đây là mọi thứ tôi biết về việc giữ chi phí AI thấp nhất có thể.</p>
+<h3>Sai lầm mà ai cũng mắc phải</h3>
+<p>Khi lần đầu tích hợp AI vào ứng dụng, tôi làm điều mọi lập trình viên đều làm: tôi chọn model lớn nhất, mạnh nhất hiện có - GPT-5 - đưa mọi request qua nó, và nhìn hóa đơn của mình leo lên như tên lửa.</p>
+<p>Để tôi cho bạn chút bối cảnh. GPT-5 có giá $1.25 cho mỗi triệu token đầu vào và $10.00 cho mỗi triệu token đầu ra. Nghe thì rẻ cho đến khi bạn nhân nó với hàng nghìn request mỗi ngày. Mọi tác vụ phân loại, mọi bản tóm tắt, mọi lần &quot;trích xuất một trường này từ một JSON&quot; - tất cả đều đi qua một model đầu ra $10/M.</p>
+<p>$2,400 trong tháng đầu tiên. Cho khoảng 2,000 người dùng hoạt động hằng ngày.</p>
+<p>Đó là $1.20 cho mỗi DAU mỗi tháng. Với tốc độ đó, mở rộng lên 14K DAU sẽ khiến tôi tốn $16,800/tháng chỉ cho AI. Hơn một nửa doanh thu của tôi - bay mất.</p>
+<p>Tôi hoảng loạn. Bắt đầu nghĩ đến việc gỡ bỏ hoàn toàn các tính năng AI.</p>
+<p>Rồi tôi lùi lại và thực sự nghiên cứu xem người dùng của mình đang làm gì.</p>
+<h3>Bước 1: Không phải request nào cũng xứng đáng với một model lớn</h3>
+<p>Đây là thay đổi có tác động lớn nhất bạn có thể thực hiện. Và vào năm 2025/2026, OpenAI đã khiến việc này dễ đến xấu hổ với dòng model của họ.</p>
+<p>Tôi kiểm tra mọi lần gọi AI trong ứng dụng của mình và phân loại chúng:</p>
+<ul>
+<li><p>Tác vụ đơn giản (60% request): Phân loại, trích xuất, định dạng, tóm tắt ngắn</p>
+</li>
+<li><p>Tác vụ trung bình (30%): Phản hồi hội thoại, tạo nội dung, suy luận ở mức vừa phải</p>
+</li>
+<li><p>Tác vụ phức tạp (10%): Phân tích dài, suy luận nhiều bước, viết sáng tạo</p>
+</li>
+</ul>
+<p>Tôi đã gửi 100% số này tới GPT-5.</p>
+<p>Cách khắc phục đơn giản đến xấu hổ: chuyển các tác vụ đơn giản sang các model nhỏ hơn, rẻ hơn.</p>
+<p>Để tôi phân tích dòng model hiện tại của OpenAI và chi phí thực tế của từng model, vì đây là nơi hầu hết lập trình viên bỏ tiền trên bàn:</p>
+<p>GPT-5 - Model chủ lực. $1.25/M đầu vào, $10.00/M đầu ra. Đây là model thông minh nhất OpenAI cung cấp. Nó xử lý văn bản, hình ảnh, đầu ra có cấu trúc - mọi thứ. Nhưng nó cũng đắt nhất. Bạn KHÔNG cần thứ này cho việc &quot;trích xuất tên người dùng từ câu này.&quot;</p>
+<p>GPT-5 Mini - Điểm ngọt. $0.25/M đầu vào, $2.00/M đầu ra. Model này rẻ hơn GPT-5 đầy đủ 5 lần ở đầu vào và 5 lần ở đầu ra. Đối với hầu hết các tác vụ có độ phức tạp trung bình - phản hồi chatbot, tạo nội dung, tóm tắt - GPT-5 Mini không thể phân biệt được với model đầy đủ. Tôi chuyển khoảng 30% lưu lượng của mình tới đây.</p>
+<p>GPT-4.1 Nano - Con ngựa thồ. $0.10/M đầu vào, $0.40/M đầu ra. Model nhỏ bé này rẻ đến vô lý. Đối với phân loại đơn giản, trích xuất thực thể, định dạng và bất cứ thứ gì không đòi hỏi suy luận sâu - Nano xử lý hoàn hảo. Tôi chuyển 50-60% mọi request AI của mình qua Nano. Ở mức $0.10/M token đầu vào, bạn phải xử lý 10 triệu token mới tiêu hết một đô la cho đầu vào.</p>
+<p>GPT-4.1 Mini - Mức trung gian. $0.40/M đầu vào, $1.60/M đầu ra. Nằm giữa Nano và GPT-5 Mini. Tốt cho các tác vụ cần thông minh hơn Nano một chút nhưng không đáng với giá của GPT-5 Mini.</p>
+<p>Đây là đại khái cách định tuyến của tôi trông như thế nào trong thực tế:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HF7aQLJasAEBSXy.png?format=jpg&amp;name=large" alt=""></p>
+<p>Chỉ một thay đổi này đã cắt hóa đơn AI của tôi khoảng 60%.</p>
+<p>Và đây là điều mọi người bỏ lỡ: OpenAI giờ cũng cung cấp prompt caching. Nếu bạn gửi cùng một system prompt lặp đi lặp lại (mà bạn có làm - mọi request tới cùng một tính năng đều có cùng system prompt), token đầu vào được cache chỉ tốn 10% giá thông thường. Vậy nên $0.10/M đó cho Nano? Nó trở thành $0.01/M cho phần được cache. Về cơ bản là miễn phí.</p>
+<p>Ngoài ra, tôi cũng dùng Claude Haiku ($0.25/M đầu vào, $1.25/M đầu ra) của Anthropic cho một số tác vụ nhất định mà tôi muốn một &quot;cá tính&quot; khác trong phản hồi, và Llama (tự host, $0/token) cho xử lý nền. Cách tiếp cận đa nhà cung cấp không chỉ là về dự phòng - mà là về việc khớp mỗi request với model rẻ nhất có thể xử lý tốt nó.</p>
+<p>Ý tưởng cốt lõi: người dùng của bạn không thể nhận ra sự khác biệt ở các tác vụ đơn giản. Không ai nhận thấy văn bản của họ được tóm tắt bởi một model token $0.10/M thay vì một model token $10/M. Đầu ra giống hệt nhau đối với 90% trường hợp sử dụng.</p>
+<p>Đây là một ví dụ thực tế. Tôi có một tính năng phân loại đầu vào của người dùng vào một trong 8 danh mục. Prompt rất đơn giản: &quot;Classify this text into one of the following categories: [list]. Respond with only the category name.&quot;</p>
+<p>(Bản dịch: &quot;Phân loại văn bản này vào một trong các danh mục sau: [danh sách]. Chỉ trả lời bằng tên danh mục.&quot;)</p>
+<ul>
+<li><p>Chạy việc này trên GPT-5: tốn ~$10 cho mỗi triệu đầu ra</p>
+</li>
+<li><p>Chạy việc này trên GPT-4.1 Nano: tốn ~$0.40 cho mỗi triệu đầu ra</p>
+</li>
+<li><p>Khác biệt về độ chính xác: đúng nghĩa là 0%. Cả hai đều làm đúng hơn 99% thời gian.</p>
+</li>
+</ul>
+<p>Đó là mức giảm chi phí 25 lần trên một tính năng duy nhất. Nhân điều đó với mọi tác vụ đơn giản trong ứng dụng của bạn, và bạn bắt đầu hiểu vì sao định tuyến model là bước #1.</p>
+<p>Một lời than thở tôi cần trút ra: Đừng dùng Opus cho mọi thứ nữa.</p>
+<p>Tôi thấy điều này liên tục trong các cộng đồng lập trình viên độc lập. Ai đó xây một ứng dụng, cắm Claude Opus vào - model mạnh nhất (và đắt nhất) Anthropic cung cấp - và dùng nó cho mọi thứ. Tóm tắt một đoạn văn. Trích xuất một cái tên từ một chuỗi. Phân loại một ticket hỗ trợ. Định dạng một ngày tháng.</p>
+<p>Điều đó giống như thuê một luật sư $500/giờ để hiệu đính danh sách đi chợ của bạn.</p>
+<p>Claude Opus có giá $15/M đầu vào và $75/M đầu ra. GPT-5 là $1.25/$10. Đây là các model tiên phong được thiết kế cho những vấn đề khó nhất: nghiên cứu sâu, suy luận phức tạp nhiều bước, công việc sáng tạo tinh tế, các tác vụ mà sự khác biệt chất lượng giữa model hạng nhất và model hạng trung thực sự quan trọng.</p>
+<p>Nhưng đây là sự thật khó chịu: đối với 80-90% tác vụ trong một ứng dụng điển hình, sự khác biệt chất lượng giữa Opus và Haiku là bằng không. Không phải nhỏ. Bằng không. Tác vụ phân loại của bạn không trở nên &quot;được phân loại hơn&quot; vì bạn dùng một model đầu ra $75/M thay vì một model $1.25/M.</p>
+<p>Tôi đã mắc đúng sai lầm này. Lúc đầu, tôi để Claude Opus xử lý một số tính năng hội thoại vì tôi muốn &quot;chất lượng tốt nhất.&quot; Tôi đã chi khoảng $400/tháng chỉ cho những lần gọi đó. Rồi tôi chạy một so sánh mù - tôi chuyển cùng 1,000 request qua Opus và qua Haiku, để người dùng đánh giá phản hồi, và điểm hài lòng về mặt thống kê là giống hệt nhau. Cùng mức độ hài lòng của người dùng. Khác biệt giá 60 lần.</p>
+<p>Đây là quy tắc kinh nghiệm của tôi để chọn model:</p>
+<p>Dùng các model tiên phong (Opus, GPT-5, o3) khi:</p>
+<ul>
+<li><p>Tác vụ đòi hỏi suy luận nhiều bước thực sự hoặc phân tích sâu</p>
+</li>
+<li><p>Bạn đang xây một sản phẩm mà chất lượng AI LÀ sản phẩm (công cụ viết, trợ lý nghiên cứu)</p>
+</li>
+<li><p>Lỗi rất đắt giá (bối cảnh y tế, pháp lý, tài chính)</p>
+</li>
+<li><p>Bạn đang làm nguyên mẫu và cần tìm xem AI có thể giải quyết vấn đề hay không</p>
+</li>
+</ul>
+<p>Dùng các model hạng trung (Sonnet, GPT-5 Mini) khi:</p>
+<ul>
+<li><p>Phản hồi hội thoại cần nghe tự nhiên</p>
+</li>
+<li><p>Tạo nội dung (bản nháp blog, bài đăng mạng xã hội, mô tả)</p>
+</li>
+<li><p>Tác vụ suy luận vừa phải (so sánh, đề xuất)</p>
+</li>
+</ul>
+<p>Dùng các model rẻ (Haiku, Nano, Llama) khi:</p>
+<ul>
+<li><p>Phân loại, gắn thẻ, phân mục</p>
+</li>
+<li><p>Trích xuất và định dạng dữ liệu</p>
+</li>
+<li><p>Tóm tắt đơn giản</p>
+</li>
+<li><p>Bất kỳ tác vụ nào có đáp án xác định hoặc gần xác định</p>
+</li>
+<li><p>Xử lý nền mà người dùng không bao giờ thấy</p>
+</li>
+</ul>
+<p>Model bạn chọn nên khớp với độ phức tạp của tác vụ - không phải cái tôi của bạn, không phải nỗi lo của bạn về chất lượng, không phải giả định của bạn rằng &quot;lớn hơn luôn tốt hơn.&quot; Dùng đúng công cụ cho đúng việc. Biên lợi nhuận của bạn sẽ cảm ơn bạn.</p>
+<h3>Bước 2: Cache như thể ví tiền của bạn phụ thuộc vào nó</h3>
+<p>Bởi vì nó thực sự phụ thuộc vào nó.</p>
+<p>Tôi phát hiện khoảng 25-30% request AI của mình gần như giống hệt nhau. Người dùng hỏi cùng loại câu hỏi, yêu cầu cùng các biến đổi, tạo nội dung tương tự.</p>
+<p>Chiến lược cache của tôi:</p>
+<p>Semantic caching - Tôi băm ý định cốt lõi của một request (không phải cách diễn đạt chính xác) và kiểm tra xem tôi đã thấy thứ gì tương tự trong 24 giờ qua chưa. Nếu điểm tương đồng trên 0.92, tôi phục vụ phản hồi đã cache.</p>
+<p>Result caching - Đối với các tác vụ xác định (phân loại, trích xuất, định dạng), tôi cache đầu ra gắn với đầu vào. Cùng đầu vào = cùng đầu ra = không có lý do gì để gọi API lần nữa.</p>
+<p>Template caching - Đối với các quy trình phổ biến, tôi tạo trước phản hồi trong giờ thấp điểm và phục vụ chúng ngay lập tức. Người dùng nghĩ AI nhanh. Nó nhanh thật - vì nó đã chạy 3 giờ trước rồi.</p>
+<p>Điều này giúp tôi tiết kiệm thêm 20-25% chi phí API. Và nó khiến ứng dụng nhanh hơn, điều mà người dùng thực sự nhận thấy và yêu thích.</p>
+<h3>Bước 3: Tự host ở nơi hợp lý</h3>
+<p>Đây là nơi Llama xuất hiện.</p>
+<p>Tôi chạy Llama cho một tập hợp con cụ thể các tác vụ:</p>
+<ul>
+<li><p>Khối lượng cao</p>
+</li>
+<li><p>Độ phức tạp thấp</p>
+</li>
+<li><p>Chịu được độ trễ (người dùng không nhìn chằm chằm vào vòng quay tải)</p>
+</li>
+</ul>
+<p>Xử lý nền, tóm tắt hàng loạt, gắn thẻ nội dung - tất cả đều chạy trên Llama tự host. Chi phí biên cho mỗi request về cơ bản bằng không sau chi phí máy chủ.</p>
+<p>Máy chủ Railway của tôi ($289/tháng) xử lý cả backend ứng dụng VÀ suy luận Llama cục bộ cho các tác vụ nhẹ. Đó là một chi phí cố định bất kể tôi xử lý bao nhiêu request.</p>
+<p>So sánh điều đó với việc trả theo token cho mọi request. Ở mức 14K DAU, phép toán rất tàn khốc nếu bạn chỉ dùng các model dựa trên API.</p>
+<p>Khi nào tự host so với dùng API:</p>
+<ul>
+<li><p>Tự host: Khối lượng cao, tác vụ đơn giản, xử lý nền, khi bạn cần quyền riêng tư dữ liệu</p>
+</li>
+<li><p>Dùng API: Suy luận phức tạp, khối lượng thấp, khi bạn cần chất lượng tiên tiến nhất, khi bạn không đủ khả năng chi trả hạ tầng GPU</p>
+</li>
+</ul>
+<p>Đừng tự host mọi thứ. Đừng dùng API cho mọi thứ. Trộn và khớp dựa trên khối lượng công việc thực tế.</p>
+<h3>Bước 4: Stack hạ tầng của bạn cũng là một quyết định chi phí</h3>
+<p>Mọi người ám ảnh về giá model AI nhưng hoàn toàn bỏ qua hạ tầng bên dưới. Để tôi phân tích stack hạ tầng thực tế của mình vì những con số này cũng quan trọng không kém.</p>
+<p>Railway: $289/tháng</p>
+<p>Railway là nơi toàn bộ backend của tôi sống. Máy chủ API NestJS, các worker nền, cron job, Redis cho hàng đợi, và suy luận Llama nhẹ. Tất cả trên một nền tảng.</p>
+<p>Vì sao Railway mà không phải AWS hay GCP? Vì tôi là một lập trình viên solo, không phải một đội DevOps. Railway cho tôi triển khai một cú nhấp từ GitHub, tự động mở rộng, ghi log tích hợp, và không phải quản lý hạ tầng. Tôi đẩy code, nó triển khai. Chỉ vậy thôi.</p>
+<p>Tôi có thể chạy cùng thứ đó trên một VPS $50/tháng không? Về kỹ thuật thì có. Nhưng tôi sẽ dành 10-15 giờ mỗi tháng để quản lý máy chủ, gỡ lỗi Docker, xử lý chứng chỉ SSL, thiết lập giám sát, và đối phó với downtime lúc 2 giờ sáng. Thời gian của tôi đáng giá hơn $239/tháng. Railway cho phép tôi tập trung xây dựng sản phẩm thay vì trông trẻ máy chủ.</p>
+<p>Nói vậy, đây là quan điểm trung thực của tôi về giá của Railway: nó không phải lựa chọn rẻ nhất. Nếu bạn đang chạy một khối lượng công việc rất nặng về tính toán hoặc bạn cần các instance GPU, Railway trở nên đắt nhanh chóng. Đối với những trường hợp đó, hãy xem các lựa chọn thay thế như Fly.io (tuyệt vời cho triển khai edge), Coolify trên Hetzner (PaaS tự host trên các máy chủ châu Âu rẻ, thấp tới $4-5/tháng cho một VPS khá), hoặc chỉ là một VPS thô từ DigitalOcean hoặc Hetzner nếu bạn thoải mái với việc quản lý máy chủ.</p>
+<p>Quy tắc của tôi: nếu thời gian của bạn đắt và hóa đơn máy chủ của bạn dưới $500/tháng, hãy dùng một nền tảng được quản lý. Nếu hóa đơn máy chủ của bạn vượt $500/tháng, đã đến lúc cân nhắc tự host trên phần cứng rẻ hơn.</p>
+<p>Supabase: $187/tháng</p>
+<p>Supabase là cơ sở dữ liệu, xác thực và lưu trữ file của tôi. Tất cả trong một. PostgreSQL bên dưới, nghĩa là tôi có một cơ sở dữ liệu thực với SQL thực, không phải thứ NoSQL độc quyền nào đó mà sau này tôi sẽ hối tiếc.</p>
+<p>Đây là lý do Supabase là một món hời ở mức $187/tháng cho những gì tôi nhận được:</p>
+<ul>
+<li><p>Cơ sở dữ liệu PostgreSQL xử lý 390K người dùng và 10-14K DAU mà không gặp vấn đề gì</p>
+</li>
+<li><p>Xác thực tích hợp (email, OAuth, magic link) mà ở quy mô của tôi sẽ tốn hơn $100/tháng trên Auth0</p>
+</li>
+<li><p>Lưu trữ file cho các file người dùng tải lên mà sẽ là thêm $20-30/tháng trên S3 + CloudFront</p>
+</li>
+<li><p>Đăng ký realtime cho các tính năng trực tiếp</p>
+</li>
+<li><p>Edge function cho logic serverless nhẹ</p>
+</li>
+<li><p>Row Level Security tích hợp vào tầng cơ sở dữ liệu, không gắn thêm như middleware</p>
+</li>
+</ul>
+<p>Nếu tôi xây tất cả những thứ này riêng lẻ: PostgreSQL được quản lý trên AWS RDS ($100-200/tháng), Auth0 hoặc Clerk ($100+/tháng), S3 + CloudFront ($20-50/tháng), một dịch vụ realtime như Pusher ($50-100/tháng)... tôi sẽ dễ dàng phải trả $300-500/tháng cho cùng chức năng. Supabase gộp tất cả với giá $187.</p>
+<p>Gói Pro ($25/tháng) bao phủ hầu hết các startup. Tôi đang ở một bậc cao hơn vì kích thước cơ sở dữ liệu và băng thông của mình, nhưng ngay cả ở mức $187, nó là một trong những món hời tốt nhất trong toàn bộ stack của tôi.</p>
+<p>Lời khuyên hạ tầng của tôi cho các giai đoạn khác nhau:</p>
+<p>Mới bắt đầu (0-1K người dùng, ngân sách $0-50/tháng):</p>
+<ul>
+<li><p>Gói miễn phí của Supabase (giới hạn hào phóng, cơ sở dữ liệu 500MB, lưu trữ 1GB)</p>
+</li>
+<li><p>Gói miễn phí của Railway hoặc một gói khởi đầu $5/tháng</p>
+</li>
+<li><p>Tổng: $0-30/tháng. Nghiêm túc đấy. Bạn có thể ra mắt một sản phẩm thực với chi phí bằng một gói đăng ký Netflix.</p>
+</li>
+</ul>
+<p>Đang phát triển (1K-10K người dùng, ngân sách $50-200/tháng):</p>
+<ul>
+<li><p>Supabase Pro ở mức $25/tháng</p>
+</li>
+<li><p>Railway ở mức $50-100/tháng</p>
+</li>
+<li><p>Bắt đầu tách các worker nền khỏi máy chủ API của bạn</p>
+</li>
+<li><p>Tổng: $75-125/tháng. Vẫn cực kỳ tinh gọn cho hàng nghìn người dùng hoạt động.</p>
+</li>
+</ul>
+<p>Đang mở rộng (10K+ người dùng, ngân sách $200-500/tháng):</p>
+<ul>
+<li><p>Supabase Pro + mở rộng dựa trên mức sử dụng ($100-200/tháng)</p>
+</li>
+<li><p>Railway với tài nguyên chuyên dụng ($200-300/tháng)</p>
+</li>
+<li><p>Cân nhắc thêm một tầng cache (Redis trên Railway hoặc Upstash)</p>
+</li>
+<li><p>Đây là nơi tôi đang ở. Tổng hạ tầng: $476/tháng phục vụ 14K DAU.</p>
+</li>
+</ul>
+<p>Cái bẫy cần tránh: Đừng thiết kế hạ tầng quá mức ngay từ ngày đầu. Tôi đã thấy các lập trình viên solo thiết lập các cụm Kubernetes, cơ sở dữ liệu đa vùng và bộ cân bằng tải cho các ứng dụng có 50 người dùng. Đó không phải kỹ thuật, đó là trì hoãn. Hãy bắt đầu đơn giản. Supabase + Railway. Hai dịch vụ. Một cơ sở dữ liệu. Một máy chủ. Ra mắt sản phẩm. Bạn luôn có thể di chuyển sau khi doanh thu biện minh cho điều đó.</p>
+<p>Và đây là điều không ai nói với bạn: hầu hết chi phí hạ tầng mở rộng dưới tuyến tính theo người dùng. Đi từ 1K lên 10K người dùng không làm hóa đơn máy chủ của bạn tăng gấp 10. Chi phí Railway của tôi hầu như không thay đổi khi tôi đi từ 5K lên 14K DAU vì hầu hết tính toán là suy luận AI (thứ mở rộng theo các lần gọi API, không phải kích thước máy chủ). Cơ sở dữ liệu của bạn lớn hơn, băng thông của bạn tăng lên, nhưng chi phí hạ tầng cơ sở vẫn tương đối phẳng.</p>
+<p>Đó là vẻ đẹp của việc xây dựng trên các nền tảng được quản lý. Bạn trả cho những gì bạn dùng, và giá mở rộng duyên dáng hơn nhiều so với &quot;tôi cần một máy chủ lớn hơn.&quot;</p>
+<h3>Bước 5: Kỹ thuật prompt là kỹ thuật chi phí</h3>
+<p>Không ai nói về điều này đủ nhiều.</p>
+<p>Một prompt viết tệ không chỉ cho kết quả tệ hơn - nó còn tốn nhiều hơn. Prompt dài hơn = nhiều token đầu vào hơn = hóa đơn cao hơn. Đầu ra dài dòng bạn không cần = nhiều token đầu ra hơn = hóa đơn cao hơn.</p>
+<p>Những điều tôi đã làm:</p>
+<p>Cắt ngắn system prompt. Các system prompt gốc của tôi dài 800-1,200 token mỗi cái. Tôi giảm chúng xuống 200-400 mà không mất chất lượng. Đó là mức giảm 60% chi phí đầu vào trên mọi request.</p>
+<p>Chỉ định định dạng đầu ra. Thay vì để model lan man, tôi nói cho nó chính xác định dạng tôi muốn. &quot;Respond in JSON with these 3 fields.&quot; Không mở đầu, không giải thích, không thừa thãi. Đầu ra ngắn hơn = đầu ra rẻ hơn.</p>
+<p>(Bản dịch prompt trên: &quot;Trả lời bằng JSON với 3 trường này.&quot;)</p>
+<p>Loại bỏ ngữ cảnh thừa. Tôi đã nhồi lịch sử hội thoại vào mọi request &quot;phòng khi cần.&quot; Giờ tôi chỉ bao gồm những gì liên quan đến truy vấn hiện tại. Chỉ riêng điều này đã cắt token đầu vào 40%.</p>
+<p>Dùng đầu ra có cấu trúc. Khi tôi cần JSON trả về, tôi dùng các tính năng đầu ra có cấu trúc (function calling, JSON mode). Model tạo ít rác hơn, nghĩa là ít lần thử lại hơn, nghĩa là ít lần gọi API hơn.</p>
+<h3>Bước 6: Gom lô và debounce mọi thứ</h3>
+<p>AI thời gian thực thì đắt. AI không hẳn thời gian thực thì rẻ.</p>
+<p>Nếu tính năng của bạn không cần phản hồi trong dưới 2 giây, hãy gom lô nó.</p>
+<ul>
+<li><p>Người dùng tải lên 5 hình ảnh? Đừng thực hiện 5 lần gọi API riêng. Gom chúng thành một.</p>
+</li>
+<li><p>Người dùng đang gõ một tin nhắn? Đừng gọi AI ở mỗi lần gõ phím. Debounce và đợi đến khi họ ngừng gõ.</p>
+</li>
+<li><p>Người dùng tạo nội dung rồi ngay lập tức tạo lại? Đưa request thứ hai vào hàng đợi và hủy request đầu tiên.</p>
+</li>
+<li><p>Phân tích và gắn thẻ nền? Chạy chúng trong một job gom lô hằng đêm, không phải ở mỗi hành động của người dùng.</p>
+</li>
+</ul>
+<p>Batch API của OpenAI cho bạn giảm 50% đối với các khối lượng công việc không phải thời gian thực. Điều đó áp dụng cho mọi model - GPT-5, GPT-5 Mini, Nano, tất cả. Tôi chuyển toàn bộ xử lý nền của mình qua nó. Đó là mức giảm thẳng 50% cho đúng nghĩa là cùng một đầu ra, chỉ được giao trong vòng 24 giờ thay vì vài giây.</p>
+<p>Để tôi làm phép toán cho bạn. GPT-5 Mini thông thường có giá $0.25/M đầu vào. Qua Batch API, nó giảm xuống $0.125/M. Kết hợp với prompt caching (cho bạn giảm 90% token đầu vào được cache), chi phí hiệu quả của bạn cho các thao tác gom lô lặp lại trở nên gần như không đáng kể. Tôi đang nói đến những phần nhỏ của một xu cho mỗi request.</p>
+<p>Tôi gom lô mọi thứ tôi có thể: gắn thẻ nội dung hằng đêm, phân tích hành vi người dùng, tóm tắt hàng loạt nội dung do người dùng tạo, kiểm duyệt tự động. Không thứ nào trong số này cần phản hồi thời gian thực. Người dùng thậm chí không biết các quy trình này chạy. Nhưng chúng làm sản phẩm tốt hơn - và chúng tốn gần như không gì qua xử lý gom lô.</p>
+<h3>Bước 7: Chuyển sang DeepInfra cho các model giọng nói - Đây là khoảnh khắc &quot;Sao mình không làm điều này sớm hơn&quot; lớn nhất của tôi</h3>
+<p>Để tôi kể cho bạn về khoản mục $190/tháng trên hóa đơn của tôi: Chuyển giọng nói thành văn bản.</p>
+<p>Tôi đã dùng kết hợp ElevenLabs và Whisper API của OpenAI cho việc phiên âm và chuyển văn bản thành giọng nói. Cả hai đều là sản phẩm tuyệt vời. Cả hai cũng đắt khi bạn xử lý hàng nghìn phút âm thanh mỗi tháng.</p>
+<p>Whisper API của OpenAI có giá khoảng $0.006 mỗi phút. ElevenLabs tính phí dựa trên ký tự với các bậc đăng ký - và một khi bạn vượt giới hạn gói của mình, các khoản vượt mức cộng dồn nhanh chóng. Chỉ riêng chi phí TTS của tôi đã leo tới $300/tháng.</p>
+<p>Rồi tôi khám phá DeepInfra.</p>
+<p>Vấn đề là thế này - tôi dùng Whisper v3 cho toàn bộ việc chuyển giọng nói thành văn bản của mình. Đó là cùng một model dù tôi gọi nó qua API của OpenAI hay qua DeepInfra. Đúng nghĩa là cùng một model Whisper Large v3 mã nguồn mở, cùng trọng số, cùng độ chính xác, cùng mọi thứ. Khác biệt duy nhất? OpenAI tính $0.006 mỗi phút. DeepInfra tính $0.00045 mỗi phút. Rẻ hơn 13 lần. Cho đúng cùng một model. Cùng chất lượng phiên âm. Tôi chuyển đổi và không một người dùng nào nhận thấy - vì không có gì thay đổi ngoại trừ hóa đơn.</p>
+<p>DeepInfra cũng host nhiều model TTS tuyệt vời - Kokoro TTS, Qwen3-TTS, Inworld TTS, và nhiều hơn nữa. Thay vì trả mức giá theo ký tự của ElevenLabs, tôi chuyển sang các model TTS mã nguồn mở trên DeepInfra như Kokoro (82M tham số, chất lượng tốt đáng ngạc nhiên) và Inworld TTS cho nhu cầu đa ngôn ngữ. Chi phí giảm từ hàng đô la xuống hàng xu cho mỗi nghìn ký tự.</p>
+<p>Đây là cách việc di chuyển trông như thế nào:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HF7aCb2aQAAI1rY.png?format=jpg&amp;name=large" alt=""></p>
+<p>Phần tốt nhất? API của DeepInfra tương thích với OpenAI. Đúng nghĩa là thay đổi base URL và API key trong code của bạn. Chỉ vậy thôi. Một cuộc di chuyển 5 phút giúp tôi tiết kiệm hơn $150/tháng.</p>
+<pre><code class="language-javascript">// Before: OpenAI
+const client = new OpenAI({ apiKey: OPENAI_KEY });
+
+// After: DeepInfra (same SDK, same interface)
+const client = new OpenAI({
+  apiKey: DEEPINFRA_KEY,
+  baseURL: &quot;https://api.deepinfra.com/v1&quot;
+});
+</code></pre>
+<p>(Bản dịch code trên: // Trước: OpenAI — tạo client với OPENAI_KEY. // Sau: DeepInfra (cùng SDK, cùng giao diện) — tạo client với DEEPINFRA_KEY và baseURL của DeepInfra.)</p>
+<p>Đánh đổi chất lượng? Đối với chuyển giọng nói thành văn bản, không có đánh đổi nào - đó đúng nghĩa là cùng một model Whisper. Đối với TTS, các model mã nguồn mở có lẽ tự nhiên bằng khoảng 90% giọng cao cấp của ElevenLabs. Nhưng đối với trường hợp sử dụng của tôi - phản hồi âm thanh trong ứng dụng và thuyết minh nội dung - 90% đó là quá đủ. Người dùng của tôi không bao giờ nhận thấy sự chuyển đổi.</p>
+<p>Nếu bạn đang chi $100+/tháng cho các API giọng nói qua các nhà cung cấp cao cấp, hãy kiểm tra DeepInfra (hoặc các nền tảng suy luận tương tự như Groq, Fireworks, Together.ai). Hệ sinh thái model giọng nói mã nguồn mở đã trở nên cực kỳ tốt, và các nền tảng này cho phép bạn dùng chúng mà không cần quản lý hạ tầng GPU của riêng mình.</p>
+<p>Chỉ riêng sự chuyển đổi này đã đưa chi phí liên quan đến giọng nói của tôi từ $190/tháng xuống khoảng $30/tháng. Đó là $160/tháng được tiết kiệm bằng cách thay đổi hai dòng code.</p>
+<p>(Ghi chú nhanh: Tôi không được DeepInfra tài trợ. Không ai trả tiền cho tôi để nói điều này. Tôi chia sẻ vì tôi thực sự đang dùng nó và giá rẻ đến vô lý. Chỉ vậy thôi.)</p>
+<h3>Bước 8: Giám sát, đo lường và tiêu diệt lãng phí</h3>
+<p>Bạn không thể tối ưu những gì bạn không đo lường.</p>
+<p>Tôi theo dõi:</p>
+<ul>
+<li><p>Chi phí cho mỗi tính năng: Tính năng AI nào tốn nhiều nhất? Người dùng có thực sự dùng chúng không?</p>
+</li>
+<li><p>Chi phí cho mỗi người dùng: Chi phí AI trung bình của tôi cho mỗi DAU là bao nhiêu? (Hiện khoảng $0.06/ngày)</p>
+</li>
+<li><p>Tỷ lệ cache hit: Tôi có đang cache hiệu quả không? (Mục tiêu: &gt;30%)</p>
+</li>
+<li><p>Tỷ lệ lỗi/thử lại: Các request thất bại được thử lại là lãng phí thuần túy</p>
+</li>
+</ul>
+<p>Tôi phát hiện một tính năng tốn $180/tháng và được 12 người dùng. Tôi đã tiêu diệt nó. Không ai phàn nàn.</p>
+<p>Tôi phát hiện một tính năng khác có tỷ lệ thử lại 15% vì thiết kế prompt tệ. Tôi sửa prompt, tiết kiệm $80/tháng trong các lần gọi lãng phí.</p>
+<p>Những rò rỉ nhỏ đánh chìm những con tàu lớn. Hãy kiểm tra chi phí của bạn hằng tháng.</p>
+<h3>Bước 9: Thương lượng và dùng credit</h3>
+<p>Điều này đơn giản nhưng mọi người quên:</p>
+<ul>
+<li><p>Credit startup: Anthropic, OpenAI, Google - tất cả đều có chương trình startup. Hãy nộp đơn. Tôi đã nhận hàng nghìn credit miễn phí.</p>
+</li>
+<li><p>Giảm giá cam kết sử dụng: Nếu bạn đang chi $500+/tháng cho một API, hãy liên hệ và yêu cầu giá theo khối lượng. Điều tệ nhất họ có thể nói là không.</p>
+</li>
+<li><p>Chiến lược đa nhà cung cấp: Tôi dùng OpenAI, Claude VÀ Llama. Không phải vì tôi thích sự phức tạp - mà vì tôi có thể chuyển mỗi request tới nhà cung cấp nào đưa ra tỷ lệ giá trên chất lượng tốt nhất cho tác vụ cụ thể đó.</p>
+</li>
+</ul>
+<p>Để tôi nói thật về bối cảnh 2026 - đó là thị trường của người mua và bạn nên tận dụng:</p>
+<p>OpenAI có GPT-5 ở mức $1.25/$10, nhưng Nano ở mức $0.10/$0.40 cho công việc hàng loạt. Anthropic có Claude Haiku ở mức $0.25/$1.25, tuyệt vời cho các tác vụ nhẹ. Google có Gemini Flash ở mức $0.30/M, cạnh tranh cho việc sử dụng khối lượng cao. Và rồi có DeepSeek V3 ở mức $0.14/$0.28 cho mỗi triệu token - rẻ đến vô lý cho các tác vụ không cần trí thông minh tiên phong.</p>
+<p>Vấn đề không phải là dùng mọi nhà cung cấp. Vấn đề là biết những gì có sẵn để bạn có thể đưa ra quyết định định tuyến sáng suốt. Cá nhân tôi gắn bó với OpenAI (GPT-5 Mini + Nano) cho hầu hết các tác vụ, Claude Sonnet cho công việc sáng tạo/phân tích phức tạp, Llama cho các job nền tự host, và DeepInfra cho giọng nói. Bốn nhà cung cấp, không trung thành, tiết kiệm tối đa.</p>
+<p>Sự cạnh tranh giữa các nhà cung cấp là đòn bẩy của bạn. Hãy dùng nó.</p>
+<h3>Bức tranh toàn cảnh</h3>
+<p>Đây là cách tối ưu chi phí AI của tôi trông như thế nào dưới dạng một hệ thống:</p>
+<ol>
+<li><p>Định tuyến theo độ phức tạp → Đúng model cho đúng tác vụ</p>
+</li>
+<li><p>Cache mạnh tay → Không bao giờ trả hai lần cho cùng một câu trả lời</p>
+</li>
+<li><p>Tự host các tác vụ hàng hóa → Chi phí cố định thắng chi phí theo token ở quy mô lớn</p>
+</li>
+<li><p>Chọn đúng stack hạ tầng → Railway + Supabase, tinh gọn và được quản lý</p>
+</li>
+<li><p>Thiết kế prompt tinh gọn → Mỗi token đều tốn tiền</p>
+</li>
+<li><p>Gom lô công việc không khẩn cấp → Giảm 50% cho sự kiên nhẫn</p>
+</li>
+<li><p>Dùng các nền tảng suy luận cho giọng nói → Cùng model, rẻ hơn 10 lần</p>
+</li>
+<li><p>Giám sát và tiêu diệt lãng phí → Kiểm tra hằng tháng, cắt không thương tiếc</p>
+</li>
+<li><p>Thương lượng và đa dạng hóa → Dùng credit, giá theo khối lượng, đa nhà cung cấp</p>
+</li>
+</ol>
+<p>Kết quả: $703/tháng chi phí AI (OpenAI + Claude + Llama + giọng nói DeepInfra) phục vụ 14K người dùng hoạt động hằng ngày.</p>
+<p>Đó là khoảng $0.05 cho mỗi DAU mỗi tháng. Giảm từ $1.20 khi tôi bắt đầu.</p>
+<p>Mức giảm 96%.</p>
+<h3>Bài học thực sự</h3>
+<p>Đây là điều tôi muốn bạn rút ra từ điều này:</p>
+<p>Đừng tối ưu quá sớm.</p>
+<p>Khi tôi có 200 người dùng, tôi lẽ ra nên tập trung vào việc đạt 2,000 người dùng - không phải cắt $50 khỏi hóa đơn AI của mình. Thời gian tôi dành để tối ưu ở quy mô nhỏ là thời gian tôi có thể dành cho marketing và sản phẩm.</p>
+<p>Bài đăng gốc của tôi đã nói: Marketing + xây dựng trước, tối ưu chi phí sau.</p>
+<p>Điều đó vẫn đúng. Nhưng &quot;sau&quot; cuối cùng cũng đến. Và khi nó đến - khi bạn ở mức 10K+ DAU và hóa đơn AI đang ăn vào biên lợi nhuận của bạn - playbook này là cách bạn sửa nó.</p>
+<p>Xây dựng trước. Phát triển trước. Rồi tối ưu như thể khả năng sinh lời của bạn phụ thuộc vào nó.</p>
+<p>Bởi vì nó thực sự phụ thuộc vào nó.</p>
+<h3>Một ghi chú cho indie hacker, nhà sáng lập solo và các đội nhỏ</h3>
+<p>Phần này dành riêng cho bạn - vì tôi đã là bạn không lâu trước đây.</p>
+<p>Khi bạn là một nhà sáng lập solo hoặc điều hành một đội 2-3 người với ngân sách eo hẹp, bạn không có sự xa xỉ của một đường băng được VC tài trợ để đốt qua. Mỗi đô la đều quan trọng. Bạn không tối ưu cho hiệu quả &quot;có thì tốt&quot; - bạn đang tối ưu cho sự sống còn.</p>
+<p>Và đây là điều tôi mất quá lâu để hiểu: khi ngân sách của bạn nhỏ, cắt chi phí LÀ tăng lợi nhuận. Chúng là cùng một thứ.</p>
+<p>Hãy nghĩ về điều đó. Nếu ứng dụng của bạn kiếm $5,000/tháng và chi phí AI của bạn là $1,200/tháng, đó là 24% doanh thu của bạn biến mất trước cả khi bạn trả cho hosting, tên miền và tiền thuê nhà của chính mình. Cắt hóa đơn AI đó xuống $300/tháng bằng các chiến lược trong bài viết này, và bạn vừa tự cho mình một khoản tăng lương $900/tháng. Đó là $10,800/năm trở lại túi bạn - mà không cần thu hút một người dùng mới nào.</p>
+<p>Các công ty lớn có thể đủ khả năng lãng phí. Họ có cả đội tài chính để tìm cách xử lý sau. Bạn thì không. Đối với indie hacker, tối ưu chi phí vận hành là đòn bẩy tăng trưởng bị đánh giá thấp nhất. Nó không hào nhoáng. Không ai đăng trên X về việc &quot;Tôi chuyển từ Opus sang Haiku và tiết kiệm $400/tháng.&quot; Nhưng $400 đó có thể tài trợ ngân sách marketing của bạn cho tháng đó. Hoặc mua cho bạn thêm một tháng đường băng. Hoặc cho phép bạn thuê một nhà thầu bán thời gian để xây tính năng bạn đã trì hoãn.</p>
+<p>Đây là điều tôi sẽ nói với bản thân trong quá khứ:</p>
+<p>Tháng 1-3: Dùng bất kỳ model nào hoạt động. Ra mắt nhanh. Xác thực ý tưởng. Đừng nghĩ về chi phí nữa - bạn có những vấn đề lớn hơn (như tìm người dùng).</p>
+<p>Tháng 3-6: Giờ bạn có người dùng. Hãy xem hóa đơn AI của bạn lần đầu tiên. Triển khai định tuyến model (Bước 1). Chuyển các tác vụ đơn giản sang Nano hoặc Haiku. Chỉ riêng điều này sẽ cắt hóa đơn của bạn 50-60% trong một buổi chiều.</p>
+<p>Tháng 6-12: Triển khai cache, chuyển sang DeepInfra cho giọng nói, thiết lập Batch API cho các job nền. Đến lúc này, chi phí cho mỗi người dùng của bạn nên đủ thấp để việc mở rộng không còn làm bạn sợ nữa.</p>
+<p>Tháng 12+: Bạn đang in tiền. Chi phí vận hành của bạn tinh gọn. Mỗi người dùng mới gần như là lợi nhuận thuần ở phía AI. Giờ bạn có thể tái đầu tư những khoản tiết kiệm đó vào marketing, tính năng mới, hoặc - ý tưởng điên rồ - trả cho chính mình nhiều hơn.</p>
+<p>Những indie hacker chiến thắng không phải là những người có ngân sách lớn nhất. Họ là những người vắt kiệt giá trị nhất từ mỗi đô la. Tối ưu chi phí AI không phải công việc backend nhàm chán - đó là một lợi thế cạnh tranh. Đó là sự khác biệt giữa việc hết tiền vào tháng 8 và có lãi vào tháng 6.</p>
+<p>Mỗi đô la bạn tiết kiệm được trên hạ tầng là một đô la đi thẳng vào kết quả cuối cùng của bạn. Đối với một nhà sáng lập solo, đó không chỉ là một con số trên bảng tính. Đó là tiền thuê nhà. Đó là tự do. Đó là thêm một tháng bạn được tiếp tục xây dựng.</p>
+<p>Đừng ngủ quên trên điều này.</p>
+<p>Chúc may mắn các bạn 🫡</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HF7c8BAasAE2GUD.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I shared my operational bill: $1,679/month running apps that serve 390K users and generate $30K/month in revenue.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2044072432814960863" target="_blank" rel="noopener">https://x.com/i/status/2044072432814960863</a></p>
+</blockquote>
+<p>People lost their minds.</p>
+<p>&quot;How is your AI cost so low?&quot; </p>
+<p>&quot;You&#39;re running OpenAI + Claude + Llama for under $900?&quot; </p>
+<p>&quot;What&#39;s the trick?&quot;</p>
+<p>There&#39;s no single trick. It&#39;s a system. And I learned most of it the hard way - by burning money first.</p>
+<p>Here&#39;s everything I know about keeping AI costs as low as humanly possible.</p>
+<h3>The Mistake Everyone Makes</h3>
+<p>When I first integrated AI into my apps, I did what every developer does: I picked the biggest, most capable model available - GPT-5 - routed every single request through it, and watched my bill climb like a rocket.</p>
+<p>Let me give you some context. GPT-5 costs $1.25 per million input tokens and $10.00 per million output tokens. That sounds cheap until you multiply it by thousands of requests per day. Every classification, every summary, every &quot;extract this one field from a JSON&quot; - all going through a $10/M output model.</p>
+<p>$2,400 in the first month. For maybe 2,000 daily active users.</p>
+<p>That&#39;s $1.20 per DAU per month. At that rate, scaling to 14K DAU would cost me $16,800/month just on AI. More than half my revenue - gone.</p>
+<p>I panicked. Started thinking about removing AI features entirely.</p>
+<p>Then I stepped back and actually studied what my users were doing.</p>
+<h3>Step 1: Not Every Request Deserves a Big Model</h3>
+<p>This is the single highest-impact change you can make. And in 2025/2026, OpenAI has made it embarrassingly easy with their model lineup.</p>
+<p>I audited every AI call in my app and categorized them:</p>
+<ul>
+<li><p>Simple tasks (60% of requests): Classification, extraction, formatting, short summaries</p>
+</li>
+<li><p>Medium tasks (30%): Conversational responses, content generation, moderate reasoning</p>
+</li>
+<li><p>Complex tasks (10%): Long-form analysis, multi-step reasoning, creative writing</p>
+</li>
+</ul>
+<p>I was sending 100% of these to GPT-5.</p>
+<p>The fix was embarrassingly simple: route simple tasks to smaller, cheaper models.</p>
+<p>Let me break down the current OpenAI model lineup and what each one actually costs, because this is where most developers leave money on the table:</p>
+<p>GPT-5 - The flagship. $1.25/M input, $10.00/M output. This is the smartest model OpenAI offers. It handles text, images, structured output - the works. But it&#39;s also the most expensive. You do NOT need this for &quot;extract the user&#39;s name from this sentence.&quot;</p>
+<p>GPT-5 Mini - The sweet spot. $0.25/M input, $2.00/M output. This is 5x cheaper than full GPT-5 on input and 5x cheaper on output. For most medium-complexity tasks - chatbot responses, content generation, summarization - GPT-5 Mini is indistinguishable from the full model. I route about 30% of my traffic here.</p>
+<p>GPT-4.1 Nano - The workhorse. $0.10/M input, $0.40/M output. This tiny model is absurdly cheap. For simple classification, entity extraction, formatting, and anything that doesn&#39;t require deep reasoning - Nano handles it perfectly. I route 50-60% of all my AI requests through Nano. At $0.10/M input tokens, you&#39;d have to process 10 million tokens to spend a single dollar on input.</p>
+<p>GPT-4.1 Mini - The middle ground. $0.40/M input, $1.60/M output. Sits between Nano and GPT-5 Mini. Good for tasks that need a bit more intelligence than Nano but don&#39;t justify GPT-5 Mini pricing.</p>
+<p>Here&#39;s roughly what my routing looks like in practice:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HF7aQLJasAEBSXy.png?format=jpg&amp;name=large" alt=""></p>
+<p>Just this one change cut my AI bill by about 60%.</p>
+<p>And here&#39;s the thing people miss: OpenAI also offers prompt caching now. If you send the same system prompt repeatedly (which you do - every request to the same feature has the same system prompt), cached input tokens cost only 10% of the normal price. So that $0.10/M for Nano? It becomes $0.01/M for the cached portion. Essentially free.</p>
+<p>On top of that, I also use Claude Haiku ($0.25/M input, $1.25/M output) from Anthropic for certain tasks where I want a different &quot;personality&quot; in responses, and Llama (self-hosted, $0/token) for background processing. The multi-provider approach isn&#39;t just about redundancy - it&#39;s about matching each request to the cheapest model that can handle it well.</p>
+<p>The key insight: your users cannot tell the difference on simple tasks. Nobody notices that their text got summarized by a $0.10/M token model instead of a $10/M token model. The output is identical for 90% of use cases.</p>
+<p>Here&#39;s a practical example. I have a feature that classifies user input into one of 8 categories. The prompt is simple: &quot;Classify this text into one of the following categories: [list]. Respond with only the category name.&quot;</p>
+<ul>
+<li><p>Running this on GPT-5: costs ~$10 per million outputs</p>
+</li>
+<li><p>Running this on GPT-4.1 Nano: costs ~$0.40 per million outputs</p>
+</li>
+<li><p>Accuracy difference: literally 0%. Both get it right 99%+ of the time.</p>
+</li>
+</ul>
+<p>That&#39;s a 25x cost reduction on a single feature. Multiply that across every simple task in your app, and you start to understand why model routing is step #1.</p>
+<p>A rant I need to get off my chest: Stop using Opus for everything.</p>
+<p>I see this constantly in indie dev communities. Someone builds an app, plugs in Claude Opus - the most powerful (and most expensive) model Anthropic offers - and uses it for everything. Summarizing a paragraph. Extracting a name from a string. Classifying a support ticket. Formatting a date.</p>
+<p>That&#39;s like hiring a $500/hour lawyer to proofread your grocery list.</p>
+<p>Claude Opus costs $15/M input and $75/M output. GPT-5 is $1.25/$10. These are frontier models designed for the hardest problems: deep research, complex multi-step reasoning, nuanced creative work, tasks where the quality difference between a top-tier model and a mid-tier model actually matters.</p>
+<p>But here&#39;s the uncomfortable truth: for 80-90% of tasks in a typical app, the quality difference between Opus and Haiku is zero. Not small. Zero. Your classification task doesn&#39;t get &quot;more classified&quot; because you used a $75/M output model instead of a $1.25/M one.</p>
+<p>I made this exact mistake. Early on, I had Claude Opus handling some conversational features because I wanted &quot;the best quality.&quot; I was spending roughly $400/month on those calls alone. Then I ran a blind comparison - I routed the same 1,000 requests through Opus and through Haiku, had users rate the responses, and the satisfaction scores were statistically identical. Same user happiness. 60x price difference.</p>
+<p>Here&#39;s my rule of thumb for choosing models:</p>
+<p>Use frontier models (Opus, GPT-5, o3) when:</p>
+<ul>
+<li><p>The task requires genuine multi-step reasoning or deep analysis</p>
+</li>
+<li><p>You&#39;re building a product where AI quality IS the product (writing tools, research assistants)</p>
+</li>
+<li><p>Errors are expensive (medical, legal, financial contexts)</p>
+</li>
+<li><p>You&#39;re prototyping and need to figure out if AI can even solve the problem</p>
+</li>
+</ul>
+<p>Use mid-tier models (Sonnet, GPT-5 Mini) when:</p>
+<ul>
+<li><p>Conversational responses that need to sound natural</p>
+</li>
+<li><p>Content generation (blog drafts, social posts, descriptions)</p>
+</li>
+<li><p>Moderate reasoning tasks (comparisons, recommendations)</p>
+</li>
+</ul>
+<p>Use cheap models (Haiku, Nano, Llama) when:</p>
+<ul>
+<li><p>Classification, tagging, categorization</p>
+</li>
+<li><p>Data extraction and formatting</p>
+</li>
+<li><p>Simple summarization</p>
+</li>
+<li><p>Any task with a deterministic or near-deterministic answer</p>
+</li>
+<li><p>Background processing users never see</p>
+</li>
+</ul>
+<p>The model you choose should match the complexity of the task - not your ego, not your anxiety about quality, not your assumption that &quot;bigger is always better.&quot; Use the right tool for the right job. Your margin will thank you.</p>
+<h3>Step 2: Cache Like Your Wallet Depends on It</h3>
+<p>Because it does.</p>
+<p>I found that roughly 25-30% of my AI requests were nearly identical. Users asking the same types of questions, requesting the same transformations, generating similar content.</p>
+<p>My caching strategy:</p>
+<p>Semantic caching - I hash the core intent of a request (not the exact wording) and check if I&#39;ve seen something similar in the last 24 hours. If the similarity score is above 0.92, I serve the cached response.</p>
+<p>Result caching - For deterministic tasks (classification, extraction, formatting), I cache the output keyed to the input. Same input = same output = no reason to call the API again.</p>
+<p>Template caching - For common workflows, I pre-generate responses during off-peak hours and serve them instantly. Users think the AI is fast. It is - because it already ran 3 hours ago.</p>
+<p>This saved me another 20-25% on API costs. And it made the app faster, which users actually noticed and loved.</p>
+<h3>Step 3: Self-Host Where It Makes Sense</h3>
+<p>This is where Llama enters the picture.</p>
+<p>I run Llama for a specific subset of tasks that are:</p>
+<ul>
+<li><p>High volume</p>
+</li>
+<li><p>Low complexity</p>
+</li>
+<li><p>Latency-tolerant (user isn&#39;t staring at a loading spinner)</p>
+</li>
+</ul>
+<p>Background processing, batch summarization, content tagging - these all run on self-hosted Llama. The marginal cost per request is essentially zero after the server cost.</p>
+<p>My Railway server ($289/month) handles both my application backend AND local Llama inference for lightweight tasks. That&#39;s a fixed cost regardless of how many requests I process.</p>
+<p>Compare that to paying per-token for every single request. At 14K DAU, the math is brutal if you&#39;re using only API-based models.</p>
+<p>When to self-host vs. use APIs:</p>
+<ul>
+<li><p>Self-host: High volume, simple tasks, background processing, when you need data privacy</p>
+</li>
+<li><p>Use APIs: Complex reasoning, low volume, when you need cutting-edge quality, when you can&#39;t afford GPU infra</p>
+</li>
+</ul>
+<p>Don&#39;t self-host everything. Don&#39;t API everything. Mix and match based on the actual workload.</p>
+<h3>Step 4: Your Infrastructure Stack Is a Cost Decision Too</h3>
+<p>People obsess over AI model pricing but completely ignore the infrastructure underneath. Let me break down my actual infra stack because these numbers matter just as much.</p>
+<p>Railway: $289/month</p>
+<p>Railway is where my entire backend lives. NestJS API server, background workers, cron jobs, Redis for queuing, and lightweight Llama inference. All on one platform.</p>
+<p>Why Railway and not AWS or GCP? Because I&#39;m a solo developer, not a DevOps team. Railway gives me one-click deploys from GitHub, automatic scaling, built-in logging, and zero infrastructure management. I push code, it deploys. That&#39;s it.</p>
+<p>Could I run the same thing on a $50/month VPS? Technically yes. But I&#39;d spend 10-15 hours a month managing servers, debugging Docker issues, handling SSL certificates, setting up monitoring, and dealing with downtime at 2am. My time is worth more than $239/month. Railway lets me focus on building the product instead of babysitting servers.</p>
+<p>That said, here&#39;s my honest take on Railway&#39;s pricing: it&#39;s not the cheapest option. If you&#39;re running a very compute-heavy workload or you need GPU instances, Railway gets expensive fast. For those cases, look at alternatives like Fly.io (great for edge deployments), Coolify on Hetzner (self-hosted PaaS on cheap European servers, as low as $4-5/month for a decent VPS), or just a raw VPS from DigitalOcean or Hetzner if you&#39;re comfortable with server management.</p>
+<p>My rule: if your time is expensive and your server bill is under $500/month, use a managed platform. If your server bill crosses $500/month, it&#39;s time to consider self-hosting on cheaper hardware.</p>
+<p>Supabase: $187/month</p>
+<p>Supabase is my database, auth, and file storage. All in one. PostgreSQL under the hood, which means I get a real database with real SQL, not some proprietary NoSQL thing I&#39;ll regret later.</p>
+<p>Here&#39;s why Supabase is a steal at $187/month for what I&#39;m getting:</p>
+<ul>
+<li><p>PostgreSQL database handling 390K users and 10-14K DAU with zero issues</p>
+</li>
+<li><p>Built-in auth (email, OAuth, magic links) that would cost me $100+/month on Auth0 at my scale</p>
+</li>
+<li><p>File storage for user uploads that would be another $20-30/month on S3 + CloudFront</p>
+</li>
+<li><p>Realtime subscriptions for live features</p>
+</li>
+<li><p>Edge functions for lightweight serverless logic</p>
+</li>
+<li><p>Row Level Security built into the database layer, not bolted on as middleware</p>
+</li>
+</ul>
+<p>If I built all of this separately: managed PostgreSQL on AWS RDS ($100-200/month), Auth0 or Clerk ($100+/month), S3 + CloudFront ($20-50/month), a realtime service like Pusher ($50-100/month)... I&#39;d easily be paying $300-500/month for the same functionality. Supabase bundles it all for $187.</p>
+<p>The Pro plan ($25/month) covers most startups. I&#39;m on a higher tier because of my database size and bandwidth, but even at $187 it&#39;s one of the best deals in my entire stack.</p>
+<p>My infra advice for different stages:</p>
+<p>Just starting out (0-1K users, $0-50/month budget):</p>
+<ul>
+<li><p>Supabase free tier (generous limits, 500MB database, 1GB storage)</p>
+</li>
+<li><p>Railway free tier or a $5/month starter plan</p>
+</li>
+<li><p>Total: $0-30/month. Seriously. You can launch a real product for the cost of a Netflix subscription.</p>
+</li>
+</ul>
+<p>Growing (1K-10K users, $50-200/month budget):</p>
+<ul>
+<li><p>Supabase Pro at $25/month</p>
+</li>
+<li><p>Railway at $50-100/month</p>
+</li>
+<li><p>Start separating your background workers from your API server</p>
+</li>
+<li><p>Total: $75-125/month. Still incredibly lean for thousands of active users.</p>
+</li>
+</ul>
+<p>Scaling (10K+ users, $200-500/month budget):</p>
+<ul>
+<li><p>Supabase Pro + usage-based scaling ($100-200/month)</p>
+</li>
+<li><p>Railway with dedicated resources ($200-300/month)</p>
+</li>
+<li><p>Consider adding a caching layer (Redis on Railway or Upstash)</p>
+</li>
+<li><p>This is where I am. Total infra: $476/month serving 14K DAU.</p>
+</li>
+</ul>
+<p>The trap to avoid: Don&#39;t over-engineer your infra from day one. I&#39;ve seen solo devs set up Kubernetes clusters, multi-region databases, and load balancers for apps with 50 users. That&#39;s not engineering, that&#39;s procrastination. Start simple. Supabase + Railway. Two services. One database. One server. Ship the product. You can always migrate later when the revenue justifies it.</p>
+<p>And here&#39;s something nobody tells you: most infra costs scale sub-linearly with users. Going from 1K to 10K users doesn&#39;t 10x your server bill. My Railway cost barely changed when I went from 5K to 14K DAU because most of the compute is AI inference (which scales with API calls, not server size). Your database gets bigger, your bandwidth goes up, but the base infrastructure cost stays relatively flat.</p>
+<p>That&#39;s the beauty of building on managed platforms. You pay for what you use, and the pricing scales way more gracefully than &quot;I need a bigger server.&quot;</p>
+<h3>Step 5: Prompt Engineering Is Cost Engineering</h3>
+<p>Nobody talks about this enough.</p>
+<p>A badly written prompt doesn&#39;t just give worse results - it costs more. Longer prompts = more input tokens = higher bills. Verbose outputs you don&#39;t need = more output tokens = higher bills.</p>
+<p>Things I did:</p>
+<p>Trimmed system prompts. My original system prompts were 800-1,200 tokens each. I got them down to 200-400 without losing quality. That&#39;s a 60% reduction in input cost on every single request.</p>
+<p>Specified output format. Instead of letting the model ramble, I tell it exactly what format I want. &quot;Respond in JSON with these 3 fields.&quot; No preamble, no explanation, no fluff. Shorter outputs = cheaper outputs.</p>
+<p>Removed redundant context. I was stuffing conversation history into every request &quot;just in case.&quot; Now I only include what&#39;s relevant to the current query. This alone cut input tokens by 40%.</p>
+<p>Used structured outputs. When I need JSON back, I use the structured output features (function calling, JSON mode). The model generates less garbage, which means fewer retries, which means fewer API calls.</p>
+<h3>Step 6: Batch and Debounce Everything</h3>
+<p>Real-time AI is expensive. Not-quite-real-time AI is cheap.</p>
+<p>If your feature doesn&#39;t need a response in under 2 seconds, batch it.</p>
+<ul>
+<li><p>User uploads 5 images? Don&#39;t make 5 separate API calls. Batch them into one.</p>
+</li>
+<li><p>User is typing a message? Don&#39;t call the AI on every keystroke. Debounce and wait until they stop typing.</p>
+</li>
+<li><p>User generates content and then immediately regenerates? Queue the second request and cancel the first.</p>
+</li>
+<li><p>Background analytics and tagging? Run them in a nightly batch job, not on every user action.</p>
+</li>
+</ul>
+<p>OpenAI&#39;s Batch API gives you 50% off for non-real-time workloads. That applies to every model - GPT-5, GPT-5 Mini, Nano, all of them. I route all my background processing through it. That&#39;s a straight 50% discount for literally the same output, just delivered within 24 hours instead of seconds.</p>
+<p>Let me do the math for you. GPT-5 Mini normally costs $0.25/M input. Through the Batch API, that drops to $0.125/M. Combined with prompt caching (which gives you 90% off on cached input tokens), your effective cost for repeated batch operations becomes almost negligible. I&#39;m talking fractions of a cent per request.</p>
+<p>I batch everything I can: nightly content tagging, user behavior analysis, bulk summarization of user-generated content, automated moderation. None of these need real-time responses. Users don&#39;t even know these processes run. But they make the product better - and they cost almost nothing through batch processing.</p>
+<h3>Step 7: Switch to DeepInfra for Speech Models - This Was My Biggest &quot;Why Didn&#39;t I Do This Sooner&quot; Moment</h3>
+<p>Let me tell you about the $190/month line item on my bill: Speech-to-text.</p>
+<p>I was using a combination of ElevenLabs and OpenAI&#39;s Whisper API for transcription and text-to-speech. Both are great products. Both are also expensive when you&#39;re processing thousands of audio minutes per month.</p>
+<p>OpenAI&#39;s Whisper API costs around $0.006 per minute. ElevenLabs charges based on characters with subscription tiers - and once you exceed your plan&#39;s limits, the overages add up fast. My TTS costs alone were creeping toward $300/month.</p>
+<p>Then I discovered DeepInfra.</p>
+<p>Here&#39;s the thing - I use Whisper v3 for all my speech-to-text. It&#39;s the same model whether I call it through OpenAI&#39;s API or through DeepInfra. Literally the same open-source Whisper Large v3 model, same weights, same accuracy, same everything. The only difference? OpenAI charges $0.006 per minute. DeepInfra charges $0.00045 per minute. That&#39;s 13x cheaper. For the exact same model. Same transcription quality. I switched and not a single user noticed - because nothing changed except the bill.</p>
+<p>DeepInfra also hosts a bunch of great TTS models - Kokoro TTS, Qwen3-TTS, Inworld TTS, and more. Instead of paying ElevenLabs&#39; per-character rates, I switched to open-source TTS models on DeepInfra like Kokoro (82M parameters, surprisingly good quality) and Inworld TTS for multilingual needs. The cost dropped from dollars to cents per thousand characters.</p>
+<p>Here&#39;s what the migration looked like:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HF7aCb2aQAAI1rY.png?format=jpg&amp;name=large" alt=""></p>
+<p>The best part? DeepInfra&#39;s API is OpenAI-compatible. Literally change the base URL and API key in your code. That&#39;s it. A 5-minute migration that saved me over $150/month.</p>
+<pre><code class="language-javascript">// Before: OpenAI
+const client = new OpenAI({ apiKey: OPENAI_KEY });
+
+// After: DeepInfra (same SDK, same interface)
+const client = new OpenAI({
+  apiKey: DEEPINFRA_KEY,
+  baseURL: &quot;https://api.deepinfra.com/v1&quot;
+});
+</code></pre>
+<p>The quality tradeoff? For speech-to-text, there is none - it&#39;s literally the same Whisper model. For TTS, the open-source models are maybe 90% as natural-sounding as ElevenLabs&#39; premium voices. But for my use case - in-app audio feedback and content narration - that 90% is more than enough. My users never noticed the switch.</p>
+<p>If you&#39;re spending $100+/month on speech APIs through premium providers, check DeepInfra (or similar inference platforms like Groq, Fireworks, Together.ai). The open-source speech model ecosystem has gotten incredibly good, and these platforms let you use them without managing your own GPU infrastructure.</p>
+<p>This single switch brought my speech-related costs from $190/month down to roughly $30/month. That&#39;s $160/month saved by changing two lines of code.</p>
+<p>(Quick note: I&#39;m not sponsored by DeepInfra. Nobody&#39;s paying me to say this. I&#39;m sharing it because I&#39;m actually using it and the pricing is absurdly cheap. That&#39;s it.)</p>
+<h3>Step 8: Monitor, Measure, and Kill Waste</h3>
+<p>You can&#39;t optimize what you don&#39;t measure.</p>
+<p>I track:</p>
+<ul>
+<li><p>Cost per feature: Which AI features cost the most? Are users actually using them?</p>
+</li>
+<li><p>Cost per user: What&#39;s my average AI cost per DAU? (Currently around $0.06/day)</p>
+</li>
+<li><p>Cache hit rate: Am I caching effectively? (Target: &gt;30%)</p>
+</li>
+<li><p>Error/retry rate: Failed requests that get retried are pure waste</p>
+</li>
+</ul>
+<p>I found one feature that cost $180/month and was used by 12 people. Killed it. Nobody complained.</p>
+<p>I found another feature with a 15% retry rate because of bad prompt design. Fixed the prompt, saved $80/month in wasted calls.</p>
+<p>Small leaks sink big ships. Audit your costs monthly.</p>
+<h3>Step 9: Negotiate and Use Credits</h3>
+<p>This one is straightforward but people forget:</p>
+<ul>
+<li><p>Startup credits: Anthropic, OpenAI, Google - they all have startup programs. Apply. I&#39;ve received thousands in free credits.</p>
+</li>
+<li><p>Committed use discounts: If you&#39;re spending $500+/month on an API, reach out and ask for volume pricing. The worst they can say is no.</p>
+</li>
+<li><p>Multi-provider strategy: I use OpenAI, Claude, AND Llama. Not because I love complexity - because I can route each request to whichever provider offers the best price-to-quality ratio for that specific task.</p>
+</li>
+</ul>
+<p>Let me be real about the 2026 landscape - it&#39;s a buyer&#39;s market and you should take advantage:</p>
+<p>OpenAI has GPT-5 at $1.25/$10, but Nano at $0.10/$0.40 for bulk work. Anthropic has Claude Haiku at $0.25/$1.25 which is excellent for lightweight tasks. Google has Gemini Flash at $0.30/M which is competitive for high-volume use. And then there&#39;s DeepSeek V3 at $0.14/$0.28 per million tokens - absurdly cheap for tasks that don&#39;t need frontier intelligence.</p>
+<p>The point isn&#39;t to use every provider. The point is to know what&#39;s available so you can make informed routing decisions. I personally stick to OpenAI (GPT-5 Mini + Nano) for most tasks, Claude Sonnet for complex creative/analytical work, Llama for self-hosted background jobs, and DeepInfra for speech. Four providers, zero loyalty, maximum savings.</p>
+<p>Competition between providers is your leverage. Use it.</p>
+<h3>The Full Picture</h3>
+<p>Here&#39;s what my AI cost optimization looks like as a system:</p>
+<ol>
+<li><p>Route by complexity → Right model for the right task</p>
+</li>
+<li><p>Cache aggressively → Never pay twice for the same answer</p>
+</li>
+<li><p>Self-host commodity tasks → Fixed cost beats per-token at scale</p>
+</li>
+<li><p>Pick the right infra stack → Railway + Supabase, lean and managed</p>
+</li>
+<li><p>Engineer lean prompts → Every token costs money</p>
+</li>
+<li><p>Batch non-urgent work → 50% off for patience</p>
+</li>
+<li><p>Use inference platforms for speech → Same models, 10x cheaper</p>
+</li>
+<li><p>Monitor and kill waste → Audit monthly, cut ruthlessly</p>
+</li>
+<li><p>Negotiate and diversify → Use credits, volume pricing, multi-provider</p>
+</li>
+</ol>
+<p>The result: $703/month in AI costs (OpenAI + Claude + Llama + DeepInfra speech) serving 14K daily active users.</p>
+<p>That&#39;s about $0.05 per DAU per month. Down from $1.20 when I started.</p>
+<p>A 96% reduction.</p>
+<h3>The Real Lesson</h3>
+<p>Here&#39;s what I want you to take away from this:</p>
+<p>Don&#39;t optimize prematurely.</p>
+<p>When I had 200 users, I should have been focused on getting to 2,000 users - not shaving $50 off my AI bill. The time I spent optimizing at small scale was time I could have spent on marketing and product.</p>
+<p>My original post said it: Marketing + build first, optimize costs later.</p>
+<p>That&#39;s still true. But &quot;later&quot; eventually arrives. And when it does - when you&#39;re at 10K+ DAU and your AI bill is eating your margins - this playbook is how you fix it.</p>
+<p>Build first. Grow first. Then optimize like your profitability depends on it.</p>
+<p>Because it does.</p>
+<h3>A Note for Indie Hackers, Solo Founders, and Small Teams</h3>
+<p>This part is specifically for you - because I was you not that long ago.</p>
+<p>When you&#39;re a solo founder or running a 2-3 person team with a tight budget, you don&#39;t have the luxury of a VC-funded runway to burn through. Every dollar matters. You&#39;re not optimizing for &quot;nice to have&quot; efficiency - you&#39;re optimizing for survival.</p>
+<p>And here&#39;s the thing that took me way too long to understand: when your budget is small, cutting costs IS increasing profit. They&#39;re the same thing.</p>
+<p>Think about it. If your app makes $5,000/month and your AI costs are $1,200/month, that&#39;s 24% of your revenue gone before you even pay for hosting, domains, and your own rent. Cut that AI bill to $300/month using the strategies in this article, and you just gave yourself a $900/month raise. That&#39;s $10,800/year back in your pocket - without acquiring a single new user.</p>
+<p>Big companies can afford to be wasteful. They have entire finance teams to figure it out later. You don&#39;t. For indie hackers, operational cost optimization is the most underrated growth lever there is. It&#39;s not glamorous. Nobody posts on X about &quot;I switched from Opus to Haiku and saved $400/month.&quot; But that $400 can fund your marketing budget for the month. Or buy you another month of runway. Or let you hire a part-time contractor to build that feature you&#39;ve been putting off.</p>
+<p>Here&#39;s what I&#39;d tell my past self:</p>
+<p>Month 1-3: Use whatever model works. Ship fast. Validate the idea. Don&#39;t even think about costs yet - you have bigger problems (like finding users).</p>
+<p>Month 3-6: You have users now. Look at your AI bill for the first time. Implement model routing (Step 1). Switch simple tasks to Nano or Haiku. This alone will cut your bill by 50-60% in a single afternoon.</p>
+<p>Month 6-12: Implement caching, switch to DeepInfra for speech, set up the Batch API for background jobs. By now, your cost per user should be low enough that scaling doesn&#39;t scare you anymore.</p>
+<p>Month 12+: You&#39;re printing money. Your operational costs are lean. Every new user is almost pure profit on the AI side. Now you can reinvest those savings into marketing, new features, or - wild idea - paying yourself more.</p>
+<p>The indie hackers who win aren&#39;t the ones with the biggest budgets. They&#39;re the ones who squeeze the most value out of every dollar. Optimizing AI costs isn&#39;t boring backend work - it&#39;s a competitive advantage. It&#39;s the difference between running out of money in month 8 and being profitable in month 6.</p>
+<p>Every dollar you save on infrastructure is a dollar that goes straight to your bottom line. For a solo founder, that&#39;s not just a number on a spreadsheet. That&#39;s rent. That&#39;s freedom. That&#39;s another month you get to keep building.</p>
+<p>Don&#39;t sleep on this.</p>
+<p>Good luck guys 🫡</p>
+</article>
+</div><script>
+const T={vi:"2 ứng dụng của tôi có 390K người dùng nhờ AI và tổng hóa đơn chỉ $1,679/tháng. Đây là toàn bộ playbook của tôi.",en:"My 2 apps have 390K Users With AI and My Total Bill Is Only $1,679/Month. Here's My Entire Playbook."};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

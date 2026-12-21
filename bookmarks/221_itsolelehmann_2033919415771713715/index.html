@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách tăng gấp 10 lần Claude Skills của bạn (dùng phương pháp autoresearch của Karpathy) — X Posts Tips</title>
+<meta name="description" content="Phương pháp autoresearch của Karpathy được biến thành skill tự động kiểm tra, chấm điểm bằng danh sách có/không và tinh chỉnh skill khác theo vòng lặp. Skill viết landing page của tác giả tăng từ 56% ">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/221_itsolelehmann_2033919415771713715/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách tăng gấp 10 lần Claude Skills của bạn (dùng phương pháp autoresearch của Karpathy)</h1>
+<p class="meta">Ole Lehmann (@itsolelehmann) · 2026-03-17 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/itsolelehmann/status/2033919415771713715" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDnj2w9acAEaqWl.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Các skill Claude của bạn có lẽ thất bại 30% thời gian và bạn thậm chí không nhận ra.</p>
+<p>Tôi đã xây dựng một phương pháp tự cải thiện bất kỳ skill nào ở chế độ tự động, và trong bài viết này tôi sẽ chỉ cho bạn chính xác cách tự chạy nó.</p>
+<p>Bạn khởi động nó, và agent kiểm tra và tinh chỉnh skill lặp đi lặp lại mà bạn không cần chạm vào bất cứ thứ gì.</p>
+<p>Skill viết nội dung landing page của tôi đã đi từ đạt các kiểm tra chất lượng 56% thời gian lên 92%. Hoàn toàn không cần công việc thủ công nào.</p>
+<p>Agent chỉ cứ tiếp tục kiểm tra và siết chặt prompt tự mình.</p>
+<p>Đây là phương pháp và skill chính xác tôi đã xây dựng để bạn có thể chạy nó trên đồ của chính mình:</p>
+<p>P.S. Nếu bạn muốn thêm các quy trình làm việc AI như thế này được gửi vào hộp thư của bạn mỗi tuần, hãy tham gia cùng 34k độc giả nhận chúng miễn phí: aisolo.beehiiv.com/subscribe</p>
+<h3>Điều này đến từ đâu</h3>
+<p>Andrej Karpathy (đồng sáng lập OpenAI, cựu trưởng bộ phận AI tại Tesla, người đã đặt ra thuật ngữ “vibe coding”) đã phát hành một phương pháp gọi là autoresearch.</p>
+<p>Ý tưởng đơn giản: thay vì bạn tự cải thiện thứ gì đó thủ công, bạn để một agent AI làm việc đó cho bạn trong một vòng lặp.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDnlDjwWkAANoH8.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nó thử một thay đổi nhỏ. Kiểm tra xem kết quả có tốt hơn không. Giữ lại nếu có, vứt bỏ nếu không.</p>
+<p>Sau đó nó làm lại. Và làm lại nữa.</p>
+<p>Ông ấy dùng nó cho code học máy. Nhưng phương pháp hoạt động trên bất cứ thứ gì bạn có thể đo lường và cải thiện.</p>
+<p>Bao gồm các skill bạn đã xây dựng trong Claude.</p>
+<p>Tôi lấy phương pháp của ông ấy và biến nó thành một skill hoạt động trong cả Claude Code và Cowork. Tôi chỉ chạy nó trên bất kỳ skill nào khác trong bộ thiết lập của mình.</p>
+<p>Tôi nói &quot;run autoresearch on my landing page skill&quot; và nó xử lý toàn bộ việc.
+[Chạy autoresearch trên skill landing page của tôi]</p>
+<h3>Cách một vòng lặp tự cải thiện các skill của bạn</h3>
+<p>Hãy nghĩ về nó như thế này.</p>
+<p>Bạn có một công thức cho ra kết quả tuyệt vời 7 trên 10 lần. 3 lần còn lại, có gì đó không ổn. Có thể nước sốt nhạt, có thể gia vị sai.</p>
+<p>Thay vì viết lại toàn bộ công thức từ đầu, bạn thay đổi một nguyên liệu. Bạn nấu nó 10 lần với thay đổi đó.</p>
+<ul>
+<li><p>Nó có tốt hơn không? Giữ lại thay đổi.</p>
+</li>
+<li><p>Nó có tệ hơn không? Đặt nguyên liệu cũ trở lại.</p>
+</li>
+</ul>
+<p>Sau đó bạn thay đổi thứ tiếp theo. Nấu thêm 10 lần nữa. Tốt hơn hay tệ hơn? Giữ lại hoặc hoàn nguyên.</p>
+<p>Sau 50 vòng như vậy, công thức của bạn hoạt động 9,5 trên 10 lần.</p>
+<p>Đó chính xác là điều autoresearch làm với các skill của bạn.</p>
+<ul>
+<li><p>&quot;Công thức&quot; là prompt skill của bạn.</p>
+</li>
+<li><p>&quot;Việc nấu&quot; là chạy skill.</p>
+</li>
+<li><p>&quot;Việc nếm&quot; là chấm điểm đầu ra.</p>
+</li>
+</ul>
+<p>Điều duy nhất bạn cần cung cấp là tiêu chí chấm điểm.</p>
+<h3>Danh sách kiểm tra cho agent biết chính xác &#39;tốt&#39; nghĩa là gì</h3>
+<p>Bạn cho agent một danh sách kiểm tra đơn giản về &quot;tốt&quot; trông như thế nào. Đó là công việc duy nhất của bạn trong toàn bộ quá trình này.</p>
+<p>Bạn làm điều đó bằng một danh sách kiểm tra đơn giản các câu hỏi có/không.</p>
+<p>Mỗi câu hỏi kiểm tra một điều cụ thể về đầu ra. Đạt hoặc không đạt. Chỉ vậy thôi.</p>
+<p>Agent dùng danh sách kiểm tra này để chấm điểm mọi đầu ra, và những điểm số đó cho nó biết liệu các thay đổi của nó đang giúp ích hay gây hại.</p>
+<p>Hãy nghĩ về nó như một giáo viên chấm bài bằng danh sách kiểm tra.</p>
+<p>Nhưng thay vì &quot;rate the writing quality 1-10&quot; (vốn mơ hồ và khác nhau mỗi lần), mỗi mục trong danh sách kiểm tra là một câu có hoặc không rõ ràng:
+[Đánh giá chất lượng bài viết từ 1-10]</p>
+<ul>
+<li><p>Học sinh có đưa vào một câu luận điểm không? Có hoặc không.</p>
+</li>
+<li><p>Mọi nguồn có được trích dẫn không? Có hoặc không.</p>
+</li>
+<li><p>Nó có dưới 5 trang không? Có hoặc không.</p>
+</li>
+</ul>
+<p>Bạn có thể chấm 100 bài bằng danh sách kiểm tra đó và nhận được kết quả nhất quán mỗi lần.</p>
+<p>Cùng ý tưởng ở đây. Với một skill viết nội dung landing page, danh sách kiểm tra của bạn có thể trông như:</p>
+<ul>
+<li><p>&quot;Does the headline include a specific number or result?&quot; (bắt được những tiêu đề mơ hồ như &quot;Grow Your Business&quot;)
+[Tiêu đề có bao gồm một con số hoặc kết quả cụ thể không?] (bắt được những tiêu đề mơ hồ như [Phát triển doanh nghiệp của bạn])</p>
+</li>
+<li><p>&quot;Is the copy free of buzzwords like &#39;revolutionary,&#39; &#39;synergy,&#39; &#39;cutting-edge,&#39; &#39;next-level&#39;?&quot;
+[Nội dung có không chứa các từ sáo rỗng như &#39;cách mạng&#39;, &#39;sức mạnh tổng hợp&#39;, &#39;tiên phong&#39;, &#39;cấp độ tiếp theo&#39; không?]</p>
+</li>
+<li><p>&quot;Does the CTA use a specific verb phrase?&quot; (bắt được những CTA yếu như &quot;Learn More&quot; hoặc &quot;Click Here&quot;)
+[CTA có dùng một cụm động từ cụ thể không?] (bắt được những CTA yếu như [Tìm hiểu thêm] hoặc [Nhấp vào đây])</p>
+</li>
+<li><p>&quot;Does the first line call out a specific pain point?&quot; (bắt được những câu mở đầu chung chung như &quot;In today&#39;s fast-paced world...&quot;)
+[Dòng đầu tiên có chỉ ra một điểm đau cụ thể không?] (bắt được những câu mở đầu chung chung như [Trong thế giới nhịp độ nhanh ngày nay...])</p>
+</li>
+<li><p>&quot;Is the total copy under 150 words?&quot; (bắt được những trang phình to làm mất người đọc)
+[Tổng nội dung có dưới 150 từ không?] (bắt được những trang phình to làm mất người đọc)</p>
+</li>
+</ul>
+<p>Bạn không cần tự mình tìm ra những điều này. Khi bạn bắt đầu autoresearch, agent sẽ hướng dẫn bạn qua nó.</p>
+<p>Nó hỏi tốt trông như thế nào, giúp bạn biến cảm tính của mình thành các câu hỏi có/không cụ thể, và thậm chí đề nghị lấy từ các hướng dẫn phong cách hiện có nếu bạn có.</p>
+<p>3-6 câu hỏi là điểm ngọt. Nhiều hơn thế và skill bắt đầu chơi gian với danh sách kiểm tra (như một học sinh ghi nhớ đáp án mà không hiểu tài liệu).</p>
+<h3>Đây là cách chạy nó</h3>
+<p>Bước 1: Tải skill xuống. Lấy nó <a href="https://www.dropbox.com/scl/fi/57v11vtj9gzqz10ybv7or/autoresearch.zip?rlkey=f0zbieol7beeykn04erun79ot&amp;dl=1" target="_blank" rel="noopener">tại đây</a>. Thả nó vào thư mục skills của bạn trong Claude Code hoặc Cowork.</p>
+<p>Bước 2: Chọn một skill để cải thiện. Nói &quot;run autoresearch on my [skill name] skill.&quot; Chọn cái làm bạn khó chịu nhất. Cái mà bạn nhận được đầu ra tuyệt vời một nửa thời gian và rác rưởi nửa còn lại.
+[Chạy autoresearch trên skill [tên skill] của tôi.]</p>
+<p>Bước 3: Agent hỏi bạn 3 điều. Skill nào cần tối ưu. Đầu vào kiểm tra nào cần dùng (như &quot;write landing page copy for an AI productivity tool&quot;). Và các câu hỏi trong danh sách kiểm tra của bạn là gì.
+[Viết nội dung landing page cho một công cụ năng suất AI]</p>
+<p>Bước 4: Nó chạy skill của bạn và cho bạn thấy điểm khởi đầu của bạn. Đây là đường cơ sở. Skill landing page của tôi bắt đầu ở 56%. Tiêu đề mơ hồ, súp từ sáo rỗng, CTA yếu. Hơn một nửa các kiểm tra đang thất bại.</p>
+<p>Bước 5: Nó mở một dashboard trực tiếp trong trình duyệt của bạn. Biểu đồ điểm đi lên theo thời gian. Phân tích đạt/không đạt cho mỗi câu hỏi trong danh sách kiểm tra. Nhật ký mọi thay đổi nó đã thử. Tự làm mới mỗi 10 giây.</p>
+<p>Bước 6: Rời đi. Agent bước vào vòng lặp. Phân tích điều gì đang thất bại. Thực hiện một thay đổi nhỏ đối với prompt skill. Kiểm tra lại. Giữ thay đổi nếu điểm tăng, hoàn tác nếu điểm giảm.</p>
+<p>Sau đó làm lại. Và làm lại nữa. Nó cứ tiếp tục tự chủ cho đến khi bạn dừng nó hoặc nó đạt 95%+ ba lần liên tiếp.</p>
+<p>Bạn có thể xem dashboard hoặc rời đi hoàn toàn. Nó chạy mà không cần bạn. Và nó lưu phiên bản đã cải thiện dưới dạng một tệp riêng, nên skill gốc của bạn vẫn nguyên vẹn.</p>
+<h3>Điều gì đã xảy ra với skill landing page của tôi</h3>
+<p>Tôi chạy nó trên skill viết nội dung landing page của mình. Đây là điều quay trở lại:</p>
+<p>56% → 92%. 4 vòng thay đổi. 3 được giữ, 1 bị hoàn tác.</p>
+<p>Đây là điều agent thực sự đã thay đổi trong prompt skill của tôi:</p>
+<ul>
+<li><p>Thêm một quy tắc cụ thể cho thất bại phổ biến nhất: &quot;Your headline must include a specific number or result. Never use vague promises like &#39;Transform Your Business.&#39;&quot;
+[Tiêu đề của bạn phải bao gồm một con số hoặc kết quả cụ thể. Không bao giờ dùng những lời hứa mơ hồ như &#39;Chuyển đổi doanh nghiệp của bạn.&#39;]</p>
+</li>
+<li><p>Thêm danh sách từ sáo rỗng bị cấm: &quot;NEVER use: revolutionary, cutting-edge, synergy, next-level, game-changing, leverage, unlock, transform.&quot;
+[KHÔNG BAO GIỜ dùng: cách mạng, tiên phong, sức mạnh tổng hợp, cấp độ tiếp theo, thay đổi cuộc chơi, tận dụng, mở khóa, chuyển đổi.]</p>
+</li>
+<li><p>Thêm một ví dụ đã làm sẵn về một section landing page mạnh với câu mở đầu điểm đau và CTA được làm nổi bật, để skill có thể thấy tốt trông như thế nào thay vì đoán.</p>
+</li>
+<li><p>Thử giới hạn số từ chặt hơn, hoàn tác nó vì nội dung trở nên quá mỏng và CTA bị ảnh hưởng. (Hệ thống bắt được những thay đổi có vẻ là cải thiện khi xét riêng lẻ nhưng gây hại cho đầu ra tổng thể.)</p>
+</li>
+</ul>
+<p>Khi nó xong, tôi nhận được:</p>
+<ul>
+<li><p>Skill đã cải thiện, được lưu riêng (bản gốc vẫn nguyên vẹn trong trường hợp bạn muốn hoàn nguyên)</p>
+</li>
+<li><p>Nhật ký kết quả cho thấy điểm của mọi vòng</p>
+</li>
+<li><p>Nhật ký thay đổi giải thích mọi thay đổi đã được thử, vì sao agent thử nó, và liệu nó có giúp ích không</p>
+</li>
+<li><p>Bản sao lưu skill gốc của tôi trong trường hợp tôi muốn quay lại</p>
+</li>
+</ul>
+<p>Nhật ký thay đổi đó có lẽ là phần giá trị nhất. Nó là một bản ghi đầy đủ về điều gì hiệu quả và điều gì không đối với skill cụ thể đó.</p>
+<p>Khi các mô hình thông minh hơn ra đời sau này, bạn trao cho chúng nhật ký thay đổi đó và chúng tiếp tục ngay từ nơi agent cuối cùng để lại.</p>
+<h3>Điều này hoạt động trên nhiều thứ hơn skill</h3>
+<p>Phương pháp hoạt động trên bất cứ thứ gì bạn có thể chấm điểm.</p>
+<ul>
+<li><p>Tốc độ trang web: Một người chạy điều này trên thời gian tải trang. Thay đổi một thứ, đo tốc độ, giữ lại hoặc hoàn nguyên. Đi từ 1100ms xuống 67ms trong 67 vòng.</p>
+</li>
+<li><p>Tiếp cận lạnh: Xác định danh sách kiểm tra của bạn: &quot;Does it mention the prospect&#39;s company? Is it under 75 words? Does it end with a specific question?&quot; Để agent chạy 50 biến thể.
+[Nó có nhắc đến công ty của khách hàng tiềm năng không? Nó có dưới 75 từ không? Nó có kết thúc bằng một câu hỏi cụ thể không?]</p>
+</li>
+<li><p>Phần mở đầu bản tin: &quot;Does the opener include a personal detail?&quot; và &quot;Is it free of cliche phrases?&quot; Để agent siết chặt bài viết của bạn ở chế độ tự động.
+[Câu mở đầu có bao gồm một chi tiết cá nhân không?] và [Nó có không chứa các cụm từ sáo mòn không?]</p>
+</li>
+<li><p>Bất kỳ prompt nào bạn dùng lặp đi lặp lại</p>
+</li>
+</ul>
+<p>Nếu bạn có thể chấm điểm nó, bạn có thể autoresearch nó.</p>
+<h3>Hãy chạy nó</h3>
+<p>Chọn skill hoạt động kém nhất của bạn. Bắt đầu autoresearch. Quay lại với thứ thực sự hoạt động.</p>
+<p>Tải skill xuống <a href="https://www.dropbox.com/scl/fi/57v11vtj%5B9gzq%5D(https://github.com/olelehmann100kMRR/autoresearch-skill)z10ybv7or/autoresearch.zip?rlkey=f0zbieol7beeykn04erun79ot&amp;dl=1" target="_blank" rel="noopener">tại đây</a> (đã tải lên dropbox)
+Hoặc xem github của tôi tại đây</p>
+<p>P.S. Nếu bạn muốn thêm các quy trình làm việc AI giúp bạn có thêm khách hàng, thêm sự chú ý và hoàn thành nhiều việc hơn (mà không làm việc nhiều giờ hơn), tôi gửi chúng cho 34k độc giả mỗi tuần miễn phí.</p>
+<p>Thêm nữa bạn nhận được một masterclass Claude Cowork miễn phí khi tham gia: aisolo.beehiiv.com/subscribe</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDnj2w9acAEaqWl.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Your Claude skills probably fail 30% of the time and you don&#39;t even notice. </p>
+<p>I built a method that auto-improves any skill on autopilot, and in this article I&#39;m going to show you exactly how to run it yourself.</p>
+<p>You kick it off, and the agent tests and refines the skill over and over without you touching anything.</p>
+<p>My landing page copy skill went from passing its quality checks 56% of the time to 92%. With zero manual work at all.</p>
+<p>The agent just kept testing and tightening the prompt on its own.</p>
+<p>Here&#39;s the method and the exact skill I built so you can run it on your own stuff:</p>
+<p>P.S. If you want more AI  workflows like this one delivered to your inbox every week, join 34k readers getting them free: aisolo.beehiiv.com/subscribe</p>
+<h3>Where this comes from</h3>
+<p>Andrej Karpathy (co-founder of OpenAI, former head of AI at Tesla, guy who coined “vibe coding”) released a method called autoresearch.</p>
+<p>The idea is simple: instead of you manually improving something, you let an AI agent do it for you in a loop.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDnlDjwWkAANoH8.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>It tries a small change. Checks if the result got better. Keeps it if it did, throws it out if it didn&#39;t.</p>
+<p>Then it does it again. And again.</p>
+<p>He used it for machine learning code. But the method works on anything you can measure and improve.</p>
+<p>Including the skills you&#39;ve built in Claude.</p>
+<p>I took his method and turned it into a skill that works in both Claude Code and Cowork. I just run it on any other skill in my setup.</p>
+<p>I say &quot;run autoresearch on my landing page skill&quot; and it handles the whole thing.</p>
+<h3>How one loop auto-improves your skills</h3>
+<p>Think of it like this.</p>
+<p>You have a recipe that turns out great 7 out of 10 times. The other 3 times, something&#39;s off. Maybe the sauce is bland, maybe the seasoning is wrong.</p>
+<p>Instead of rewriting the whole recipe from scratch, you change one ingredient. You cook it 10 times with that change.</p>
+<ul>
+<li><p>Did it get better? Keep the change.</p>
+</li>
+<li><p>Did it get worse? Put the old ingredient back.</p>
+</li>
+</ul>
+<p>Then you change the next thing. Cook 10 more times. Better or worse? Keep or revert.</p>
+<p>After 50 rounds of this, your recipe works 9.5 out of 10 times.</p>
+<p>That&#39;s exactly what autoresearch does to your skills.</p>
+<ul>
+<li><p>The &quot;recipe&quot; is your skill prompt.</p>
+</li>
+<li><p>The &quot;cooking&quot; is running the skill.</p>
+</li>
+<li><p>The &quot;tasting&quot; is scoring the output.</p>
+</li>
+</ul>
+<p>The only thing you need to provide is the scoring criteria.</p>
+<h3>The checklist that tells the agent exactly what &#39;good&#39; means</h3>
+<p>You give the agent a simple checklist of what &quot;good&quot; looks like. That&#39;s your only job in this whole process.</p>
+<p>You do it with a simple checklist of yes/no questions.</p>
+<p>Each question checks one specific thing about the output. Pass or fail. That&#39;s it.</p>
+<p>The agent uses this checklist to score every output, and those scores tell it whether its changes are helping or hurting.</p>
+<p>Think of it like a teacher grading a paper with a checklist.</p>
+<p>But instead of &quot;rate the writing quality 1-10&quot; (which is vague and different every time), each item on the checklist is a clear yes or no:</p>
+<ul>
+<li><p>Did the student include a thesis statement? Yes or no.</p>
+</li>
+<li><p>Is every source cited? Yes or no.</p>
+</li>
+<li><p>Is it under 5 pages? Yes or no.</p>
+</li>
+</ul>
+<p>You can grade 100 papers with that checklist and get consistent results every time.</p>
+<p>Same idea here. For a landing page copy skill, your checklist might look like:</p>
+<ul>
+<li><p>&quot;Does the headline include a specific number or result?&quot; (catches vague headlines like &quot;Grow Your Business&quot;)</p>
+</li>
+<li><p>&quot;Is the copy free of buzzwords like &#39;revolutionary,&#39; &#39;synergy,&#39; &#39;cutting-edge,&#39; &#39;next-level&#39;?&quot;</p>
+</li>
+<li><p>&quot;Does the CTA use a specific verb phrase?&quot; (catches weak CTAs like &quot;Learn More&quot; or &quot;Click Here&quot;)</p>
+</li>
+<li><p>&quot;Does the first line call out a specific pain point?&quot; (catches generic openers like &quot;In today&#39;s fast-paced world...&quot;)</p>
+</li>
+<li><p>&quot;Is the total copy under 150 words?&quot; (catches bloated pages that lose the reader)</p>
+</li>
+</ul>
+<p>You don&#39;t need to figure these out on your own. When you start the autoresearch, the agent walks you through it.</p>
+<p>It asks what good looks like, helps you turn your vibes into specific yes/no questions, and even offers to pull from existing style guides if you have them.</p>
+<p>3-6 questions is the sweet spot. More than that and the skill starts gaming the checklist (like a student who memorizes the answers without understanding the material).</p>
+<h3>Here&#39;s how to run it</h3>
+<p>Step 1: Download the skill. Grab it <a href="https://www.dropbox.com/scl/fi/57v11vtj9gzqz10ybv7or/autoresearch.zip?rlkey=f0zbieol7beeykn04erun79ot&amp;dl=1" target="_blank" rel="noopener">here</a>. Drop it into your skills folder in Claude Code or Cowork.</p>
+<p>Step 2: Pick a skill to improve. Say &quot;run autoresearch on my [skill name] skill.&quot; Pick the one that annoys you most. The one where you get a great output half the time and garbage the other half.</p>
+<p>Step 3: The agent asks you 3 things. Which skill to optimize. What test inputs to use (like &quot;write landing page copy for an AI productivity tool&quot;). And what your checklist questions are.</p>
+<p>Step 4: It runs your skill and shows you your starting score. This is the baseline. My landing page skill started at 56%. Vague headlines, buzzword soup, weak CTAs. More than half the checks were failing.</p>
+<p>Step 5: It opens a live dashboard in your browser. Score chart going up over time. Pass/fail breakdown for each checklist question. A log of every change it tried. Auto-refreshes every 10 seconds.</p>
+<p>Step 6: Walk away. The agent enters the loop. Analyzes what&#39;s failing. Makes one small change to the skill prompt. Tests again. Keeps the change if the score goes up, undoes it if it goes down.</p>
+<p>Then does it again. And again. It keeps going autonomously until you stop it or it hits 95%+ three times in a row.</p>
+<p>You can watch the dashboard or walk away entirely. It runs without you. And it saves the improved version as a separate file, so your original skill stays untouched.</p>
+<h3>What happened to my landing page skill</h3>
+<p>I ran it on my landing page copy skill. Here&#39;s what came back:</p>
+<p>56% → 92%. 4 rounds of changes. 3 kept, 1 undone.</p>
+<p>Here&#39;s what the agent actually changed in my skill prompt:</p>
+<ul>
+<li><p>Added a specific rule for the most common failure: &quot;Your headline must include a specific number or result. Never use vague promises like &#39;Transform Your Business.&#39;&quot;</p>
+</li>
+<li><p>Added a banned buzzwords list: &quot;NEVER use: revolutionary, cutting-edge, synergy, next-level, game-changing, leverage, unlock, transform.&quot;</p>
+</li>
+<li><p>Added a worked example of a strong landing page section with the pain point opener and CTA highlighted, so the skill could see what good looks like instead of guessing.</p>
+</li>
+<li><p>Tried a tighter word count, undid it because the copy got too thin and the CTA suffered. (The system catches changes that seem like improvements in isolation but hurt the overall output.)</p>
+</li>
+</ul>
+<p>When it was done, I got:</p>
+<ul>
+<li><p>The improved skill, saved separately (the original stays untouched in case you want to revert)</p>
+</li>
+<li><p>A results log showing every round&#39;s score</p>
+</li>
+<li><p>A changelog explaining every change that was tried, why the agent tried it, and whether it helped</p>
+</li>
+<li><p>A backup of my original skill in case I ever want to go back</p>
+</li>
+</ul>
+<p>That changelog is probably the most valuable piece. It&#39;s a complete record of what works and what doesn&#39;t for that specific skill.</p>
+<p>When smarter models come out down the road, you hand them that changelog and they pick up right where the last agent left off.</p>
+<h3>This works on way more than skills</h3>
+<p>The method works on anything you can score.</p>
+<ul>
+<li><p>Website speed: One person ran this on page load time. Changed one thing, measured the speed, kept or reverted. Went from 1100ms to 67ms in 67 rounds.</p>
+</li>
+<li><p>Cold outreach: Define your checklist: &quot;Does it mention the prospect&#39;s company? Is it under 75 words? Does it end with a specific question?&quot; Let the agent run 50 variations.</p>
+</li>
+<li><p>Newsletter intros: &quot;Does the opener include a personal detail?&quot; and &quot;Is it free of cliche phrases?&quot; Let the agent tighten your writing on autopilot.</p>
+</li>
+<li><p>Any prompt you use repeatedly</p>
+</li>
+</ul>
+<p>If you can score it, you can autoresearch it.</p>
+<h3>Go run it</h3>
+<p>Pick your worst-performing skill. Start the autoresearch. Come back to something that actually works.</p>
+<p>Download the skill <a href="https://www.dropbox.com/scl/fi/57v11vtj%5B9gzq%5D(https://github.com/olelehmann100kMRR/autoresearch-skill)z10ybv7or/autoresearch.zip?rlkey=f0zbieol7beeykn04erun79ot&amp;dl=1" target="_blank" rel="noopener">here</a> (uploaded to dropbox)
+Or check my github here</p>
+<p>P.S. If you want more AI workflows that help you get more customers, more attention, and more done (without working more hours), I send them to 34k readers every week for free.</p>
+<p>Plus you get a free Claude Cowork masterclass when you join: aisolo.beehiiv.com/subscribe</p>
+</article>
+</div><script>
+const T={vi:"Cách tăng gấp 10 lần Claude Skills của bạn (dùng phương pháp autoresearch của Karpathy)",en:"How to 10x your Claude Skills (using Karpathy's autoresearch method) "};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

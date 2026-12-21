@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obsidian + Claude Code là bộ công cụ năng suất bị đánh giá thấp nhất trong giới công nghệ lúc này. (Khóa học đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Kết hợp Obsidian làm vault ghi chú markdown cục bộ với Claude Code truy cập trực tiếp vault sẽ biến cơ sở tri thức cá nhân thành bối cảnh cho AI. Bài viết giải thích cách thiết lập này tạo ra trợ lý k">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/219_cyrilXBT_2035761611764347219/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Obsidian + Claude Code là bộ công cụ năng suất bị đánh giá thấp nhất trong giới công nghệ lúc này. (Khóa học đầy đủ)</h1>
+<p class="meta">CyrilXBT (@cyrilXBT) · 2026-03-22 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/cyrilXBT/status/2035761611764347219" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDwMHz7boAEzvZO.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Mọi người đều muốn một trợ lý AI cá nhân.</p>
+<p>Không phải một chatbot quên mất điều bạn nói năm phút trước. Không phải một công cụ mà bạn phải giải thích lại về bản thân mỗi lần mở nó lên. Một trợ lý thật. Thứ biết công việc của bạn, nghiên cứu của bạn, tư duy của bạn, lịch sử của bạn, và trả lời lại với bối cảnh thực sự.</p>
+<p>Đó là thứ Tony Stark có với JARVIS.</p>
+<p>Và ngay lúc này, vào năm 2026, bạn có thể xây dựng thứ gì đó gần giống một cách đáng kinh ngạc bằng hai công cụ mà hầu hết mọi người hoàn toàn đang bỏ qua.</p>
+<p>Obsidian và Claude Code.</p>
+<p>Obsidian là gì và vì sao nó thay đổi mọi thứ</p>
+<p>Obsidian là một ứng dụng ghi chú. Nhưng gọi nó như vậy cũng giống như gọi Bitcoin là một tài khoản tiết kiệm. Về mặt kỹ thuật thì đúng nhưng đánh giá thấp nó một cách khủng khiếp.</p>
+<p>Mọi thứ bạn viết trong Obsidian sống cục bộ trên thiết bị của bạn dưới dạng các tệp markdown văn bản thuần. Không bị khóa vào đám mây. Không có gói đăng ký giữ dữ liệu của bạn làm con tin. Chỉ là các thư mục đầy suy nghĩ, nghiên cứu và ý tưởng của bạn được lưu ở định dạng mà bất kỳ chương trình nào cũng đọc được.</p>
+<p>Phần cuối cùng đó là tất cả.</p>
+<p>Bởi vì khi cơ sở tri thức của bạn chỉ là một thư mục các tệp văn bản, bạn có thể hướng bất kỳ AI nào vào nó.</p>
+<p>Hầu hết mọi người dùng Obsidian để ghi chú rồi dừng ở đó. Những người đang xây dựng đòn bẩy thực sự đang dùng nó như một cơ sở dữ liệu cá nhân có cấu trúc nạp trực tiếp vào các công cụ AI. Đó là một cuộc chơi hoàn toàn khác.</p>
+<p>Claude Code là gì và điều gì khiến nó khác biệt</p>
+<p>Claude Code là công cụ dòng lệnh của Anthropic được xây dựng cho những người xây dựng và lập trình viên.</p>
+<p>Nó không chỉ trả lời câu hỏi. Nó đọc tệp, viết code, chỉnh sửa tài liệu và làm việc trực tiếp bên trong môi trường cục bộ của bạn.</p>
+<p>Đây là khác biệt chính giữa Claude Code và việc dùng Claude trong trình duyệt. Trong trình duyệt, Claude không biết gì về bạn khi bạn mở một tab mới. Với Claude Code chạy cục bộ, bạn có thể cho nó quyền truy cập trực tiếp vào vault Obsidian của bạn.</p>
+<p>Toàn bộ cơ sở tri thức của bạn trở thành bối cảnh của nó.</p>
+<p>Mọi ghi chú bạn từng viết, mọi ý tưởng bạn ghi lại, mọi mạch nghiên cứu bạn theo đuổi trở thành thứ Claude có thể tham chiếu, kết nối và xây dựng tiếp. Bạn ngừng prompt một AI chung chung. Bạn bắt đầu nói chuyện với một AI thực sự biết công việc của bạn.</p>
+<p>Cách thiết lập thực sự hoạt động</p>
+<p>Điều này không mang tính kỹ thuật như nghe có vẻ.</p>
+<p>Bạn cài đặt Claude Code qua terminal của mình. Bạn hướng nó vào thư mục vault Obsidian của bạn. Bạn bắt đầu hỏi nó các câu hỏi.</p>
+<p>Ở cấp độ cơ bản nhất, bạn có thể hỏi những điều như &quot;summarize everything I have written about DeFi this year&quot; hoặc &quot;find all my notes that mention AI agents and pull out the key ideas.&quot;
+[Tóm tắt mọi thứ tôi đã viết về DeFi trong năm nay] hoặc [Tìm tất cả ghi chú của tôi có nhắc đến AI agent và rút ra các ý chính.]
+Nó đọc các tệp của bạn, xử lý chúng và quay lại với những câu trả lời thực sự dựa trên tư duy của chính bạn.</p>
+<p>Nhưng nó đi xa hơn nhiều so với việc truy xuất.</p>
+<p>Bạn có thể yêu cầu Claude Code tìm những khoảng trống trong nghiên cứu của bạn. Bạn có thể yêu cầu nó kết nối các ý tưởng giữa những ghi chú bạn viết cách nhau nhiều tháng. Bạn có thể yêu cầu nó soạn một bài viết hoàn toàn dựa trên các ghi chú hiện có của bạn, bằng giọng văn của bạn, dùng các khung tư duy của bạn. Bạn có thể yêu cầu nó xây dựng công cụ trên vault của bạn. Dashboard tùy chỉnh. Tóm tắt tự động. Bản tin hằng ngày được kéo thẳng từ cơ sở tri thức của chính bạn.</p>
+<p>Đây là lúc JARVIS bắt đầu trở nên thật.</p>
+<p>Vì sao đây là một vũ khí cho những người xây dựng trong crypto và AI</p>
+<p>Hãy nghĩ xem bạn tiêu thụ bao nhiêu thông tin trong lĩnh vực này mỗi ngày.</p>
+<p>Cập nhật thị trường. Nghiên cứu giao thức. Phân tích các thread. Alpha từ dòng thời gian của bạn. Ý tưởng bạn muốn phát triển. Giao dịch bạn muốn theo dõi. Các câu chuyện bạn muốn dõi theo.</p>
+<p>Hầu hết mọi người để thông tin đó trôi qua họ và quên mất 90%.</p>
+<p>Những người đang xây dựng lợi thế thực sự đang ghi lại mọi thứ, tổ chức nó và nạp nó trở lại vào quy trình làm việc của họ thông qua AI.</p>
+<p>Hãy tưởng tượng có sáu tháng nghiên cứu crypto của chính bạn nằm trong Obsidian và có thể hỏi Claude &quot;based on everything I have tracked, which narratives are showing up repeatedly right now.&quot;
+[Dựa trên mọi thứ tôi đã theo dõi, những câu chuyện nào đang xuất hiện lặp đi lặp lại ngay lúc này.]</p>
+<p>Đó không phải là một câu trả lời AI chung chung. Đó là khả năng nhận diện mẫu của chính bạn, được khuếch đại.</p>
+<p>Với những người sáng tạo nội dung, đòn bẩy còn lớn hơn. Toàn bộ lịch sử nội dung của bạn sống trong vault của bạn. Mọi ý tưởng thread, mọi bài phân tích, mọi góc nhìn bạn từng khám phá. Claude Code có thể tìm ra điều bạn chưa đề cập, xác định những góc nhìn hiệu quả nhất của bạn và soạn nội dung mới nghe giống bạn vì nó được xây dựng hoàn toàn từ bài viết của chính bạn.</p>
+<p>Sự chuyển dịch mà hầu hết mọi người đang bỏ lỡ</p>
+<p>Ngay lúc này, đa số người dùng AI đang dùng nó như một sự thay thế cho công cụ tìm kiếm.</p>
+<p>Họ đặt câu hỏi và tiếp nhận đầu ra theo đúng bề mặt của nó.</p>
+<p>Cấp độ tiếp theo là dùng AI như một phần mở rộng của tư duy của chính bạn.</p>
+<p>Khi Claude có quyền truy cập vào vault Obsidian của bạn, nó không trả lời từ internet. Nó trả lời từ bạn. Các khung tư duy của bạn. Nghiên cứu của bạn. Góc nhìn của bạn. Tri thức tích lũy của bạn được xây dựng qua nhiều tháng hoặc nhiều năm.</p>
+<p>Đó là khác biệt giữa việc có một trợ lý thông minh và có JARVIS.</p>
+<p>Bắt đầu từ đâu hôm nay</p>
+<p>Nếu bạn đã đang dùng Obsidian, hãy cài đặt Claude Code hôm nay và dành một giờ hướng nó vào vault của bạn.</p>
+<p>Chỉ cần bắt đầu hỏi nó các câu hỏi về ghi chú của chính bạn. Bạn sẽ thấy ngay ý tôi là gì.</p>
+<p>Nếu bạn chưa dùng Obsidian, hãy bắt đầu ở đó trước. Xây dựng thói quen ghi lại mọi thứ. Nghiên cứu, ý tưởng, suy nghĩ về thị trường, góc nhìn nội dung, tất cả.</p>
+<p>Vault là nền tảng.</p>
+<p>Claude Code là động cơ.</p>
+<p>Cùng nhau, chúng cho bạn thứ mà hầu hết mọi người sẽ không có trong hai năm nữa.</p>
+<p>JARVIS của riêng bạn.</p>
+<p>Và trong lĩnh vực này, đi trước hai năm là toàn bộ cuộc chơi.</p>
+<p>Để xem thêm nội dung như thế này, hãy theo dõi @cyrilXBT</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDwMHz7boAEzvZO.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Everyone wants a personal AI assistant.</p>
+<p>Not a chatbot that forgets what you said five minutes ago. Not a tool you have to re-explain yourself to every single time you open it. A real one. Something that knows your work, your research, your thinking, your history, and talks back with actual context.</p>
+<p>That is what Tony Stark had with JARVIS.</p>
+<p>And right now, in 2026, you can build something remarkably close to it using two tools that most people are completely sleeping on.</p>
+<p>Obsidian and Claude Code.</p>
+<p>What Is Obsidian and Why It Changes Everything</p>
+<p>Obsidian is a note taking app. But calling it that is like calling Bitcoin a savings account. Technically true but wildly underselling it.</p>
+<p>Everything you write in Obsidian lives locally on your device as plain text markdown files. No cloud lock in. No subscription holding your data hostage. Just folders full of your thoughts, your research, and your ideas stored in a format that any program can read.</p>
+<p>That last part is everything.</p>
+<p>Because when your knowledge base is just a folder of text files, you can point any AI at it.</p>
+<p>Most people use Obsidian to take notes and stop there. The ones building real leverage are using it as a structured personal database that feeds directly into AI tools. That is a completely different game.</p>
+<p>What Is Claude Code and What Makes It Different</p>
+<p>Claude Code is Anthropic&#39;s command line tool built for builders and developers.</p>
+<p>It does not just answer questions. It reads files, writes code, edits documents, and works directly inside your local environment.</p>
+<p>This is the key difference between Claude Code and using Claude in a browser. In a browser, Claude knows nothing about you when you open a new tab. With Claude Code running locally, you can give it direct access to your Obsidian vault.</p>
+<p>Your entire knowledge base becomes its context.</p>
+<p>Every note you have ever written, every idea you captured, every research thread you followed becomes something Claude can reference, connect, and build on. You stop prompting a generic AI. You start talking to an AI that actually knows your work.</p>
+<p>How the Setup Actually Works</p>
+<p>This is not as technical as it sounds.</p>
+<p>You install Claude Code through your terminal. You point it at your Obsidian vault folder. You start asking it questions.</p>
+<p>At the most basic level you can ask things like &quot;summarize everything I have written about DeFi this year&quot; or &quot;find all my notes that mention AI agents and pull out the key ideas.&quot; It reads your files, processes them, and comes back with actual answers based on your own thinking.</p>
+<p>But it goes much further than retrieval.</p>
+<p>You can ask Claude Code to find gaps in your research. You can ask it to connect ideas across notes you wrote months apart. You can ask it to draft an article based entirely on your existing notes, in your voice, using your frameworks. You can ask it to build tools on top of your vault. Custom dashboards. Automated summaries. Daily briefings pulled straight from your own knowledge base.</p>
+<p>This is where JARVIS starts to feel real.</p>
+<p>Why This Is a Weapon for Crypto and AI Builders</p>
+<p>Think about how much information you consume in this space every single day.</p>
+<p>Market updates. Protocol research. Thread breakdowns. Alpha from your timeline. Ideas you want to develop. Trades you want to track. Narratives you want to follow.</p>
+<p>Most people let that information wash over them and forget 90% of it.</p>
+<p>The people building real edge are capturing everything, organizing it, and feeding it back into their workflow through AI.</p>
+<p>Imagine having six months of your own crypto research sitting in Obsidian and being able to ask Claude &quot;based on everything I have tracked, which narratives are showing up repeatedly right now.&quot;</p>
+<p>That is not a generic AI answer. That is your own pattern recognition, amplified.</p>
+<p>For content creators the leverage is even bigger. Your entire content history lives in your vault. Every thread idea, every breakdown, every angle you explored. Claude Code can find what you have not covered yet, identify your strongest performing angles, and draft new content that sounds like you because it is built entirely from your own writing.</p>
+<p>The Shift Most People Are Missing</p>
+<p>Right now the majority of people using AI are using it as a search engine replacement.</p>
+<p>They ask questions and take the output at face value.</p>
+<p>The next level is using AI as an extension of your own thinking.</p>
+<p>When Claude has access to your Obsidian vault it is not answering from the internet. It is answering from you. Your frameworks. Your research. Your perspective. Your accumulated knowledge built over months or years.</p>
+<p>That is the difference between having a smart assistant and having JARVIS.</p>
+<p>Where to Start Today</p>
+<p>If you are already using Obsidian, install Claude Code today and spend one hour pointing it at your vault.</p>
+<p>Just start asking it questions about your own notes. You will immediately see what I mean.</p>
+<p>If you are not using Obsidian yet, start there first. Build the habit of capturing everything. Research, ideas, market thoughts, content angles, all of it.</p>
+<p>The vault is the foundation.</p>
+<p>Claude Code is the engine.</p>
+<p>Together they give you something most people will not have for another two years.</p>
+<p>Your own JARVIS.</p>
+<p>And in this space, being two years early is the entire game.</p>
+<p>For more content like this follow @cyrilXBT </p>
+</article>
+</div><script>
+const T={vi:"Obsidian + Claude Code là bộ công cụ năng suất bị đánh giá thấp nhất trong giới công nghệ lúc này. (Khóa học đầy đủ)",en:"Obsidian + Claude Code is the most underrated productivity stack in tech right now.(Full course)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

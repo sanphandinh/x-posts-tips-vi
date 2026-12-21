@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANH CHÀNG NÀY ĐÃ KIỂM TRA 926 PHIÊN CLAUDE CODE VÀ PHÁT HIỆN HẦU HẾT LƯỢNG TOKEN LÃNG PHÍ LÀ DO PHÍA ANH TA — X Posts Tips</title>
+<meta name="description" content="Một cuộc kiểm tra 858 phiên Claude Code cho thấy phần lớn token lãng phí đến từ cài đặt mặc định nạp schema công cụ, cache hết hạn sau khoảng nghỉ, các skill ít dùng vẫn nằm trong ngữ cảnh và việc đọc">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/216_om_patel5_2041040306078912653/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">ANH CHÀNG NÀY ĐÃ KIỂM TRA 926 PHIÊN CLAUDE CODE VÀ PHÁT HIỆN HẦU HẾT LƯỢNG TOKEN LÃNG PHÍ LÀ DO PHÍA ANH TA</h1>
+<p class="meta">Om Patel (@om_patel5) · 2026-04-06 · post · Bookmark @sanphandinh
+ · <a href="https://x.com/om_patel5/status/2041040306078912653" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p>ANH CHÀNG NÀY ĐÃ KIỂM TRA 926 PHIÊN CLAUDE CODE VÀ PHÁT HIỆN HẦU HẾT LƯỢNG TOKEN LÃNG PHÍ LÀ DO PHÍA ANH TA</p>
+<p>mọi người đều đổ lỗi cho anthropic về các giới hạn, vì vậy anh ta quyết định thực sự nhìn vào dữ liệu</p>
+<p>858 phiên, 18.903 lượt, và ước tính chi tiêu 1.619 đô la trong 33 ngày</p>
+<p>đây là những gì anh ta phát hiện:</p>
+<p>1\ một cài đặt mặc định đang đốt 14.000 token mỗi lượt</p>
+<p>Claude Code nạp toàn bộ JSON schema cho mọi công cụ vào ngữ cảnh khi bắt đầu phiên. dù bạn có dùng chúng hay không. 20.000 token định nghĩa công cụ nằm đó trong mọi lượt duy nhất.</p>
+<p>cách khắc phục: một dòng trong settings.json của bạn</p>
+<p>&quot;ENABLE_TOOL_SEARCH&quot;: &quot;true&quot;</p>
+<p>ngữ cảnh giảm từ 45K xuống 20K ngay lập tức. trong 858 phiên, một cài đặt đó đã lãng phí ước tính 264 triệu token</p>
+<p>2\ hết hạn bộ nhớ đệm (cache expiry) là lãng phí lớn nhất duy nhất</p>
+<p>54% số lượt của anh ta đến sau một khoảng nghỉ không hoạt động từ 5 phút trở lên.</p>
+<p>mỗi lượt trong số đó xử lý lại toàn bộ cuộc trò chuyện với giá đầy đủ, điều gây ra chi phí tăng gấp 10 lần</p>
+<p>bạn đi lấy cà phê. quay lại 5 phút sau. gõ tin nhắn tiếp theo của bạn. mọi thứ xây dựng lại từ đầu. ngữ cảnh không thay đổi. bạn không thay đổi. bộ nhớ đệm chỉ hết hạn.</p>
+<p>12,3 triệu token bị lãng phí chỉ riêng do các khoảng nghỉ không hoạt động</p>
+<p>3\ 42 skill đã nạp. 19 trong số đó được dùng hai lần hoặc ít hơn trong 858 phiên.</p>
+<p>mỗi schema skill trong số đó nằm trong ngữ cảnh ở mọi lượt, ăn token mà chẳng để làm gì.</p>
+<p>4\ 1.122 lần đọc file thừa, trong đó cùng một file được đọc từ 3 lần trở lên</p>
+<p>một phiên đã đọc cùng một file 33 lần.</p>
+<p>anh ta CŨNG đã xây dựng một bảng điều khiển kiểm tra token đầy đủ, cho bạn thấy chính xác lãng phí của bạn đến từ đâu</p>
+<p>19 biểu đồ, mở trong trình duyệt của bạn, miễn phí VÀ mã nguồn mở</p>
+<p><a href="https://x.com/om_patel5/status/2041040306078912653" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2041040187871105024/img/8U29aXc7yl0Sk22m.jpg" alt="Video"></a></p>
+<p><em>Video (20s) — bấm vào ảnh để xem trên X.</em></p>
+</article>
+<article id="body-en" hidden><p>THIS GUY AUDITED 926 CLAUDE CODE SESSIONS AND FOUND MOST OF THE TOKEN WASTE WAS ON HIS SIDE</p>
+<p>everyone is blaming anthropic for the limits, so he decided to actually look at the data</p>
+<p>858 sessions, 18,903 turns, and $1,619 estimated spend across 33 days</p>
+<p>here&#39;s what he found:</p>
+<p>1\ one default setting was burning 14,000 tokens per turn</p>
+<p>Claude Code loads the full JSON schema for every tool into context at session start. whether you use them or not. 20,000 tokens of tool definitions sitting there on every single turn.</p>
+<p>the fix: one line in your settings.json</p>
+<p>&quot;ENABLE_TOOL_SEARCH&quot;: &quot;true&quot;</p>
+<p>context dropped from 45K to 20K instantly. across 858 sessions that one setting was wasting an estimated 264 million tokens</p>
+<p>2\ cache expiry is the single biggest waste</p>
+<p>54% of his turns came after a 5+ minute idle gap. </p>
+<p>every one of those turns re-processed the entire conversation at full price which caused a 10x cost jump</p>
+<p>you go grab coffee. come back 5 minutes later. type your next message. everything rebuilds from scratch. the context didn&#39;t change. you didn&#39;t change. the cache just expired.</p>
+<p>12.3 million tokens wasted on idle gaps alone</p>
+<p>3\ 42 skills loaded. 19 of them used twice or less across 858 sessions.</p>
+<p>every one of those skill schemas sat in context on every turn eating tokens for nothing.</p>
+<p>4\ 1,122 redundant file reads where the same file was read 3+ times</p>
+<p>one session read the same file 33 times.</p>
+<p>he ALSO built a full token auditor dashboard that shows you exactly where your waste is coming from</p>
+<p>19 charts, opens in your browser, free AND open source</p>
+<p><a href="https://x.com/om_patel5/status/2041040306078912653" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/amplify_video_thumb/2041040187871105024/img/8U29aXc7yl0Sk22m.jpg" alt="Video"></a></p>
+<p><em>Video (20s) — bấm vào ảnh để xem trên X.</em></p>
+</article>
+</div><script>
+const T={vi:"ANH CHÀNG NÀY ĐÃ KIỂM TRA 926 PHIÊN CLAUDE CODE VÀ PHÁT HIỆN HẦU HẾT LƯỢNG TOKEN LÃNG PHÍ LÀ DO PHÍA ANH TA",en:"THIS GUY AUDITED 926 CLAUDE CODE SESSIONS AND FOUND MOST OF THE TOKEN WASTE WAS ON HIS SID"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

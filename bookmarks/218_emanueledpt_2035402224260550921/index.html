@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách xây dựng UI tuyệt đẹp với Codex — X Posts Tips</title>
+<meta name="description" content="GPT-5.4 có thể tạo frontend đẹp nếu được ràng buộc chặt, có hệ thống thiết kế, hình tham chiếu và nội dung thật ngay từ đầu. Bài viết nêu các quy tắc bố cục, cấu trúc trang như câu chuyện, khác biệt g">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/218_emanueledpt_2035402224260550921/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách xây dựng UI tuyệt đẹp với Codex</h1>
+<p class="meta">Emanuele Di Pietro (@emanueledpt) · 2026-03-22 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/emanueledpt/status/2035402224260550921" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HD8ydfCWAAAXuaH.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<h3>GPT-5.4 có thể xây dựng frontend đẹp. Nhưng chỉ khi bạn biết cách yêu cầu.</h3>
+<p>Kết quả tốt hơn bắt đầu từ ràng buộc chặt hơn, hình tham chiếu trực quan và nội dung thật.</p>
+<p>Đây là cách xây dựng frontend có chủ đích với GPT-5.4.</p>
+<h3>Vì sao GPT-5.4 mặc định cho ra thứ chung chung</h3>
+<p>Không có chỉ dẫn cụ thể, mọi mô hình đều mặc định dùng những mẫu phổ biến nhất mà nó thấy trong quá trình huấn luyện.</p>
+<p>Lưới thẻ chung chung. Phân cấp thị giác yếu. Bố cục an toàn, dễ quên.</p>
+<p>GPT-5.4 tốt hơn đáng kể ở công việc frontend.</p>
+<p>Nó tạo ra UI tham vọng hơn về mặt thị giác, hiểu hình ảnh một cách tự nhiên, và có thể dùng các công cụ như Playwright để tự kiểm chứng và tinh chỉnh kết quả của mình.</p>
+<p>Nhưng nó vẫn cần định hướng. Mô hình chỉ có chủ đích đến mức prompt của bạn có chủ đích.</p>
+<h3>Bắt đầu từ đây: 4 nền tảng</h3>
+<p>→ Đặt mức reasoning ở low hoặc medium
+Nghe ngược đời, nhưng nó cho kết quả mạnh hơn. Giữ mô hình nhanh và tập trung.</p>
+<p>→ Xác định hệ thống thiết kế ngay từ đầu
+Kiểu chữ, bảng màu, quy tắc bố cục. Trước bất kỳ đoạn code nào.</p>
+<p>→ Cung cấp hình tham chiếu trực quan
+Một ảnh chụp màn hình, một mood board, bất cứ thứ gì. Mô hình suy ra nhịp điệu, khoảng cách và tỉ lệ từ hình ảnh.</p>
+<p>→ Cho nó nội dung thật
+Văn bản thật, bối cảnh sản phẩm thật. Văn bản giữ chỗ tạo ra tư duy giữ chỗ.</p>
+<h3>Những quy tắc thiết kế thực sự hiệu quả</h3>
+<p>Ràng buộc mô hình thật chặt. Prompt khởi đầu của chính OpenAI gồm những quy tắc như:</p>
+<p>→ Một bố cục duy nhất — khung nhìn đầu tiên phải đọc như một bố cục thống nhất</p>
+<p>→ Không dùng thẻ trong hero. Tuyệt đối không.</p>
+<p>→ Thương hiệu trước — tên sản phẩm phải ở cấp độ hero trên các trang có thương hiệu</p>
+<p>→ Hero tràn viền theo mặc định trên landing page</p>
+<p>→ Tối đa hai kiểu chữ. Một màu nhấn.</p>
+<p>→ Mỗi section một nhiệm vụ. Một mục đích. Một điểm cần nhớ.</p>
+<p>Kiểm tra quyết định: nếu bạn bỏ hình hero đi mà trang vẫn ổn, thì hình đó quá yếu.</p>
+<h3>Cấu trúc trang như một câu chuyện</h3>
+<p>Trước khi xây dựng, hãy viết ba thứ:</p>
+<p>→ Luận điểm thị giác — một câu về tâm trạng và năng lượng</p>
+<p>→ Kế hoạch nội dung — hero, hỗ trợ, chi tiết, CTA cuối cùng</p>
+<p>→ Luận điểm tương tác — 2-3 ý tưởng chuyển động</p>
+<p>Sau đó làm theo trình tự này:</p>
+<ol>
+<li><p>Hero — thiết lập bản sắc và lời hứa</p>
+</li>
+<li><p>Hình ảnh hỗ trợ — cho thấy bối cảnh</p>
+</li>
+<li><p>Chi tiết sản phẩm — giải thích thứ được chào bán</p>
+</li>
+<li><p>Bằng chứng xã hội — xây dựng uy tín</p>
+</li>
+<li><p>CTA cuối cùng — chuyển đổi</p>
+</li>
+</ol>
+<p>Mỗi section có một nhiệm vụ. Nếu một section đang cố làm hai việc, hãy cắt một việc.</p>
+<h3>App so với landing page</h3>
+<p>Với app và dashboard, các quy tắc khác được áp dụng. Mặc định theo sự tiết chế kiểu Linear:</p>
+<p>→ Phân cấp bề mặt điềm tĩnh</p>
+<p>→ Kiểu chữ và khoảng cách mạnh</p>
+<p>→ Ít màu sắc</p>
+<p>→ Thông tin dày đặc nhưng dễ đọc</p>
+<p>→ Chỉ dùng thẻ khi thẻ CHÍNH LÀ tương tác</p>
+<p>Tránh khảm thẻ dashboard, viền dày ở mọi vùng, gradient trang trí, nhiều màu nhấn cạnh tranh nhau.</p>
+<p>Kiểm tra quyết định: nếu một người vận hành chỉ quét qua các tiêu đề, nhãn và con số — họ có hiểu trang ngay lập tức không?</p>
+<h3>Chuyển động: tung ra 2-3, không phải 10</h3>
+<p>Chuyển động tạo sự hiện diện và phân cấp. Không phải tiếng ồn.</p>
+<p>Chọn ba chuyển động có chủ đích và cam kết với chúng:</p>
+<p>→ Một trình tự xuất hiện trong hero</p>
+<p>→ Một hiệu ứng gắn với cuộn trang hoặc dính cố định</p>
+<p>→ Một hiệu ứng hover, hiện ra, hoặc chuyển đổi bố cục</p>
+<p>Framer Motion là stack được khuyến nghị. Nếu một chuyển động chỉ để trang trí, hãy bỏ nó đi.</p>
+<h3>Skill frontend</h3>
+<p>OpenAI đã phát hành một skill mã nguồn mở mã hóa tất cả những điều này thành một lớp prompt có thể tái sử dụng.</p>
+<p>Cài đặt nó bằng:</p>
+<p>$skill-installer frontend-skill</p>
+<p>[Cài đặt skill frontend bằng lệnh trên.]</p>
+<p>Nó buộc mô hình xác định luận điểm thị giác, kế hoạch nội dung và luận điểm tương tác trước khi chạm vào bất kỳ đoạn code nào. Đáng chạy trước lần xây dựng tiếp theo của bạn.</p>
+<h3>Tóm tắt</h3>
+<p>GPT-5.4 có thể tạo ra frontend thực sự tốt. Nhưng chỉ khi bạn:</p>
+<p>→ Ràng buộc hệ thống bố cục ngay từ đầu</p>
+<p>→ Cho nó hình tham chiếu trực quan để làm việc</p>
+<p>→ Cấu trúc trang như một câu chuyện, không phải một tài liệu</p>
+<p>→ Dùng nội dung thật, không phải nội dung giữ chỗ</p>
+<p>→ Giữ reasoning ở low hoặc medium</p>
+<p>Mô hình có năng lực. Prompt chính là bản tóm tắt thiết kế.</p>
+<p>Điều đầu tiên bạn đang xây dựng với nó là gì? 👇</p>
+<p>Bài viết đầy đủ tại đây:
+<a href="https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4" target="_blank" rel="noopener">https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4</a></p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HD8ydfCWAAAXuaH.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<h3>𝗚𝗣𝗧-𝟱.𝟰 𝗰𝗮𝗻 𝗯𝘂𝗶𝗹𝗱 𝗯𝗲𝗮𝘂𝘁𝗶𝗳𝘂𝗹 𝗳𝗿𝗼𝗻𝘁𝗲𝗻𝗱𝘀. 𝗕𝘂𝘁 𝗼𝗻𝗹𝘆 𝗶𝗳 𝘆𝗼𝘂 𝗸𝗻𝗼𝘄 𝗵𝗼𝘄 𝘁𝗼 𝗮𝘀𝗸.</h3>
+<p>Better output starts with tighter constraints, visual references, and real content.</p>
+<p>Here&#39;s how to build intentional frontends with GPT-5.4.</p>
+<h3>𝗪𝗵𝘆 𝗚𝗣𝗧-𝟱.𝟰 𝗱𝗲𝗳𝗮𝘂𝗹𝘁𝘀 𝘁𝗼 𝗴𝗲𝗻𝗲𝗿𝗶𝗰</h3>
+<p>Without specific guidance, every model defaults to the most common patterns it saw during training.</p>
+<p>Generic card grids. Weak visual hierarchies. Safe, forgettable layouts.</p>
+<p>GPT-5.4 is significantly better at frontend work. </p>
+<p>It generates more visually ambitious UIs, understands images natively, and can use tools like Playwright to verify and refine its own output.</p>
+<p>But it still needs direction. The model is only as intentional as your prompt.</p>
+<h3>𝗦𝘁𝗮𝗿𝘁 𝗵𝗲𝗿𝗲: 𝟰 𝗳𝗼𝘂𝗻𝗱𝗮𝘁𝗶𝗼𝗻𝘀</h3>
+<p>→ Set reasoning to low or medium
+Counterintuitive, but it leads to stronger results. Keeps the model fast and focused.</p>
+<p>→ Define your design system upfront
+Typography, color palette, layout rules. Before any code.</p>
+<p>→ Provide visual references
+A screenshot, a mood board, anything. The model infers rhythm, spacing, and scale from images.</p>
+<p>→ Give it real content
+Real copy, real product context. Placeholder text produces placeholder thinking.</p>
+<h3>𝗗𝗲𝘀𝗶𝗴𝗻 𝗿𝘂𝗹𝗲𝘀 𝘁𝗵𝗮𝘁 𝗮𝗰𝘁𝘂𝗮𝗹𝗹𝘆 𝘄𝗼𝗿𝗸</h3>
+<p>Constrain the model hard. OpenAI&#39;s own starter prompt includes rules like:</p>
+<p>→ One composition — the first viewport must read as a single composition</p>
+<p>→ No cards in the hero. Ever.</p>
+<p>→ Brand first — the product name must be hero-level on branded pages</p>
+<p>→ Full-bleed hero by default on landing pages</p>
+<p>→ Two typefaces max. One accent color.</p>
+<p>→ One job per section. One purpose. One takeaway.</p>
+<p>Litmus check: if you remove the hero image and the page still works, the image was too weak.</p>
+<h3>𝗦𝘁𝗿𝘂𝗰𝘁𝘂𝗿𝗲 𝘁𝗵𝗲 𝗽𝗮𝗴𝗲 𝗮𝘀 𝗮 𝗻𝗮𝗿𝗿𝗮𝘁𝗶𝘃𝗲</h3>
+<p>Before you build, write three things:</p>
+<p>→ Visual thesis — one sentence on the mood and energy</p>
+<p>→ Content plan — hero, support, detail, final CTA</p>
+<p>→ Interaction thesis — 2-3 motion ideas</p>
+<p>Then follow this sequence:</p>
+<ol>
+<li><p>Hero — establish identity and promise</p>
+</li>
+<li><p>Supporting imagery — show context</p>
+</li>
+<li><p>Product detail — explain the offering</p>
+</li>
+<li><p>Social proof — build credibility</p>
+</li>
+<li><p>Final CTA — convert</p>
+</li>
+</ol>
+<p>Each section gets one job. If a section is trying to do two things, cut one.</p>
+<h3>𝗔𝗽𝗽𝘀 𝘃𝘀 𝗹𝗮𝗻𝗱𝗶𝗻𝗴 𝗽𝗮𝗴𝗲𝘀</h3>
+<p>For apps and dashboards, different rules apply. Default to Linear-style restraint:</p>
+<p>→ Calm surface hierarchy</p>
+<p>→ Strong typography and spacing</p>
+<p>→ Few colors</p>
+<p>→ Dense but readable information</p>
+<p>→ Cards only when the card IS the interaction</p>
+<p>Avoid dashboard-card mosaics, thick borders on every region, decorative gradients, multiple competing accent colors.</p>
+<p>Litmus check: if an operator scans only headings, labels, and numbers — can they understand the page immediately?</p>
+<h3>𝗠𝗼𝘁𝗶𝗼𝗻: 𝘀𝗵𝗶𝗽 𝟮-𝟯, 𝗻𝗼𝘁 𝟭𝟬</h3>
+<p>Motion creates presence and hierarchy. Not noise.</p>
+<p>Pick three intentional motions and commit to them:</p>
+<p>→ One entrance sequence in the hero</p>
+<p>→ One scroll-linked or sticky effect</p>
+<p>→ One hover, reveal, or layout transition</p>
+<p>Framer Motion is the recommended stack. If a motion is only decorative, remove it.</p>
+<h3>𝗧𝗵𝗲 𝗳𝗿𝗼𝗻𝘁𝗲𝗻𝗱 𝘀𝗸𝗶𝗹𝗹</h3>
+<p>OpenAI released an open-source skill that encodes all of this into one reusable prompt layer.</p>
+<p>Install it with:</p>
+<p>$skill-installer frontend-skill</p>
+<p>It forces the model to define a visual thesis, content plan, and interaction thesis before touching any code. Worth running before your next build.</p>
+<h3>𝗧𝗹𝗱𝗿</h3>
+<p>GPT-5.4 can generate genuinely good frontends. But only when you:</p>
+<p>→ Constrain the layout system upfront</p>
+<p>→ Give it visual references to work from</p>
+<p>→ Structure the page as a narrative, not a document</p>
+<p>→ Use real content, not placeholders</p>
+<p>→ Keep reasoning low or medium</p>
+<p>The model is capable. The prompt is the design brief.</p>
+<p>What&#39;s the first thing you&#39;re building with it? 👇</p>
+<p>Full article here:
+<a href="https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4" target="_blank" rel="noopener">https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4</a></p>
+</article>
+</div><script>
+const T={vi:"Cách xây dựng UI tuyệt đẹp với Codex",en:"How to build astonishing UI with Codex"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

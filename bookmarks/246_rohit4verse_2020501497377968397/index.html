@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách trở thành kỹ sư 100x bằng AI — X Posts Tips</title>
+<meta name="description" content="Bài viết lập luận kỹ sư 100x năm 2026 không dùng AI để viết code mà để thiết kế kiến trúc và điều phối hệ thống agent, với stack gồm IDE, agent terminal, agent nền, model chat, công cụ review và CI. C">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/246_rohit4verse_2020501497377968397/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách trở thành kỹ sư 100x bằng AI</h1>
+<p class="meta">Rohit (@rohit4verse) · 2026-02-08 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/rohit4verse/status/2020501497377968397" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HAj-q5PbIAAr5IP.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>công cụ đang thịnh hành nhất openclaw đã được xây dựng trong 10 ngày như một dự án solo bởi peter steinberger, cho thấy kỹ sư 100x không còn là huyền thoại nữa. vào năm 2026, kỹ sư 100x không dùng ai để viết code. họ dùng nó để thiết kế kiến trúc hệ thống.</p>
+<p>nếu anh ấy có thể làm điều này ? điều gì đang cản các kỹ sư khác ship ở tốc độ đó và quy mô đó.</p>
+<p>dữ liệu vẽ nên một bức tranh ảm đạm. trong khi 84% nhà phát triển dùng ai và 41% toàn bộ code giờ do ai tạo ra, chúng ta đang đối mặt với khủng hoảng chất lượng. phân tích của gitclear về 211 triệu dòng code có ai chạm vào cho thấy tỷ lệ lỗi tăng vọt. việc bảo trì đang trở nên khó hơn.</p>
+<p>điều này xảy ra vì các đội đang trực tiếp dùng ai trong quy trình cũ. họ để ai viết mọi thứ mà không có rào chắn. họ nhầm việc tạo văn bản với kỹ thuật hệ thống.</p>
+<p>sự khác biệt giữa nhà phát triển bị kẹt trong việc sửa bug và người tăng gấp 10 lần kết quả của mình nằm ở một điều: quyền sở hữu.</p>
+<p>đây là cách các kỹ sư 100x thực sự đang vận hành ngay lúc này.</p>
+<h3>mẫu hình 100x: điều phối, không phải ủy quyền</h3>
+<p>những vibe coder đối xử với ai như một nhà phát triển senior và chấp nhận bất cứ điều gì nó tạo ra. họ để ai sở hữu codebase. họ tin kết quả một cách mù quáng. họ tối ưu cục bộ mà không hiểu hệ thống.</p>
+<p>kỹ sư thực thụ sở hữu kết quả dưới các ràng buộc nghiêm ngặt. họ dùng ai như một bộ nhân lực để tăng thông lượng qua các agent song song và công việc nền. nhưng họ giữ con người nghiêm ngặt phụ trách kiến trúc, kiểm chứng và các ràng buộc hệ thống.</p>
+<p>sự thay đổi tư duy là chuyển từ &quot;viết code&quot; sang &quot;xây dựng hệ thống quanh ai&quot;. bạn không còn là người viết nữa. bạn là kiến trúc sư của các agent thông minh.</p>
+<p>điều này đòi hỏi một stack khác hẳn về cơ bản.</p>
+<h3>stack 100x hiện đại:</h3>
+<p>không ai chỉ dùng ai trên trình duyệt vào năm 2026 nữa.</p>
+<p>thiết lập tối thiểu tối đa xuất hiện trong mọi quy trình hàng đầu vào năm 2026 có năm lớp riêng biệt:</p>
+<ol>
+<li>ide ưu tiên ai</li>
+</ol>
+<p>đây là vòng lặp trong của bạn. các công cụ như cursor, windsurf, hoặc vs code với copilot agent. bạn dùng cái này cho các sửa đổi nhỏ, boilerplate, refactor, và sửa test. nó nhanh, mang tính chiến thuật, và rất nhạy ngữ cảnh.</p>
+<ol start="2">
+<li>agent viết code ưu tiên terminal</li>
+</ol>
+<p>đây là sân chơi chính của bạn, nơi bạn sẽ dành phần lớn thời gian. claude code (hoặc open code / gemini cli) sống ở đây. đây là nơi việc điều phối nghiêm túc diễn ra. nó xử lý phân tích repo ngữ cảnh dài, refactor nhiều file, và chạy lệnh qua các công cụ tích hợp.</p>
+<ol start="3">
+<li>agent nền</li>
+</ol>
+<p>đây là vũ khí bí mật. các công cụ như openai codex agent, google jules, cursor background agent, hoặc devin. bạn đối xử với chúng như các nhà phát triển junior từ xa. bạn giao cho chúng các nhiệm vụ bất đồng bộ: &quot;fix all eslint warnings in this repo and open a pr&quot;.
+(Bản dịch: &quot;sửa mọi cảnh báo eslint trong repo này và mở một pr&quot;.)
+&quot;migrate deprecated api calls in the payments module&quot;.
+(Bản dịch: &quot;di chuyển các lời gọi api đã lỗi thời trong module payments&quot;.)
+trong khi bạn ngủ hoặc ngồi họp, chúng làm việc.</p>
+<ol start="4">
+<li>model chat tổng quát</li>
+</ol>
+<p>claude, chatgpt, hoặc gemini trong trình duyệt. dùng những cái này cho suy luận cấp cao: tài liệu thiết kế, khám phá hệ thống, debug log phức tạp, và chất vấn các giả định của chính bạn.</p>
+<ol start="5">
+<li>công cụ review code bằng ai</li>
+</ol>
+<p>đừng bao giờ push code của bạn mà không review chúng, vì ai có thể bỏ sót lỗ hổng</p>
+<p>các đội hàng đầu dùng:</p>
+<ul>
+<li><p>codium pr-agent hoặc qodo – review pr tự động gắn cờ các vấn đề kiến trúc, đề xuất tối ưu, và xác định rủi ro bảo mật trước khi con người review</p>
+</li>
+<li><p>github copilot workspace – review toàn bộ pr trong ngữ cảnh codebase của bạn, không chỉ diff từng dòng</p>
+</li>
+<li><p>what-the-diff – tạo mô tả pr và ghi chú phát hành dễ đọc cho con người một cách tự động</p>
+</li>
+<li><p>grit – tự động sửa các vấn đề chất lượng code phổ biến và áp dụng di chuyển trên toàn codebase</p>
+</li>
+</ul>
+<p>mẫu hình: để ai làm lượt review đầu tiên về phong cách, bug rõ ràng, khoảng trống độ bao phủ test, và tài liệu. điều này giải phóng người review là con người để tập trung vào kiến trúc, bảo mật, và các mối quan tâm cấp hệ thống.</p>
+<p>cấu hình những công cụ này để bình luận trực tiếp trên pr với mức độ nghiêm trọng. đối xử với cờ &quot;high severity&quot;
+(Bản dịch: &quot;mức độ nghiêm trọng cao&quot;)
+như yếu tố chặn. mọi thứ khác là tư vấn.</p>
+<p>nhận thức then chốt: công cụ review bằng ai hoạt động tốt nhất khi chúng có quyền truy cập claude.md và các file ngữ cảnh của bạn. một số công cụ cho phép bạn cấu hình quy tắc và tiêu chuẩn tùy chỉnh. dùng điều này để mã hóa những điều không thể thương lượng của đội bạn.</p>
+<ol start="6">
+<li>khả năng quan sát và ci</li>
+</ol>
+<p>xương sống. nếu bạn không có test tự động, linter, formatter, và quét bảo mật chạy trên mỗi commit, ai sẽ âm thầm làm mục nát codebase của bạn. đây là lớp kiểm chứng của bạn. nó không thể thương lượng.</p>
+<p>hệ thần kinh: mcp</p>
+<p>nhưng yếu tố thay đổi cuộc chơi là mcp, model context protocol kết nối tất cả điều này lại với nhau. các kỹ sư hàng đầu không copy-paste ngữ cảnh giữa các công cụ. họ kết nối agent của mình trực tiếp tới những gì quan trọng.</p>
+<p>họ kết nối git và github để tạo nhánh và bình luận pr. linear hoặc jira để đọc ticket và cập nhật trạng thái. slack để đăng cập nhật. sentry và datadog để kéo log lỗi gắn với tính năng. bigquery hoặc cơ sở dữ liệu nội bộ để xác thực giả thuyết bằng dữ liệu thực. confluence và notion để lấy spec và quyết định kiến trúc.</p>
+<p>mcp biến ai của bạn từ một chatbot thành một agent thực sự có thể hành động trên hệ thống của bạn. cấu hình công cụ được quản lý phiên bản trong .mcp.json và chia sẻ trong đội của bạn. mọi người có cùng hệ thần kinh.</p>
+<h3>agent song song:</h3>
+<p>quy trình của boris cherny là ví dụ điển hình của sự thay đổi này.</p>
+<p>anh ấy không có một trợ lý. anh ấy chạy năm phiên claude code trong các tab terminal được đánh số. anh ấy có năm đến mười phiên trình duyệt hoạt động cùng lúc. đôi khi anh ấy khởi động các phiên trên điện thoại trong lúc đi làm buổi sáng.</p>
+<p>mỗi phiên là một worker riêng với ngữ cảnh của riêng nó:</p>
+<ul>
+<li><p>phiên 1: triển khai tính năng a</p>
+</li>
+<li><p>phiên 2: viết test và tài liệu cho tính năng b</p>
+</li>
+<li><p>phiên 3: xử lý một lần di chuyển cơ sở dữ liệu</p>
+</li>
+<li><p>phiên 4: refactor module auth</p>
+</li>
+<li><p>phiên 5: điều tra một bug production</p>
+</li>
+</ul>
+<p>anh ấy luân chuyển qua chúng, chỉ chạm vào một luồng khi có điều gì đó để review hoặc một quyết định cần đưa ra.</p>
+<p>anh ấy không làm nhiều việc cùng lúc. anh ấy đang điều phối.</p>
+<p>công việc của bạn trở thành một vòng lặp đơn giản: chỉ đạo → mổ xẻ → ủy quyền.</p>
+<p>bạn đóng khung công việc. bạn cắt nó thành các luồng có phạm vi rõ ràng. bạn giao mỗi luồng cho một agent. bạn điều hành phòng tác chiến trong khi các agent thực thi như các đơn vị.</p>
+<p>đây là quyền sở hữu ở quy mô lớn.</p>
+<h3>xây dựng ngữ cảnh bền vững:</h3>
+<p>người mới tìm kiếm prompt hoàn hảo. dân chuyên nghiệp xây dựng ngữ cảnh bền vững.</p>
+<p>bạn không thể dựa vào trí nhớ của mình hay dữ liệu huấn luyện của model. bạn cần một file claude.md dùng chung trong repo, một tài liệu sống nắm bắt mọi thứ ai cần biết về codebase của bạn.</p>
+<p>đội của boris cập nhật file này nhiều lần một tuần. cái gì được đưa vào đó?</p>
+<ul>
+<li><p>lỗi ai đã mắc và cách sửa chúng lần sau</p>
+</li>
+<li><p>quy tắc kiến trúc và quy ước đặt tên</p>
+</li>
+<li><p>chính sách bảo mật và yêu cầu tuân thủ</p>
+</li>
+<li><p>quy tắc rõ ràng &quot;never do x / always do y&quot;
+(Bản dịch: &quot;không bao giờ làm x / luôn làm y&quot;)
+cho stack của bạn</p>
+</li>
+<li><p>ràng buộc chi phí và ngân sách hiệu năng</p>
+</li>
+</ul>
+<p>khi họ review code, họ gắn thẻ @claude trên pr để ai tự thêm bài học trở lại vào claude.md. đây là kỹ thuật cộng dồn. hệ thống thông minh hơn mỗi tuần mà không ai phải nhớ bài học bằng tay.</p>
+<p>các đội khác mở rộng điều này thành một hệ thống file ngữ cảnh đầy đủ:</p>
+<ul>
+<li><p>/business-info – chiến lược, ràng buộc sản phẩm, sla</p>
+</li>
+<li><p>/writing-styles – giọng điệu và mẫu giao tiếp</p>
+</li>
+<li><p>/examples – pr vàng, thiết kế api hoàn hảo, test lý tưởng</p>
+</li>
+<li><p>/agents – định nghĩa vai trò cho các subagent kiến trúc sư, người review, người viết test</p>
+</li>
+</ul>
+<p>giờ prompt của bạn trở nên đơn giản và mạnh mẽ:</p>
+<blockquote>
+<p>&quot;implement this feature using patterns from /examples/best-auth-flow and follow security rules in claude.md. use the pricing constraints from /business-info/cost-model.md.&quot;
+(Bản dịch: &quot;triển khai tính năng này bằng các mẫu từ /examples/best-auth-flow và tuân theo quy tắc bảo mật trong claude.md. dùng các ràng buộc định giá từ /business-info/cost-model.md.&quot;)</p>
+</blockquote>
+<p>ngừng hack prompt. bắt đầu kỹ thuật hóa repo để ai thấy những gì bạn thấy.</p>
+<h3>lập kế hoạch trước, thực thi sau:</h3>
+<p>sai lầm phổ biến nhất là để ai viết code ngay lập tức.</p>
+<p>mẫu hình mạnh nhất trong số những người thực hành hàng đầu là lập kế hoạch rõ ràng trước khi bất kỳ code nào được tạo ra. gần như mọi phiên nghiêm túc đều bắt đầu ở plan mode. bạn lặp lại kế hoạch cho đến khi nó vững chắc. chỉ khi đó bạn mới chuyển sang thực thi.</p>
+<p>quy trình của bạn nên trông như thế này:</p>
+<p>giai đoạn 1: spec (con người + model chat)</p>
+<p>làm rõ vấn đề thực sự. ai cần cái này? các ràng buộc thực tế là gì?</p>
+<p>xác định những điều không thể thương lượng: yêu cầu bảo mật, ngân sách độ trễ, trần chi phí, sla hiệu năng.</p>
+<p>dùng khung 5 bước:</p>
+<pre><code class="language-markdown">who: act as a product-minded engineer who understands both technical and business constraints
+
+what: we need to add real-time notifications to our dashboard. current polling is killing our database and users complain about 30-second delays.
+
+how: first, analyze our current architecture and list integration points. then suggest 2-3 approaches (websockets, sse, polling optimization) with explicit tradeoffs on cost, complexity, and reliability.
+
+input:
+&lt;current_architecture&gt;
+[paste relevant code/diagrams]
+&lt;/current_architecture&gt;
+
+&lt;constraints&gt;
+- max 500ms p95 latency
+- current db can&#39;t handle more load
+- budget: $200/month for new infrastructure
+&lt;/constraints&gt;
+
+output: markdown table with columns: approach, implementation complexity (1-10), monthly cost estimate, latency impact, reliability concerns
+</code></pre>
+<p>(Bản dịch của prompt trên:
+ai: hãy đóng vai một kỹ sư có tư duy sản phẩm, hiểu cả ràng buộc kỹ thuật và kinh doanh</p>
+<p>cái gì: chúng ta cần thêm thông báo thời gian thực vào dashboard của mình. việc polling hiện tại đang giết cơ sở dữ liệu của chúng ta và người dùng phàn nàn về độ trễ 30 giây.</p>
+<p>như thế nào: đầu tiên, phân tích kiến trúc hiện tại của chúng ta và liệt kê các điểm tích hợp. sau đó đề xuất 2-3 cách tiếp cận (websockets, sse, tối ưu polling) với các đánh đổi rõ ràng về chi phí, độ phức tạp và độ tin cậy.</p>
+<p>đầu vào:
+&lt;current_architecture&gt;
+[dán code/sơ đồ liên quan]
+&lt;/current_architecture&gt;</p>
+<constraints>
+- độ trễ p95 tối đa 500ms
+- db hiện tại không thể xử lý thêm tải
+- ngân sách: 200 đô la/tháng cho hạ tầng mới
+</constraints><p>đầu ra: bảng markdown với các cột: cách tiếp cận, độ phức tạp triển khai (1-10), ước tính chi phí hàng tháng, tác động độ trễ, mối quan tâm về độ tin cậy)</p>
+<p>hỏi ai: liệt kê mọi trường hợp biên cho tính năng này. đề xuất 2-3 kiến trúc khác nhau với các đánh đổi rõ ràng.</p>
+<p>bạn chọn một kiến trúc một cách có chủ ý dựa trên các ràng buộc của mình.</p>
+<p>giai đoạn 2: kế hoạch (agent viết code)</p>
+<p>prompt: given this spec, propose a step-by-step plan to implement it across this repo. list exact files you&#39;ll touch, functions you&#39;ll modify, and tests you&#39;ll write.
+(Bản dịch: với spec này, hãy đề xuất một kế hoạch từng bước để triển khai nó trên repo này. liệt kê chính xác các file bạn sẽ chạm vào, các hàm bạn sẽ sửa, và các test bạn sẽ viết.)</p>
+<p>lặp lại cho đến khi kế hoạch:</p>
+<ul>
+<li><p>tôn trọng kiến trúc hiện có của bạn</p>
+</li>
+<li><p>bao gồm các bước kiểm chứng ở mỗi điểm kiểm tra</p>
+</li>
+<li><p>chỉ ra rõ ràng các khu vực rủi ro và phụ thuộc</p>
+</li>
+<li><p>có chiến lược rollback</p>
+</li>
+</ul>
+<p>giai đoạn 3: thực thi (agent với tự động chấp nhận)</p>
+<p>chỉ chuyển sang chế độ tự động sửa khi:</p>
+<ul>
+<li><p>kế hoạch đã được phê duyệt</p>
+</li>
+<li><p>nhánh đã được tạo</p>
+</li>
+<li><p>agent có quyền truy cập các file ngữ cảnh liên quan</p>
+</li>
+</ul>
+<p>nếu phạm vi bắt đầu trôi trong lúc thực thi, hãy dừng lại. quay lại spec.</p>
+<p>đo hai lần. cắt một lần.</p>
+<p>mẫu hình lập kế hoạch rồi thực thi này là lý do người dùng ưu tú có thể để agent chạy tự chủ hơn mà không mất kiểm soát. kế hoạch là hợp đồng.</p>
+<h3>kiểm chứng là không thể thương lượng</h3>
+<p>kiểm chứng là xương sống giữ ai không làm mục nát codebase của bạn.</p>
+<p>gitclear phát hiện rằng không có vòng lặp review và test chặt chẽ, code có ai hỗ trợ làm tăng mạnh nợ kỹ thuật. lợi ích năng suất tan biến trong vài tháng khi codebase trở nên không thể bảo trì.</p>
+<p>boris coi &quot;give claude a way to verify its work&quot;
+(Bản dịch: &quot;cho claude một cách để kiểm chứng công việc của nó&quot;)
+là quy tắc số một. với công việc ui, claude dùng một tiện ích mở rộng chrome để thực sự nhấp qua các luồng nó vừa thay đổi cho đến khi chúng hoạt động và có cảm giác đúng. với công việc backend, nó chạy test tích hợp và kiểm tra tỷ lệ lỗi ở staging.</p>
+<p>bạn cần áp dụng các mẫu hình cụ thể:</p>
+<p>test trước, luôn luôn</p>
+<p>hỏi ai: &quot;list all edge cases that could break this function, then write property-based tests for them&quot;.
+(Bản dịch: &quot;liệt kê mọi trường hợp biên có thể làm hỏng hàm này, rồi viết test dựa trên thuộc tính cho chúng&quot;.)</p>
+<p>review test bằng tay trước khi bạn thậm chí nhìn vào phần triển khai.</p>
+<p>yêu cầu bộ test xanh trước khi bạn review code thực tế.</p>
+<p>review kép: con người + ai</p>
+<p>con người tập trung vào:</p>
+<ul>
+<li><p>sự phù hợp kiến trúc với phần còn lại của hệ thống</p>
+</li>
+<li><p>tác động bảo mật và các chế độ thất bại</p>
+</li>
+<li><p>hiệu năng dưới tải và mức sử dụng tài nguyên</p>
+</li>
+<li><p>khả năng bảo trì trong tương lai</p>
+</li>
+</ul>
+<p>subagent ai xử lý:</p>
+<ul>
+<li><p>tính nhất quán phong cách và các lượt đơn giản hóa</p>
+</li>
+<li><p>tài liệu và bình luận nội tuyến</p>
+</li>
+<li><p>kiểm tra bất biến và độ bao phủ điều kiện biên</p>
+</li>
+</ul>
+<p>nhánh sandbox có bảo vệ</p>
+<p>agent nền không bao giờ làm việc trực tiếp trên nhánh main hoặc production.</p>
+<p>chúng làm việc trong:</p>
+<ul>
+<li><p>các nhánh tính năng chuyên dụng với đặt tên rõ ràng</p>
+</li>
+<li><p>môi trường preview tạm thời với quyền bị khóa chặt</p>
+</li>
+<li><p>worktree cách ly cho công việc song song</p>
+</li>
+</ul>
+<p>quy tắc bảo vệ nhánh và cổng ci phải vượt qua trước bất kỳ lần merge nào.</p>
+<p>kiểm chứng như một mục spec hạng nhất</p>
+<p>luôn bao gồm trong spec và kế hoạch của bạn:</p>
+<ul>
+<li><p>&quot;how will we verify this works?&quot;
+(Bản dịch: &quot;chúng ta sẽ kiểm chứng cái này hoạt động như thế nào?&quot;)</p>
+</li>
+<li><p>&quot;how will we monitor this in production?&quot;
+(Bản dịch: &quot;chúng ta sẽ giám sát cái này trong production như thế nào?&quot;)</p>
+</li>
+<li><p>&quot;what metrics will tell us if this is failing?&quot;
+(Bản dịch: &quot;chỉ số nào sẽ cho chúng ta biết nếu cái này đang thất bại?&quot;)</p>
+</li>
+</ul>
+<p>mã hóa những thói quen này vào claude.md và định nghĩa agent của bạn để hệ thống thực thi chúng cho bạn.</p>
+<h3>agent nền:</h3>
+<p>đây là bộ nhân lớn tiếp theo và là nơi cảm giác 100x thực sự bắt đầu.</p>
+<p>agent nền bất đồng bộ làm việc trong khi bạn không làm.</p>
+<p>bạn giao một nhiệm vụ có phạm vi rõ ràng:</p>
+<ul>
+<li><p>&quot;migrate all class components in src/legacy to function components with hooks, one pr per module, with full test coverage&quot;
+(Bản dịch: &quot;di chuyển mọi class component trong src/legacy sang function component với hooks, một pr cho mỗi module, với độ bao phủ test đầy đủ&quot;)</p>
+</li>
+<li><p>&quot;refactor the pricing service to use the new billing api, write an adr explaining the changes, and update the migration guide&quot;
+(Bản dịch: &quot;refactor dịch vụ định giá để dùng billing api mới, viết một adr giải thích các thay đổi, và cập nhật hướng dẫn di chuyển&quot;)</p>
+</li>
+<li><p>&quot;fix all typescript strict mode errors in the analytics package&quot;
+(Bản dịch: &quot;sửa mọi lỗi typescript strict mode trong package analytics&quot;)</p>
+</li>
+</ul>
+<p>agent chạy trong môi trường riêng của nó trong vài phút hoặc vài giờ. bạn review pr sau.</p>
+<p>đối xử với chúng như các dev junior với một quản lý rõ ràng</p>
+<p>cho chúng:</p>
+<ul>
+<li><p>định nghĩa nhiệm vụ rõ ràng với tiêu chí chấp nhận</p>
+</li>
+<li><p>ràng buộc rõ ràng (đừng chạm vào x, phải giữ y)</p>
+</li>
+<li><p>liên kết tới claude.md và tài liệu liên quan</p>
+</li>
+<li><p>ví dụ về công việc tương tự làm tốt</p>
+</li>
+</ul>
+<p>kỳ vọng chúng đúng hướng nhưng ồn ào. công việc của bạn là phân loại và quyết định merge.</p>
+<p>giới hạn phạm vi nhiệm vụ thành &quot;one pr&quot;
+(Bản dịch: &quot;một pr&quot;)</p>
+<p>đừng giao cho chúng &quot;fix everything in the repo&quot;.
+(Bản dịch: &quot;sửa mọi thứ trong repo&quot;.)
+điều đó quá rộng và sẽ tạo ra một diff 500 file không thể merge.</p>
+<p>thay vào đó: &quot;remove deprecated fetchUser calls from packages/dashboard, update tests, no other changes&quot;.
+(Bản dịch: &quot;loại bỏ các lời gọi fetchUser đã lỗi thời khỏi packages/dashboard, cập nhật test, không thay đổi nào khác&quot;.)</p>
+<p>chạy 5 pr làm 20% công việc mỗi pr, thay vì một pr chạm vào 200 file.</p>
+<p>xây dựng hàng đợi ban đêm</p>
+<p>trong các khối công việc sâu của bạn:</p>
+<ul>
+<li><p>gắn thẻ các refactor và di chuyển rủi ro thấp là &quot;background work&quot;
+(Bản dịch: &quot;công việc nền&quot;)</p>
+</li>
+<li><p>tích lũy chúng trong một &quot;night queue&quot;
+(Bản dịch: &quot;hàng đợi ban đêm&quot;)
+(một file markdown đơn giản hoặc linear view là đủ)</p>
+</li>
+</ul>
+<p>trước khi bạn rời đi trong ngày:</p>
+<ul>
+<li><p>khởi động 3-5 agent nền với các nhiệm vụ đã xếp hàng</p>
+</li>
+<li><p>mỗi agent có nhánh riêng và phạm vi rõ ràng</p>
+</li>
+</ul>
+<p>sáng hôm sau:</p>
+<ul>
+<li><p>bạn có 3-5 pr nháp đang chờ review</p>
+</li>
+<li><p>merge những cái tốt, đóng những cái tệ, học từ cả hai</p>
+</li>
+</ul>
+<p>đây là nơi cảm giác 100x đến từ. trong khi bạn ngủ, trong khi bạn ngồi họp, trong khi bạn đi dạo, repo của bạn tiến lên phía trước.</p>
+<p>hãy tưởng tượng thức dậy và thấy:</p>
+<ul>
+<li><p>mọi cảnh báo linter đã được sửa trên 40 file</p>
+</li>
+<li><p>payment api cũ đã được di chuyển hoàn toàn sang cái mới</p>
+</li>
+<li><p>test toàn diện đã được thêm vào module auth</p>
+</li>
+<li><p>ba chiến lược refactor khác nhau đã được triển khai để so sánh</p>
+</li>
+</ul>
+<p>đó là 8-12 giờ công việc bạn không làm.</p>
+<h3>cách ở lại nhóm kỹ sư, không phải nhóm vibe coder</h3>
+<p>đừng trở thành vibe coder mù quáng chấp nhận kết quả của ai. ánh xạ các nguyên tắc kỹ thuật cốt lõi của bạn vào thế giới mới này:</p>
+<ol>
+<li>quyền sở hữu và hậu quả</li>
+</ol>
+<p>mọi pr do agent tạo ra là pr của bạn. bạn sở hữu bug, lỗ hổng bảo mật, vấn đề hiệu năng.</p>
+<p>mã hóa runbook sự cố, chính sách bảo mật và trần chi phí của bạn vào claude.md và định nghĩa agent. làm cho hệ thống của bạn coi trọng quyền sở hữu theo mặc định.</p>
+<ol start="2">
+<li>độ tin cậy hơn sự khéo léo</li>
+</ol>
+<p>ưu tiên các api gốc nhàm chán, đã được kiểm chứng kỹ hơn các thư viện mới khéo léo ai đề xuất.</p>
+<p>buộc ai viết test và giải thích đánh đổi trước khi triển khai bất cứ điều gì.</p>
+<p>từ chối các one-liner hào nhoáng và trừu tượng khéo léo mà đội của bạn không thể debug lúc 2 giờ sáng.</p>
+<ol start="3">
+<li>tư duy hệ thống hơn hack cục bộ</li>
+</ol>
+<p>không bao giờ để ai ship một tối ưu cục bộ mà không bạn hỏi:</p>
+<ul>
+<li><p>&quot;what happens at 10x scale?&quot;
+(Bản dịch: &quot;điều gì xảy ra ở quy mô 10x?&quot;)</p>
+</li>
+<li><p>&quot;what&#39;s the cost of this at peak load?&quot;
+(Bản dịch: &quot;chi phí của cái này ở tải đỉnh là bao nhiêu?&quot;)</p>
+</li>
+<li><p>&quot;how does this interact with the rest of the system?&quot;
+(Bản dịch: &quot;cái này tương tác với phần còn lại của hệ thống như thế nào?&quot;)</p>
+</li>
+</ul>
+<p>ai tối ưu cục bộ. bạn nghĩ theo hệ thống.</p>
+<ol start="4">
+<li>đóng khung vấn đề trước giải pháp</li>
+</ol>
+<p>dùng ai để chất vấn các giả định của chính bạn, không chỉ tạo code.</p>
+<p>hỏi: &quot;given these constraints, is real-time chat even the right solution? what are the alternatives?&quot;
+(Bản dịch: &quot;với các ràng buộc này, chat thời gian thực có phải là giải pháp đúng không? các lựa chọn thay thế là gì?&quot;)</p>
+<p>chất vấn ticket. đóng khung lại vấn đề. chỉ khi đó mới triển khai.</p>
+<ol start="5">
+<li>quản lý ràng buộc như một kỷ luật cốt lõi</li>
+</ol>
+<p>huấn luyện ai của bạn về:</p>
+<ul>
+<li><p>ngân sách hạ tầng và mô hình chi phí</p>
+</li>
+<li><p>sla hiệu năng và yêu cầu độ trễ</p>
+</li>
+<li><p>giới hạn tỷ lệ cho api bên ngoài</p>
+</li>
+<li><p>ràng buộc bộ nhớ và tính toán</p>
+</li>
+</ul>
+<p>làm cho nó đề xuất các chế độ rẻ hơn theo mặc định: batching thay vì thời gian thực, model nhỏ hơn cho đường hạnh phúc, xác thực phía client trước lời gọi server.</p>
+<p>nếu bạn làm tất cả điều này, bạn không chỉ &quot;using ai to write code.&quot;
+(Bản dịch: &quot;dùng ai để viết code.&quot;)</p>
+<p>bạn đang thiết kế kiến trúc một hệ thống trí tuệ phân tán quanh codebase của mình.</p>
+<p>đó là điều những người hàng đầu đang làm ngay lúc này vào năm 2026. họ không giỏi viết prompt hơn. họ giỏi hơn trong việc hiểu rằng kỹ sư 100x luôn là về việc làm ít hơn.</p>
+<p>ai chỉ khiến &quot;ít hơn&quot; bạn cần làm nhỏ đi một cách đáng kể.</p>
+<p>nếu bạn biết cách xây dựng hệ thống đúng đắn quanh nó.</p>
+<h3>bắt đầu ngày mai</h3>
+<p>đây là bước tiếp theo cụ thể của bạn:</p>
+<p>tạo claude.md ở gốc repo chính của bạn. thêm ba phần:</p>
+<ol>
+<li><p>quy tắc kiến trúc – cách chúng ta cấu trúc code ở đây</p>
+</li>
+<li><p>lỗi đã biết – điều ai đã làm sai và cách sửa nó</p>
+</li>
+<li><p>ràng buộc – giới hạn bảo mật, hiệu năng và chi phí</p>
+</li>
+</ol>
+<p>cập nhật nó sau mỗi lần review code nơi ai mắc lỗi.</p>
+<p>chỉ vậy thôi. đó là nền tảng.</p>
+<p>xây dựng hệ thống. sở hữu kết quả. để các agent nhân phần còn lại lên.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HAj-q5PbIAAr5IP.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>the most trending tool openclaw was built in 10 days as a solo project by peter steinberger, indicating the 100x engineer isn&#39;t a myth anymore. in 2026, the 100x engineer isn&#39;t using ai to write code. they are using it to architect systems.</p>
+<p>if he can do this ? what is holding back other engineers from shipping at that speed and at that scale.</p>
+<p>the data paints a grim picture. while 84% of developers use ai and 41% of all code is now ai-generated, we are facing a crisis of quality. gitclear&#39;s analysis of 211 million ai-touched lines of code found defect rates spiking. maintenance is getting harder.</p>
+<p>this happens because teams are directly using ai in old workflows. they let ai write everything without guardrails. they mistake generating text for engineering systems.</p>
+<p>the difference between the developer who get stuck in the bug solving and the one who 10x&#39;s their output comes down to one thing: ownership.</p>
+<p>here is how the 100x engineers are actually operating right now.</p>
+<h3>the 100x pattern: orchestration, not delegation</h3>
+<p>the vibe coders treat ai like a senior developer and accepts whatever it produces. they let ai own the codebase. they trust the output blindly. they optimize locally without understanding the system.</p>
+<p>real engineers own the outcomes under strict constraints. they use ai as a force multiplier to increase throughput via parallel agents and background work. but they keep the human strictly in charge of architecture, verification, and system constraints.</p>
+<p>the mental shift is moving from &quot;writing code&quot; to &quot;building systems around ai&quot;. you are no longer a writer. you are an architect of intelligent agents.</p>
+<p>this requires a fundamentally different stack.</p>
+<h3>the modern 100x stack:</h3>
+<p>no one is using just the browser based ai in big 2026.</p>
+<p>the minimal maximal setup that appears across every top workflow in 2026 has five distinct layers:</p>
+<ol>
+<li>the ai-first ide</li>
+</ol>
+<p>this is your inner loop. tools like cursor, windsurf, or vs code with the copilot agent. you use this for small edits, boilerplate, refactors, and fixing tests. it is fast, tactical, and highly context-aware.</p>
+<ol start="2">
+<li>the terminal-first coding agent</li>
+</ol>
+<p>this is your main playground, where you will spend most of your time. claude code (or open code / gemini cli) lives here. this is where serious orchestration happens. it handles long-context repo analysis, multi-file refactors, and running commands through integrated tools.</p>
+<ol start="3">
+<li>background agents</li>
+</ol>
+<p>this is the secret weapon. tools like openai codex agents, google jules, cursor background agents, or devin. you treat these like remote junior developers. you give them async tasks: &quot;fix all eslint warnings in this repo and open a pr&quot;. &quot;migrate deprecated api calls in the payments module&quot;. while you sleep or sit in meetings, they work.</p>
+<ol start="4">
+<li>general chat models</li>
+</ol>
+<p>claude, chatgpt, or gemini in the browser. use these for high-level reasoning: design docs, system exploration, debugging complex logs, and interrogating your own assumptions.</p>
+<ol start="5">
+<li>ai code review tools</li>
+</ol>
+<p>never push your code without reviewing them, as ai can miss vulnerabilities</p>
+<p>top teams use:</p>
+<ul>
+<li><p>codium pr-agent or qodo – automated pr reviews that flag architectural issues, suggest optimizations, and identify security risks before human review</p>
+</li>
+<li><p>github copilot workspace – reviews entire prs in context of your codebase, not just line-by-line diffs</p>
+</li>
+<li><p>what-the-diff – generates human-readable pr descriptions and release notes automatically</p>
+</li>
+<li><p>grit – automatically fixes common code quality issues and applies codebase-wide migrations</p>
+</li>
+</ul>
+<p>the pattern: let ai do the first pass review for style, obvious bugs, test coverage gaps, and documentation. this frees human reviewers to focus on architecture, security, and system-level concerns.</p>
+<p>configure these to comment directly on prs with severity levels. treat &quot;high severity&quot; flags as blocking. everything else is advisory.</p>
+<p>the key insight: ai review tools work best when they have access to your claude.md and context files. some tools let you configure custom rules and standards. use this to encode your team&#39;s non-negotiables.</p>
+<ol start="6">
+<li>observability and ci</li>
+</ol>
+<p>the backbone. if you don&#39;t have automated tests, linters, formatters, and security scans running on every commit, ai will quietly rot your codebase. this is your verification layer. it&#39;s non-negotiable.</p>
+<p>the nervous system: mcp</p>
+<p>but the gamechanger is mcp, the model context protocol that wires this all together. top engineers don&#39;t copy-paste context between tools. they wire their agents directly to what matters.</p>
+<p>they connect git and github for branch creation and pr comments. linear or jira for reading tickets and updating status. slack for posting updates. sentry and datadog for pulling error logs tied to features. bigquery or internal databases for validating hypotheses with real data. confluence and notion for fetching specs and architectural decisions.</p>
+<p>mcp turns your ai from a chatbot into an actual agent that can act on your systems. tool configuration gets versioned in .mcp.json and shared across your team. everyone has the same nervous system.</p>
+<h3>parallel agents:</h3>
+<p>boris cherny&#39;s workflow is the canonical example of this shift.</p>
+<p>he doesn&#39;t have one assistant. he runs five claude code sessions in numbered terminal tabs. he has five to ten browser sessions active at once. sometimes he kicks off mobile sessions during his morning commute.</p>
+<p>each session is a separate worker with its own context:</p>
+<ul>
+<li><p>session 1: implementing feature a</p>
+</li>
+<li><p>session 2: writing tests and docs for feature b</p>
+</li>
+<li><p>session 3: handling a database migration</p>
+</li>
+<li><p>session 4: refactoring the auth module</p>
+</li>
+<li><p>session 5: investigating a production bug</p>
+</li>
+</ul>
+<p>he cycles through them, only touching a thread when there is something to review or a decision to make.</p>
+<p>he isn&#39;t multitasking. he is orchestrating.</p>
+<p>your job becomes a simple loop: direct → dissect → delegate.</p>
+<p>you frame the work. you cut it into well-scoped threads. you assign each thread to an agent. you run the war room while the agents execute as units.</p>
+<p>this is ownership at scale.</p>
+<h3>building persistent context:</h3>
+<p>noobs look for the perfect prompt. pros build persistent context.</p>
+<p>you cannot rely on your memory or the model&#39;s training data. you need a shared claude.md file in your repo a living document that captures everything the ai needs to know about your codebase.</p>
+<p>boris&#39; team updates this file multiple times a week. what goes in it?</p>
+<ul>
+<li><p>mistakes the ai made and how to fix them next time</p>
+</li>
+<li><p>architecture rules and naming conventions</p>
+</li>
+<li><p>security policies and compliance requirements</p>
+</li>
+<li><p>explicit &quot;never do x / always do y&quot; rules for your stack</p>
+</li>
+<li><p>cost constraints and performance budgets</p>
+</li>
+</ul>
+<p>when they do code reviews, they tag @claude on the pr so the ai adds the lessons back into claude.md itself. this is compounding engineering. the system gets smarter every week without anyone having to remember the lessons manually.</p>
+<p>other teams expand this into a full context file system:</p>
+<ul>
+<li><p>/business-info – strategy, product constraints, slas</p>
+</li>
+<li><p>/writing-styles – tone and communication patterns</p>
+</li>
+<li><p>/examples – golden prs, perfect api designs, ideal tests</p>
+</li>
+<li><p>/agents – role definitions for architect, reviewer, test-writer subagents</p>
+</li>
+</ul>
+<p>now your prompt becomes simple and powerful:</p>
+<blockquote>
+<p>&quot;implement this feature using patterns from /examples/best-auth-flow and follow security rules in claude.md. use the pricing constraints from /business-info/cost-model.md.&quot;</p>
+</blockquote>
+<p>stop prompt hacking. start engineering the repo so the ai sees what you see.</p>
+<h3>plan first, execute later:</h3>
+<p>the most common mistake is letting ai write code immediately.</p>
+<p>the strongest pattern across top practitioners is explicit planning before any code gets generated. almost every serious session starts in plan mode. you iterate on the plan until it is solid. only then do you flip to execution.</p>
+<p>your workflow should look like this:</p>
+<p>phase 1: the spec (human + chat model)</p>
+<p>clarify the real problem. who needs this? what are the actual constraints?</p>
+<p>define non-negotiables: security requirements, latency budgets, cost ceilings, performance slas.</p>
+<p>use the 5-step framework:</p>
+<pre><code class="language-markdown">who: act as a product-minded engineer who understands both technical and business constraints
+
+what: we need to add real-time notifications to our dashboard. current polling is killing our database and users complain about 30-second delays.
+
+how: first, analyze our current architecture and list integration points. then suggest 2-3 approaches (websockets, sse, polling optimization) with explicit tradeoffs on cost, complexity, and reliability.
+
+input:
+&lt;current_architecture&gt;
+[paste relevant code/diagrams]
+&lt;/current_architecture&gt;
+
+&lt;constraints&gt;
+- max 500ms p95 latency
+- current db can&#39;t handle more load
+- budget: $200/month for new infrastructure
+&lt;/constraints&gt;
+
+output: markdown table with columns: approach, implementation complexity (1-10), monthly cost estimate, latency impact, reliability concerns
+</code></pre>
+<p>ask the ai: list all the edge cases for this feature. suggest 2-3 different architectures with explicit tradeoffs.</p>
+<p>you pick one architecture intentionally based on your constraints.</p>
+<p>phase 2: the plan (coding agent)</p>
+<p>prompt: given this spec, propose a step-by-step plan to implement it across this repo. list exact files you&#39;ll touch, functions you&#39;ll modify, and tests you&#39;ll write.</p>
+<p>iterate until the plan:</p>
+<ul>
+<li><p>respects your existing architecture</p>
+</li>
+<li><p>includes verification steps at each checkpoint</p>
+</li>
+<li><p>calls out risky areas and dependencies explicitly</p>
+</li>
+<li><p>has a rollback strategy</p>
+</li>
+</ul>
+<p>phase 3: execution (agents with auto-accept)</p>
+<p>switch to auto-edit mode only once:</p>
+<ul>
+<li><p>the plan is approved</p>
+</li>
+<li><p>the branch is created</p>
+</li>
+<li><p>the agent has access to relevant context files</p>
+</li>
+</ul>
+<p>if scope starts drifting during execution, stop. go back to the spec.</p>
+<p>measure twice. cut once.</p>
+<p>this plan then execute pattern is why elite users can let agents run more autonomously without losing control. the plan is the contract.</p>
+<h3>verification is non-negotiable</h3>
+<p>verification is the backbone that keeps ai from rotting your codebase.</p>
+<p>gitclear found that without tight review and testing loops, ai-assisted code massively increases technical debt. the productivity gains evaporate within months as the codebase becomes unmaintainable.</p>
+<p>boris treats &quot;give claude a way to verify its work&quot; as rule number one. for ui work, claude uses a chrome extension to literally click through flows it just changed until they work and feel right. for backend work, it runs integration tests and checks error rates in staging.</p>
+<p>you need to adopt concrete patterns:</p>
+<p>tests first, always</p>
+<p>ask ai: &quot;list all edge cases that could break this function, then write property-based tests for them&quot;.</p>
+<p>manually review the tests before you even look at the implementation.</p>
+<p>require green test suites before you review the actual code.</p>
+<p>dual review: human + ai</p>
+<p>humans focus on:</p>
+<ul>
+<li><p>architectural fit with the rest of the system</p>
+</li>
+<li><p>security implications and failure modes</p>
+</li>
+<li><p>performance under load and resource usage</p>
+</li>
+<li><p>future maintainability</p>
+</li>
+</ul>
+<p>ai subagents handle:</p>
+<ul>
+<li><p>style consistency and simplification passes</p>
+</li>
+<li><p>documentation and inline comments</p>
+</li>
+<li><p>invariant checks and boundary condition coverage</p>
+</li>
+</ul>
+<p>sandbox branches with protection</p>
+<p>background agents never work directly on main or production branches.</p>
+<p>they work in:</p>
+<ul>
+<li><p>dedicated feature branches with clear naming</p>
+</li>
+<li><p>ephemeral preview environments with locked-down permissions</p>
+</li>
+<li><p>isolated worktrees for parallel work</p>
+</li>
+</ul>
+<p>branch protection rules and ci gates must pass before any merge.</p>
+<p>verification as a first-class spec item</p>
+<p>always include in your specs and plans:</p>
+<ul>
+<li><p>&quot;how will we verify this works?&quot;</p>
+</li>
+<li><p>&quot;how will we monitor this in production?&quot;</p>
+</li>
+<li><p>&quot;what metrics will tell us if this is failing?&quot;</p>
+</li>
+</ul>
+<p>encode these habits into your claude.md and agent definitions so the system enforces them for you.</p>
+<h3>background agents:</h3>
+<p>this is the next big multiplier and where the 100x feeling really kicks in.</p>
+<p>async background agents work while you don&#39;t.</p>
+<p>you give a well-scoped task:</p>
+<ul>
+<li><p>&quot;migrate all class components in src/legacy to function components with hooks, one pr per module, with full test coverage&quot;</p>
+</li>
+<li><p>&quot;refactor the pricing service to use the new billing api, write an adr explaining the changes, and update the migration guide&quot;</p>
+</li>
+<li><p>&quot;fix all typescript strict mode errors in the analytics package&quot;</p>
+</li>
+</ul>
+<p>the agent runs in its own environment for minutes or hours. you review the pr later.</p>
+<p>treat them like junior devs with a clear manager</p>
+<p>give them:</p>
+<ul>
+<li><p>clear task definitions with acceptance criteria</p>
+</li>
+<li><p>explicit constraints (don&#39;t touch x, must preserve y)</p>
+</li>
+<li><p>links to claude.md and relevant documentation</p>
+</li>
+<li><p>examples of similar work done well</p>
+</li>
+</ul>
+<p>expect them to get directionally right but noisy. your job is triage and merge decisions.</p>
+<p>scope tasks to &quot;one pr&quot;</p>
+<p>don&#39;t give them &quot;fix everything in the repo&quot;. that&#39;s too broad and will produce an unmergeable 500-file diff.</p>
+<p>instead: &quot;remove deprecated fetchUser calls from packages/dashboard, update tests, no other changes&quot;.</p>
+<p>run 5 prs doing 20% of the work each, rather than one pr touching 200 files.</p>
+<p>build a night queue</p>
+<p>during your deep work blocks:</p>
+<ul>
+<li><p>tag low-risk refactors and migrations as &quot;background work&quot;</p>
+</li>
+<li><p>accumulate them in a &quot;night queue&quot; (a simple markdown file or linear view works)</p>
+</li>
+</ul>
+<p>before you leave for the day:</p>
+<ul>
+<li><p>kick off 3-5 background agents with queued tasks</p>
+</li>
+<li><p>each gets its own branch and clear scope</p>
+</li>
+</ul>
+<p>next morning:</p>
+<ul>
+<li><p>you have 3-5 draft prs waiting for review</p>
+</li>
+<li><p>merge the good ones, close the bad ones, learn from both</p>
+</li>
+</ul>
+<p>this is where the 100x feeling comes from. while you sleep, while you sit in meetings, while you take a walk, your repo moves forward.</p>
+<p>imagine waking up to find:</p>
+<ul>
+<li><p>all linter warnings fixed across 40 files</p>
+</li>
+<li><p>the old payment api fully migrated to the new one</p>
+</li>
+<li><p>comprehensive tests added to the auth module</p>
+</li>
+<li><p>three different refactor strategies implemented for comparison</p>
+</li>
+</ul>
+<p>that&#39;s 8-12 hours of work you didn&#39;t do.</p>
+<h3>how to stay in the engineer bucket, not the vibe coder bucket</h3>
+<p>don&#39;t become a vibe coder who blindly accepts ai output. map your core engineering principles to this new world:</p>
+<ol>
+<li>ownership and consequences</li>
+</ol>
+<p>every agent-produced pr is your pr. you own the bugs, the security holes, the performance issues.</p>
+<p>codify your incident runbooks, security policies, and cost ceilings into claude.md and agent definitions. make your system take ownership seriously by default.</p>
+<ol start="2">
+<li>reliability over cleverness</li>
+</ol>
+<p>prefer boring, well-tested native apis over clever new libraries the ai suggests.</p>
+<p>force ai to write tests and explain tradeoffs before implementing anything.</p>
+<p>reject fancy one-liners and clever abstractions that your team can&#39;t debug at 2am.</p>
+<ol start="3">
+<li>systems thinking over local hacks</li>
+</ol>
+<p>never let ai ship a local optimization without you asking:</p>
+<ul>
+<li><p>&quot;what happens at 10x scale?&quot;</p>
+</li>
+<li><p>&quot;what&#39;s the cost of this at peak load?&quot;</p>
+</li>
+<li><p>&quot;how does this interact with the rest of the system?&quot;</p>
+</li>
+</ul>
+<p>the ai optimizes locally. you think in systems.</p>
+<ol start="4">
+<li>problem framing before solutions</li>
+</ol>
+<p>use ai to interrogate your own assumptions, not just generate code.</p>
+<p>ask: &quot;given these constraints, is real-time chat even the right solution? what are the alternatives?&quot;</p>
+<p>question the ticket. reframe the problem. only then implement.</p>
+<ol start="5">
+<li>constraint management as a core discipline</li>
+</ol>
+<p>train your ai on:</p>
+<ul>
+<li><p>infrastructure budgets and cost models</p>
+</li>
+<li><p>performance slas and latency requirements</p>
+</li>
+<li><p>rate limits for external apis</p>
+</li>
+<li><p>memory and compute constraints</p>
+</li>
+</ul>
+<p>make it propose cheaper modes by default: batching instead of real-time, smaller models for the happy path, client-side validation before server calls.</p>
+<p>if you do all this, you aren&#39;t just &quot;using ai to write code.&quot;</p>
+<p>you are architecting a distributed intelligence system around your codebase.</p>
+<p>that is what the top people are doing right now in 2026. they aren&#39;t better at prompting. they are better at understanding that the 100x engineer has always been about doing less.</p>
+<p>ai just made the &quot;less&quot; you need to do dramatically smaller.</p>
+<p>if you know how to build the right systems around it.</p>
+<h3>start tomorrow</h3>
+<p>here&#39;s your concrete next step:</p>
+<p>create claude.md in the root of your main repo. add three sections:</p>
+<ol>
+<li><p>architecture rules – how we structure code here</p>
+</li>
+<li><p>known mistakes – what the ai got wrong and how to fix it</p>
+</li>
+<li><p>constraints – security, performance, and cost limits</p>
+</li>
+</ol>
+<p>update it after every code review where ai made a mistake.</p>
+<p>that&#39;s it. that&#39;s the foundation.</p>
+<p>build the system. own the outcome. let the agents multiply the rest.</p>
+</article>
+</div><script>
+const T={vi:"Cách trở thành kỹ sư 100x bằng AI",en:"how to be a 100x engineer using ai"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

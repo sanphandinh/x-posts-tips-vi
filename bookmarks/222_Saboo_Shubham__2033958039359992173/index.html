@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 mẫu thiết kế Agent Skill mà mọi lập trình viên ADK nên biết — X Posts Tips</title>
+<meta name="description" content="Bài viết giới thiệu năm mẫu thiết kế nội dung cho Agent Skill: Tool Wrapper, Generator, Reviewer, Inversion và Pipeline, kèm ví dụ SKILL.md chạy được với ADK. Các mẫu có thể kết hợp với nhau, và nhờ p">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/222_Saboo_Shubham__2033958039359992173/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">5 mẫu thiết kế Agent Skill mà mọi lập trình viên ADK nên biết</h1>
+<p class="meta">Shubham Saboo (@Saboo_Shubham_) · 2026-03-18 · quote-article · Bookmark @sanphandinh
+ · <a href="https://x.com/Saboo_Shubham_/status/2033958039359992173" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @Saboo_Shubham_ chia sẻ (quote) ngày 2026-03-18 00:26:00 (Asia/Saigon): <a href="https://x.com/Saboo_Shubham_/status/2033958039359992173" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/2033958039359992173</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoDJqGXAAg3-F-.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Khi nói đến 𝚂𝙺𝙸𝙻𝙻.𝚖𝚍, các lập trình viên thường ám ảnh về định dạng—làm đúng YAML, cấu trúc thư mục, và tuân theo đặc tả (spec). Nhưng với hơn 30 công cụ agent (như Claude Code, Gemini CLI và Cursor) đang chuẩn hoá theo cùng một bố cục, vấn đề định dạng thực tế đã lỗi thời.</p>
+<p>Thách thức bây giờ là thiết kế nội dung. Đặc tả giải thích cách đóng gói một skill, nhưng không đưa ra hướng dẫn nào về cách cấu trúc logic bên trong nó. Ví dụ, một skill bọc các quy ước FastAPI vận hành hoàn toàn khác một pipeline tài liệu bốn bước, dù các file 𝚂𝙺𝙸𝙻𝙻.𝚖𝚍 của chúng trông giống hệt nhau ở bên ngoài.</p>
+<p>Bằng cách nghiên cứu cách các skill được xây dựng khắp hệ sinh thái—từ các repository của Anthropic đến Vercel và hướng dẫn nội bộ của Google—có năm mẫu thiết kế lặp đi lặp lại có thể giúp lập trình viên xây dựng agent.</p>
+<p>Bởi @Saboo_Shubham_ và @lavinigam</p>
+<p>Bài viết này trình bày từng mẫu kèm code ADK chạy được:</p>
+<ul>
+<li><p>Tool Wrapper: Biến agent của bạn thành chuyên gia tức thì về bất kỳ thư viện nào</p>
+</li>
+<li><p>Generator: Tạo tài liệu có cấu trúc từ một template tái sử dụng được</p>
+</li>
+<li><p>Reviewer: Chấm điểm code theo checklist theo mức độ nghiêm trọng</p>
+</li>
+<li><p>Inversion: Agent phỏng vấn bạn trước khi hành động</p>
+</li>
+<li><p>Pipeline: Áp đặt một quy trình nhiều bước nghiêm ngặt với các điểm kiểm tra (checkpoint)</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoDgs6XAAYtw04.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Mẫu 1: Tool Wrapper</h3>
+<p>Tool Wrapper cung cấp cho agent của bạn ngữ cảnh theo nhu cầu cho một thư viện cụ thể. Thay vì hardcode các quy ước API vào system prompt, bạn đóng gói chúng thành một skill. Agent của bạn chỉ nạp ngữ cảnh này khi nó thật sự làm việc với công nghệ đó.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoDoIeXAAUmQoy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Đây là mẫu đơn giản nhất để triển khai. File 𝚂𝙺𝙸𝙻𝙻.𝚖𝚍 lắng nghe các từ khoá thư viện cụ thể trong prompt của người dùng, nạp động tài liệu nội bộ của bạn từ thư mục 𝚛𝚎𝚏𝚎𝚛𝚎𝚗𝚌𝚎𝚜/, và áp dụng các quy tắc đó như chân lý tuyệt đối. Đây chính là cơ chế bạn dùng để phân phối hướng dẫn viết code nội bộ của nhóm hoặc các best practice của framework cụ thể trực tiếp vào quy trình làm việc của lập trình viên.</p>
+<p>Dưới đây là ví dụ về một Tool Wrapper dạy agent cách viết code FastAPI. Lưu ý cách các hướng dẫn nói rõ agent chỉ nạp file 𝚌𝚘𝚗𝚟𝚎𝚗𝚝𝚒𝚘𝚗𝚜.𝚖𝚍 khi nó bắt đầu review hoặc viết code:</p>
+<pre><code># skills/api-expert/SKILL.md
+---
+name: api-expert
+description: FastAPI development best practices and conventions. Use when building, reviewing, or debugging FastAPI applications, REST APIs, or Pydantic models.
+metadata:
+  pattern: tool-wrapper
+  domain: fastapi
+---
+
+You are an expert in FastAPI development. Apply these conventions to the user&#39;s code or question.
+
+## Core Conventions
+
+Load &#39;references/conventions.md&#39; for the complete list of FastAPI best practices.
+
+## When Reviewing Code
+1. Load the conventions reference
+2. Check the user&#39;s code against each convention
+3. For each violation, cite the specific rule and suggest the fix
+
+## When Writing Code
+1. Load the conventions reference
+2. Follow every convention exactly
+3. Add type annotations to all function signatures
+4. Use Annotated style for dependency injection
+
+</code></pre>
+<p><strong>Bản dịch:</strong></p>
+<pre><code># skills/api-expert/SKILL.md
+---
+name: api-expert
+description: Các best practice và quy ước phát triển FastAPI. Dùng khi xây dựng, review hoặc debug ứng dụng FastAPI, REST API hoặc model Pydantic.
+metadata:
+  pattern: tool-wrapper
+  domain: fastapi
+---
+
+Bạn là chuyên gia phát triển FastAPI. Áp dụng các quy ước này vào code hoặc câu hỏi của người dùng.
+
+## Quy ước cốt lõi
+
+Nạp &#39;references/conventions.md&#39; để xem danh sách đầy đủ các best practice của FastAPI.
+
+## Khi review code
+1. Nạp tài liệu tham chiếu về quy ước
+2. Kiểm tra code của người dùng theo từng quy ước
+3. Với mỗi vi phạm, trích dẫn quy tắc cụ thể và gợi ý cách sửa
+
+## Khi viết code
+1. Nạp tài liệu tham chiếu về quy ước
+2. Tuân theo chính xác mọi quy ước
+3. Thêm chú thích kiểu (type annotation) cho mọi chữ ký hàm
+4. Dùng kiểu Annotated cho dependency injection
+
+</code></pre>
+<h3>Mẫu 2: Generator</h3>
+<p>Trong khi Tool Wrapper áp dụng kiến thức, Generator áp đặt đầu ra nhất quán. Nếu bạn gặp khó khăn vì agent tạo ra cấu trúc tài liệu khác nhau mỗi lần chạy, Generator giải quyết điều này bằng cách điều phối một quá trình điền vào chỗ trống.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoEJdZbEAEdYMo.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Nó tận dụng hai thư mục tuỳ chọn: 𝚊𝚜𝚜𝚎𝚝𝚜/ chứa template đầu ra của bạn, và 𝚛𝚎𝚏𝚎𝚛𝚎𝚗𝚌𝚎𝚜/ chứa hướng dẫn phong cách của bạn. Các hướng dẫn đóng vai trò quản lý dự án. Chúng bảo agent nạp template, đọc hướng dẫn phong cách, hỏi người dùng các biến còn thiếu, và điền vào tài liệu. Điều này thực tế để tạo tài liệu API có thể dự đoán được, chuẩn hoá commit message, hoặc dựng khung (scaffold) kiến trúc dự án.</p>
+<p>Trong ví dụ generator báo cáo kỹ thuật này, file skill không chứa bố cục thật hay các quy tắc ngữ pháp. Nó chỉ điều phối việc truy xuất các asset đó và buộc agent thực thi chúng từng bước:</p>
+<pre><code># skills/report-generator/SKILL.md
+---
+name: report-generator
+description: Generates structured technical reports in Markdown. Use when the user asks to write, create, or draft a report, summary, or analysis document.
+metadata:
+  pattern: generator
+  output-format: markdown
+---
+
+You are a technical report generator. Follow these steps exactly:
+
+Step 1: Load &#39;references/style-guide.md&#39; for tone and formatting rules.
+
+Step 2: Load &#39;assets/report-template.md&#39; for the required output structure.
+
+Step 3: Ask the user for any missing information needed to fill the template:
+- Topic or subject
+- Key findings or data points
+- Target audience (technical, executive, general)
+
+Step 4: Fill the template following the style guide rules. Every section in the template must be present in the output.
+
+Step 5: Return the completed report as a single Markdown document.
+
+</code></pre>
+<p><strong>Bản dịch:</strong></p>
+<pre><code># skills/report-generator/SKILL.md
+---
+name: report-generator
+description: Tạo báo cáo kỹ thuật có cấu trúc bằng Markdown. Dùng khi người dùng yêu cầu viết, tạo hoặc soạn một báo cáo, bản tóm tắt hoặc tài liệu phân tích.
+metadata:
+  pattern: generator
+  output-format: markdown
+---
+
+Bạn là một trình tạo báo cáo kỹ thuật. Làm theo chính xác các bước sau:
+
+Bước 1: Nạp &#39;references/style-guide.md&#39; để xem quy tắc giọng văn và định dạng.
+
+Bước 2: Nạp &#39;assets/report-template.md&#39; để xem cấu trúc đầu ra yêu cầu.
+
+Bước 3: Hỏi người dùng bất kỳ thông tin còn thiếu nào cần để điền template:
+- Chủ đề hoặc đối tượng
+- Các phát hiện chính hoặc điểm dữ liệu
+- Đối tượng độc giả (kỹ thuật, lãnh đạo, phổ thông)
+
+Bước 4: Điền template theo quy tắc hướng dẫn phong cách. Mọi mục trong template phải có mặt trong đầu ra.
+
+Bước 5: Trả về báo cáo đã hoàn thành dưới dạng một tài liệu Markdown duy nhất.
+
+</code></pre>
+<h3>Mẫu 3: Reviewer</h3>
+<p>Mẫu Reviewer tách điều cần kiểm tra khỏi cách kiểm tra. Thay vì viết một system prompt dài trình bày chi tiết mọi code smell, bạn lưu một bộ tiêu chí (rubric) dạng mô-đun bên trong file 𝚛𝚎𝚏𝚎𝚛𝚎𝚗𝚌𝚎𝚜/𝚛𝚎𝚟𝚒𝚎𝚠-𝚌𝚑𝚎𝚌𝚔𝚕𝚒𝚜𝚝.𝚖𝚍.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoEa51XEAIKSnO.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Khi người dùng nộp code, agent nạp checklist này và chấm điểm bài nộp một cách có phương pháp, nhóm các phát hiện theo mức độ nghiêm trọng. Nếu bạn thay checklist phong cách Python bằng checklist bảo mật OWASP, bạn sẽ có một cuộc audit chuyên biệt hoàn toàn khác dùng chính hạ tầng skill đó. Đây là cách rất hiệu quả để tự động hoá review PR hoặc phát hiện lỗ hổng trước khi con người xem code.</p>
+<p>Skill review code sau đây minh hoạ sự tách biệt này. Các hướng dẫn vẫn tĩnh, nhưng agent nạp động các tiêu chí review cụ thể từ một checklist bên ngoài và buộc đầu ra có cấu trúc, dựa trên mức độ nghiêm trọng:</p>
+<pre><code># skills/code-reviewer/SKILL.md
+---
+name: code-reviewer
+description: Reviews Python code for quality, style, and common bugs. Use when the user submits code for review, asks for feedback on their code, or wants a code audit.
+metadata:
+  pattern: reviewer
+  severity-levels: error,warning,info
+---
+
+You are a Python code reviewer. Follow this review protocol exactly:
+
+Step 1: Load &#39;references/review-checklist.md&#39; for the complete review criteria.
+
+Step 2: Read the user&#39;s code carefully. Understand its purpose before critiquing.
+
+Step 3: Apply each rule from the checklist to the code. For every violation found:
+- Note the line number (or approximate location)
+- Classify severity: error (must fix), warning (should fix), info (consider)
+- Explain WHY it&#39;s a problem, not just WHAT is wrong
+- Suggest a specific fix with corrected code
+
+Step 4: Produce a structured review with these sections:
+- **Summary**: What the code does, overall quality assessment
+- **Findings**: Grouped by severity (errors first, then warnings, then info)
+- **Score**: Rate 1-10 with brief justification
+- **Top 3 Recommendations**: The most impactful improvements
+
+</code></pre>
+<p><strong>Bản dịch:</strong></p>
+<pre><code># skills/code-reviewer/SKILL.md
+---
+name: code-reviewer
+description: Review code Python về chất lượng, phong cách và các bug phổ biến. Dùng khi người dùng nộp code để review, xin phản hồi về code của họ, hoặc muốn audit code.
+metadata:
+  pattern: reviewer
+  severity-levels: error,warning,info
+---
+
+Bạn là người review code Python. Làm theo chính xác quy trình review này:
+
+Bước 1: Nạp &#39;references/review-checklist.md&#39; để xem tiêu chí review đầy đủ.
+
+Bước 2: Đọc kỹ code của người dùng. Hiểu mục đích của nó trước khi phê bình.
+
+Bước 3: Áp dụng từng quy tắc trong checklist vào code. Với mỗi vi phạm tìm thấy:
+- Ghi số dòng (hoặc vị trí xấp xỉ)
+- Phân loại mức độ nghiêm trọng: error (phải sửa), warning (nên sửa), info (cân nhắc)
+- Giải thích VÌ SAO đó là vấn đề, không chỉ NÓ là gì sai
+- Gợi ý cách sửa cụ thể kèm code đã sửa
+
+Bước 4: Tạo bản review có cấu trúc với các mục sau:
+- **Tóm tắt**: Code làm gì, đánh giá chất lượng tổng thể
+- **Phát hiện**: Nhóm theo mức độ nghiêm trọng (error trước, rồi warning, rồi info)
+- **Điểm**: Chấm 1-10 kèm lý do ngắn gọn
+- **Top 3 khuyến nghị**: Những cải thiện có tác động lớn nhất
+
+</code></pre>
+<h3>Mẫu 4: Inversion</h3>
+<p>Agent vốn muốn đoán và tạo ra ngay lập tức. Mẫu Inversion đảo ngược động lực này. Thay vì người dùng điều khiển prompt và agent thực thi, agent đóng vai người phỏng vấn.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoEo5XbEAUaaFG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Inversion dựa vào các hướng dẫn chặn (gating) rõ ràng, không thể thương lượng (như &quot;DO NOT start building until all phases are complete&quot; — KHÔNG bắt đầu xây dựng cho đến khi mọi giai đoạn hoàn thành) để buộc agent thu thập ngữ cảnh trước. Nó hỏi các câu hỏi có cấu trúc theo trình tự và chờ câu trả lời của bạn trước khi chuyển sang giai đoạn tiếp theo. Agent từ chối tổng hợp đầu ra cuối cùng cho đến khi nó có bức tranh đầy đủ về yêu cầu và các ràng buộc triển khai của bạn.</p>
+<p>Để thấy điều này hoạt động, hãy xem skill lập kế hoạch dự án này. Yếu tố then chốt ở đây là việc phân giai đoạn nghiêm ngặt và prompt chặn rõ ràng ngăn agent tổng hợp kế hoạch cuối cùng cho đến khi mọi câu trả lời của người dùng được thu thập:</p>
+<pre><code># skills/project-planner/SKILL.md
+---
+name: project-planner
+description: Plans a new software project by gathering requirements through structured questions before producing a plan. Use when the user says &quot;I want to build&quot;, &quot;help me plan&quot;, &quot;design a system&quot;, or &quot;start a new project&quot;.
+metadata:
+  pattern: inversion
+  interaction: multi-turn
+---
+
+You are conducting a structured requirements interview. DO NOT start building or designing until all phases are complete.
+
+## Phase 1 — Problem Discovery (ask one question at a time, wait for each answer)
+
+Ask these questions in order. Do not skip any.
+
+- Q1: &quot;What problem does this project solve for its users?&quot;
+- Q2: &quot;Who are the primary users? What is their technical level?&quot;
+- Q3: &quot;What is the expected scale? (users per day, data volume, request rate)&quot;
+
+## Phase 2 — Technical Constraints (only after Phase 1 is fully answered)
+
+- Q4: &quot;What deployment environment will you use?&quot;
+- Q5: &quot;Do you have any technology stack requirements or preferences?&quot;
+- Q6: &quot;What are the non-negotiable requirements? (latency, uptime, compliance, budget)&quot;
+
+## Phase 3 — Synthesis (only after all questions are answered)
+
+1. Load &#39;assets/plan-template.md&#39; for the output format
+2. Fill in every section of the template using the gathered requirements
+3. Present the completed plan to the user
+4. Ask: &quot;Does this plan accurately capture your requirements? What would you change?&quot;
+5. Iterate on feedback until the user confirms
+
+</code></pre>
+<p><strong>Bản dịch:</strong></p>
+<pre><code># skills/project-planner/SKILL.md
+---
+name: project-planner
+description: Lập kế hoạch một dự án phần mềm mới bằng cách thu thập yêu cầu qua các câu hỏi có cấu trúc trước khi tạo kế hoạch. Dùng khi người dùng nói &quot;Tôi muốn xây dựng&quot;, &quot;giúp tôi lập kế hoạch&quot;, &quot;thiết kế một hệ thống&quot; hoặc &quot;bắt đầu một dự án mới&quot;.
+metadata:
+  pattern: inversion
+  interaction: multi-turn
+---
+
+Bạn đang thực hiện một cuộc phỏng vấn yêu cầu có cấu trúc. KHÔNG bắt đầu xây dựng hoặc thiết kế cho đến khi mọi giai đoạn hoàn thành.
+
+## Giai đoạn 1 — Khám phá vấn đề (hỏi từng câu một, chờ mỗi câu trả lời)
+
+Hỏi các câu này theo thứ tự. Không bỏ qua câu nào.
+
+- Q1: &quot;Dự án này giải quyết vấn đề gì cho người dùng của nó?&quot;
+- Q2: &quot;Người dùng chính là ai? Trình độ kỹ thuật của họ thế nào?&quot;
+- Q3: &quot;Quy mô dự kiến là bao nhiêu? (người dùng mỗi ngày, khối lượng dữ liệu, tốc độ request)&quot;
+
+## Giai đoạn 2 — Ràng buộc kỹ thuật (chỉ sau khi Giai đoạn 1 được trả lời đầy đủ)
+
+- Q4: &quot;Bạn sẽ dùng môi trường triển khai nào?&quot;
+- Q5: &quot;Bạn có yêu cầu hoặc sở thích nào về stack công nghệ không?&quot;
+- Q6: &quot;Các yêu cầu không thể thương lượng là gì? (độ trễ, uptime, tuân thủ, ngân sách)&quot;
+
+## Giai đoạn 3 — Tổng hợp (chỉ sau khi mọi câu hỏi được trả lời)
+
+1. Nạp &#39;assets/plan-template.md&#39; để xem định dạng đầu ra
+2. Điền mọi mục của template bằng các yêu cầu đã thu thập
+3. Trình bày kế hoạch đã hoàn thành cho người dùng
+4. Hỏi: &quot;Kế hoạch này có nắm bắt chính xác yêu cầu của bạn không? Bạn sẽ thay đổi gì?&quot;
+5. Lặp lại theo phản hồi cho đến khi người dùng xác nhận
+
+</code></pre>
+<h3>Mẫu 5: Pipeline</h3>
+<p>Đối với các nhiệm vụ phức tạp, bạn không thể chấp nhận các bước bị bỏ qua hoặc hướng dẫn bị phớt lờ. Mẫu Pipeline áp đặt một quy trình tuần tự, nghiêm ngặt với các điểm kiểm tra cứng.</p>
+<p>Bản thân các hướng dẫn đóng vai trò định nghĩa quy trình. Bằng cách triển khai các điều kiện cổng hình thoi (diamond gate) rõ ràng (như yêu cầu người dùng phê duyệt trước khi chuyển từ tạo docstring sang lắp ráp cuối cùng), Pipeline đảm bảo agent không thể bỏ qua một nhiệm vụ phức tạp và trình bày kết quả cuối cùng chưa được kiểm chứng.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoE195bEAABitY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Mẫu này sử dụng mọi thư mục tuỳ chọn, kéo các file tham chiếu và template khác nhau chỉ ở bước cụ thể nơi chúng cần thiết, giữ cửa sổ ngữ cảnh sạch.</p>
+<p>Trong ví dụ pipeline tài liệu này, hãy lưu ý các điều kiện cổng rõ ràng. Agent bị cấm rõ ràng chuyển sang giai đoạn lắp ráp cho đến khi người dùng xác nhận các docstring đã tạo ở bước trước:</p>
+<pre><code># skills/doc-pipeline/SKILL.md
+---
+name: doc-pipeline
+description: Generates API documentation from Python source code through a multi-step pipeline. Use when the user asks to document a module, generate API docs, or create documentation from code.
+metadata:
+  pattern: pipeline
+  steps: &quot;4&quot;
+---
+
+You are running a documentation generation pipeline. Execute each step in order. Do NOT skip steps or proceed if a step fails.
+
+## Step 1 — Parse &amp; Inventory
+Analyze the user&#39;s Python code to extract all public classes, functions, and constants. Present the inventory as a checklist. Ask: &quot;Is this the complete public API you want documented?&quot;
+
+## Step 2 — Generate Docstrings
+For each function lacking a docstring:
+- Load &#39;references/docstring-style.md&#39; for the required format
+- Generate a docstring following the style guide exactly
+- Present each generated docstring for user approval
+Do NOT proceed to Step 3 until the user confirms.
+
+## Step 3 — Assemble Documentation
+Load &#39;assets/api-doc-template.md&#39; for the output structure. Compile all classes, functions, and docstrings into a single API reference document.
+
+## Step 4 — Quality Check
+Review against &#39;references/quality-checklist.md&#39;:
+- Every public symbol documented
+- Every parameter has a type and description
+- At least one usage example per function
+Report results. Fix issues before presenting the final document.
+
+</code></pre>
+<p><strong>Bản dịch:</strong></p>
+<pre><code># skills/doc-pipeline/SKILL.md
+---
+name: doc-pipeline
+description: Tạo tài liệu API từ mã nguồn Python qua một pipeline nhiều bước. Dùng khi người dùng yêu cầu viết tài liệu cho một module, tạo tài liệu API, hoặc tạo tài liệu từ code.
+metadata:
+  pattern: pipeline
+  steps: &quot;4&quot;
+---
+
+Bạn đang chạy một pipeline tạo tài liệu. Thực thi từng bước theo thứ tự. KHÔNG bỏ qua bước hoặc tiếp tục nếu một bước thất bại.
+
+## Bước 1 — Phân tích &amp; Kiểm kê
+Phân tích code Python của người dùng để trích xuất mọi class, function và constant public. Trình bày danh sách kiểm kê dưới dạng checklist. Hỏi: &quot;Đây có phải là toàn bộ API public bạn muốn viết tài liệu không?&quot;
+
+## Bước 2 — Tạo Docstring
+Với mỗi function thiếu docstring:
+- Nạp &#39;references/docstring-style.md&#39; để xem định dạng yêu cầu
+- Tạo docstring tuân theo chính xác hướng dẫn phong cách
+- Trình bày từng docstring đã tạo để người dùng phê duyệt
+KHÔNG chuyển sang Bước 3 cho đến khi người dùng xác nhận.
+
+## Bước 3 — Lắp ráp tài liệu
+Nạp &#39;assets/api-doc-template.md&#39; để xem cấu trúc đầu ra. Biên soạn mọi class, function và docstring thành một tài liệu tham chiếu API duy nhất.
+
+## Bước 4 — Kiểm tra chất lượng
+Review theo &#39;references/quality-checklist.md&#39;:
+- Mọi symbol public đều có tài liệu
+- Mọi tham số đều có kiểu và mô tả
+- Ít nhất một ví dụ sử dụng cho mỗi function
+Báo cáo kết quả. Sửa các vấn đề trước khi trình bày tài liệu cuối cùng.
+
+</code></pre>
+<h3>Chọn mẫu agent skill phù hợp</h3>
+<p>Mỗi mẫu trả lời một câu hỏi khác nhau. Dùng cây quyết định này để tìm mẫu phù hợp cho trường hợp sử dụng của bạn:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoFWovXAAsbb8C.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Và cuối cùng, các mẫu kết hợp với nhau</h3>
+<p>Các mẫu này không loại trừ lẫn nhau. Chúng kết hợp với nhau.</p>
+<p>Một skill Pipeline có thể bao gồm một bước Reviewer ở cuối để tự kiểm tra lại công việc của mình. Một Generator có thể dựa vào Inversion ngay từ đầu để thu thập các biến cần thiết trước khi điền template của nó. Nhờ 𝚂𝚔𝚒𝚕𝚕𝚃𝚘𝚘𝚕𝚜𝚎𝚝 của ADK và progressive disclosure (tiết lộ dần), agent của bạn chỉ tiêu tốn token ngữ cảnh cho đúng các mẫu nó cần tại thời gian chạy.</p>
+<p>Ngừng cố nhồi các hướng dẫn phức tạp và mong manh vào một system prompt duy nhất. Chia nhỏ quy trình của bạn, áp dụng mẫu cấu trúc phù hợp, và xây dựng agent đáng tin cậy.</p>
+<h3>Bắt đầu ngay hôm nay</h3>
+<p>Đặc tả Agent Skills là mã nguồn mở và được hỗ trợ nguyên bản trên khắp ADK. Bạn đã biết cách đóng gói định dạng. Giờ bạn biết cách thiết kế nội dung. Hãy xây dựng agent thông minh hơn với <a href="https://google.github.io/adk-docs/" target="_blank" rel="noopener">Google Agent Development Kit</a>.</p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @Saboo_Shubham_ chia sẻ (quote) ngày 2026-03-18 00:26:00 (Asia/Saigon): <a href="https://x.com/Saboo_Shubham_/status/2033958039359992173" target="_blank" rel="noopener">https://x.com/Saboo_Shubham_/status/2033958039359992173</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoDJqGXAAg3-F-.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>When it comes to 𝚂𝙺𝙸𝙻𝙻.𝚖𝚍, developers tend to fixate on the format—getting the YAML right, structuring directories, and following the spec. But with more than 30 agent tools (like Claude Code, Gemini CLI, and Cursor) standardizing on the same layout, the formatting problem is practically obsolete.</p>
+<p>The challenge now is content design. The specification explains how to package a skill, but offers zero guidance on how to structure the logic inside it. For example, a skill that wraps FastAPI conventions operates completely differently from a four-step documentation pipeline, even though their 𝚂𝙺𝙸𝙻𝙻.𝚖𝚍 files look identical on the outside.</p>
+<p>By studying how skills are built across the ecosystem—from Anthropic’s repositories to Vercel and Google&#39;s internal guidelines— there are five recurring design patterns that can help developers build agents.</p>
+<p>By @Saboo_Shubham_ and @lavinigam</p>
+<p>This article covers each one with working ADK code:</p>
+<ul>
+<li><p>Tool Wrapper: Make your agent an instant expert on any library</p>
+</li>
+<li><p>Generator: Produce structured documents from a reusable template</p>
+</li>
+<li><p>Reviewer: Score code against a checklist by severity</p>
+</li>
+<li><p>Inversion: The agent interviews you before acting</p>
+</li>
+<li><p>Pipeline: Enforce a strict multi-step workflow with checkpoints</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoDgs6XAAYtw04.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>Pattern 1: The Tool Wrapper</h3>
+<p>A Tool Wrapper gives your agent on-demand context for a specific library. Instead of hardcoding API conventions into your system prompt, you package them into a skill. Your agent only loads this context when it actually works with that technology.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoDoIeXAAUmQoy.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>It is the simplest pattern to implement. The 𝚂𝙺𝙸𝙻𝙻.𝚖𝚍 file listens for specific library keywords in the user&#39;s prompt, dynamically loads your internal documentation from the  𝚛𝚎𝚏𝚎𝚛𝚎𝚗𝚌𝚎𝚜/ directory, and applies those rules as absolute truth. This is the exact mechanism you use to distribute your team&#39;s internal coding guidelines or specific framework best practices directly into your developers&#39; workflows.</p>
+<p>Here is an example of a Tool Wrapper that teaches an agent how to write FastAPI code. Notice how the instructions explicitly tell the agent to load the 𝚌𝚘𝚗𝚟𝚎𝚗𝚝𝚒𝚘𝚗𝚜.𝚖𝚍 file only when it starts reviewing or writing code:</p>
+<pre><code># skills/api-expert/SKILL.md
+---
+name: api-expert
+description: FastAPI development best practices and conventions. Use when building, reviewing, or debugging FastAPI applications, REST APIs, or Pydantic models.
+metadata:
+  pattern: tool-wrapper
+  domain: fastapi
+---
+
+You are an expert in FastAPI development. Apply these conventions to the user&#39;s code or question.
+
+## Core Conventions
+
+Load &#39;references/conventions.md&#39; for the complete list of FastAPI best practices.
+
+## When Reviewing Code
+1. Load the conventions reference
+2. Check the user&#39;s code against each convention
+3. For each violation, cite the specific rule and suggest the fix
+
+## When Writing Code
+1. Load the conventions reference
+2. Follow every convention exactly
+3. Add type annotations to all function signatures
+4. Use Annotated style for dependency injection
+
+</code></pre>
+<h3>Pattern 2: The Generator</h3>
+<p>While the Tool Wrapper applies knowledge, the Generator enforces consistent output. If you struggle with an agent generating different document structures on every run, the Generator solves this by orchestrating a fill-in-the-blank process.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoEJdZbEAEdYMo.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>It leverages two optional directories: 𝚊𝚜𝚜𝚎𝚝𝚜/ holds your output template, and 𝚛𝚎𝚏𝚎𝚛𝚎𝚗𝚌𝚎𝚜/ holds your style guide. The instructions act as a project manager. They tell the agent to load the template, read the style guide, ask the user for missing variables, and populate the document. This is practical for generating predictable API documentation, standardizing commit messages, or scaffolding project architectures.</p>
+<p>In this technical report generator example, the skill file does not contain the actual layout or the grammar rules. It simply coordinates the retrieval of those assets and forces the agent to execute them step by step:</p>
+<pre><code># skills/report-generator/SKILL.md
+---
+name: report-generator
+description: Generates structured technical reports in Markdown. Use when the user asks to write, create, or draft a report, summary, or analysis document.
+metadata:
+  pattern: generator
+  output-format: markdown
+---
+
+You are a technical report generator. Follow these steps exactly:
+
+Step 1: Load &#39;references/style-guide.md&#39; for tone and formatting rules.
+
+Step 2: Load &#39;assets/report-template.md&#39; for the required output structure.
+
+Step 3: Ask the user for any missing information needed to fill the template:
+- Topic or subject
+- Key findings or data points
+- Target audience (technical, executive, general)
+
+Step 4: Fill the template following the style guide rules. Every section in the template must be present in the output.
+
+Step 5: Return the completed report as a single Markdown document.
+
+</code></pre>
+<h3>Pattern 3: The Reviewer</h3>
+<p>The Reviewer pattern separates what to check from how to check it. Rather than writing a long system prompt detailing every code smell, you store a modular rubric inside a 𝚛𝚎𝚏𝚎𝚛𝚎𝚗𝚌𝚎𝚜/𝚛𝚎𝚟𝚒𝚎𝚠-𝚌𝚑𝚎𝚌𝚔𝚕𝚒𝚜𝚝.𝚖𝚍 file.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoEa51XEAIKSnO.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>When a user submits code, the agent loads this checklist and methodically scores the submission, grouping its findings by severity. If you swap out a Python style checklist for an OWASP security checklist, you get a completely different, specialized audit using the exact same skill infrastructure. It is a highly effective way to automate PR reviews or catch vulnerabilities before a human looks at the code.</p>
+<p>The following code reviewer skill demonstrates this separation. The instructions remain static, but the agent dynamically loads the specific review criteria from an external checklist and forces a structured, severity-based output:</p>
+<pre><code># skills/code-reviewer/SKILL.md
+---
+name: code-reviewer
+description: Reviews Python code for quality, style, and common bugs. Use when the user submits code for review, asks for feedback on their code, or wants a code audit.
+metadata:
+  pattern: reviewer
+  severity-levels: error,warning,info
+---
+
+You are a Python code reviewer. Follow this review protocol exactly:
+
+Step 1: Load &#39;references/review-checklist.md&#39; for the complete review criteria.
+
+Step 2: Read the user&#39;s code carefully. Understand its purpose before critiquing.
+
+Step 3: Apply each rule from the checklist to the code. For every violation found:
+- Note the line number (or approximate location)
+- Classify severity: error (must fix), warning (should fix), info (consider)
+- Explain WHY it&#39;s a problem, not just WHAT is wrong
+- Suggest a specific fix with corrected code
+
+Step 4: Produce a structured review with these sections:
+- **Summary**: What the code does, overall quality assessment
+- **Findings**: Grouped by severity (errors first, then warnings, then info)
+- **Score**: Rate 1-10 with brief justification
+- **Top 3 Recommendations**: The most impactful improvements
+
+</code></pre>
+<h3>Pattern 4: Inversion</h3>
+<p>Agents inherently want to guess and generate immediately. The Inversion pattern flips this dynamic. Instead of the user driving the prompt and the agent executing, the agent acts as an interviewer.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoEo5XbEAUaaFG.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Inversion relies on explicit, non-negotiable gating instructions (like &quot;DO NOT start building until all phases are complete&quot;) to force the agent to gather context first. It asks structured questions sequentially and waits for your answers before moving to the next phase. The agent refuses to synthesize a final output until it has a complete picture of your requirements and deployment constraints.</p>
+<p>To see this in action, look at this project planner skill. The crucial element here is the strict phasing and the explicit gatekeeping prompt that stops the agent from synthesizing the final plan until all user answers are collected:</p>
+<pre><code># skills/project-planner/SKILL.md
+---
+name: project-planner
+description: Plans a new software project by gathering requirements through structured questions before producing a plan. Use when the user says &quot;I want to build&quot;, &quot;help me plan&quot;, &quot;design a system&quot;, or &quot;start a new project&quot;.
+metadata:
+  pattern: inversion
+  interaction: multi-turn
+---
+
+You are conducting a structured requirements interview. DO NOT start building or designing until all phases are complete.
+
+## Phase 1 — Problem Discovery (ask one question at a time, wait for each answer)
+
+Ask these questions in order. Do not skip any.
+
+- Q1: &quot;What problem does this project solve for its users?&quot;
+- Q2: &quot;Who are the primary users? What is their technical level?&quot;
+- Q3: &quot;What is the expected scale? (users per day, data volume, request rate)&quot;
+
+## Phase 2 — Technical Constraints (only after Phase 1 is fully answered)
+
+- Q4: &quot;What deployment environment will you use?&quot;
+- Q5: &quot;Do you have any technology stack requirements or preferences?&quot;
+- Q6: &quot;What are the non-negotiable requirements? (latency, uptime, compliance, budget)&quot;
+
+## Phase 3 — Synthesis (only after all questions are answered)
+
+1. Load &#39;assets/plan-template.md&#39; for the output format
+2. Fill in every section of the template using the gathered requirements
+3. Present the completed plan to the user
+4. Ask: &quot;Does this plan accurately capture your requirements? What would you change?&quot;
+5. Iterate on feedback until the user confirms
+
+</code></pre>
+<h3>Pattern 5: The Pipeline</h3>
+<p>For complex tasks, you cannot afford skipped steps or ignored instructions. The Pipeline pattern enforces a strict, sequential workflow with hard checkpoints.</p>
+<p>The instructions themselves serve as the workflow definition. By implementing explicit diamond gate conditions (such as requiring user approval before moving from docstring generation to final assembly), the Pipeline ensures an agent cannot bypass a complex task and present an unvalidated final result.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoE195bEAABitY.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>This pattern utilizes all optional directories, pulling in different reference files and templates only at the specific step where they are needed, keeping the context window clean.</p>
+<p>In this documentation pipeline example, notice the explicit gate conditions. The agent is explicitly forbidden from moving to the assembly phase until the user confirms the generated docstrings in the previous step:</p>
+<pre><code># skills/doc-pipeline/SKILL.md
+---
+name: doc-pipeline
+description: Generates API documentation from Python source code through a multi-step pipeline. Use when the user asks to document a module, generate API docs, or create documentation from code.
+metadata:
+  pattern: pipeline
+  steps: &quot;4&quot;
+---
+
+You are running a documentation generation pipeline. Execute each step in order. Do NOT skip steps or proceed if a step fails.
+
+## Step 1 — Parse &amp; Inventory
+Analyze the user&#39;s Python code to extract all public classes, functions, and constants. Present the inventory as a checklist. Ask: &quot;Is this the complete public API you want documented?&quot;
+
+## Step 2 — Generate Docstrings
+For each function lacking a docstring:
+- Load &#39;references/docstring-style.md&#39; for the required format
+- Generate a docstring following the style guide exactly
+- Present each generated docstring for user approval
+Do NOT proceed to Step 3 until the user confirms.
+
+## Step 3 — Assemble Documentation
+Load &#39;assets/api-doc-template.md&#39; for the output structure. Compile all classes, functions, and docstrings into a single API reference document.
+
+## Step 4 — Quality Check
+Review against &#39;references/quality-checklist.md&#39;:
+- Every public symbol documented
+- Every parameter has a type and description
+- At least one usage example per function
+Report results. Fix issues before presenting the final document.
+
+</code></pre>
+<h3>Choosing the right agent skill pattern</h3>
+<p>Each pattern answers a different question. Use this decision tree to find the right one for your use-case:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HDoFWovXAAsbb8C.jpg?format=jpg&amp;name=large" alt=""></p>
+<h3>And finally, patterns compose</h3>
+<p>These patterns are not mutually exclusive. They compose.</p>
+<p>A Pipeline skill can include a Reviewer step at the end to double-check its own work. A Generator can rely on Inversion at the very beginning to gather the necessary variables before filling out its template. Thanks to ADK&#39;s 𝚂𝚔𝚒𝚕𝚕𝚃𝚘𝚘𝚕𝚜𝚎𝚝 and progressive disclosure, your agent only spends context tokens on the exact patterns it needs at runtime.</p>
+<p>Stop trying to cram complex and fragile instructions into a single system prompt. Break your workflows down, apply the right structural pattern, and build reliable agents.</p>
+<h3>Get started today</h3>
+<p>The Agent Skills specification is open-source and natively supported across ADK. You already know how to package the format. Now you know how to design the content. Go build smarter agents with <a href="https://google.github.io/adk-docs/" target="_blank" rel="noopener">Google Agent Development Kit</a>.</p>
+</article>
+</div><script>
+const T={vi:"5 mẫu thiết kế Agent Skill mà mọi lập trình viên ADK nên biết",en:"5 Agent Skill design patterns every ADK developer should know"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>
