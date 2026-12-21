@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách xây dựng một Multi-Agent Orchestrator từ đầu — X Posts Tips</title>
+<meta name="description" content="Bài mổ xẻ kiến trúc công cụ điều phối multi-agent như T3 Code và Orca, phân biệt agent harness gốc như Claude Code/Codex với lớp orchestration bao bọc nhiều harness cô lập thành một đội. Tác giả nêu b">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/03_ErwinWu000_2127418399672463751/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Cách xây dựng một Multi-Agent Orchestrator từ đầu</h1>
+<p class="meta">Erwin (@ErwinWu000) · 2026-11-30 · article · Bookmark @sanphandinh
+ · <a href="https://x.com/ErwinWu000/status/2127418399672463751" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOsD2GaQAAEDec.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Gần đây tôi đang mổ xẻ kiến trúc của các công cụ điều phối multi-agent (multi-agent orchestration) như T3 Code và Orca.</p>
+<p>Chạy các model từ nhiều nhà cung cấp khác nhau cạnh nhau, với tư cách người dùng, cảm giác rất sướng. Nhưng một khi bạn đặt Claude Code và Codex ngồi cùng một bàn, những phần khó gần như chẳng liên quan gì đến prompting cả. Chúng là những bài toán kỹ thuật hệ thống rất cụ thể.</p>
+<p>Vì vậy tôi đi ngược lại từ một câu hỏi đơn giản:</p>
+<p>Nếu phải xây một công cụ điều phối multi-agent từ đầu, tôi sẽ cần những module nào từ dưới lên trên, và những đánh đổi kỹ thuật thật sự ở mỗi lớp là gì?</p>
+<p>Bỏ qua code boilerplate. Đây là kiến trúc từ những nguyên lý đầu tiên, được xây quanh các mục tiêu và đánh đổi.</p>
+<hr>
+<h2>Công cụ điều phối (Orchestration Tools) so với Agent Harnesses</h2>
+<p>Trước khi nói về kiến trúc, chúng ta cần tách hai khái niệm thường xuyên bị trộn lẫn: Agent Harnesses &amp; Orchestration Tools.</p>
+<p>Các công cụ chính thức như Claude Code và Codex là agent harness gốc (native). Chúng cung cấp môi trường thực thi (chuỗi công cụ, định dạng prompt, và các vòng lặp agentic) bao quanh một model.</p>
+<p>Để khai thác tối đa một model, harness gốc của nó thường là lựa chọn tốt nhất, vì model đã được post-train chuyên biệt cho đúng vòng lặp và định dạng công cụ đó.</p>
+<p>Nhưng khoan, các harness như OpenCode và DeepSeek Harness cũng có thể kết nối tới nhiều nhà cung cấp model để các model khác nhau dùng chung một workspace. Điều đó vẫn diễn ra bên trong một harness duy nhất, nơi mọi model dùng chung một bộ công cụ.</p>
+<p>Các công cụ như T3 Code và Orca nằm ở một lớp phía trên. Chúng là công cụ điều phối (orchestration tools). Chúng không cố thay thế Claude Code hay Codex ở bên dưới. Chúng bao bọc những harness cô lập, không biết gì về nhau đó và biến chúng thành một đội. Chạy nhiều model trong một harness thì tương đối đơn giản. Một công cụ điều phối tồn tại để giải quyết bài toán cộng tác xuyên harness (cross-harness collaboration).</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOydCvbcAAAdEU.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Ngay khi bạn đặt các harness từ những nhà cung cấp khác nhau ngồi cùng một bàn, bốn bài toán kỹ thuật gắn chặt với nhau sẽ xuất hiện theo thứ tự:</p>
+<ol>
+<li><p>Tiêm năng lực (Capability injection): Làm sao một model ở bên dưới biết nó đang chạy bên trong một orchestrator và có thể triệu gọi các agent khác?</p>
+</li>
+<li><p>Giao tiếp giữa các agent (Inter-agent communication): Hai agent không có đường ống trực tiếp với nhau, vậy tin nhắn và nhiệm vụ di chuyển thế nào?</p>
+</li>
+<li><p>Trạng thái &amp; khả năng chịu lỗi (State &amp; fault tolerance): Khi những vụ crash không lường trước xảy ra, làm sao giữ trạng thái toàn cục nguyên vẹn?</p>
+</li>
+<li><p>Bàn giao ngữ cảnh (Context handoff): Mỗi harness sở hữu session cô lập của riêng nó, làm sao chuyển model mà không mất lịch sử hội thoại và prompt cache?</p>
+</li>
+</ol>
+<hr>
+<h2>Bước một: Cho model biết nó sống bên trong một Orchestrator</h2>
+<p>Việc đầu tiên của một orchestrator không phải là lập lịch. Đó là dạy cho model bên dưới hai điều:</p>
+<ul>
+<li><p>Bạn đang chạy bên trong môi trường host của tôi,</p>
+</li>
+<li><p>Bạn có khả năng triệu gọi các agent khác.</p>
+</li>
+</ul>
+<p>Ngày nay, có hai cách chính để làm điều này: MCP và CLI + Skill.</p>
+<ul>
+<li><p>MCP (ví dụ: T3 Code): Orchestrator dựng lên một MCP server, đăng ký các hành động như delegate_task thành các công cụ tiêu chuẩn, và tiêm JSON schema của chúng trực tiếp vào tham số tools gốc của API model.</p>
+</li>
+<li><p>CLI + Skill (ví dụ: Orca): System prompt chỉ model tới một bản hướng dẫn Skill. Khi cần cộng tác, model đọc hướng dẫn và chạy các lệnh CLI của orchestrator trong terminal.</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOyhz3boAAXlfH.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Mỗi cách đi kèm những đánh đổi rõ ràng:</p>
+<ul>
+<li><p>Độ tin cậy &amp; mức tuân thủ: MCP thắng. Kiểu tham số và các trường bắt buộc đi theo giao thức gọi công cụ gốc của model, được chống lưng bởi constrained decoding. Lỗi rất hiếm. Với CLI, model tự tay nặn các chuỗi shell. Nhớ sai flag, lỗi quoting, và bỏ qua hướng dẫn Skill để đoán lệnh từ trí nhớ đều xảy ra.</p>
+</li>
+<li><p>Kết hợp workflow phức tạp: CLI thắng. Trong một lần gọi Bash duy nhất, model có thể nối các lệnh điều phối thẳng vào một Unix pipeline. Nó có thể chạy git diff, parse bằng jq, và lặp qua output bằng for để phân tán ba nhiệm vụ con cùng lúc. MCP không làm được vậy. Mỗi lần gọi công cụ là một vòng đi-về cô lập.</p>
+</li>
+<li><p>Chi phí tích hợp: CLI gần như không có ma sát. Miễn là một agent chạy được terminal (điều cần thiết với coding agent), nó có thể tham gia orchestrator ngay lập tức. Ngược lại, việc hỗ trợ MCP ở một số agent vẫn cần plugin bổ sung hoặc đấu nối thủ công.</p>
+</li>
+<li><p>Chi phí ngữ cảnh: CLI + Skill nhẹ hơn nhiều. MCP nạp toàn bộ JSON schema của mọi công cụ đã đăng ký vào context ngay từ đầu, trả &quot;thuế token&quot; ngay cả ở những lượt không có điều phối nào xảy ra. CLI + Skill nạp theo nhu cầu.</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Khía cạnh</th>
+<th align="left">MCP (ví dụ: T3 Code)</th>
+<th align="left">CLI + Skill (ví dụ: Orca)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Độ tin cậy khi gọi</strong></td>
+<td align="left">Cao</td>
+<td align="left">Trung bình</td>
+</tr>
+<tr>
+<td align="left"><strong>Kết hợp workflow</strong></td>
+<td align="left">Yếu</td>
+<td align="left">Mạnh</td>
+</tr>
+<tr>
+<td align="left"><strong>Chi phí tích hợp</strong></td>
+<td align="left">Trung bình</td>
+<td align="left">Rất thấp</td>
+</tr>
+<tr>
+<td align="left"><strong>Chi phí ngữ cảnh</strong></td>
+<td align="left">Cao hơn</td>
+<td align="left">Thấp</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Bài toán cốt lõi: Các agent nói chuyện với nhau thế nào?</h2>
+<p>Một khi model có thể gọi orchestrator, bài toán kiến trúc thật sự mới bắt đầu:</p>
+<p>Khi Agent A muốn Agent B làm một nhiệm vụ hoặc trả lời một câu hỏi, tin nhắn đó thực sự được chuyển đi thế nào?</p>
+<p>Các agent không bao giờ nói chuyện trực tiếp. Orchestrator luôn là người trung gian. Cách bạn thiết kế lớp giữa đó chia thành hai mô hình giao tiếp rất khác nhau: Cây thực thi RPC (RPC Execution Trees — ủy quyền request/response gắn với một coordinator) và Hàng đợi mailbox bền vững (Persistent Mailbox Queues — một thiết kế theo Actor model với các agent sống lâu, có địa chỉ để gửi tới).</p>
+<ol>
+<li>Phong cách T3 Code: Cây thực thi RPC</li>
+</ol>
+<p>Mô hình RPC cảm giác giống hệt gọi hàm async.</p>
+<p>Một agent coordinator gọi một công cụ ủy quyền, sinh ra một worker con, nhận về một thread handle, và chuyển sang việc khác trong lúc chờ bất đồng bộ worker hoàn thành và trả output về.</p>
+<p>Ưu điểm là sự đơn giản. Orchestrator gần như không cần quản lý trạng thái runtime trung gian.</p>
+<p>Các vết nứt xuất hiện ngay khi việc cộng tác trở nên không còn đơn giản. Giả sử một worker backend đang viết code dở chừng và không biết một trường API trong spec. Vì mô hình RPC thuần túy được xây quanh giá trị trả về của request/response, agent con phải dừng lại và đưa câu hỏi ngược lên coordinator như một kết quả từng phần. Ngay cả khi orchestrator hỗ trợ tiếp tục cùng thread handle đó sau này, mỗi lượt qua lại vẫn phải nảy qua coordinator như một vòng đi-về mới.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYRGaDTbIAAHnVR.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Điều đó tạo ra hai nút thắt tức thì:</p>
+<ul>
+<li><p>Coordinator biến thành một trạm chuyển tiếp tin nhắn, quản lý các chu trình resume vụn vặt hoặc các lần ủy quyền lại làm phình context của thread chính.</p>
+</li>
+<li><p>Các worker agent không thể nói chuyện với nhau. Nếu Worker A cần một tên trường từ Worker B, câu hỏi phải được chuyển qua coordinator. Trần năng lực của cả đội bị giới hạn bởi một nút thắt duy nhất.</p>
+</li>
+</ul>
+<ol start="2">
+<li>Phong cách Orca: Hàng đợi mailbox bền vững</li>
+</ol>
+<p>Mô hình Mailbox mượn từ Actor Model ở chỗ mỗi agent đang hoạt động là một thực thể thật, bền vững, với địa chỉ inbox của riêng nó.</p>
+<p>Lấy chính worker bị kẹt đó làm ví dụ. Thay vì phá đi làm lại từ đầu, nó gửi một tin nhắn tới đúng đồng đội cần thiết và treo tại chỗ (suspend). Công cụ điều phối chặn tin nhắn lại và kiểm tra trạng thái của người nhận. Nếu người nhận đang bận chạy công cụ, tin nhắn chờ trong hàng đợi cho đến khi lượt đó kết thúc. Khi câu trả lời đến, công cụ điều phối đánh thức worker đang treo ngay tại chỗ nó đã dừng.</p>
+<p>Điều này thoát khỏi kiểu thực thi phù du, gọi-xong-vứt đi. Bạn có được nhắn tin async hai chiều thật sự và giao tiếp peer-to-peer trực tiếp giữa các worker mà không làm phiền coordinator. Đánh đổi là sức nặng kỹ thuật: công cụ điều phối giờ phải sở hữu việc định tuyến, xếp hàng đợi, treo và quản lý vòng đời đánh thức.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYRGVJPaoAA8zux.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Điều thú vị là, ngay cả các orchestrator bên thứ ba, các harness gốc hàng đầu cũng đang hội tụ về mẫu Mailbox trong cộng tác nhiều lượt của chúng. Khác biệt chính là mailbox sống ở đâu:</p>
+<ul>
+<li><p>File JSON cục bộ: Agent Teams của Claude Code cấp cho mỗi đồng đội một file inbox JSON cục bộ.</p>
+</li>
+<li><p>Hàng đợi trong bộ nhớ: Codex Multi-Agent V2 duy trì các hàng đợi trong bộ nhớ tiến trình.</p>
+</li>
+<li><p>Cơ sở dữ liệu bên ngoài: Orca lưu bền vững các mailbox trong SQLite để hỗ trợ tính bền vững và các trigger theo phụ thuộc.</p>
+</li>
+</ul>
+<hr>
+<h3>Lưu bền trạng thái &amp; khả năng chịu lỗi</h3>
+<p>Bên dưới giao diện và nhắn tin là quản lý trạng thái và khôi phục sau crash.</p>
+<p>Bỏ hết buzzword đi thì nền tảng rất đơn giản: tất cả các công cụ này đều lưu bền trạng thái runtime trong một cơ sở dữ liệu bên ngoài hoặc các file JSON phối hợp với lock. Điểm khác nhau là mỗi mẫu bảo vệ chống lại giai đoạn nào trong vòng đời lỗi. Đó là điều phối đáng tin cậy trước khi thực thi so với cô lập ghi cũ (stale-write) sau khi thực thi.</p>
+<p>Trước khi điều phối, T3 Code tập trung vào chuyển giao đáng tin cậy. Nó được xây như một mặt phẳng điều khiển đồng bộ nhiều client, nên tính nhất quán trạng thái giữa các client là ưu tiên hàng đầu. Orchestrator phải vừa cập nhật trạng thái cơ sở dữ liệu, vừa sinh các tiến trình agent cục bộ hoặc từ xa. Nếu app crash ngay sau khi đánh dấu một nhiệm vụ là đang chạy trong DB mà trước khi tiến trình thực sự khởi động, bạn sẽ có một nhiệm vụ zombie khi khởi động lại.</p>
+<p>T3 Code giải quyết điều này bằng mẫu Transactional Outbox. Các cập nhật trạng thái và các lệnh điều phối đang chờ được commit trong cùng một transaction cơ sở dữ liệu, và một vòng lặp nền quét và thực thi chúng, giữ mọi client đã kết nối đồng bộ chặt chẽ ngay cả sau khi mất kết nối hoặc crash.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOyy8Pa4AAH-uC.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Sau khi điều phối, Orca tập trung vào lập lịch worktree đa terminal song song để cô lập các worker cũ. Giả sử một nhiệm vụ được giao cho Worker A, Worker A treo, và coordinator hết thời gian chờ rồi giao lại nhiệm vụ cho Worker B. Vài phút sau, Worker A sống dậy từ cõi chết và ghi đè lên output mới của Worker B.</p>
+<p>Để bịt lỗ hổng đó, Orca tách Task logic khỏi mỗi lần thử Dispatch cụ thể. Mỗi lần giao lại đều đúc ra một Dispatch ID mới. Khi một worker cũ báo cáo trở lại với một ID đã hết hạn, orchestrator vứt nó đi luôn.</p>
+<p>Hai mẫu này không phải là những lựa chọn thay thế cạnh tranh nhau, và một orchestrator production thường cần cả hai. Chính các lần thử lại của Outbox có thể tạo ra các lần điều phối trùng lặp, nên việc rào chắn (fencing) bằng Dispatch ID là tuyến phòng thủ thứ hai tự nhiên.</p>
+<hr>
+<h3>Bàn giao ngữ cảnh khi chuyển model</h3>
+<p>Một thiết kế cuối cùng đáng nghiên cứu là Context Handoff của T3 Code.</p>
+<p>Nếu bạn dùng các công cụ điều phối hằng ngày, bạn biết workflow này</p>
+<p>Trong một thread duy nhất, bạn dùng Codex cho các lượt 1–3 để xây phần triển khai 👉ở các lượt 4–5 bạn chuyển sang Claude Code để thiết kế một đợt refactor👉ở lượt 6 bạn chuyển lại về Codex để áp dụng các thay đổi.</p>
+<p>Cách ngây thơ ở lượt 6 là mở một session Codex mới và phát lại các lượt 1–5 từ đầu. Điều đó gây hại theo hai cách:</p>
+<ol>
+<li><p>Prompt cache của Codex từ các lượt 1–3 bị vô hiệu hoàn toàn, nên bạn phải trả lại toàn bộ chi phí token.</p>
+</li>
+<li><p>Tệ hơn, mọi nội dung file mà Codex đã kiểm tra qua các lần gọi công cụ trong các lượt 1–3 đều biến mất. Nó phải đọc lại codebase từ đầu.</p>
+</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOy26obgAA6m78.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>T3 Code giải quyết điều này bằng cách tách một cuộc hội thoại thành hai lớp:</p>
+<ul>
+<li><p>AppThread (sổ cái hướng tới người dùng) ghi lại toàn bộ cuộc hội thoại từ lượt 1 đến lượt 6.</p>
+</li>
+<li><p>ProviderThread (bảng ánh xạ engine) theo dõi session ID gốc của mỗi harness bên dưới (Codex, Claude Code, v.v.) cùng với một con trỏ đánh dấu lượt cuối cùng đã đồng bộ vào session đó.</p>
+</li>
+</ul>
+<p>Khi bạn chuyển lại về Codex ở lượt 6, công cụ điều phối kiểm tra bảng, thấy session gốc của Codex đã đồng bộ đến lượt 3, và nhận ra nó chỉ thiếu các lượt 4 và 5. Vì vậy nó tái sử dụng session gốc ban đầu của Codex và chỉ nối thêm hai lượt còn thiếu dưới dạng delta. Nếu bạn chuyển lại về Claude Code ở lượt 7, điều tương tự y hệt sẽ xảy ra.</p>
+<blockquote>
+<p>Lưu ý: hãy nhớ TTL của prompt cache (thường từ vài phút đến một giờ tùy nhà cung cấp).</p>
+</blockquote>
+<hr>
+<h3>Ghép tất cả lại với nhau</h3>
+<p>Xếp chồng bốn lớp này lên nhau và bạn có toàn bộ bộ khung của một công cụ điều phối multi-agent:</p>
+<ul>
+<li><p>Tiêm năng lực: MCP cho mức tuân thủ công cụ chặt chẽ so với CLI + Skill cho sự linh hoạt của pipeline và chi phí ngữ cảnh thấp.</p>
+</li>
+<li><p>Giao tiếp: Cây thực thi RPC cho sự đơn giản so với hàng đợi Mailbox bền vững cho cộng tác peer-to-peer async thật sự.</p>
+</li>
+<li><p>Trạng thái &amp; khả năng chịu lỗi: Transactional Outbox để sống sót qua crash, và tách Task/Dispatch để rào chắn các worker cũ.</p>
+</li>
+<li><p>Bàn giao ngữ cảnh: Theo dõi thread hai lớp với đồng bộ delta để bảo toàn cache và bộ nhớ công cụ của mỗi harness.</p>
+</li>
+</ul>
+<p>Trong bài viết tiếp theo, chúng ta sẽ khám phá các khía cạnh khác của công cụ điều phối:</p>
+<ul>
+<li><p>Làm sao bạn điều khiển harness ở cấp thấp hơn?</p>
+</li>
+<li><p>Làm sao tránh xung đột khi nhiều agent đang làm việc?</p>
+</li>
+<li><p>Làm sao quản lý quyền làm việc của các agent khác nhau?</p>
+</li>
+</ul>
+<p>Sau bài viết tiếp theo, bạn sẽ có mọi thứ cần thiết để xây một orchestrator đơn giản từ đầu. Hãy theo dõi nếu bạn không muốn bỏ lỡ Phần 2.</p>
+</article>
+<article id="body-en" hidden><p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOsD2GaQAAEDec.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>I&#39;ve been tearing apart the architectures of multi-agent orchestration tools like T3 Code and Orca lately.</p>
+<p>Running models from different providers side by side feels great as a user. Once you put Claude Code and Codex at the same table, though, the hard parts have almost nothing to do with prompting. They are concrete systems engineering problems.</p>
+<p>So I worked backward from a simple question: </p>
+<p>If I were to build a multi-agent orchestration tool from scratch, what modules would I need from bottom to top, and what are the real engineering trade-offs in each layer?</p>
+<p>Skip the boilerplate code. Here is the architecture from first principles, built around goals and trade-offs.</p>
+<hr>
+<h2>Orchestration Tools vs. Agent Harnesses</h2>
+<p>Before talking about architecture, we need to separate two concepts that get conflated constantly: Agent Harnesses &amp; Orchestration Tools.</p>
+<p>Official tools like Claude Code and Codex are native agent harnesses. They provide the execution environment (tool chains, prompt formatting, and agentic loops) around a model. </p>
+<p>To get the most out of a model, its native harness is usually your best bet, because the model was post-trained specifically against that exact loop and tool format.</p>
+<p>But wait, harnesses like OpenCode and DeepSeek Harness can also plug into multiple model providers to have different models share the same workspace. That still happens inside a single harness, where every model shares the same set of tools.</p>
+<p>Tools like T3 Code and Orca sit a layer above. They are orchestration tools. They don&#39;t try to replace Claude Code or Codex underneath. They wrap those isolated, mutually unaware harnesses and turn them into a team. Running multiple models inside one harness is relatively straightforward. An orchestration tool exists to solve cross-harness collaboration.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOydCvbcAAAdEU.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>The moment you put harnesses from different providers at the same table, four tightly linked engineering problems show up in order:</p>
+<ol>
+<li><p>Capability injection: How does an underlying model know it is running inside an orchestrator and can summon other agents?</p>
+</li>
+<li><p>Inter-agent communication: Two agents have no direct pipe between them,  how do messages and tasks move?</p>
+</li>
+<li><p>State &amp; fault tolerance: When unpredictable crashes happen, how do you keep global state intact?</p>
+</li>
+<li><p>Context handoff: Each harness owns its own isolated session, how do you switch models without losing conversation history and prompt cache?</p>
+</li>
+</ol>
+<hr>
+<h2>Step One: Letting the Model Know It Lives Inside an Orchestrator</h2>
+<p>The first job of an orchestrator is not scheduling. It is teaching the underlying model two things: </p>
+<ul>
+<li><p>You are running inside my host environment,</p>
+</li>
+<li><p>You have the ability to summon other agents.</p>
+</li>
+</ul>
+<p>Today, there are two main ways to do this: MCP and CLI + Skill.</p>
+<ul>
+<li><p>MCP (e.g., T3 Code): The orchestrator spins up an MCP server, registers actions like delegate_task as standard tools, and injects their JSON schemas directly into the model API&#39;s native tools parameter.</p>
+</li>
+<li><p>CLI + Skill (e.g., Orca): The system prompt points the model to a Skill manual. When collaboration is needed, the model reads the manual and runs the orchestrator&#39;s CLI commands in the terminal.</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOyhz3boAAXlfH.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Each approach comes with clear trade-offs:</p>
+<ul>
+<li><p>Reliability &amp; compliance: MCP wins. Parameter types and required fields ride on the model&#39;s native tool-calling protocol, backed by constrained decoding. Errors are rare. With CLI, the model hand-crafts shell strings. Misremembered flags, quoting bugs, and skipping the Skill manual to guess commands from memory all happen.</p>
+</li>
+<li><p>Complex workflow composition: CLI wins. In a single Bash call, the model can chain orchestration commands straight into a Unix pipeline. It can run git diff, parse it with jq, and loop over the output with for to fan out three sub-tasks at once. MCP can&#39;t do that. Every tool call is an isolated round-trip.</p>
+</li>
+<li><p>Integration cost: CLI is zero-friction. As long as an agent can run a terminal (necessarity for coding agents), it can join the orchestrator immediately. By contrast, MCP support in some agents still requires extra plugins or manual wiring.</p>
+</li>
+<li><p>Context overhead: CLI + Skill is much leaner. MCP loads the full JSON schema of every registered tool into context up front, paying the token tax even on turns where no orchestration happens. CLI + Skill loads on demand.</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Dimension</th>
+<th align="left">MCP (e.g., T3 Code)</th>
+<th align="left">CLI + Skill (e.g., Orca)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Call Reliability</strong></td>
+<td align="left">High</td>
+<td align="left">Medium</td>
+</tr>
+<tr>
+<td align="left"><strong>Workflow Composition</strong></td>
+<td align="left">Weak</td>
+<td align="left">Strong</td>
+</tr>
+<tr>
+<td align="left"><strong>Integration Cost</strong></td>
+<td align="left">Medium</td>
+<td align="left">Very low</td>
+</tr>
+<tr>
+<td align="left"><strong>Context Overhead</strong></td>
+<td align="left">Higher</td>
+<td align="left">Low</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>The Core Problem: How Do Agents Talk to Each Other?</h2>
+<p>Once a model can invoke the orchestrator, the real architectural problem begins: </p>
+<p>When Agent A wants Agent B to do a task or answer a question, how does that message actually deliver?</p>
+<p>Agents never talk directly. The orchestrator is always the middleman. How you design that middle layer splits into two very different communication models: RPC Execution Trees (request/response delegation bound to a coordinator) and Persistent Mailbox Queues (an Actor model design with long-lived, addressable agents).</p>
+<ol>
+<li>The T3 Code Style: RPC Execution Tree</li>
+</ol>
+<p>The RPC model feels just like async function calling.</p>
+<p>A coordinator agent calls a delegation tool, spawns a sub-worker, receives a thread handle, and moves on to other work while asynchronously waiting for the worker to finish and return its output.</p>
+<p>The upside is simplicity. The orchestrator barely needs to manage intermediate runtime state.</p>
+<p>The cracks show up as soon as collaboration gets non-trivial. Say a backend worker is halfway through writing code and doesn&#39;t know an API field in the spec. Because a pure RPC model is built around request/response return values, the sub-agent has to stop and surface the question back to the coordinator as a partial result. Even if the orchestrator supports resuming the same thread handle afterward, every back-and-forth still has to bounce through the coordinator as a fresh round-trip.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYRGaDTbIAAHnVR.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>That creates two immediate bottlenecks:</p>
+<ul>
+<li><p>The coordinator turns into a message relay, managing fragmented resume cycles or re-delegations that bloat the main thread&#39;s context.</p>
+</li>
+<li><p>Worker agents cannot talk to each other. If Worker A needs one field name from Worker B, the question has to be delivered through the coordinator. The whole team&#39;s ceiling is capped by a single bottleneck.</p>
+</li>
+</ul>
+<ol start="2">
+<li>The Orca Style: Persistent Mailbox Queue</li>
+</ol>
+<p>The Mailbox model borrows from the Actor Model that every active agent is a real, persistent entity with its own inbox address.</p>
+<p>Take that same blocked worker as example. Instead of tearing down and starting over, it sends a message addressed to the right teammate and suspends in place. The orchestration tool intercepts the message and checks the recipient&#39;s state. If the recipient is busy running tools, the message waits in the queue until that turn wraps up. Once the reply arrives, the orchestration tool wakes the suspended worker right where it left off.</p>
+<p>This breaks free from ephemeral, call-and-dispose execution. You get true bidirectional async messaging and direct peer-to-peer communication between workers without bothering the coordinator. The trade-off is engineering weight: the orchestration tool now owns routing, queuing, suspension, and wake-up lifecycle management.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYRGVJPaoAA8zux.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Interestingly, even third-party orchestrators, frontier native harnesses are converging on the Mailbox pattern in their multi-turn collaboration. The main difference is where the mailbox lives:</p>
+<ul>
+<li><p>Local JSON files: Claude Code&#39;s Agent Teams gives each teammate a local JSON inbox file.</p>
+</li>
+<li><p>In-memory queues: Codex Multi-Agent V2 maintains queues in process memory.</p>
+</li>
+<li><p>External database: Orca persists mailboxes in SQLite to support durability and dependency triggers.</p>
+</li>
+</ul>
+<hr>
+<h3>State Persistence &amp; Fault Tolerance</h3>
+<p>Beneath interfaces and messaging sits state management and crash recovery.</p>
+<p>Strip away the buzzwords and the baseline is simple: all of these tools persist runtime state in an external database or JSON files cooperating with locks. What differs is which stage of the failure lifecycle each pattern protects against. It&#39;s reliable dispatch before execution vs. stale-write isolation after execution.</p>
+<p>Before dispatch, T3 Code focuses on reliable delivery. It is built as a multi-client synced control plane, so state consistency across clients comes first. The orchestrator has to both update database state and spawn local or remote agent processes. If the app crashes right after marking a task running in the DB before the process actually starts, you get a zombie task on restart. </p>
+<p>T3 Code solves this with the Transactional Outbox pattern. State updates and pending dispatch commands are committed inside the same database transaction, and a background loop scans and executes them, keeping every connected client strictly in sync even after disconnects or crashes.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOyy8Pa4AAH-uC.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>After dispatch, Orca focuses on parallel multi-terminal worktree scheduling to isolate stale workers. Suppose a task goes to Worker A, Worker A hangs, and the coordinator times it out and reassigns the task to Worker B. Minutes later, Worker A wakes up from the dead and overwrites Worker B&#39;s fresh output. </p>
+<p>To close that hole, Orca splits the logical Task from each concrete Dispatch attempt. Every reassignment mints a new Dispatch ID. When a stale worker reports back with an expired ID, the orchestrator drops it on the floor.</p>
+<p>These two patterns aren&#39;t competing alternatives, and a production orchestrator often needs both. Outbox retries can themselves produce duplicate dispatches, so fencing with a Dispatch ID is the natural second line of defense.</p>
+<hr>
+<h3>Context Handoff When Switching Models</h3>
+<p>One last design worth studying is T3 Code&#39;s Context Handoff.</p>
+<p>If you use orchestration tools daily, you know this workflow </p>
+<p>In a single thread, you use Codex for turns 1–3 to build the implementation 👉on turns 4–5 you switch to Claude Code to design a refactor👉on turn 6 you switch back to Codex to apply the changes.</p>
+<p>The naive approach on turn 6 is to open a fresh Codex session and replay turns 1–5 from scratch. That hurts in two ways:</p>
+<ol>
+<li><p>Codex&#39;s prompt cache from turns 1–3 is completely invalidated, so you pay full token cost again.</p>
+</li>
+<li><p>Worse, all the file contents Codex inspected via tool calls during turns 1–3 are gone. It has to re-read the codebase all over again.</p>
+</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYOy26obgAA6m78.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>T3 Code solves this by splitting a conversation into two layers:</p>
+<ul>
+<li><p>AppThread (the user-facing ledger) records the complete conversation from turn 1 through turn 6.</p>
+</li>
+<li><p>ProviderThread (the engine mapping table) tracks each underlying harness&#39;s native session ID (Codex, Claude Code, etc.) alongside a cursor marking the last turn synced into that session.</p>
+</li>
+</ul>
+<p>When you switch back to Codex on turn 6, the orchestration tool checks the table, sees Codex&#39;s native session is already synced through turn 3, and realizes it is only missing turns 4 and 5. So it reuses the original Codex native session and appends only the two missing turns as a delta. If you switch back to Claude Code on turn 7, the exact same thing happens.</p>
+<blockquote>
+<p>Note: keep prompt cache TTL in mind (typically a few minutes to an hour depending on the provider).</p>
+</blockquote>
+<hr>
+<h3>Putting It All Together</h3>
+<p>Stack these four layers and you have the full skeleton of a multi-agent orchestration tool:</p>
+<ul>
+<li><p>Capability injection: MCP for strict tool compliance vs. CLI + Skill for pipeline flexibility and low context overhead.</p>
+</li>
+<li><p>Communication: RPC execution trees for simplicity vs. persistent Mailbox queues for true async peer-to-peer collaboration.</p>
+</li>
+<li><p>State &amp; fault tolerance: Transactional Outbox to survive crashes, and Task/Dispatch separation to fence out stale workers.</p>
+</li>
+<li><p>Context handoff: Dual-layer thread tracking with delta sync to preserve each harness&#39;s cache and tool memory.</p>
+</li>
+</ul>
+<p>In the next article, we will explore other aspects of orchestration tools: </p>
+<ul>
+<li><p>How do you drive the harness at the lower level? </p>
+</li>
+<li><p>How do you avoid conflicts when multiple agents are working? </p>
+</li>
+<li><p>How do you manage the work permissions of different agents?</p>
+</li>
+</ul>
+<p>After the next article, you&#39;ll have everything you need to build a simple orchestrator from scratch. Follow along if you don&#39;t want to miss Part 2.</p>
+</article>
+</div><script>
+const T={vi:"Cách xây dựng một Multi-Agent Orchestrator từ đầu",en:"How to Build a Multi-Agent Orchestrator from Scratch"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

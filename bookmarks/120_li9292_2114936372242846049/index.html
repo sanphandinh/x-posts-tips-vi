@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vãi chưởng, bom nguyên tử open-source rồi! — X Posts Tips</title>
+<meta name="description" content="Bài giới thiệu GEOInflow, hệ thống phân tích website và crawler AI mã nguồn mở (giấy phép MIT, triển khai Docker một chạm, tự host) dành cho người làm GEO, website độc lập và thương hiệu ra nước ngoài">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/120_li9292_2114936372242846049/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Vãi chưởng, bom nguyên tử open-source rồi!</h1>
+<p class="meta">李韭二 (@li9292) · 2026-10-27 · thread · Bookmark @SanFiveAM
+ · <a href="https://x.com/li9292/status/2114936372242846049" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><h2>Bài 1/2</h2>
+<p>Vãi chưởng, bom nguyên tử open-source rồi!
+Tất cả dân GEO xám/đen đều phát điên rồi! Mau fork đi!
+Ai làm website độc lập / xây dựng thương hiệu / ra thị trường nước ngoài đều cần!</p>
+<p>1, Những nền tảng AI nào đang crawl trang của bạn
+(OpenAI, Anthropic, Perplexity, Google, ByteDance, Baidu, Kimi, Tencent Hunyuan…),
+là để huấn luyện, tìm kiếm bằng AI, hay là lượt truy cập do người dùng kích hoạt.</p>
+<p>2, Theo dõi các phiên, trang đích và chuyển đổi do tìm kiếm AI giới thiệu đến, nhìn rõ hiệu quả thật của GEO</p>
+<p>3, Thống kê website đầy đủ: PV/UV, phễu sự kiện, bản đồ nhiệt, giữ chân người dùng, quyền đội nhóm và chia sẻ</p>
+<p>4, Thống kê cốt lõi không cần API Key của mô hình, mặc định thu thập không dùng Cookie, dữ liệu nằm trên server của chính bạn</p>
+<h2>Bài 2/2</h2>
+<p><a href="https://github.com/yaojingang/GEOInflow" target="_blank" rel="noopener">https://github.com/yaojingang/GEOInflow</a></p>
+<p>🔗 <a href="https://t.co/EUQ2FpXI4H" target="_blank" rel="noopener">GitHub - yaojingang/GEOInflow: Self-hosted web and AI crawler analytics for Generative Engine...</a></p>
+<blockquote>
+<p>Self-hosted web and AI crawler analytics for Generative Engine Optimization (GEO). Track visitors, AI search referrals, crawl logs, content coverage, and conversions. Jointly published by 猎看科技 · 北京...</p>
+</blockquote>
+<hr>
+<h2>Bài được quote — 姚金刚 (@yaojingang)</h2>
+<p><a href="https://x.com/yaojingang/status/2114576054018818536" target="_blank" rel="noopener">https://x.com/yaojingang/status/2114576054018818536</a></p>
+<blockquote>
+<p>Open-source cực nặng: GEOInflow
+Một hệ thống phân tích website và crawler AI dành cho GEO, đồng thời hỗ trợ thống kê và phân tích đầy đủ dữ liệu khách truy cập, dữ liệu chuyển đổi
+Giấy phép MIT, triển khai Docker một chạm</p>
+<p>GEOInflow đặt khách truy cập website, lượt giới thiệu từ tìm kiếm AI, log crawl của server và danh mục nội dung vào cùng một ngữ cảnh website
+Giúp đội nhóm trả lời những câu hỏi này: những con nhện AI nào đã truy cập website, đã truy cập nội dung nào, những trang quan trọng nào lâu nay thiếu bản ghi crawl, lượt truy cập có gặp lỗi không, và tìm kiếm AI thực tế đã mang lại bao nhiêu khách truy cập và chuyển đổi</p>
+<p>Logic và năng lực cốt lõi:
+1, Những nền tảng AI nào đang crawl trang của bạn (OpenAI, Anthropic, Perplexity, Google, ByteDance, Baidu, Kimi, Tencent Hunyuan…), là để huấn luyện, tìm kiếm bằng AI, hay là lượt truy cập do người dùng kích hoạt. Bao gồm, đã crawl những trang nào, những trang quan trọng nào chưa từng bị crawl
+2, Đồng thời có thể theo dõi các phiên, trang đích và chuyển đổi do tìm kiếm AI giới thiệu đến, nhìn rõ hiệu quả thật của GEO
+3, Nó cũng là một hệ thống thống kê website đầy đủ: PV/UV, phễu sự kiện, bản đồ nhiệt, giữ chân người dùng, quyền đội nhóm và chia sẻ
+4, Thống kê cốt lõi không cần API Key của mô hình, mặc định thu thập không dùng Cookie, dữ liệu nằm trên server của chính bạn
+5, Hệ thống đã tổng hợp 61 loại danh tính và phân loại crawler AI khác nhau trên phạm vi toàn cầu, trên cơ sở đó xây dựng rất nhiều bảng phân tích dữ liệu hoàn toàn mới</p>
+<p>Làm GEO, mỗi lần điều chỉnh nội dung đều đáng để có dữ liệu mà xem lại
+Hoan nghênh trải nghiệm và gửi PR</p>
+<p>Địa chỉ GitHub: <a href="https://github.com/yaojingang/GEOInflow" target="_blank" rel="noopener">https://github.com/yaojingang/GEOInflow</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7d2gWAAAcfUE.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7iW8XEAAiT9B.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7ksrWoAA0yVt.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7sRrXkAAk3i4.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+<article id="body-en" hidden><h2>Bài 1/2</h2>
+<p>卧槽，原子弹开源！
+所有GEO灰黑产的都疯了！赶紧fork！
+做独立站的/品牌建设/出海人都需要！</p>
+<p>1、哪些AI平台在抓你的站
+（OpenAI、Anthropic、Perplexity、Google、字节、百度、Kimi、腾讯混元…），
+是训练、AI 搜索，还是用户触发的访问。</p>
+<p>2、追踪AI搜索引荐来的会话、落地页和转化，看清GEO的真实效果</p>
+<p>3、完整的网站统计：PV/UV、事件漏斗、热力图、留存、团队权限与分享</p>
+<p>4、核心统计无需模型API Key，默认无Cookie采集，数据留在你自己的服务器上</p>
+<h2>Bài 2/2</h2>
+<p><a href="https://github.com/yaojingang/GEOInflow" target="_blank" rel="noopener">https://github.com/yaojingang/GEOInflow</a></p>
+<p>🔗 <a href="https://t.co/EUQ2FpXI4H" target="_blank" rel="noopener">GitHub - yaojingang/GEOInflow: Self-hosted web and AI crawler analytics for Generative Engine...</a></p>
+<blockquote>
+<p>Self-hosted web and AI crawler analytics for Generative Engine Optimization (GEO). Track visitors, AI search referrals, crawl logs, content coverage, and conversions. Jointly published by 猎看科技 · 北京...</p>
+</blockquote>
+<hr>
+<h2>Bài được quote — 姚金刚 (@yaojingang)</h2>
+<p><a href="https://x.com/yaojingang/status/2114576054018818536" target="_blank" rel="noopener">https://x.com/yaojingang/status/2114576054018818536</a></p>
+<blockquote>
+<p>重磅开源：GEOInflow
+一套面向GEO的网站与AI爬虫分析系统，同时支持完整的访客数据、转化数据统计与分析
+MIT协议，Docker一键部署</p>
+<p>GEOInflow将网站访客、AI搜索引荐、服务器抓取日志和内容目录放在同一个网站上下文中
+帮助团队回答这些问题：哪些 AI 蜘蛛访问了网站，访问了哪些内容，哪些关键页面长期缺少抓取记录，访问是否遇到错误，以及AI搜索实际带来了多少访客和转化</p>
+<p>核心逻辑与能力：
+1、哪些AI平台在抓你的站（OpenAI、Anthropic、Perplexity、Google、字节、百度、Kimi、腾讯混元…），是训练、AI 搜索，还是用户触发的访问。包括，抓了哪些页面，哪些关键页从没被抓过
+2、同时可以追踪AI搜索引荐来的会话、落地页和转化，看清GEO的真实效果
+3、它也是一套完整的网站统计：PV/UV、事件漏斗、热力图、留存、团队权限与分享
+4、核心统计无需模型API Key，默认无Cookie采集，数据留在你自己的服务器上
+5、系统已整理61种全球范围内各种不同的AI爬虫身份及分类，在这个基础上构建了大量的全新数据分析看板</p>
+<p>做GEO，每一次内容调整都值得有数据可以复盘
+欢迎体验和提PR</p>
+<p>GitHub地址：<a href="https://github.com/yaojingang/GEOInflow" target="_blank" rel="noopener">https://github.com/yaojingang/GEOInflow</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7d2gWAAAcfUE.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7iW8XEAAiT9B.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7ksrWoAA0yVt.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HVh7sRrXkAAk3i4.jpg?format=jpg&amp;name=large" alt=""></p>
+</article>
+</div><script>
+const T={vi:"Vãi chưởng, bom nguyên tử open-source rồi!",en:"卧槽，原子弹开源！"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

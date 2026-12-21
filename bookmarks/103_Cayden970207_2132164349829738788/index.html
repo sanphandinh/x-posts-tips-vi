@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mở nguồn Skill nhân vật pixel 2D thuần túy Nano Banana 3: 12 bộ mẫu mẹ + mô hình trắng CC0 tám hướng/bốn hướng — X Posts Tips</title>
+<meta name="description" content="Giới thiệu Agent Skill mã nguồn mở nb3-pixel-character-craft giúp sản xuất nhân vật pixel 2D thuần túy bằng Nano Banana 3, giải quyết các lỗi kinh điển như pixel hỗn hợp (mixel), hoạt ảnh đi bộ 8 hướn">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/103_Cayden970207_2132164349829738788/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">Mở nguồn Skill nhân vật pixel 2D thuần túy Nano Banana 3: 12 bộ mẫu mẹ + mô hình trắng CC0 tám hướng/bốn hướng</h1>
+<p class="meta">Cayden 凯登 (@Cayden970207) · 2026-12-14 · quote-article · Bookmark @SanFiveAM
+ · <a href="https://x.com/Cayden970207/status/2132164349829738788" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @Cayden970207 chia sẻ (quote) ngày 2026-12-14 00:22:49 (Asia/Saigon): <a href="https://x.com/Cayden970207/status/2132164349829738788" target="_blank" rel="noopener">https://x.com/Cayden970207/status/2132164349829738788</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZHUjAa4AAIozC.png?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Các nhà phát triển từng làm game indie phong cách pixel hoài cổ (kiểu 《Witchbrook》《Stardew Valley》《Sea of Stars》《Octopath Traveler》), phần lớn đều đã dùng công cụ tạo ảnh AI để thử làm bảng sprite nhân vật (Sprite Sheet) —— và 99% đều dính cùng một loạt hố:</p>
+<p>• Sinh pixel trực tiếp ở kích thước nhỏ, đầy màn hình là viền mờ và pixel hỗn hợp (Mixels), đưa vào engine bẩn đến không nhìn nổi;</p>
+<p>• Một tấm hình đứng riêng lẻ thì còn được, cứ gắn hoạt ảnh đi bộ 8 hướng là bắt đầu &quot;đổi đầu&quot;, chân trái chân phải đi cùng nhịp [ghi chú dịch: chỉ hai chân/hai tay vung cùng phía, dáng đi sai], giữa các khung hình rung loạn;</p>
+<p>• Muốn NPC ngồi xuống uống trà, trò chuyện, gảy đàn, AI lại vẽ chết bàn ghế vào trong hình nhân vật, đưa vào game là xuyên mô hình ngay;</p>
+<p>• Thử &quot;mô hình 3D chuyển pixel&quot;, kết quả đường viền răng cưa nhấp nháy loạn, mất sạch linh khí của pixel vẽ tay 2D thuần túy.</p>
+<p>Gần đây khi tôi làm RPG tiên hiệp đẳng cự 2D thuần túy 《Thanh Vân Tiên Trấn》, tôi dẫm xuyên từng cái hố này, cứng rắn mài ra một đường ống sản xuất nhân vật Nano Banana 3 thuần 2D, 100% không dùng tư liệu trả phí của bên thứ ba, sản xuất ổn định hàng loạt 33+ nhân vật chính và NPC. Trước tiên xem thành phẩm thật chúng tôi chạy ra trong game của chính mình bằng phương pháp luận này —— ảnh gia đình 33 nhân vật tiên hiệp nguyên tác không pixel hỗn hợp (Zero Mixel), cùng cảnh &quot;có cảm giác người sống&quot; chạy thực tế trong trà lâu ven nước, có che phủ tiền cảnh 2.5D:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZHg6LboAABUZF.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ Ảnh nhóm lớn thực tế 33 nhân vật chính và NPC nguyên tác không pixel hỗn hợp của 《Thanh Vân Tiên Trấn》 (trích xuất 100% bằng quy trình 2D thuần túy)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZHiJgbQAAMZE6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>▲ Hiệu quả thực tế trà lâu ven nước của 《Thanh Vân Tiên Trấn》: gảy cổ cầm, ngồi bàn dài uống trà, trò chuyện, nhân vật và đồ nội thất 2.5D che phủ hòa hợp tự nhiên</p>
+<p>Vì toàn bộ quy trình đã ổn như chó già [ghi chú dịch: tiếng lóng, nghĩa cực kỳ ổn định], tôi đóng gói toàn bộ mô hình trắng CC0 nguyên tác thuần túy, 12 bộ mẫu mẹ phong cách vẽ tinh phẩm, script trích xuất không mất mát và tự động gương ghép hình, quy phạm Prompt tránh hố và tham số nhập vào engine bên trong, làm thành một Agent Skill mã nguồn mở dùng ngay khi mở hộp: nb3-pixel-character-craft!</p>
+<p>👉 Địa chỉ mã nguồn mở GitHub: <a href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft</a></p>
+<p>👉 Giấy phép mã nguồn mở: toàn bộ mô hình trắng / mẫu mẹ / khung xương động tác CC0-1.0 (dùng thương mại miễn phí không cần ghi nguồn) + script Python và trình xem trước MIT</p>
+<p>👉 Nền tảng tương thích: Antigravity / Claude Code / Cursor / Codex (không có API sinh ảnh cũng phối hợp được với trang web Gemini / Flow kéo tay chạy thông)</p>
+<h2>Một, ý tưởng phá cục cốt lõi: vì sao &quot;chỉ viết Prompt&quot; không được? Giải pháp「hai bánh xe cùng chạy」của chúng tôi</h2>
+<p>Nhiều người dùng Nano Banana 3 làm nhân vật ngay bước đầu đã kẹt chết —— chỉ dựa vào chữ rất khó một lần vẽ ra nhân vật bản đầu pixel sạch, phối màu hài hòa, ngũ quan không gây cười; dù rút thẻ rút được một tấm đẹp, cứ gắn hoạt ảnh 8 hướng là phong cách vẽ và dáng đi lại lập tức buông thả.</p>
+<p>Vì vậy cốt lõi khi chúng tôi thiết kế Skill này không phải &quot;dạy bạn học thuộc câu thần chú 500 chữ&quot;, mà trực tiếp cho bạn workflow hai bánh xe cùng chạy「thư viện mẫu mẹ phong cách tinh phẩm (Style Starters) + thư viện mô hình trắng nguyên tác 100% CC0 2-Bone IK」:</p>
+<p>1️⃣ Chọn một mẫu mẹ phong cách tinh phẩm (không cần vẽ cứng từ số không): trong 12 bộ mẫu mẹ đỉnh kèm theo chọn nhân vật gần nhất với độ phân giải và phong cách vẽ của game bạn, ném vào Nano Banana 3 một câu sửa kiểu tóc/quần áo/phối màu —— thừa hưởng 100% tay nghề pixel đỉnh cấp, nét viền khép kín và quy trình mắt ngọc;</p>
+<p>2️⃣ Gắn vào mô hình trắng CC0 8 hướng / 4 hướng: lấy nhân vật đã sửa làm Image 1, thẻ tư thế mô hình trắng hướng tương ứng (ref2) làm Image 2 đưa cho NB3, như &quot;mặc quần áo cho con rối&quot; khóa chết dáng đi và góc chi thể không sai một pixel;</p>
+<p>3️⃣ Hai dòng script trích xuất không mất mát + tự động gương ghép hình: tự động căn chỉnh lưới pixel ảo, khử viền tím, trục giữa đầu khóa căn chống rung 0.0px, và tự động gương các hướng đối xứng ghép thành bảng sprite Godot 4 / Unity / Phaser hoàn chỉnh!</p>
+<h2>Hai, bom tấn thị giác: thư viện mô hình trắng「đẳng cự 8 hướng」2-Bone IK nguyên tác 100% CC0</h2>
+<p>Làm game đẳng cự 2D (Isometric 2:1), thứ đáng tiền nhất cũng khó làm nhất chính là một bộ mô hình trắng khung xương 8 hướng động tác mượt mà, chân trái chân phải tuyệt đối không lẫn lộn, và không có rủi ro bản quyền. Chúng tôi tự viết engine dáng đi 2-Bone IK phân tích V4 (mã nguồn mở tại tools/build_mannequin_library.py), tuân thủ nghiêm ngặt đường cong dáng đi 8 khung hình của giáo trình hoạt ảnh Richard Williams (Contact chạm đất / Down hạ xuống / Passing chuyển qua / Up nâng lên):</p>
+<p>• Gập gối động học nghịch 2-Bone thật: độ dài xương đùi và cẳng chân không đổi, gót chạm đất mũi chân đạp rời, vung tay tự nhiên có độ trễ, dứt hẳn chân thẳng zombie và đi khập khiễng;</p>
+<p>• Mã màu chi trái phải 4 bậc độc sáng: bạc sáng = tay phải chân phải của nhân vật, xám đậm = tay trái chân trái của nhân vật, xám vừa = đầu và eo, viền ngoài khép kín đen than 1px, khiến NB3 phân biệt 100% tay chân trái phải tuyệt đối không đi cùng nhịp;</p>
+<p>• Hướng chuẩn + gương tự động tiết kiệm 37.5% sức tính: đẳng cự 8 hướng chỉ cần sinh 5 hướng vàng S / SE / E / NE / N, 3 hướng xanh bạc hà NW / W / SW do script tự động gương!</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfaWZa0AA_MV-.jpg" alt=""></p>
+<p>▲ GIF thực tế la bàn mô hình trắng 2-Bone IK đẳng cự 8 hướng nguyên tác 100% CC0: cùng màn hình trình diễn Walk đi bộ + Run chạy + Idle thở + mã màu 4 bậc (24 bộ bảng đầy đủ, 1,152 khung hình không cắt xén)</p>
+<h2>Ba, 4 thể hình game kinh điển × 3 phong cách vẽ chủ lưu: từ siêu dễ thương 32px đến chiến kỳ độ nét cao 128px</h2>
+<p>Làm game pixel tuyệt đối không thể lấy một bộ khung xương co giãn thô bạo! Tỉ lệ đầu-thân, độ dày chi thể và ngân sách pixel ngũ quan của 32px, 48px, 64px, 128px hoàn toàn khác nhau. Chúng tôi tinh chỉnh riêng tỉ lệ cơ thể người cho 4 thể hình RPG pixel kinh điển, tạo thành bậc thang tăng đều hoàn hảo (24px → 36px → 56px → 89px):</p>
+<p>① chibi_32 (khung vẽ 32×32, chiều cao thực 24px, ~1.8 đầu thân): đối chiếu 《Pokémon GBA/DS》《Zelda: The Minish Cap》, đầu to chi ngắn siêu dễ thương, độ nhận diện cao;</p>
+<p>② cozy_48 (khung vẽ 48×48, chiều cao thực 36px, ~2.2 đầu thân): đối chiếu 《Stardew Valley》《Eastward》, cảm giác khói lửa đời sống ấm áp mạnh nhất;</p>
+<p>③ studio_64 (64×64, sản phẩm chủ lực, chiều cao thực 55–59px, ~2.7 đầu thân): đối chiếu 《Witchbrook》《Sea of Stars》《Chrono Trigger》, chúng tôi đồng bộ nâng cấp mô hình trắng và lưới ảo lên 56px / 160×90, khiến mẫu mẹ tinh phẩm 59px gắn vào mô hình trắng 1:1 không co rút, giữ hoàn hảo mắt ngọc 2×3 có điểm sáng trắng 1px và nếp gấp quần áo nhiều lớp;</p>
+<p>④ heroic_128 (khung vẽ 128×128, chiều cao thực 89px, ~3.7 đầu thân): đối chiếu 《Fire Emblem》《Octopath Traveler HD》《Castlevania》, vai buông tự nhiên eo thon, khắc họa tinh tế được giáp, áo choàng và hình bóng kiếm đeo!</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfgsfbIAAPHs2.jpg" alt=""></p>
+<p>▲ GIF mô hình trắng 2-Bone IK CC0 4 thể hình lớn ⇄ thành phẩm thực tế NB3 cùng màn hình đi đều bước (24px → 36px → 56px → 89px, toàn bộ phóng to nguyên số nghiêm ngặt, không pixel hỗn hợp)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZH3W5bEAA7AZu.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ Tường tổng quan 12 bộ mẫu mẹ phong cách tinh phẩm tích hợp trong Skill (4 bậc thể hình × đô thị Nhật / tiên hiệp phương Đông / kỳ ảo phương Tây): mỗi ô kèm thẻ tham chiếu 512×512 <a href="https://x.com/hashtag/FF00FF" target="_blank" rel="noopener">#FF00FF</a> kéo ngay, tải xuống là lấy đi đổi trang phục sửa thiết lập nhân vật trực tiếp được</p>
+<h2>Bốn, thực chiến cực hạn xuyên đề tài: lấy mẫu mẹ &quot;thiếu nữ Tokyo ấm áp&quot;, chỉ 3 lần sinh ảnh biến đổi ma thuật thành &quot;hacker cyberpunk&quot;!</h2>
+<p>Nhiều người sẽ hỏi: &quot;Mẫu mẹ tích hợp của bạn là đô thị, tiên hiệp, kỳ ảo, vậy tôi làm đề tài cyberpunk, khoa học viễn tưởng, gothic u ám hay tai thú có dùng được không?&quot; Chúng tôi trực tiếp lấy độ tương phản cực đoan nhất làm một lần kiểm chứng thực tế —— biến mẫu mẹ thiếu nữ Tokyo 59px phong cách học đường ấm áp thành thiếu nữ hacker neon cyber khoa học viễn tưởng cứng, rồi gắn mô hình trắng 56px bản mới chạy ra đi bộ đẳng cự 8 khung hình, toàn trình chỉ tốn 3 lần sinh ảnh NB3:</p>
+<p>• Lần sinh ảnh thứ 1 (mẫu mẹ đổi thiết lập nhân vật): tải lên thẻ mẫu mẹ thiếu nữ Tokyo + Template A1 kèm theo, một lần trúng lưới 64×64 chính xác, chiều cao thân 60px, rò màu chỉ 0.10%! (Tránh hố độc quyền: làm nhân vật phát sáng cyber khi tách nền trên nền đỏ tươi <a href="https://x.com/hash%5Btag/FF0%5D(https://x.com/hashtag/00F0FF)0FF" target="_blank" rel="noopener">#FF00FF</a>, màu neon tránh đỏ tươi đổi dùng xanh điện #00F0FF + cam hổ phách #FF8C24, tách nền không lẫn màu!)</p>
+<p>• Lần sinh ảnh thứ 2～3 (gắn mô hình trắng CC0 56px): lần lượt in nửa đoạn trước h0 (F1–F4) và nửa đoạn sau bước ngược h1 (F5–F8), toàn trình 1:1 không co rút, kính bảo hộ phát sáng, mắt ngọc xanh 2×3, vòng tay toàn ảnh (hologram) và giày chiến không rối một sợi!</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfnZqaYAAUIG1.jpg" alt=""></p>
+<p>▲ Hình động thực chiến: mẫu mẹ thiếu nữ Tokyo ➜ một câu sửa thành thiếu nữ hacker cyber ➜ gắn mô hình trắng CC0 56px ra đi bộ mượt 8 khung hình (chỉ 3 lần sinh ảnh NB3, 1:1 không co rút!)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZH7BMbsAAgezy.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ Phân giải đồ họa văn bản 3 bước đầu-cuối hacker cyber: kiểm tra từng khung hình từ F1 chạm đất đến F8 nâng đối xứng, đầu không rung</p>
+<h2>Năm, không chỉ đẳng cự 8 hướng: Top-Down nhìn từ trên 4 hướng &amp; 14 bộ động tác NPC đời thường phổ biến đóng gói toàn bộ!</h2>
+<p>Nếu bạn làm RPG 4 hướng nhìn từ trên kinh điển (↓dưới / →phải / ↑trên / ←trái), chỉ cần sinh 3 hướng chuẩn (tổng cộng 6 lần sinh ảnh), hướng trái do script tự động gương. Kiểm chứng thực tế hiệp sĩ 32px, thiếu nữ 48px, kiếm khách 64px toàn bộ đạt rò màu cực thấp 0.00%–0.26% và rung đầu 0.0px:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfuN0a8AAJXtI.jpg" alt=""></p>
+<p>▲ GIF thực tế chơi được hoàn chỉnh ba bậc Top-Down nhìn từ trên 4 hướng (chỉ cần sinh ba hướng S / E / N, W tự động gương từ E)</p>
+<p>Ngoài ra, để NPC trong thị trấn không chỉ biết đứng ngốc đi dạo bừa, chúng tôi còn đóng gói toàn bộ 14 bộ khung xương động tác đời thường phổ biến xuyên nhân vật mài ra trong 《Thanh Vân Tiên Trấn》 (mã nguồn mở CC0, vòng lặp 4 khung hình) vào Skill: nằm giường ngủ, gục bàn ngủ gật, ngồi bàn chạm trà [ghi chú dịch: cụng chén trà], bưng bát ăn cơm, vừa đi dạo vừa ăn, mặt đối mặt trò chuyện, tranh chấp cãi nhau, vui vẻ hoan hô, kinh ngạc, thở dài, ôm quyền giang hồ, vẫy tay mời khách, vươn vai, vỗ tay reo hò!</p>
+<p>Quy phạm thiết kế then chốt nhất: chúng tôi thực thi nghiêm ngặt luật sắt không nội thất propScope —— động tác chi thể thuần túy nghiêm cấm vẽ bàn ghế, động tác cầm tay chỉ vẽ chén trà nhỏ/bát cơm, tuyệt đối không vẽ chết nội thất vào hình nhân vật, đưa vào game trực tiếp hòa hợp hoàn hảo với che phủ 2.5D của cảnh! Hơn nữa mỗi lần thêm 1 bộ động tác đời thường cho một nhân vật mới, chỉ cần 1～2 lần sinh ảnh NB3:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZf08ebgAAiOqe.jpg" alt=""></p>
+<p>▲ Hình động 14 bộ động tác NPC đời thường phổ biến CC0: khung xương mô hình trắng và in thực tế trình diễn đồng bộ (ngồi bàn cụng trà / chắp tay giang hồ / mặt đối mặt trò chuyện, không lẫn lớp nội thất!)</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZIAL8bEAEVGgg.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ Trình diễn thành phẩm in một cú bấm nhân vật chuẩn mực trưởng thành của 《Thanh Vân Tiên Trấn》 và động tác phổ biến đa hướng (SE / SW / NE / NW)</p>
+<h2>Sáu, tiết lộ 4 luật sắt kỹ thuật hậu trường &quot;ổn định ra pixel thật&quot;</h2>
+<p>Skill này sở dĩ ổn, đằng sau toàn là 4 quy phạm kỹ thuật cứng chúng tôi kiểm chứng thực tế hàng trăm tấm hình rồi khóa chết (đã tích hợp trong SKILL.md và script trích xuất, cài vào tự động có hiệu lực):</p>
+<p>1️⃣ Luật sắt khối lưới ảo bội số cao (&gt;= 10× pixel thật/khối ảo): tuyệt đối không sinh cứng pixel trên hình nhỏ 1×/2×! Toàn bộ ánh xạ khối lưới thô trên hình lớn 2K của NB3 (96×54 / 128×72 / 160×90 / 256×144, một khối chiếm 10.6×–26.7× pixel thật), rồi dùng extract_nb3_strip.py làm tìm kiếm pha toàn chu kỳ 10×10 + lấy mẫu trung vị lõi 3×3 khôi phục không mất mát, triệt để tiêu diệt viền mờ và nhiễu JPEG.</p>
+<p>2️⃣ Ngân sách ngũ quan cảm nhận độ phân giải: 32/48px hạn chế nghiêm ngặt mắt pixel 1×2 sạch, không miệng; 64px (55–59px) kích hoạt mắt ngọc 2×3 có điểm sáng trắng 1px; 128px mới vẽ lông mày mắt độ nét cao hoàn chỉnh —— trị tận gốc bệnh chung AI vẽ mặt pixel nhỏ thành &quot;miệng hoạt hình gây cười&quot;.</p>
+<p>3️⃣ Chống rung trục giữa đầu + quét dọn điểm vụn ở rìa: script trích xuất khóa điểm neo ngang ở trung vị vùng 30% phía trước đỉnh đầu, bất kể áo choàng cánh tay vung thế nào, đầu nhân vật theo chiều ngang 0.0px bất động, và tự động dọn điểm vụn vượt biên của khung hình kề.</p>
+<p>4️⃣ Van phanh chống đốt hạn mức + tương thích hai kênh: Skill quy định bắt buộc Agent trước tiên làm trình hướng dẫn mở đầu 4 câu hỏi → xác nhận ref1 định trang [ghi chú dịch: hình chốt tạo hình nhân vật] → chạy thử trước 1 hướng (Pilot Gate) nghiệm thu hài lòng rồi mới trải rộng hàng loạt; và đồng thời hỗ trợ Mode A (Agent tự động điều hình) và Mode B (tiếp sức trang web không API: Agent nhả đường dẫn thẻ tham chiếu và Prompt, bạn kéo vào trang web Gemini / Flow tải xuống rồi Agent một cú bấm trích xuất ghép hình)!</p>
+<h2>Bảy, lên tay trong 30 giây: một dòng lệnh cài vào AI Agent của bạn!</h2>
+<p>Toàn bộ repo tinh gọn sạch sẽ, tổng dung lượng chỉ 11 MB, một dòng git clone là cài được vào Antigravity / Claude Code / Cursor / Codex:</p>
+<h1>Cài đặt toàn cục Antigravity (khuyến nghị)</h1>
+<p>git clone <a href="https://github.com/cayden970207/nb3-pixel-character-craft.git" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft.git</a> ~/.gemini/config/skills/nb3-pixel-character-craft</p>
+<h1>Hoặc cài đặt trong dự án (tương thích Antigravity / Claude Code / Cursor / Codex)</h1>
+<p>git clone <a href="https://github.com/cayden970207/nb3-pixel-character-craft.git" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft.git</a> ./.agents/skills/nb3-pixel-character-craft</p>
+<p>Cài xong trực tiếp gửi cho Agent của bạn bất kỳ câu nào dưới đây là khởi công được (ngân sách sinh ảnh rõ ràng ngay trước mắt):</p>
+<p>• Trải nghiệm thử nước (chỉ 3 lần sinh ảnh): Dùng nb3-pixel-character-craft, lấy mẫu mẹ tiên hiệp phương Đông của studio_64 sửa thành một nữ kiếm khách tóc trắng áo đỏ, chạy thử trước hoạt ảnh đi bộ 1 hướng cho tôi xem.</p>
+<p>• RPG nhìn từ trên 4 hướng (6 lần sinh ảnh): Dùng nb3-pixel-character-craft để đổi phong cách mẫu khởi đầu jp_urban của studio_64 (giữ nguyên chiều cao đầy đủ 56-59px &amp; mắt ngọc 2x3!) thành một nhân viên pha chế quán cà phê và sinh một bảng sprite đi bộ 4 hướng topdown4 hoàn chỉnh cho Godot 4.</p>
+<p>• Đẳng cự 8 hướng + động tác đời thường (10 + 2 lần sinh ảnh): Dùng nb3-pixel-character-craft, gắn hình nhân vật của tôi lên đi bộ 8 hướng iso8 của studio_64, rồi phối thêm một động tác phổ biến ngồi bàn uống trà và mặt đối mặt trò chuyện.</p>
+<p>Trong repo còn tích hợp một trình xem trước tương tác cục bộ 8 tab không phụ thuộc (python3 -m http.server 8899 mở /viewer/), hỗ trợ duyệt toàn bộ 12 bộ mẫu mẹ sao chép Prompt một cú bấm, kiểm tra tinh la bàn mô hình trắng 8 hướng, thậm chí dùng WASD trên bãi cỏ pixel tự mình thử đi nhân vật 4 hướng! references/engine-import-guide.md đi kèm cũng đã sắp xếp xong tham số cắt khung hình, FPS khuyến nghị và điểm neo lòng bàn chân chính xác (foot_y) của Godot 4 / Unity / Phaser 3 / RPG Maker, lấy được PNG 10 giây chạy vào game.</p>
+<h2>Tám, kiểm chứng thực tế không ngữ cảnh thật: đổi một Agent khác khởi động lạnh chạy ra「Người đưa thư nấm」&amp; tiến hóa từ vấp hố</h2>
+<p>Để kiểm chứng nhà phát triển bên ngoài cài vào rốt cuộc có dễ dùng không, chúng tôi vừa đẩy repo lên GitHub, lập tức lấy một Agent độc lập hoàn toàn không có ngữ cảnh lịch sử khác (Codex) trực tiếp một dòng lệnh cài Skill làm vài vòng kiểm chứng khởi động lạnh thật —— kết quả vừa chạy ra nhân vật mới siêu kinh diễm, vừa giúp chúng tôi tại chỗ bắt được hai chi tiết thực chiến và lập tức lặp vào v1.2:</p>
+<p>1️⃣ 🍄 Nhân vật nguyên tác hoàn toàn mới「Người đưa thư nấm」(so sánh cùng màn hình 48×48 vs 64×64 + 3 bộ động tác đời thường):</p>
+<p>Hoàn toàn không ngữ cảnh lịch sử, trực tiếp để Agent độc lập theo hướng dẫn Skill sửa mẫu mẹ thành người đưa thư nấm đội mũ nấm chấm đỏ, đeo túi đưa thư, một hơi chạy ra so sánh đi bộ Cozy 48×48 và Studio 64×64 bản mới (mắt ngọc 56–59px), còn trực tiếp gắn mô hình trắng động tác phổ biến sản xuất ra 3 bộ hình động đời thường 4 khung hình「vẫy tay chào hỏi / vui vẻ hoan hô / ăn bánh trôi ba màu」!</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZf7sKaMAAPAjM.jpg" alt=""></p>
+<p>▲ Kiểm chứng khởi động lạnh của Agent độc lập (Codex): GIF so sánh cùng màn hình đi bộ「Người đưa thư nấm」hoàn toàn mới Cozy 48×48 vs Studio 64×64</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZgDUtbQAAdtTB.jpg" alt=""></p>
+<p>▲ Agent độc lập kiểm chứng gắn mô hình trắng động tác đời thường phổ biến: GIF vòng lặp 4 khung hình ba liên「vẫy tay chào hỏi / vui vẻ hoan hô / ăn bánh trôi ba màu」của người đưa thư nấm</p>
+<p>2️⃣ 🧙 Hố thật bắt được khi kiểm chứng &amp;「khóa cứng đầu mũ chống rung (--lock-head)」vừa hợp nhất:</p>
+<p>Khi kiểm chứng「tiểu ma nữ rừng」48×48 đội mũ nhọn lớn, chúng tôi phát hiện NB3 vẽ lại từng khung hình sẽ khiến chóp mũ nhảy 1px qua lại giữa X=21/22, chiều rộng mũ thở biến dạng giữa 21/22px (tục gọi Pixel Boiling sôi pixel, phóng đại 6 lần rất rõ). Thế là chúng tôi lập tức thêm mới tools/stabilize_strip.py và tích hợp vào assemble_sheet.py --lock-head: dùng căn chỉnh tương quan chéo mẫu vùng lõi 2D + khóa cứng đầu mũ ở cổ, không sinh ảnh lại mà ép rung đỉnh mũ xuống 0.0px, tỉ lệ sôi đầu từ 28.38% thẳng xuống 2.96%!</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZgKNAawAAJmYV.jpg" alt=""></p>
+<p>▲ Kiểm chứng chống rung tiểu ma nữ rừng 48×48 (phóng đại 6×): trái là hình gốc (chóp mũ và chiều rộng mũ sôi 1px), phải là sau một cú bấm --lock-head (đỉnh mũ 0.0px bất động, giữ nguyên vẹn nhấp nhô đi bộ và hoạt ảnh tứ chi)</p>
+<h2>Chín, đây chỉ là Skill mã nguồn mở đầu tiên của tôi, kỳ vọng mọi người cùng mài nó ổn hơn!</h2>
+<p>Cuối cùng cũng muốn rất thành thật nhắc mọi người: nb3-pixel-character-craft là Agent Skill và đường ống kỹ thuật mã nguồn mở đầu tiên của tôi, tầng dưới vẫn dựa vào mô hình sinh ảnh AI (Nano Banana 3). Dù chúng tôi đã thông qua mô hình trắng 2-Bone IK, lấy mẫu khối lưới ảo bội số cao, căn chỉnh dải lõi và khóa cứng đầu mũ kéo tỉ lệ thành phẩm lên một đoạn lớn, nhưng trong sử dụng thực tế, khi đối mặt tạo hình cực đoan (vũ khí siêu lớn, áo choàng bay siêu rộng, mặt lưng đa hướng phức tạp, độ phân giải cực thấp), vẫn có thể xuất hiện rút thẻ không ổn định ngẫu nhiên, biến dạng nhẹ một khung hình hoặc cần tinh chỉnh tay/rút lại.</p>
+<p>Chúng tôi mở nguồn hoàn toàn nó (mô hình trắng CC0 + code MIT), chính là hy vọng nó không phải một &quot;thành phẩm khép kín&quot;, mà là một điểm khởi đầu mọi người cùng xây dựng! Rất hoan nghênh các nhà phát triển indie, họa sĩ pixel và người chơi kỹ thuật AI:</p>
+<p>• Mở Issue ném ra trường hợp lật xe và cảnh biên của bạn (giống như lần này chúng tôi nhờ kiểm chứng tiểu ma nữ đào ra thuật toán chống rung mũ lớn vậy);</p>
+<p>• Mở PR đóng góp phương án mạnh hơn —— bất kể là thuật toán chống sôi pixel/tự sửa khung hình thông minh hơn, nhiều mẫu mẹ tinh phẩm phong cách hơn, mô hình trắng chiến đấu/cưỡi/ngâm phép mới, hay plugin nhập một cú bấm Godot / Unity / RPG Maker!</p>
+<p>Kinh nghiệm vấp hố của một người có hạn, nhưng cộng đồng cùng mài Prompt, mô hình trắng, script hậu xử lý xuống, chúng ta sẽ làm việc「dùng AI sản xuất hàng loạt ổn định tư liệu game 2D chất lượng cao」càng làm càng ổn, càng làm càng sướng!</p>
+<p>👉 Tới thẳng repo (hoan nghênh Star / Fork / PR): <a href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft</a></p>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @Cayden970207 chia sẻ (quote) ngày 2026-12-14 00:22:49 (Asia/Saigon): <a href="https://x.com/Cayden970207/status/2132164349829738788" target="_blank" rel="noopener">https://x.com/Cayden970207/status/2132164349829738788</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZHUjAa4AAIozC.png?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>做过复古像素风独立游戏（《Witchbrook》《星露谷物语》《星之海》《八方旅人》这类）的开发者，大概率都用 AI 生图工具试过做角色精灵表（Sprite Sheet）——而且 99% 都踩过同一批坑：</p>
+<p>• 小尺寸直接生像素，满屏糊边和混像素（Mixels），放进引擎脏得没法看；</p>
+<p>• 单张立绘还行，一套上 8 向走路动画就开始“换头”、左右脚顺拐、帧间乱抖；</p>
+<p>• 想让 NPC 坐下来喝茶、聊天、弹琴，AI 又把桌椅死死画在角色图里，放进游戏直接穿模；</p>
+<p>• 试过“3D 建模转像素”，结果轮廓锯齿乱闪，完全丢了纯 2D 手绘像素的灵气。</p>
+<p>最近我在做纯 2D 等距仙侠 RPG《青云仙镇》时，把这些坑挨个踩穿，硬生生磨出了一套纯 2D、100% 零第三方付费素材、稳定量产 33+ 主角与 NPC 的 Nano Banana 3 角色生产管线。先看我们用这套方法论在自己游戏里跑出来的真实成品——33 位零混像素（Zero Mixel）原创仙侠角色全家福，以及放进临水茶楼实机运行、带 2.5D 前景遮挡的“活人感”场景：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZHg6LboAABUZF.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ 《青云仙镇》33 位零混像素原创主角与 NPC 实机大群像（100% 纯 2D 工艺提取）</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZHiJgbQAAMZE6.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>▲ 《青云仙镇》临水茶楼实机效果：弹古琴、坐长桌喝茶、聊天，角色与 2.5D 家具遮挡自然融合</p>
+<p>既然整套流程已经稳如老狗，我把里面所有纯原创 CC0 白模、12 套精品画风母版、无损提取与自动镜像合图脚本、避坑 Prompt 规范和引擎导入参数，全部打包做成了一个开箱即用的开源 Agent Skill：nb3-pixel-character-craft！</p>
+<p>👉 GitHub 开源地址：<a href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft</a></p>
+<p>👉 开源协议：全部白模 / 母版 / 动作骨架 CC0-1.0（商用免费无需署名）+ Python 脚本与预览器 MIT</p>
+<p>👉 兼容平台：Antigravity / Claude Code / Cursor / Codex（零生图 API 也能配合 Gemini / Flow 网页手拖跑通）</p>
+<h2>一、核心破局思路：为什么“纯写 Prompt”不行？我们的「双轮驱动」解法</h2>
+<p>很多人用 Nano Banana 3 做角色第一步就卡死了——单靠文字很难一次画出像素干净、配色和谐、五官不搞笑的初版角色；就算抽卡抽出一张好看的，一套上 8 向动画画风和步态又瞬间放飞。</p>
+<p>所以我们设计这个 Skill 的核心不是“教你背 500 字咒语”，而是直接给你「精品风格母版库（Style Starters） + 100% CC0 原创 2-Bone IK 白模库」双轮驱动工作流：</p>
+<p>1️⃣ 挑一个精品风格母版（不用从零硬画）：在自带的 12 套顶配母版里选最接近你游戏分辨率和画风的角色，丢进 Nano Banana 3 一句话改掉发型/衣服/配色——100% 继承顶级像素画工、闭合描边与宝石眼工艺；</p>
+<p>2️⃣ 套进 CC0 8 向 / 4 向白模：把改好的角色作为 Image 1、对应方向的白模姿势卡（ref2）作为 Image 2 喂给 NB3，像“给木偶穿衣服”一样一像素不差锁死步态和肢体角度；</p>
+<p>3️⃣ 两行脚本无损提取 + 自动镜像合图：自动对齐虚拟像素网格、去紫边、头部中轴 0.0px 抗抖动锁齐，并把对称方向自动镜像拼成完整的 Godot 4 / Unity / Phaser 精灵表！</p>
+<h2>二、视觉王炸：100% 原创 CC0「等距 8 向」2-Bone IK 白模库</h2>
+<p>做 2D 等距（Isometric 2:1）游戏，最值钱也最难搞的就是一套动作丝滑、左右脚绝不混淆、且 0 版权隐患的 8 向骨架白模。我们自己写了解析 V4 2-Bone IK 步态引擎（开源在 tools/build_mannequin_library.py），严格遵循动画教材 Richard Williams 的 8 帧步态曲线（Contact 着地 / Down 下沉 / Passing 过渡 / Up 上升）：</p>
+<p>• 真 2-Bone 逆运动学屈膝：大小腿骨长恒定、脚跟落地脚尖蹬离、自然摆臂滞后，彻底告别僵尸直腿和一瘸一拐；</p>
+<p>• 独创 4 阶左右肢色码：亮银 = 角色右手右脚，深灰 = 角色左手左脚，中灰 = 头与腰，1px 炭黑闭合外描边，让 NB3 100% 分清左右手脚绝不顺拐；</p>
+<p>• 规范朝向 + 自动镜像省 37.5% 算力：等距 8 向只需生成 S / SE / E / NE / N 这 5 个金色方向，NW / W / SW 3 个薄荷绿方向由脚本自动镜像！</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfaWZa0AA_MV-.jpg" alt=""></p>
+<p>▲ 100% 原创 CC0 等距 8 向 2-Bone IK 白模罗盘实机 GIF：同屏演示 Walk 行走 + Run 奔跑 + Idle 呼吸 + 4 阶色码（24 套整表、1,152 帧零裁切）</p>
+<h2>三、4 大经典游戏体型 × 3 大主流画风：从 32px 超萌到 128px 高清战棋</h2>
+<p>做像素游戏千万不能拿一套骨架粗暴缩放！32px、48px、64px、128px 的头身比、肢体粗细和五官像素预算完全不同。我们为 4 种经典像素 RPG 体型单独精调了人体比例，组成完美等比递增梯度（24px → 36px → 56px → 89px）：</p>
+<p>① chibi_32（32×32 画布，实高 24px，~1.8 头身）：对标《宝可梦 GBA/DS》《塞尔达：缩小帽》，大头短肢超萌辨识度；</p>
+<p>② cozy_48（48×48 画布，实高 36px，~2.2 头身）：对标《星露谷物语》《Eastward 东方》，暖系生活烟火感最强；</p>
+<p>③ studio_64（64×64 旗舰主推，实高 55–59px，~2.7 头身）：对标《Witchbrook》《星之海》《时空之轮》，我们把白模和虚拟网格同步升级到 56px / 160×90，让 59px 精品母版套进白模 1:1 零缩水，完美保留带 1px 白高光的 2×3 宝石眼和多层衣褶；</p>
+<p>④ heroic_128（128×128 画布，实高 89px，~3.7 头身）：对标《火焰纹章》《八方旅人 HD》《恶魔城》，自然落肩收腰，能精细刻画铠甲、披风与佩剑剪影！</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfgsfbIAAPHs2.jpg" alt=""></p>
+<p>▲ 4 大体型 CC0 2-Bone IK 白模 ⇄ NB3 实机成片同屏齐步走 GIF（24px → 36px → 56px → 89px，全部严格整数放大零混像素）</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZH3W5bEAA7AZu.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ Skill 内置的 12 套精品风格母版总览墙（4 档体型 × 日系都市 / 东方仙侠 / 西方奇幻）：每一格自带 512×512 <a href="https://x.com/hashtag/FF00FF" target="_blank" rel="noopener">#FF00FF</a> 即拖参考卡，下载就能拿去直接换装改人设</p>
+<h2>四、跨题材极限实战：拿“温暖东京少女”母版，仅 3 次生图魔改成“赛博朋克黑客”！</h2>
+<p>很多人会问：“你内置的母版是都市、仙侠、奇幻，那我做赛博朋克、科幻、暗黑哥特或者兽耳题材能用吗？”我们直接拿最极端的反差做了一次实机验证——把温暖校园风的 59px 东京少女母版，改造成硬核科幻赛博霓虹黑客少女，再套新版 56px 白模跑出 8 帧等距行走，全程只花了 3 次 NB3 生图：</p>
+<p>• 第 1 次生图（母版换人设）：上传东京少女母版卡 + 自带 Template A1，一次命中精确 64×64 网格、60px 身高、漏色仅 0.10%！（独家避坑：做赛博发光角色在 <a href="https://x.com/hash%5Btag/FF0%5D(https://x.com/hashtag/00F0FF)0FF" target="_blank" rel="noopener">#FF00FF</a> 品红底抠图时，霓虹色避开品红改用电光青 #00F0FF + 琥珀橙 #FF8C24，抠图零串色！）</p>
+<p>• 第 2～3 次生图（套 56px CC0 白模）：分别印制前半段 h0（F1–F4）和反向迈步后半段 h1（F5–F8），全程 1:1 零缩水，发光护目镜、2×3 青色宝石眼、全息腕带与战靴一丝不乱！</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfnZqaYAAUIG1.jpg" alt=""></p>
+<p>▲ 实战动图：东京少女母版 ➜ 一句话改赛博黑客少女 ➜ 套 56px CC0 白模出 8 帧流畅行走（仅 3 次 NB3 生图，1:1 零缩水！）</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZH7BMbsAAgezy.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ 赛博黑客端到端 3 步图文拆解：F1 着地到 F8 对称上升 8 帧逐帧检视，头部零抖动</p>
+<h2>五、不止等距 8 向：Top-Down 俯视 4 向 &amp; 14 套通用日常 NPC 动作全打包！</h2>
+<p>如果你做的是经典俯视 4 向 RPG（↓下 / →右 / ↑上 / ←左），只需生成 3 个规范朝向（共 6 次生图），左向由脚本自动镜像。实测 32px 骑士、48px 少女、64px 剑客全部达到 0.00%–0.26% 极低漏色与 0.0px 头部抖动：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZfuN0a8AAJXtI.jpg" alt=""></p>
+<p>▲ Top-Down 俯视 4 向三档位完整可玩实机 GIF（只需生 S / E / N 三向，W 自动镜像自 E）</p>
+<p>此外，为了不让城镇里的 NPC 只会傻站着瞎逛，我们还把《青云仙镇》打磨出的 14 套跨角色通用日常动作骨架（CC0 开源，4 帧循环）全部打包进了 Skill：卧床睡觉、趴桌打盹、坐桌碰茶、端碗吃饭、边逛边吃、面对面聊天、争执吵架、开心欢呼、吃惊、叹气、江湖抱拳、挥手招客、伸懒腰、鼓掌喝彩！</p>
+<p>最关键的一条设计规范：我们严格执行 propScope 无家具铁律——纯肢体动作严禁画桌椅，手持动作只画小茶杯/饭碗，绝不把家具画死在角色图里，放进游戏直接和场景 2.5D 遮挡完美融合！而且每给一个新角色加 1 套日常动作，只要 1～2 次 NB3 生图：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZf08ebgAAiOqe.jpg" alt=""></p>
+<p>▲ 14 套 CC0 通用日常 NPC 动作动图：白模骨架与实机印制同步演示（坐桌碰茶 / 江湖作揖 / 面对面聊天，零家具串层！）</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HZZIAL8bEAEVGgg.png?format=jpg&amp;name=large" alt=""></p>
+<p>▲ 《青云仙镇》成熟标杆角色与多朝向（SE / SW / NE / NW）通用动作一键印制成品展示</p>
+<h2>六、揭秘幕后 4 条“稳出真像素”的工程铁律</h2>
+<p>这套 Skill 之所以稳，背后全是我们实测上百张图锁死的 4 条硬工程规范（已内置在 SKILL.md 与提取脚本里，装上自动生效）：</p>
+<p>1️⃣ 高倍虚拟块格铁律（&gt;= 10× 真实像素/虚拟块）：绝不在 1×/2× 小图上硬生像素！全部在 NB3 2K 大图上映射粗块格（96×54 / 128×72 / 160×90 / 256×144，单块占 10.6×–26.7× 真实像素），再用 extract_nb3_strip.py 做 10×10 全周期相位搜索 + 3×3 核心中值采样无损还原，彻底消灭糊边与 JPEG 噪点。</p>
+<p>2️⃣ 分辨率感知五官预算：32/48px 严格限制干净 1×2 像素眼零嘴巴；64px（55–59px）启用带 1px 白色高光的 2×3 宝石眼；128px 才画完整高清眉眼——彻底根治 AI 画小像素脸变“搞笑卡通嘴”的通病。</p>
+<p>3️⃣ 头部中轴抗抖动 + 边缘碎点清扫：提取脚本把水平锚点锁在头顶前 30% 区域中位数，不管披风手臂怎么甩，人物脑袋水平 0.0px 纹丝不动，且自动清理邻帧越界碎点。</p>
+<p>4️⃣ 防烧额度刹车阀 + 双通道兼容：Skill 强制规定 Agent 先做 4 问开局向导 → 确认 ref1 定妆 → 先试跑 1 个方向（Pilot Gate）验收满意再批量铺开；且同时支持 Mode A（Agent 自动调图）与 Mode B（零 API 网页接力：Agent 吐出参考卡路径和 Prompt，你拖进 Gemini / Flow 网页下载后 Agent 一键提取合图）！</p>
+<h2>七、30 秒上手：一行命令装进你的 AI Agent！</h2>
+<p>整套仓库精简干净，总体积仅 11 MB，一行 git clone 即可装进 Antigravity / Claude Code / Cursor / Codex：</p>
+<h1>Antigravity 全局安装（推荐）</h1>
+<p>git clone <a href="https://github.com/cayden970207/nb3-pixel-character-craft.git" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft.git</a> ~/.gemini/config/skills/nb3-pixel-character-craft</p>
+<h1>或项目内安装（兼容 Antigravity / Claude Code / Cursor / Codex）</h1>
+<p>git clone <a href="https://github.com/cayden970207/nb3-pixel-character-craft.git" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft.git</a> ./.agents/skills/nb3-pixel-character-craft</p>
+<p>装完直接给你的 Agent 发下面任意一句就能开工（生图预算一目了然）：</p>
+<p>• 试水体验（仅 3 次生图）：用 nb3-pixel-character-craft，拿 studio_64 的东方仙侠母版改成一个白发红衣女剑客，先试跑 1 个方向的走路动画给我看看。</p>
+<p>• 俯视 4 向 RPG（6 次生图）：Use nb3-pixel-character-craft to restyle the studio_64 jp_urban starter (keep full 56-59px height &amp; 2x3 jewel eyes!) into a cafe barista and generate a complete topdown4 4-direction walk spritesheet for Godot 4.</p>
+<p>• 等距 8 向 + 日常动作（10 + 2 次生图）：用 nb3-pixel-character-craft，把我的角色图套上 studio_64 的 iso8 8向行走，再配一个坐桌喝茶和面对面聊天通用动作。</p>
+<p>仓库里还内置了一个零依赖的 8 标签页本地交互预览器（python3 -m http.server 8899 打开 /viewer/），支持浏览全部 12 套母版一键复制 Prompt、8 向白模罗盘精检、甚至用 WASD 在像素草地上亲自试走 4 向角色！配套的 references/engine-import-guide.md 也整理好了 Godot 4 / Unity / Phaser 3 / RPG Maker 的切帧参数、推荐 FPS 与精确脚底锚点（foot_y），拿到 PNG 10 秒跑进游戏。</p>
+<h2>八、真实零上下文实测：换另一个 Agent 冷启动跑出的「蘑菇邮差」&amp; 踩坑进化</h2>
+<p>为了验证外部开发者装上之后到底好不好用，我们刚把仓库推上 GitHub，就立刻拿另一个完全没有历史上下文的独立 Agent（Codex）直接一行命令安装 Skill 做了几轮真实冷启动测试——结果既跑出了超惊艳的新角色，也帮我们当场抓出了两个实战细节并立刻迭代进了 v1.2：</p>
+<p>1️⃣ 🍄 全新原创角色「蘑菇邮差」（48×48 vs 64×64 同屏对比 + 3 套日常动作）：</p>
+<p>完全零历史上下文，直接让独立 Agent 按 Skill 指南把母版改成戴红点蘑菇帽、背邮差包的蘑菇邮差，一口气跑出了 Cozy 48×48 与新版 Studio 64×64（56–59px 宝石眼）行走对比，还直接套用通用动作白模产出了「挥手招呼 / 开心欢呼 / 吃三色团子」3 套 4 帧日常动图！</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZf7sKaMAAPAjM.jpg" alt=""></p>
+<p>▲ 独立 Agent（Codex）冷启动实测：全新「蘑菇邮差」Cozy 48×48 vs Studio 64×64 行走同屏对比 GIF</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZgDUtbQAAdtTB.jpg" alt=""></p>
+<p>▲ 独立 Agent 实测套用通用日常动作白模：蘑菇邮差「挥手招呼 / 开心欢呼 / 吃三色团子」三连 4 帧循环 GIF</p>
+<p>2️⃣ 🧙 实测抓出的真实坑点 &amp; 刚合并的「刚性头帽防抖（--lock-head）」：</p>
+<p>在测试 48×48 戴大尖帽的「森林小魔女」时，我们发现 NB3 逐帧重绘会让帽尖在 X=21/22 间反复 1px 跳动、帽宽在 21/22px 间呼吸变形（俗称 Pixel Boiling 像素沸腾，放大 6 倍后很明显）。于是我们立刻新增了 tools/stabilize_strip.py 并内置进 assemble_sheet.py --lock-head：用 2D 核心区模板互相关对齐 + 颈部刚性头帽锁死，零重新生图就把帽顶抖动压到 0.0px、头部沸腾率从 28.38% 直降到 2.96%！</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/tweet_video_thumb/HZZgKNAawAAJmYV.jpg" alt=""></p>
+<p>▲ 48×48 森林小魔女防抖实测（6× 放大）：左为原图（帽尖与帽宽 1px 沸腾），右为一键 --lock-head 后（帽顶 0.0px 纹丝不动，保留完整走路起伏与四肢动画）</p>
+<h2>九、这只是我第一个开源 Skill，期待大家一起把它磨得更稳！</h2>
+<p>最后也想非常坦诚地提醒大家：nb3-pixel-character-craft 是我第一个开源的 Agent Skill 与工程管线，底层依然依赖 AI 图像生成模型（Nano Banana 3）。尽管我们已经通过 2-Bone IK 白模、高倍虚拟块格采样、核心带对齐和刚性头帽锁把成片率拉高了一大截，但在实际使用中，面对极端造型（超大武器、超宽飘逸披风、复杂多朝向背面、极低分辨率）时，依然可能出现偶发抽卡不稳定、单帧微变形或需要手动微调/重抽的情况。</p>
+<p>我们把它完全开源（CC0 白模 + MIT 代码），正是希望它不是一个“封闭成品”，而是一个大家一起共建的起点！非常欢迎各位独立开发者、像素画师和 AI 工程玩家：</p>
+<p>• 提 Issue 甩出你的翻车案例与边界场景（就像我们这次靠小魔女实测挖出了大帽子防抖算法一样）；</p>
+<p>• 提 PR 贡献更强的方案——无论是更聪明的像素防沸腾/自动修帧算法、更多风格精品母版、新的战斗/骑乘/施法白模，还是 Godot / Unity / RPG Maker 一键导入插件！</p>
+<p>一个人的踩坑经验有限，但社区一起把 Prompt、白模、后处理脚本不断打磨下去，我们就能把「用 AI 稳定量产高质量 2D 游戏素材」这件事越做越稳、越做越爽！</p>
+<p>👉 仓库直达（欢迎 Star / Fork / PR）：<a href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank" rel="noopener">https://github.com/cayden970207/nb3-pixel-character-craft</a></p>
+</article>
+</div><script>
+const T={vi:"Mở nguồn Skill nhân vật pixel 2D thuần túy Nano Banana 3: 12 bộ mẫu mẹ + mô hình trắng CC0 tám hướng/bốn hướng",en:"开源 Nano Banana 3 纯 2D 像素角色 Skill：12 套母版 + CC0 八向/四向白模"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>

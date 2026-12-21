@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T3 Code: xây dựng đội AI agent với mọi mô hình frontier (Khóa học đầy đủ) — X Posts Tips</title>
+<meta name="description" content="Hướng dẫn đầy đủ dựng một &#39;đội&#39; AI agent đa mô hình bằng T3 Code, mặt phẳng điều khiển chạy trên máy của bạn để các agent của từng nhà cung cấp (Claude Code, Codex, Antigravity, Grok Build) dùng chung">
+<link rel="canonical" href="https://sanphandinh.github.io/x-posts-tips-vi/bookmarks/108_0xCodez_2127435308899745928/">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--border:#e3e3e3;--accent:#0b5cad;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--border:#2c2f36;--accent:#6cb2f5;--card:#1c1f24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.15em}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:14px auto}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--border);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+table{border-collapse:collapse;overflow-x:auto;display:block}td,th{border:1px solid var(--border);padding:6px 10px}
+.meta{color:var(--muted);font-size:.92em}.meta a{color:var(--muted);text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.toggle button{font:inherit;font-size:.9em;padding:4px 14px;border:1px solid var(--border);
+background:var(--card);color:var(--fg);cursor:pointer}
+.toggle button:first-child{border-radius:8px 0 0 8px}.toggle button:last-child{border-radius:0 8px 8px 0}
+.toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--fg);margin:18px 0 6px}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0;background:var(--card)}
+.card h3{margin:.1em 0 .3em;font-size:1.08em}.card p{margin:.3em 0;color:var(--muted);font-size:.95em}
+.snippet{font-size:.92em}.snippet mark{background:#ffe58a;color:#111;padding:0 2px;border-radius:2px}
+.count{color:var(--muted);font-size:.92em}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="../../">← Tất cả bài</a>
+<span class="toggle"><button id="btn-vi" class="active">Tiếng Việt</button><button id="btn-en">Bản gốc</button></span></div>
+<h1 id="title">T3 Code: xây dựng đội AI agent với mọi mô hình frontier (Khóa học đầy đủ)</h1>
+<p class="meta">Codez (@0xCodez) · 2026-11-30 · quote-article · Bookmark @SanFiveAM
+ · <a href="https://x.com/0xCodez/status/2127435308899745928" target="_blank" rel="noopener">bài gốc</a></p>
+<article id="body-vi"><blockquote>
+<p>Bài viết được @0xCodez chia sẻ (quote) ngày 2026-11-30 23:11:18 (Asia/Saigon): <a href="https://x.com/0xCodez/status/2127435308899745928" target="_blank" rel="noopener">https://x.com/0xCodez/status/2127435308899745928</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXwHeLPXQAA7VV6.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Hầu hết những người chạy AI agent đều có cùng một màn hình desktop. Claude Code ở một terminal. Codex ở một terminal khác. Một tab Gemini ở phía sau. Grok trên điện thoại. Và một con người ở giữa, copy-paste ngữ cảnh qua lại giữa các cửa sổ.</p>
+<p>Đó không phải là một đội. Đó là bốn cái tab và một bộ định tuyến (router) rất mệt mỏi.</p>
+<p>Giữa ngày 9 và 18 tháng 11, ba mô hình frontier đã ra mắt. @theo, người xây dựng T3 Code, không chọn một người thắng. Anh ấy thuê tất cả bọn chúng:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2123273253850628260" target="_blank" rel="noopener">https://x.com/i/status/2123273253850628260</a></p>
+</blockquote>
+<p>Hướng dẫn này là bài đăng đó, biến thành một bản dựng hoàn chỉnh.</p>
+<p>Cộng thêm một thứ mà bài của Theo không có: Grok Bot làm điều phối viên không bao giờ ngủ, nạp công việc vào đội trong lúc bạn offline.</p>
+<blockquote>
+<p>Thêm alpha về AI trên Substack của tôi: <a href="https://substack.com/@0xmovez" target="_blank" rel="noopener">https://substack.com/@0xmovez</a></p>
+</blockquote>
+<p>Hãy bookmark bài này. Bước 03 và 04 bạn sẽ mở lại ở mỗi dự án mới.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXvTbPHWkAAd3sN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>T3 Code không phải là một mô hình. Nó là mặt phẳng điều khiển (control plane).</p>
+<p>Một server nhỏ trên máy của bạn chạy agent riêng của từng nhà cung cấp (Claude Code, Codex, Antigravity, Grok Build và nhiều hơn nữa) và cho tất cả chúng các thread dùng chung, Git worktree, quyền hạn, một ứng dụng điện thoại, một MCP server, và cách bàn giao công việc cho nhau.</p>
+<h3>6 bước:</h3>
+<ol>
+<li><p>Cài đặt - T3 Code cộng năm agent trong một lần ngồi</p>
+</li>
+<li><p>Cấu hình - mặc định, dự phòng (fallback), worktree, quyền hạn</p>
+</li>
+<li><p>Thuê - điều lệ đội và prompt vai trò</p>
+</li>
+<li><p>Ủy quyền - để trưởng nhóm chạy một tính năng thật</p>
+</li>
+<li><p>Chơi thử &amp; phát hành - review chéo họ mô hình, PR từ điện thoại của bạn</p>
+</li>
+<li><p>Chạy 24/7 - Grok Bot, lịch trình và webhook</p>
+</li>
+</ol>
+<h3>Đội hình, trước mọi lệnh</h3>
+<p>Quyết định công việc trước. Các vai trò dưới đây đến từ bài của Theo, từ các nhà phát triển công khai setup của họ, và từ việc mỗi nhà cung cấp nói mô hình của họ dùng để làm gì.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXvVJ5BXoAAKdW0.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li><p>Fable 5.2 (Trưởng nhóm) - đặc tả (spec), chia việc, phần khó nhất. Mô hình của Anthropic cho công việc đòi hỏi cao.</p>
+</li>
+<li><p>Opus 5.5 (Người xây dựng) - các phần song song trong worktree. Giá bằng một nửa Fable.</p>
+</li>
+<li><p>Grok Bot (Điều phối viên) - luôn bật, trên cloud. Theo dõi hộp thư đến, X, Slack. Đưa task vào T3.</p>
+</li>
+<li><p>Gemini 4 Neon (Người viết nội dung) - tài liệu, changelog, nội dung UI. Rẻ nhất trong năm mô hình.</p>
+</li>
+<li><p>GPT-6.2 Astra (Người chơi thử) - Phá vỡ bản dựng. Khác họ mô hình, khác điểm mù.</p>
+</li>
+</ul>
+<hr>
+<h2>01. Cài đặt - T3 Code cộng năm agent trong một lần ngồi</h2>
+<p>T3 Code chạy ở nơi code của bạn và các đăng nhập agent của bạn sống.</p>
+<p>Điện thoại và trình duyệt của bạn chỉ là cửa sổ nhìn vào máy đó. Dành 20 phút cho toàn bộ bước này.</p>
+<ul>
+<li>1.1 Cài đặt T3 Code:</li>
+</ul>
+<pre><code class="language-python">brew install --cask t3-code
+# Windows
+winget install T3Tools.T3Code
+# macOS / Linux, command line (installs `t3`, then run `t3`)
+curl -fsSL https://t3.codes/install.sh | sh
+# Windows PowerShell, command line
+irm https://t3.codes/install.ps1 | iex
+# Try it once without installing
+npx t3@latest
+</code></pre>
+<p>Bản dịch: cài bằng Homebrew trên macOS; trên Windows dùng winget; trên macOS/Linux qua dòng lệnh (cài <code>t3</code>, rồi chạy <code>t3</code>); trên Windows PowerShell qua dòng lệnh; hoặc thử một lần mà không cần cài bằng npx.</p>
+<ul>
+<li>1.2 Đăng nhập vào ba harness mang bốn mô hình:</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv5KeIXIAAVor5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Ba chi tiết tiết kiệm một giờ về sau:</p>
+<ul>
+<li><p>Hai tài khoản Claude? Cho tài khoản thứ hai thư mục riêng của nó bằng CLAUDE_CONFIG_DIR=~/.claude_personal claude auth login, rồi thêm một instance Claude thứ hai trong Settings → Providers. Các tài khoản riêng biệt giữ cách ly hoàn toàn.</p>
+</li>
+<li><p>Codex qua gói ChatGPT dùng được, nhưng các tốc độ Fast cần một đăng nhập Codex CLI có sẵn thay vào đó.</p>
+</li>
+<li><p>Antigravity có thể đăng nhập bằng Gemini API key thay vì tài khoản Google cá nhân. Google quyết định mô hình nào xuất hiện ở đó.</p>
+</li>
+<li><p>1.3 Kiểm tra giá của mọi ghế, từ nguồn gốc:</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv5xfLWQAA_uwA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv5tSXXUAAud2c.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>1.4 Kiểm tra khói (smoke-test) mọi ghế trước khi chúng gặp nhau:</li>
+</ul>
+<p>Một nhà phát triển đã ghi lại setup T3 hai agent trên dev.to có một quy tắc: xác minh từng điểm kiểm tra riêng lẻ, và chạy một bài kiểm tra trả lời trước mọi lần sửa file.</p>
+<p>Mở một thread cho mỗi mô hình và gửi:</p>
+<pre><code class="language-python">Reply with exactly: &quot;ok from &lt;your model name&gt;&quot;.
+Do not read, run or edit anything.
+</code></pre>
+<p>Bản dịch: Trả lời đúng chính xác: &quot;ok from &lt;tên mô hình của bạn&gt;&quot;. Không đọc, chạy hay sửa bất cứ thứ gì.</p>
+<p>Bốn thread trong thanh bên, bốn biểu tượng nhà cung cấp, bốn câu trả lời &quot;ok&quot;.</p>
+<p>Bộ chọn mô hình trong ô soạn thảo hiển thị mô hình theo tên, như chip &quot;Opus 5.5 Medium&quot; bên dưới.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv6NYXX0AE7TRY.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h2>02. Cấu hình - mặc định, dự phòng, worktree, quyền hạn</h2>
+<p>Đây là bước biến một ứng dụng chat thành một đội.</p>
+<p>Harry Smaje chạy hơn một tá thread mỗi ngày từ một chiếc MacBook và đã công khai mọi cài đặt anh ấy dùng. Đây là playbook đó được điều chỉnh cho năm mô hình của chúng ta.</p>
+<ul>
+<li>2.1 Settings → Threads:</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv6h88XkAAI6Zq.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>2.2 Worktree: một người viết cho mỗi thư mục</li>
+</ul>
+<p>Quy tắc của Flavio Copes từ bài phân tích sâu về T3 của anh ấy: một người viết trên checkout chính, worktree cho các task song song thật sự độc lập.</p>
+<p>Đây là hình ảnh thực tế: mỗi thread được ghim vào nhánh riêng của nó trong thanh bên.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv6xoDXMAIXNez.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>2.3 một chế độ quyền cho mỗi vai trò</li>
+</ul>
+<p>T3 Code có bốn chế độ. Chọn một chế độ cho mỗi vai trò, không phải theo tâm trạng:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv7J9HWkAAQ8nQ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Hướng dẫn của Tailkits lưu ý các thread mới mặc định là Full access (truy cập đầy đủ). Hãy hạ nó xuống trước khi bạn hướng agent vào bất cứ thứ gì có giá trị.</p>
+<p>Trên Antigravity, Auto chỉ xuất hiện nếu đăng nhập của bạn cung cấp nó; nếu không thread chạy Supervised (có giám sát). Grok Build không cung cấp Auto-accept edits (tự động chấp nhận sửa).</p>
+<ul>
+<li>2.4 Cho các MCP server của bạn ăn kiêng</li>
+</ul>
+<p>Mỗi agent song song tải bản sao riêng của mọi MCP server.</p>
+<p>Smaje chạy 19 phiên Claude trên M4 Pro với 24 GB và chạm 371 tiến trình MCP và 11 GB swap. Đây là sức nặng của chồng MCP của một phiên:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv7eoKWQAAteWN.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h2>03. Thuê - điều lệ đội và prompt vai trò</h2>
+<p>Một agent con bắt đầu với prompt của bạn và không gì khác. Nó không thấy lịch sử của agent cha.</p>
+<p>GILD phát hiện điều này khi chạy các agent nghiên cứu trong T3 Code và viết quy tắc xuống: viết prompt của agent con như một bản giao việc (brief) hoàn chỉnh.</p>
+<p>Vì vậy đội nhận hai thứ: một file điều lệ mà mọi agent đều đọc, và một định dạng brief mà mọi lần bàn giao đều dùng.</p>
+<ul>
+<li>3.1 Điều lệ: TEAM.md ở thư mục gốc repo của bạn</li>
+</ul>
+<p>Claude Code, Codex, Antigravity và Grok Build đều đọc các file hướng dẫn dự án (Grok Build liệt kê hỗ trợ AGENTS.md trên x.ai/cli).</p>
+<p>Đặt các quy tắc đội vào một file và tham chiếu nó từ mỗi file:</p>
+<pre><code class="language-python"># TEAM.md · read this before any task
+
+## Roles
+- Lead (Fable 5.2): writes SPEC.md, splits work, takes the hardest slice.
+- Builders (Opus 5.5): one slice each, one worktree each.
+- Playtester (GPT-6.2 Astra): read-only. Reports bugs, never fixes them.
+- Copywriter (Gemini 4 Neon): docs/, README.md, CHANGELOG.md, src/i18n/ only.
+- Dispatcher (Grok Bot): files tasks. Never merges, never deploys.
+
+## Rules
+- Every handoff uses the BRIEF format below.
+- A task is done only when its DONE WHEN check passes.
+- Max 3 review rounds. Max 4 agent-to-agent handoffs without a human.
+- Never touch .env*, migrations, or CI config without asking the human.
+
+## BRIEF format
+BRIEF FOR / ROLE / GOAL / CONTEXT / DONE WHEN / DO NOT / RETURN
+</code></pre>
+<p>Bản dịch: TEAM.md · đọc cái này trước mọi task. <strong>Vai trò:</strong> Trưởng nhóm (Fable 5.2): viết SPEC.md, chia việc, nhận phần khó nhất. Người xây dựng (Opus 5.5): mỗi người một phần, mỗi người một worktree. Người chơi thử (GPT-6.2 Astra): chỉ đọc. Báo bug, không bao giờ sửa chúng. Người viết nội dung (Gemini 4 Neon): chỉ docs/, README.md, CHANGELOG.md, src/i18n/. Điều phối viên (Grok Bot): tạo task. Không bao giờ merge, không bao giờ deploy. <strong>Quy tắc:</strong> Mọi lần bàn giao dùng định dạng BRIEF bên dưới. Một task chỉ xong khi kiểm tra DONE WHEN của nó đạt. Tối đa 3 vòng review. Tối đa 4 lần bàn giao agent-với-agent mà không có con người. Không bao giờ chạm vào .env*, migrations, hay cấu hình CI mà không hỏi con người. <strong>Định dạng BRIEF:</strong> BRIEF FOR / ROLE / GOAL / CONTEXT / DONE WHEN / DO NOT / RETURN (GIAO CHO / VAI TRÒ / MỤC TIÊU / NGỮ CẢNH / XONG KHI / KHÔNG ĐƯỢC / TRẢ VỀ).</p>
+<ul>
+<li>3.2 Bản brief: bảy trường, mọi lần</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @&lt;model&gt;
+ROLE:      &lt;lead | builder | playtester | copywriter&gt;
+GOAL:      &lt;the outcome in one sentence&gt;
+CONTEXT:   &lt;files, decisions made, link to SPEC.md&gt;
+DONE WHEN: &lt;a test passes, a command returns 0, a checklist is true&gt;
+DO NOT:    &lt;files to leave alone, commands never to run&gt;
+RETURN:    &lt;exactly what to report back&gt;
+</code></pre>
+<p>Bản dịch: BRIEF FOR (GIAO CHO): @&lt;mô hình&gt;; ROLE (VAI TRÒ): &lt;trưởng nhóm | người xây dựng | người chơi thử | người viết nội dung&gt;; GOAL (MỤC TIÊU): &lt;kết quả trong một câu&gt;; CONTEXT (NGỮ CẢNH): &lt;file, các quyết định đã đưa ra, link tới SPEC.md&gt;; DONE WHEN (XONG KHI): &lt;một test đạt, một lệnh trả về 0, một checklist đúng&gt;; DO NOT (KHÔNG ĐƯỢC): &lt;file để yên, lệnh không bao giờ chạy&gt;; RETURN (TRẢ VỀ): &lt;chính xác những gì cần báo cáo lại&gt;.</p>
+<ul>
+<li>3.3 Bốn prompt vai trò</li>
+</ul>
+<pre><code class="language-python">You are the tech lead. Read TEAM.md first. Do not write feature code yet.
+
+Task: &lt;feature&gt;
+Acceptance test: &lt;how I will know it works&gt;
+
+1. Read the codebase. Write SPEC.md: goal, files touched, risks, test plan.
+2. Stop and wait for my approval of SPEC.md.
+3. Split the work into slices that touch different files.
+4. For each slice, use delegate_task to start a builder on @opus in its own
+   worktree, with a full BRIEF.
+5. Take the hardest slice yourself.
+6. When builders finish, delegate a read-only review to @astra with the diff.
+7. Fix what it finds. Stop after 3 review rounds and report.
+8. Delegate README, CHANGELOG and UI copy to @neon last.
+
+Report: slices, owners, test results, open risks.
+</code></pre>
+<p>Bản dịch: Bạn là trưởng nhóm kỹ thuật. Đọc TEAM.md trước. Chưa viết code tính năng. Task: &lt;tính năng&gt;. Test chấp nhận: &lt;cách tôi biết nó hoạt động&gt;. 1. Đọc codebase. Viết SPEC.md: mục tiêu, file bị chạm, rủi ro, kế hoạch test. 2. Dừng và chờ tôi phê duyệt SPEC.md. 3. Chia công việc thành các phần chạm vào các file khác nhau. 4. Với mỗi phần, dùng delegate_task để khởi động một người xây dựng trên @opus trong worktree riêng của nó, với một BRIEF đầy đủ. 5. Tự nhận phần khó nhất. 6. Khi người xây dựng xong, ủy quyền một review chỉ đọc cho @astra kèm diff. 7. Sửa những gì nó tìm thấy. Dừng sau 3 vòng review và báo cáo. 8. Ủy quyền README, CHANGELOG và nội dung UI cho @neon cuối cùng. Báo cáo: các phần, người phụ trách, kết quả test, rủi ro còn mở.</p>
+<p>Vì sao High mà không phải max? Theo, về việc làm được nhiều việc với Fable mà không chạm giới hạn:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2072481845363822914" target="_blank" rel="noopener">https://x.com/i/status/2072481845363822914</a></p>
+</blockquote>
+<ul>
+<li>Người xây dựng · Opus 5.5:</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @opus
+ROLE:      builder
+GOAL:      Add rate limiting to POST /api/upload: 60 requests/min per API key.
+CONTEXT:   SPEC.md section 2. Use the Redis client in lib/redis.ts.
+DONE WHEN: `npm test -- upload` passes and a new test covers the 429 path.
+DO NOT:    touch /ui, change package.json, run migrations.
+RETURN:    files changed, test output, anything you were unsure about.
+</code></pre>
+<p>Bản dịch: GIAO CHO: @opus; VAI TRÒ: người xây dựng; MỤC TIÊU: Thêm giới hạn tốc độ (rate limiting) cho POST /api/upload: 60 request/phút cho mỗi API key; NGỮ CẢNH: SPEC.md mục 2. Dùng Redis client trong lib/redis.ts; XONG KHI: <code>npm test -- upload</code> đạt và một test mới bao phủ đường 429; KHÔNG ĐƯỢC: chạm /ui, thay đổi package.json, chạy migrations; TRẢ VỀ: file đã thay đổi, đầu ra test, bất cứ điều gì bạn không chắc.</p>
+<ul>
+<li>Người chơi thử · GPT-6.2 Astra</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @astra
+ROLE:      playtester (read-only)
+GOAL:      Break this change. Find bugs a real user would hit.
+CONTEXT:   Task: &lt;task&gt;. Combined diff from the builders. SPEC.md.
+DONE WHEN: you tried: empty input, huge input, two tabs at once, slow network,
+           unicode (e.g. &quot;Piña&quot;), expired auth, missing permissions.
+DO NOT:    edit or fix anything. Report only.
+RETURN:    numbered list. Each: repro steps, expected, actual, severity 1-3.
+</code></pre>
+<p>Bản dịch: GIAO CHO: @astra; VAI TRÒ: người chơi thử (chỉ đọc); MỤC TIÊU: Phá thay đổi này. Tìm bug mà người dùng thật sẽ gặp; NGỮ CẢNH: Task: <task>. Diff kết hợp từ những người xây dựng. SPEC.md; XONG KHI: bạn đã thử: đầu vào rỗng, đầu vào khổng lồ, hai tab cùng lúc, mạng chậm, unicode (ví dụ &quot;Piña&quot;), xác thực hết hạn, thiếu quyền; KHÔNG ĐƯỢC: sửa hay chữa bất cứ thứ gì. Chỉ báo cáo; TRẢ VỀ: danh sách đánh số. Mỗi mục: các bước tái hiện, kỳ vọng, thực tế, mức độ nghiêm trọng 1-3.</p>
+<ul>
+<li>Người viết nội dung · Gemini 4 Neon</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @neon
+ROLE:      copywriter
+GOAL:      Update README.md, CHANGELOG.md and UI strings for this feature.
+CONTEXT:   SPEC.md, the final diff. Tone: short sentences, no jargon, no hype.
+DONE WHEN: every new user-facing string has copy, and the changelog entry
+           says what changed and why a user should care, in 3 lines or less.
+DO NOT:    touch anything outside docs/, README.md, CHANGELOG.md, src/i18n/.
+RETURN:    edited files and the changelog entry.
+</code></pre>
+<p>Bản dịch: GIAO CHO: @neon; VAI TRÒ: người viết nội dung; MỤC TIÊU: Cập nhật README.md, CHANGELOG.md và các chuỗi UI cho tính năng này; NGỮ CẢNH: SPEC.md, diff cuối cùng. Giọng điệu: câu ngắn, không thuật ngữ, không thổi phồng; XONG KHI: mọi chuỗi mới hướng tới người dùng đều có nội dung, và mục changelog nói điều gì đã thay đổi và vì sao người dùng nên quan tâm, trong 3 dòng hoặc ít hơn; KHÔNG ĐƯỢC: chạm bất cứ thứ gì ngoài docs/, README.md, CHANGELOG.md, src/i18n/; TRẢ VỀ: các file đã sửa và mục changelog.</p>
+<hr>
+<h2>04. Ủy quyền - để trưởng nhóm chạy một tính năng thật</h2>
+<p>Trong T3 Code, một agent có thể khởi động các agent khác trên bất kỳ nhà cung cấp hay mô hình nào. Công cụ đó là delegate_task, đi kèm MCP server riêng của T3 Code:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2106123856759120317" target="_blank" rel="noopener">https://x.com/i/status/2106123856759120317</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv9YbUWcAAxT9t.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>4.1 Khởi động trưởng nhóm:</li>
+</ul>
+<p>Cmd/Ctrl+K → thread mới → Claude → Fable 5.2, effort High, chế độ Supervised.</p>
+<p>Dán Prompt 01 với task của bạn. Khởi động nhanh riêng của Theo cho một dự án mới chính xác là luồng này:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2114500712168292431" target="_blank" rel="noopener">https://x.com/i/status/2114500712168292431</a></p>
+</blockquote>
+<ul>
+<li>4.2 Gọi tên mô hình đúng bằng @:</li>
+</ul>
+<p>Gõ @ cộng một phần tên mô hình trong ô soạn thảo, như @opus, @astra, @neon. Nó cho agent biết mô hình nào sẽ dùng khi ủy quyền, mà không thay đổi mô hình riêng của thread. Nối các từ cho một nhà cung cấp cụ thể: @opus:opencode.</p>
+<ul>
+<li>4.3 Ghim vạch đích bằng /goal:</li>
+</ul>
+<p>Trên Claude, Codex và OpenCode 2.2.5+, /goal giữ agent làm việc qua các lượt cho đến khi nó đánh giá mục tiêu đã đạt. Thread hiển thị Goal và tiến độ của nó.</p>
+<ul>
+<li>4.4 Xem đội làm việc</li>
+</ul>
+<p>Mở Agents. Mỗi agent con xuất hiện như thread riêng của nó mà bạn có thể mở bên cạnh trưởng nhóm. Dừng trưởng nhóm và các agent con của nó cũng dừng.</p>
+<p>Các phê duyệt của agent con đến với bạn qua trưởng nhóm. Khi một lượt kết thúc, nó hiện như thế này:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv-AiyXwAAyIXk.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>4.5 Hỏi mà không làm gián đoạn: side chat</li>
+</ul>
+<p>Bắt đầu một tin nhắn bằng /btw hoặc /side. Nó mở một side chat bắt đầu với mọi thứ thread biết, trong khi thread vẫn tiếp tục làm việc.</p>
+<pre><code class="language-python">/btw why did you split the upload work into two slices instead of one?
+/btw which file is the riskiest change so far, and why?
+</code></pre>
+<p>Bản dịch: /btw vì sao bạn chia công việc upload thành hai phần thay vì một? /btw file nào là thay đổi rủi ro nhất cho đến nay, và vì sao?</p>
+<hr>
+<h2>05. Chơi thử &amp; phát hành - review chéo họ mô hình, PR từ điện thoại của bạn</h2>
+<p>Một reviewer từ cùng họ mô hình chia sẻ điểm mù của người xây dựng.</p>
+<p>Đó là toàn bộ lý do Astra có mặt trong đội này. Các con số công khai tốt nhất đến từ GILD, những người chạy Opus và Astra trên công việc của nhau bên trong T3 Code:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv-gejWUAA6b7J.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Hai quy tắc từ những người đang chạy việc này:</p>
+<ul>
+<li><p>Giới hạn vòng lặp review ở 3 vòng. Sau đó, đó là quyết định của con người (GILD).</p>
+</li>
+<li><p>Chỉ đọc là một lời hứa, không phải một ổ khóa. Smaje bảo các reviewer đọc, không sửa, &quot;bởi vì không có gì thực thi nó.&quot; Hãy nói điều đó trong prompt và giữ reviewer ở Supervised.</p>
+</li>
+<li><p>5.1 Phát hành từ bảng bên phải</p>
+</li>
+</ul>
+<p>Mỗi thread có nhánh của nó, một diff so với main, và một nút cho commit, push và PR:</p>
+<pre><code class="language-python">npx t3 connect   # pair the phone app with your machine
+
+</code></pre>
+<p>Bản dịch: npx t3 connect # ghép ứng dụng điện thoại với máy của bạn.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2082613200441524514" target="_blank" rel="noopener">https://x.com/i/status/2082613200441524514</a></p>
+</blockquote>
+<p>Ngưỡng của Theo cho việc khi nào để agent merge, sau thế hệ Fable 5.1 và Astra:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2095691652442837310" target="_blank" rel="noopener">https://x.com/i/status/2095691652442837310</a></p>
+</blockquote>
+<hr>
+<h2>06. Chạy 24/7 - Grok Bot, lịch trình và webhook</h2>
+<p>Mọi thứ cho đến nay bắt đầu khi bạn ngồi xuống. Bước 06 khiến đội bắt đầu mà không cần bạn.</p>
+<p>Grok Bot là agent thường trực của xAI. Nó chạy trên máy tính cloud riêng của nó, đăng nhập vào các công cụ và trang web hiện có của bạn, làm việc liên tục, và nhắn lại khi nó cần phê duyệt.</p>
+<p>Nó ra mắt dạng beta vào ngày 11 tháng 8 và dạng Grok Bot 1.0 vào ngày 11 tháng 11, với Team Bots dùng chung trong Slack và Teams.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2120582957782200586" target="_blank" rel="noopener">https://x.com/i/status/2120582957782200586</a></p>
+</blockquote>
+<p>Bên trong đội này nó không phải là một coder. Nó là điều phối viên: nó theo dõi những nơi công việc đến từ đó, và đưa các task sạch vào T3 Code.</p>
+<ul>
+<li>6.1 Kết nối Grok Bot với T3 Code qua MCP</li>
+</ul>
+<p>T3 Code chạy một MCP server cho &quot;các agent bên ngoài&quot;. Theo tài liệu, bất kỳ agent nào hỗ trợ remote MCP server qua HTTP với OAuth đều có thể kết nối, và các agent được host phải dùng địa chỉ T3 Connect.</p>
+<ol>
+<li><p>Trong T3 Code: Settings → Environments → menu environment → Copy MCP URL (với T3 Connect đã bật, để một bot cloud có thể tới được nó)</p>
+</li>
+<li><p>Trong Grok Bot: thêm một remote MCP server với URL đó và chọn OAuth</p>
+</li>
+<li><p>Phê duyệt đăng nhập trên trang của T3 và chọn Supervised, không phải Full access</p>
+</li>
+</ol>
+</article>
+<article id="body-en" hidden><blockquote>
+<p>Bài viết được @0xCodez chia sẻ (quote) ngày 2026-11-30 23:11:18 (Asia/Saigon): <a href="https://x.com/0xCodez/status/2127435308899745928" target="_blank" rel="noopener">https://x.com/0xCodez/status/2127435308899745928</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXwHeLPXQAA7VV6.jpg?format=jpg&amp;name=large" alt="Ảnh bìa"></p>
+<p>Most people running AI agents have the same desktop. Claude Code in one terminal. Codex in another. A Gemini tab behind them. Grok on the phone. And one human in the middle, copy-pasting context between windows.</p>
+<p>That is not a team. That is four tabs and a very tired router.</p>
+<p>Between November 9 and 18, three frontier models shipped.  @theo , who builds T3 Code, didn&#39;t pick a winner. He hired all of them:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2123273253850628260" target="_blank" rel="noopener">https://x.com/i/status/2123273253850628260</a></p>
+</blockquote>
+<p>This guide is that post, turned into a full build. </p>
+<p>Plus one addition Theo&#39;s post doesn&#39;t have: Grok Bot as the dispatcher that never sleeps, feeding work into the team while you are offline.</p>
+<blockquote>
+<p>More AI alpha on my Substack: <a href="https://substack.com/@0xmovez" target="_blank" rel="noopener">https://substack.com/@0xmovez</a></p>
+</blockquote>
+<p>Bookmark this. Steps 03 and 04  you will reopen every new project. </p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXvTbPHWkAAd3sN.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>T3 Code is not a model. It is the control plane. </p>
+<p>A small server on your machine runs each vendor&#39;s own agent (Claude Code, Codex, Antigravity, Grok Build and more) and gives all of them shared threads, Git worktrees, permissions, a phone app, an MCP server, and a way to hand work to each other.</p>
+<h3>The 6 steps:</h3>
+<ol>
+<li><p>Install - T3 Code plus five agents in one sitting</p>
+</li>
+<li><p>Configure - defaults, fallbacks, worktrees, permissions</p>
+</li>
+<li><p>Hire - the team charter and role prompts</p>
+</li>
+<li><p>Delegate - let the lead run a real feature</p>
+</li>
+<li><p>Playtest &amp; ship - cross-family review, PR from your phone</p>
+</li>
+<li><p>Go 24/7 - Grok Bot, schedules and webhooks</p>
+</li>
+</ol>
+<h3>The team, before any command</h3>
+<p>Decide the jobs first. Roles below come from Theo&#39;s post, from developers who publish their setups, and from what each vendor says its model is for.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXvVJ5BXoAAKdW0.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li><p>Fable 5.2 ( Lead ) - spec, split, the hardest slice. Anthropic&#39;s model for demanding work.</p>
+</li>
+<li><p>Opus 5.5 ( Builders ) - parallel slices in worktrees. Half Fable&#39;s price.</p>
+</li>
+<li><p>Grok Bot ( Dispatcher ) - always on, in the cloud. Watches inbox, X, Slack. Files tasks into T3.</p>
+</li>
+<li><p>Gemini 4 Neon ( Copywriter ) - docs, changelog, UI copy. Cheapest of the five.</p>
+</li>
+<li><p>GPT-6.2 Astra ( Playtester ) - Breaks the build. different family, different blind spots.</p>
+</li>
+</ul>
+<hr>
+<h2>01. Install - T3 Code plus five agents in one sitting</h2>
+<p>T3 Code runs where your code and your agent logins live. </p>
+<p>Your phone and browser are just windows into that machine. Plan 20 minutes for this whole step.</p>
+<ul>
+<li>1.1 Install T3 Code:</li>
+</ul>
+<pre><code class="language-python">brew install --cask t3-code
+# Windows
+winget install T3Tools.T3Code
+# macOS / Linux, command line (installs `t3`, then run `t3`)
+curl -fsSL https://t3.codes/install.sh | sh
+# Windows PowerShell, command line
+irm https://t3.codes/install.ps1 | iex
+# Try it once without installing
+npx t3@latest
+</code></pre>
+<ul>
+<li>1.2 Sign in to the three harnesses that carry four models:</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv5KeIXIAAVor5.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Three details that save an hour later:</p>
+<ul>
+<li><p>Two Claude accounts? Give the second its own folder with CLAUDE_CONFIG_DIR=~/.claude_personal claude auth login, then add a second Claude instance in Settings → Providers. Separate accounts stay fully isolated.</p>
+</li>
+<li><p>Codex via ChatGPT plan works, but the Fast speeds need an existing Codex CLI login instead.</p>
+</li>
+<li><p>Antigravity can sign in with a Gemini API key instead of a personal Google account. Google decides which models appear there.</p>
+</li>
+<li><p>1.3 Check the price of every seat, from the source:</p>
+</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv5xfLWQAA_uwA.jpg?format=jpg&amp;name=large" alt=""></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv5tSXXUAAud2c.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>1.4 Smoke-test every seat before they meet:</li>
+</ul>
+<p>A developer who documented a two-agent T3 setup on dev.to had one rule: verify each checkpoint on its own, and run a reply test before any file edits. </p>
+<p>Open one thread per model and send:</p>
+<pre><code class="language-python">Reply with exactly: &quot;ok from &lt;your model name&gt;&quot;.
+Do not read, run or edit anything.
+</code></pre>
+<p>Four threads in the sidebar, four provider icons, four &quot;ok&quot; replies. </p>
+<p>The model picker in the composer shows the model by name, like the &quot;Opus 5.5 Medium&quot; chip below.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv6NYXX0AE7TRY.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h2>02. Configure - defaults, fallbacks, worktrees, permissions</h2>
+<p>This is the step that turns a chat app into a team. </p>
+<p>Harry Smaje runs a dozen-plus threads a day from one MacBook and published every setting he uses. Here is that playbook adapted to our five.</p>
+<ul>
+<li>2.1 Settings → Threads:</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv6h88XkAAI6Zq.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>2.2 Worktrees: one writer per folder</li>
+</ul>
+<p>Flavio Copes&#39; rule from his T3 deep dive: one writer on the main checkout, worktrees for truly independent parallel tasks. </p>
+<p>Here is what that looks like in practice: each thread is pinned to its own branch in the sidebar.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv6xoDXMAIXNez.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>2.3 a permission mode per role</li>
+</ul>
+<p>T3 Code has four modes. Pick one per role, not per mood:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv7J9HWkAAQ8nQ.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Tailkits&#39; guide notes new threads default to Full access. Lower it before you point agents at anything valuable. </p>
+<p>On Antigravity, Auto appears only if your sign-in provides it; otherwise the thread runs Supervised. Grok Build offers no Auto-accept edits.</p>
+<ul>
+<li>2.4 Put your MCP servers on a diet</li>
+</ul>
+<p>Every parallel agent loads its own copy of every MCP server. </p>
+<p>Smaje ran 19 Claude sessions on an M4 Pro with 24 GB and hit 371 MCP processes and 11 GB of swap. This is what one session&#39;s MCP stack weighed:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv7eoKWQAAteWN.jpg?format=jpg&amp;name=large" alt=""></p>
+<hr>
+<h2>03. Hire - the team charter and role prompts</h2>
+<p>A child agent starts with your prompt and nothing else. It does not see the parent&#39;s history. </p>
+<p>GILD found this out running research agents in T3 Code and wrote the rule down: write the child&#39;s prompt as a complete brief.</p>
+<p>So the team gets two things: a charter file every agent reads, and a brief format every handoff uses.</p>
+<ul>
+<li>3.1 The charter: TEAM.md in your repo root</li>
+</ul>
+<p>Claude Code, Codex, Antigravity and Grok Build all read project instruction files (Grok Build lists AGENTS.md support on x.ai/cli). </p>
+<p>Put the team rules in one file and reference it from each:</p>
+<pre><code class="language-python"># TEAM.md · read this before any task
+
+## Roles
+- Lead (Fable 5.2): writes SPEC.md, splits work, takes the hardest slice.
+- Builders (Opus 5.5): one slice each, one worktree each.
+- Playtester (GPT-6.2 Astra): read-only. Reports bugs, never fixes them.
+- Copywriter (Gemini 4 Neon): docs/, README.md, CHANGELOG.md, src/i18n/ only.
+- Dispatcher (Grok Bot): files tasks. Never merges, never deploys.
+
+## Rules
+- Every handoff uses the BRIEF format below.
+- A task is done only when its DONE WHEN check passes.
+- Max 3 review rounds. Max 4 agent-to-agent handoffs without a human.
+- Never touch .env*, migrations, or CI config without asking the human.
+
+## BRIEF format
+BRIEF FOR / ROLE / GOAL / CONTEXT / DONE WHEN / DO NOT / RETURN
+</code></pre>
+<ul>
+<li>3.2 The brief: seven fields, every time</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @&lt;model&gt;
+ROLE:      &lt;lead | builder | playtester | copywriter&gt;
+GOAL:      &lt;the outcome in one sentence&gt;
+CONTEXT:   &lt;files, decisions made, link to SPEC.md&gt;
+DONE WHEN: &lt;a test passes, a command returns 0, a checklist is true&gt;
+DO NOT:    &lt;files to leave alone, commands never to run&gt;
+RETURN:    &lt;exactly what to report back&gt;
+</code></pre>
+<ul>
+<li>3.3 The four role prompts</li>
+</ul>
+<pre><code class="language-python">You are the tech lead. Read TEAM.md first. Do not write feature code yet.
+
+Task: &lt;feature&gt;
+Acceptance test: &lt;how I will know it works&gt;
+
+1. Read the codebase. Write SPEC.md: goal, files touched, risks, test plan.
+2. Stop and wait for my approval of SPEC.md.
+3. Split the work into slices that touch different files.
+4. For each slice, use delegate_task to start a builder on @opus in its own
+   worktree, with a full BRIEF.
+5. Take the hardest slice yourself.
+6. When builders finish, delegate a read-only review to @astra with the diff.
+7. Fix what it finds. Stop after 3 review rounds and report.
+8. Delegate README, CHANGELOG and UI copy to @neon last.
+
+Report: slices, owners, test results, open risks.
+</code></pre>
+<p>Why High and not max? Theo, on getting a lot done with Fable without hitting limits:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2072481845363822914" target="_blank" rel="noopener">https://x.com/i/status/2072481845363822914</a></p>
+</blockquote>
+<ul>
+<li>Builder · Opus 5.5:</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @opus
+ROLE:      builder
+GOAL:      Add rate limiting to POST /api/upload: 60 requests/min per API key.
+CONTEXT:   SPEC.md section 2. Use the Redis client in lib/redis.ts.
+DONE WHEN: `npm test -- upload` passes and a new test covers the 429 path.
+DO NOT:    touch /ui, change package.json, run migrations.
+RETURN:    files changed, test output, anything you were unsure about.
+</code></pre>
+<ul>
+<li>Playtester · GPT-6.2 Astra</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @astra
+ROLE:      playtester (read-only)
+GOAL:      Break this change. Find bugs a real user would hit.
+CONTEXT:   Task: &lt;task&gt;. Combined diff from the builders. SPEC.md.
+DONE WHEN: you tried: empty input, huge input, two tabs at once, slow network,
+           unicode (e.g. &quot;Piña&quot;), expired auth, missing permissions.
+DO NOT:    edit or fix anything. Report only.
+RETURN:    numbered list. Each: repro steps, expected, actual, severity 1-3.
+</code></pre>
+<ul>
+<li>Copywriter · Gemini 4 Neon</li>
+</ul>
+<pre><code class="language-python">BRIEF FOR: @neon
+ROLE:      copywriter
+GOAL:      Update README.md, CHANGELOG.md and UI strings for this feature.
+CONTEXT:   SPEC.md, the final diff. Tone: short sentences, no jargon, no hype.
+DONE WHEN: every new user-facing string has copy, and the changelog entry
+           says what changed and why a user should care, in 3 lines or less.
+DO NOT:    touch anything outside docs/, README.md, CHANGELOG.md, src/i18n/.
+RETURN:    edited files and the changelog entry.
+</code></pre>
+<hr>
+<h2>04. Delegate - let the lead run a real feature</h2>
+<p>In T3 Code, one agent can start other agents on any provider or model. That tool is delegate_task, shipped with T3 Code&#39;s own MCP server:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2106123856759120317" target="_blank" rel="noopener">https://x.com/i/status/2106123856759120317</a></p>
+</blockquote>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv9YbUWcAAxT9t.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>4.1 Start the lead:</li>
+</ul>
+<p>Cmd/Ctrl+K → new thread → Claude → Fable 5.2, effort High, mode Supervised. </p>
+<p>Paste Prompt 01 with your task. Theo&#39;s own quick-start for a new project is exactly this flow:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2114500712168292431" target="_blank" rel="noopener">https://x.com/i/status/2114500712168292431</a></p>
+</blockquote>
+<ul>
+<li>4.2 Name the right model with @:</li>
+</ul>
+<p>Type @ plus part of a model name in the composer, like @opus, @astra, @neon. It tells the agent which model to use when delegating, without changing the thread&#39;s own model. Join words for a specific provider: @opus:opencode.</p>
+<ul>
+<li>4.3 Pin the finish line with /goal:</li>
+</ul>
+<p>On Claude, Codex and OpenCode 2.2.5+, /goal keeps the agent working across turns until it judges the goal met. The thread shows Goal and its progress.</p>
+<ul>
+<li>4.4 Watch the team work</li>
+</ul>
+<p>Open Agents. Every child shows up as its own thread you can open beside the lead. Stop the lead and its children stop too. </p>
+<p>A child&#39;s approvals come to you through the lead. When a turn finishes, it lands like this:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv-AiyXwAAyIXk.jpg?format=jpg&amp;name=large" alt=""></p>
+<ul>
+<li>4.5 Ask without interrupting: side chats</li>
+</ul>
+<p>Start a message with /btw or /side. It opens a side chat that starts with everything the thread knows, while the thread keeps working.</p>
+<pre><code class="language-python">/btw why did you split the upload work into two slices instead of one?
+/btw which file is the riskiest change so far, and why?
+</code></pre>
+<hr>
+<h2>05. Playtest &amp; ship - cross-family review, PR from your phone</h2>
+<p>A reviewer from the same model family shares the builder&#39;s blind spots. </p>
+<p>That is the whole reason Astra is on this team. The best public numbers come from GILD, who run Opus and Astra on each other&#39;s work inside T3 Code:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HXv-gejWUAA6b7J.jpg?format=jpg&amp;name=large" alt=""></p>
+<p>Two rules from the people running this:</p>
+<ul>
+<li><p>Cap review loops at 3 rounds. After that, it is a human call (GILD).</p>
+</li>
+<li><p>Read-only is a promise, not a lock. Smaje tells reviewers to read, not edit, &quot;because nothing enforces it.&quot; Say it in the prompt and keep the reviewer on Supervised.</p>
+</li>
+<li><p>5.1 Ship from the right panel</p>
+</li>
+</ul>
+<p>Every thread has its branch, a diff against main, and one button for commit, push and PR:</p>
+<pre><code class="language-python">npx t3 connect   # pair the phone app with your machine
+
+</code></pre>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2082613200441524514" target="_blank" rel="noopener">https://x.com/i/status/2082613200441524514</a></p>
+</blockquote>
+<p>Theo&#39;s bar for when to let agents merge, after the Fable 5.1 and Astra generation:</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2095691652442837310" target="_blank" rel="noopener">https://x.com/i/status/2095691652442837310</a></p>
+</blockquote>
+<hr>
+<h2>06. Go 24/7 - Grok Bot, schedules and webhooks</h2>
+<p>Everything so far starts when you sit down. Step 06 makes the team start without you.</p>
+<p>Grok Bot is xAI&#39;s standing agent. It runs on its own cloud computer, signs into your existing tools and websites, works continuously, and messages back when it needs approval. </p>
+<p>It shipped as a beta on August 11 and as Grok Bot 1.0 on November 11, with shared Team Bots in Slack and Teams.</p>
+<blockquote>
+<p>Bài đăng được nhúng: <a href="https://x.com/i/status/2120582957782200586" target="_blank" rel="noopener">https://x.com/i/status/2120582957782200586</a></p>
+</blockquote>
+<p>Inside this team it is not a coder. It is the dispatcher: it watches the places work comes from, and files clean tasks into T3 Code.</p>
+<ul>
+<li>6.1 Connect Grok Bot to T3 Code over MCP</li>
+</ul>
+<p>T3 Code runs an MCP server for &quot;outside agents&quot;. Per the docs, any agent that supports remote MCP servers over HTTP with OAuth can connect, and hosted agents must use the T3 Connect address.</p>
+<ol>
+<li><p>In T3 Code: Settings → Environments → environment menu → Copy MCP URL (with T3 Connect turned on, so a cloud bot can reach it)</p>
+</li>
+<li><p>In Grok Bot: add a remote MCP server with that URL and choose OAuth</p>
+</li>
+<li><p>Approve the sign-in on T3&#39;s page and choose Supervised, not Full access</p>
+</li>
+</ol>
+</article>
+</div><script>
+const T={vi:"T3 Code: xây dựng đội AI agent với mọi mô hình frontier (Khóa học đầy đủ)",en:"T3 Code: build ai agent teams with all frontier models (Full-Course)"};
+function setLang(l){document.getElementById('body-vi').hidden=l!=='vi';
+document.getElementById('body-en').hidden=l!=='en';
+document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+document.getElementById('btn-en').classList.toggle('active',l==='en');
+document.getElementById('title').textContent=T[l];
+document.documentElement.lang=l==='vi'?'vi':'en';
+try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('btn-vi').onclick=()=>setLang('vi');
+document.getElementById('btn-en').onclick=()=>setLang('en');
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(q==='en'||(!q&&saved==='en'))setLang('en');
+</script></body></html>
